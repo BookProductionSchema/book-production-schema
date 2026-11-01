@@ -4,4 +4,4 @@ All notable changes to the Book Production Schema. The base profile is versioned
 
 ## Unreleased
 
-- Repository skeleton; first drafts of `profiles/base/base.yaml` and the Black Earth Press house profile (M0).
+- Repository skeleton; first drafts of `profiles/base/base.yaml` and the Book Production Press house profile (M0).

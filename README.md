@@ -8,7 +8,7 @@ The Book Production Schema (BPS) is a house-profile system for publishers: a bas
 
 ```
 profiles/base/               base.yaml, versioned; CHANGELOG
-profiles/black-earth-press/  the demonstration house profile (Black Earth Press, an imprint of Kruxia)
+profiles/book-production-press/  the demonstration house profile (Book Production Press, the standard's own imprint; its one title is the exemplar)
 grammar/                     base .rnc (modular, with include points); Schematron per rule with citation and stable rule id
 css/                         base.css, fonts
 templates/word/              base .dotx and its style manifest

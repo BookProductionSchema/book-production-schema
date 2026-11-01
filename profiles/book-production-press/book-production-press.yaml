@@ -1,10 +1,10 @@
-# Black Earth Press, an imprint of Kruxia: the demonstration house profile, first draft (M0).
+# Book Production Press, the standard's own demonstration imprint: the house profile, first draft (M0).
 # Extends the base by path during development; pinned by hash at release. M3 completes it from the
-# exemplar title (a book about standards-based publishing systems).
-name: black-earth-press
+# exemplar title, the documentation of the Book Production Schema itself (D40).
+name: book-production-press
 version: 0.1.0
 extends: { path: ../base/base.yaml }
-description: The house profile of Black Earth Press, adding what a technical book needs.
+description: The house profile of Book Production Press, adding what a technical book needs.
 vocabulary:
   - name: code-listing
     element: pre
@@ -33,9 +33,9 @@ metadata_policy:
   required:
     - id: publisher
       element: dc:publisher
-      text: Black Earth Press
+      text: Book Production Press
       citation: EPUB 3.3 §3.4.3
 stylesheets:
-  house: { path: profiles/black-earth-press/house.css }
+  house: { path: profiles/book-production-press/house.css }
 templates:
-  word: { path: profiles/black-earth-press/black-earth-press.dotx }
+  word: { path: profiles/book-production-press/book-production-press.dotx }

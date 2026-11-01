@@ -17,7 +17,7 @@ Every field is listed below. Unknown fields are an error, not a warning: the loa
 ## 2. The top level
 
 ```yaml
-name: black-earth-press          # required: the profile's name; `bps-base` for the base
+name: book-production-press          # required: the profile's name; `bps-base` for the base
 version: 0.1.0                   # required: a version string (semantic version for the base)
 extends: { path: ../base/base.yaml }   # optional: the parent, by path, by hash, or both (§8)
 description: …                   # optional
@@ -328,7 +328,7 @@ Every check has a stable id, present on every finding it produces, a purpose, a 
 
 - **The schema.** `contracts/profile.schema.json` in `kruxia-production` is generated from the types and checked for drift in CI. An editor with JSON Schema support (VS Code with the YAML extension, for one) validates a profile as it is typed when the schema is associated with the file.
 - **The library.** `pubprofile` loads (`yaml::from_path`), resolves (`Resolver::resolve_path`), hashes (`ResolvedProfile::hash`) and queries (`semantics_of`, `expect`, `word_style_for`, `indesign_style_for`, `metadata_policy`) a profile; YAML errors carry file, line and column. The tests in `crates/pubprofile/tests/profiles.rs` are worked examples of each operation over the synthetic fixtures in `fixtures/profiles/`.
-- **The examples.** `profiles/base/base.yaml` is the base; `profiles/black-earth-press/black-earth-press.yaml` is a house profile that extends it by path, adds four entries and one metadata rule, and sets its own stylesheet and template.
+- **The examples.** `profiles/base/base.yaml` is the base; `profiles/book-production-press/book-production-press.yaml` is a house profile that extends it by path, adds four entries and one metadata rule, and sets its own stylesheet and template.
 - **The semantics query.** `semantics_of(element, class)` returns the entry's `meaning`; `expect(element)` returns every entry an element may carry.
 - **What is still to come.** There is no command-line validator yet: checking a hand-edited profile today means the library or its tests. `pubstandard` (M1) gains the generators that read a profile, and a `profile check` command that loads, resolves and prints lineage, hash and findings belongs with them (M1-S01).
 
