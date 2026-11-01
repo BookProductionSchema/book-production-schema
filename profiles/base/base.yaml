@@ -9,107 +9,116 @@ vocabulary:
   - name: part
     element: section
     class: part
-    means: { epub_type: part, role: doc-part, definition: A part grouping chapters. }
+    kind: section
+    meaning: { epub_type: part, role: doc-part }
+    description: A part grouping chapters.
     style: { role: Part Title }
-    section_marking: { approach: composed_style, code: part }
-    indesign_kind: paragraph
     structure: { heading_level: 1, required_children: [chapter] }
     severity: failure
   - name: chapter
     element: section
     class: chapter
-    means: { epub_type: chapter, role: doc-chapter, definition: A chapter. }
+    kind: section
+    meaning: { epub_type: chapter, role: doc-chapter }
+    description: A chapter.
     style: { role: Chapter Title }
-    section_marking: { approach: composed_style, code: chapter }
-    indesign_kind: paragraph
     structure: { heading_level: 1 }
     severity: failure
   - name: section
     element: section
-    means: { definition: A section within a chapter; its heading level is its outline depth. }
+    kind: section
+    description: A section within a chapter; its heading level is its outline depth.
     style: { role: Heading }
-    section_marking: { approach: composed_style }
-    indesign_kind: paragraph
     severity: failure
   - name: frontmatter
     element: section
     class: frontmatter
-    means: { epub_type: frontmatter, definition: The front matter. }
+    kind: section
+    meaning: { epub_type: frontmatter }
+    description: The front matter.
     style: { role: Front Matter Title }
-    section_marking: { approach: composed_style, code: frontmatter }
-    indesign_kind: paragraph
   - name: backmatter
     element: section
     class: backmatter
-    means: { epub_type: backmatter, definition: The back matter. }
+    kind: section
+    meaning: { epub_type: backmatter }
+    description: The back matter.
     style: { role: Back Matter Title }
-    section_marking: { approach: composed_style, code: backmatter }
-    indesign_kind: paragraph
   - name: body
     element: p
-    means: { definition: Body text. }
+    kind: paragraph
+    description: Body text.
     style: { role: Body }
-    indesign_kind: paragraph
   - name: body-first
     element: p
     class: first
-    means: { definition: "The first paragraph after a heading, unindented." }
+    kind: paragraph
+    description: "The first paragraph after a heading, unindented."
     style: { role: Body, modifier: First }
-    indesign_kind: paragraph
   - name: blockquote
     element: blockquote
-    means: { definition: An extract or block quotation. }
+    kind: paragraph
+    description: An extract or block quotation.
     style: { role: Extract }
-    indesign_kind: paragraph
-  - name: aside
+  - name: box
     element: aside
-    means: { role: note, definition: Boxed matter set apart from the running text; labelled; heading levels continue by default. }
+    kind: section
+    meaning: { role: note }
+    description: Boxed matter set apart from the running text; labelled; heading levels continue by default.
     style: { feature: Box, role: Title }
-    section_marking: { approach: composed_style, code: box }
-    indesign_kind: paragraph
-    structure: { labelled: true }
+    structure: { labelled: true, headings: continue }
     severity: warning
   - name: figure
     element: figure
-    means: { definition: A figure with its caption. }
+    kind: object
+    description: A figure with its caption.
     style: { feature: Figure, role: Caption }
-    indesign_kind: paragraph
     structure: { list_membership: loi, required_children: [figcaption] }
     severity: failure
   - name: table-figure
     element: figure
     class: table
-    means: { definition: A table with its caption. }
+    kind: object
+    description: A table with its caption.
     style: { feature: Table, role: Caption }
-    indesign_kind: paragraph
     structure: { list_membership: lot, required_children: [figcaption], table_kind: data }
     severity: failure
   - name: footnote-ref
     element: a
     class: noteref
-    means: { epub_type: noteref, role: doc-noteref, definition: A reference to a note. }
+    kind: character
+    meaning: { epub_type: noteref, role: doc-noteref }
+    description: A reference to a note.
     style: { role: Note Reference }
-    indesign_kind: character
   - name: footnote
     element: aside
     class: footnote
-    means: { epub_type: footnote, role: doc-footnote, definition: A note placed at the foot of the page in print and at the end of the section in EPUB. }
+    kind: paragraph
+    meaning: { epub_type: footnote, role: doc-footnote }
+    description: A note placed at the foot of the page in print and at the end of the section in EPUB.
     style: { feature: Note, role: Text }
-    indesign_kind: paragraph
+    asserts:
+      - id: note.backlink
+        test: "(.//a)[1][contains-token(@role, 'doc-backlink')]"
+        message: A note's first link is a backlink to its reference.
+        severity: failure
+        citation: DPUB-ARIA 1.1 doc-backlink; DAISY Knowledge Base html/notes
   - name: emphasis
     element: em
-    means: { definition: Stress emphasis. }
+    kind: character
+    description: Stress emphasis.
     style: { role: Emphasis }
-    indesign_kind: character
   - name: strong
     element: strong
-    means: { definition: Strong importance. }
+    kind: character
+    description: Strong importance.
     style: { role: Strong }
-    indesign_kind: character
   - name: pagebreak
     element: span
     class: pagebreak
-    means: { epub_type: pagebreak, role: doc-pagebreak, definition: "The print page marker, labelled with the folio." }
+    kind: character
+    meaning: { epub_type: pagebreak, role: doc-pagebreak }
+    description: "The print page marker, labelled with the folio."
     structure: { labelled: true }
     severity: warning
 metadata_policy:
@@ -157,19 +166,53 @@ metadata_policy:
     - { source: EPUB Accessibility 1.1, date: "2026-11-01", url: https://www.w3.org/TR/epub-a11y-11/ }
     - { source: DAISY Knowledge Base, date: "2026-11-01", url: https://kb.daisy.org/publishing/ }
 stylesheets:
-  house: { path: css/base.css, sha256: "0000000000000000000000000000000000000000000000000000000000000000", version: "base.css 0.1.0 (placeholder until M1)" }
+  house: { path: css/base.css }
   vendor: null
-  per_title_slot: false
 templates:
   word: { path: templates/word/base.dotx }
   indesign: { path: templates/indesign/base.indt }
 targets:
+  - { name: epub, path: targets/epub.yaml }       # the EPUB rendering's choices live in its target file (D29: the content-document unit)
   - { name: kindle, path: targets/kindle.yaml }
 conditions:
   - { name: print, kind: medium, description: Content that appears only in print. }
   - { name: digital, kind: medium, description: Content that appears only in digital renderings. }
-parameters:
-  content_document_unit: per_section
-  aside_headings: continue
-  flat_chapter_hierarchy: false
+asserts:
+  - id: struct.section.labelled
+    context: "section | aside | nav"
+    test: "@aria-label or (@aria-labelledby and id(@aria-labelledby))"
+    message: Every section, aside and nav carries aria-label or an aria-labelledby that resolves.
+    severity: failure
+    citation: WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections
+audit:
+  # The checks implemented in code, tuned here (D38). Ids and citations are the check catalogue's;
+  # M2 fills the catalogue in from docs/knowledge/check-catalogue.md.
+  checks:
+    - id: nav.toc.present
+      purpose: A nav document with a toc nav exists and is in the manifest with properties="nav".
+      citation: EPUB 3.3 Packages §5.7.1; EPUB 3.3 Content Documents §7
+      severity: failure
+      weight: 3
+    - id: nav.pagelist.present
+      purpose: Where interior page breaks exist, a page-list nav exists and is complete.
+      citation: EPUB Accessibility 1.1 §2.4.3; DAISY Knowledge Base navigation/pagelist
+      severity: failure
+      weight: 2
+    - id: cover.pixels.min
+      purpose: Each side of the cover image is at least the minimum.
+      citation: Kindle Publishing Guidelines (cover); Apple Books Asset Guide
+      parameters: { min_width: 1000, min_height: 625 }
+      severity: warning
+      weight: 1
+  tool_severity_map:
+    - { tool: epubcheck, from: FATAL, to: failure }
+    - { tool: epubcheck, from: ERROR, to: failure }
+    - { tool: epubcheck, from: WARNING, to: warning }
+    - { tool: epubcheck, from: USAGE, to: notice }
+    - { tool: ace, from: critical, to: failure }
+    - { tool: ace, from: serious, to: failure }
+    - { tool: ace, from: moderate, to: warning }
+    - { tool: ace, from: minor, to: notice }
+  determination: { must_review: [cover.pixels.min] }
+  override_vocabulary: [false-positive, accepted-risk, house-exception, vendor-limitation]
   overrides: { roles: [production], vendor_visibility: exists }
