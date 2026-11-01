@@ -1,0 +1,47 @@
+# Black Earth Press, an imprint of Kruxia: the demonstration house profile, first draft (M0).
+# Extends the base by path during development; pinned by hash at release. M3 completes it from the
+# exemplar title (a book about standards-based publishing systems).
+name: black-earth-press
+version: 0.1.0
+extends: { path: ../base/base.yaml }
+description: The house profile of Black Earth Press, adding what a technical book needs.
+vocabulary:
+  - name: code-listing
+    element: pre
+    class: code-listing
+    means: { definition: "A code listing, preformatted, with the language in a data attribute." }
+    style: { feature: Code, role: Listing }
+    indesign_kind: paragraph
+  - name: code-inline
+    element: code
+    means: { definition: Inline code. }
+    style: { role: Code }
+    indesign_kind: character
+  - name: specification-excerpt
+    element: blockquote
+    class: specification
+    means: { definition: "An excerpt from a public specification, with its citation." }
+    style: { feature: Specification, role: Excerpt }
+    section_marking: { approach: composed_style }
+    indesign_kind: paragraph
+    structure: { labelled: true }
+  - name: term
+    element: dfn
+    means: { definition: A defining instance of a term. }
+    style: { role: Term }
+    indesign_kind: character
+metadata_policy:
+  required:
+    - id: publisher
+      element: dc:publisher
+      text: Black Earth Press
+      citation: EPUB 3.3 §3.4.3
+stylesheets:
+  house: { path: profiles/black-earth-press/house.css, sha256: "0000000000000000000000000000000000000000000000000000000000000000", version: "house.css 0.1.0 (placeholder until M3)" }
+  per_title_slot: true
+templates:
+  word: { path: profiles/black-earth-press/black-earth-press.dotx }
+parameters:
+  content_document_unit: per_section
+  aside_headings: continue
+  overrides: { roles: [production], vendor_visibility: exists }

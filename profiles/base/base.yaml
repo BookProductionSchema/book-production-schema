@@ -1,0 +1,175 @@
+# The Book Production Schema base profile, first draft (M0).
+# M1 completes the vocabulary from docs/knowledge/vocabulary.md and generates the grammar's class lists
+# from this file. Every entry here is generic book structure with its public semantics; no house name
+# or value appears. Validated by `pubprofile`; schema: kruxia-production/contracts/profile.schema.json.
+name: bps-base
+version: 0.1.0
+description: The base vocabulary of a book, its semantics, the metadata policy and the style names the base uses.
+vocabulary:
+  - name: part
+    element: section
+    class: part
+    means: { epub_type: part, role: doc-part, definition: A part grouping chapters. }
+    style: { role: Part Title }
+    section_marking: { approach: composed_style, code: part }
+    indesign_kind: paragraph
+    structure: { heading_level: 1, required_children: [chapter] }
+    severity: failure
+  - name: chapter
+    element: section
+    class: chapter
+    means: { epub_type: chapter, role: doc-chapter, definition: A chapter. }
+    style: { role: Chapter Title }
+    section_marking: { approach: composed_style, code: chapter }
+    indesign_kind: paragraph
+    structure: { heading_level: 1 }
+    severity: failure
+  - name: section
+    element: section
+    means: { definition: A section within a chapter; its heading level is its outline depth. }
+    style: { role: Heading }
+    section_marking: { approach: composed_style }
+    indesign_kind: paragraph
+    severity: failure
+  - name: frontmatter
+    element: section
+    class: frontmatter
+    means: { epub_type: frontmatter, definition: The front matter. }
+    style: { role: Front Matter Title }
+    section_marking: { approach: composed_style, code: frontmatter }
+    indesign_kind: paragraph
+  - name: backmatter
+    element: section
+    class: backmatter
+    means: { epub_type: backmatter, definition: The back matter. }
+    style: { role: Back Matter Title }
+    section_marking: { approach: composed_style, code: backmatter }
+    indesign_kind: paragraph
+  - name: body
+    element: p
+    means: { definition: Body text. }
+    style: { role: Body }
+    indesign_kind: paragraph
+  - name: body-first
+    element: p
+    class: first
+    means: { definition: "The first paragraph after a heading, unindented." }
+    style: { role: Body, modifier: First }
+    indesign_kind: paragraph
+  - name: blockquote
+    element: blockquote
+    means: { definition: An extract or block quotation. }
+    style: { role: Extract }
+    indesign_kind: paragraph
+  - name: aside
+    element: aside
+    means: { role: note, definition: Boxed matter set apart from the running text; labelled; heading levels continue by default. }
+    style: { feature: Box, role: Title }
+    section_marking: { approach: composed_style, code: box }
+    indesign_kind: paragraph
+    structure: { labelled: true }
+    severity: warning
+  - name: figure
+    element: figure
+    means: { definition: A figure with its caption. }
+    style: { feature: Figure, role: Caption }
+    indesign_kind: paragraph
+    structure: { list_membership: loi, required_children: [figcaption] }
+    severity: failure
+  - name: table-figure
+    element: figure
+    class: table
+    means: { definition: A table with its caption. }
+    style: { feature: Table, role: Caption }
+    indesign_kind: paragraph
+    structure: { list_membership: lot, required_children: [figcaption], table_kind: data }
+    severity: failure
+  - name: footnote-ref
+    element: a
+    class: noteref
+    means: { epub_type: noteref, role: doc-noteref, definition: A reference to a note. }
+    style: { role: Note Reference }
+    indesign_kind: character
+  - name: footnote
+    element: aside
+    class: footnote
+    means: { epub_type: footnote, role: doc-footnote, definition: A note placed at the foot of the page in print and at the end of the section in EPUB. }
+    style: { feature: Note, role: Text }
+    indesign_kind: paragraph
+  - name: emphasis
+    element: em
+    means: { definition: Stress emphasis. }
+    style: { role: Emphasis }
+    indesign_kind: character
+  - name: strong
+    element: strong
+    means: { definition: Strong importance. }
+    style: { role: Strong }
+    indesign_kind: character
+  - name: pagebreak
+    element: span
+    class: pagebreak
+    means: { epub_type: pagebreak, role: doc-pagebreak, definition: "The print page marker, labelled with the folio." }
+    structure: { labelled: true }
+    severity: warning
+metadata_policy:
+  required:
+    - id: title
+      element: dc:title
+      citation: EPUB 3.3 §3.4.3
+    - id: identifier
+      element: dc:identifier
+      citation: EPUB 3.3 §3.4.3
+    - id: language
+      element: dc:language
+      citation: EPUB 3.3 §3.4.3
+    - id: modified
+      element: meta
+      attributes: { property: dcterms:modified }
+      citation: EPUB 3.3 §3.4.4
+    - id: access-mode
+      element: meta
+      attributes: { property: schema:accessMode }
+      citation: EPUB Accessibility 1.1 §4.1.1
+    - id: access-mode-sufficient
+      element: meta
+      attributes: { property: schema:accessModeSufficient }
+      citation: EPUB Accessibility 1.1 §4.1.1
+    - id: accessibility-feature
+      element: meta
+      attributes: { property: schema:accessibilityFeature }
+      citation: EPUB Accessibility 1.1 §4.1.1
+    - id: accessibility-hazard
+      element: meta
+      attributes: { property: schema:accessibilityHazard }
+      citation: EPUB Accessibility 1.1 §4.1.1
+    - id: accessibility-summary
+      element: meta
+      attributes: { property: schema:accessibilitySummary }
+      citation: EPUB Accessibility 1.1 §4.1.2
+    - id: conforms-to
+      element: meta
+      attributes: { property: dcterms:conformsTo }
+      citation: EPUB Accessibility 1.1 §4.3
+  prohibited: []
+  guidance:
+    - { source: EPUB 3.3, date: "2026-11-01", url: https://www.w3.org/TR/epub-33/ }
+    - { source: EPUB Accessibility 1.1, date: "2026-11-01", url: https://www.w3.org/TR/epub-a11y-11/ }
+    - { source: DAISY Knowledge Base, date: "2026-11-01", url: https://kb.daisy.org/publishing/ }
+stylesheets:
+  house: { path: css/base.css, sha256: "0000000000000000000000000000000000000000000000000000000000000000", version: "base.css 0.1.0 (placeholder until M1)" }
+  vendor: null
+  per_title_slot: false
+templates:
+  word: { path: templates/word/base.dotx }
+  indesign: { path: templates/indesign/base.indt }
+targets:
+  - { name: kindle, path: targets/kindle.yaml }
+conditions:
+  - { name: print, kind: medium, description: Content that appears only in print. }
+  - { name: digital, kind: medium, description: Content that appears only in digital renderings. }
+parameters:
+  content_document_unit: per_section
+  aside_headings: continue
+  flat_chapter_hierarchy: false
+  overrides: { roles: [production], vendor_visibility: exists }
