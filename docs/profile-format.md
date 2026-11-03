@@ -105,6 +105,7 @@ The element does not decide whether an entry is a section; the kind does. The ba
 | `parents` | list of entry names | allowed parents; empty means unconstrained here |
 | `required_children` | list of entry names | entries that must appear inside |
 | `forbidden_children` | list of entry names | entries that must not appear inside |
+| `allowed_children` | list of entry names | the only entries that may appear directly inside, beside the section head or a figure's caption: the grammar generator writes the entry its own content model (`bps.entry.copyright`, chosen by the entry's class), and a Schematron rule names the stray child. Only on a block container (`section`, `aside`, `nav`, `div`, `blockquote`, `figure`) with a class; never beside `forbidden_children`; a superset of `required_children` |
 | `heading_level` | integer | outline depth where the element is a heading; depth, not visual class |
 | `outline_level` | integer, 1 to 9 | on a section: the outline level of its opening style in a manuscript (1 for a chapter title, 2 for the first interior head), which a template sets on the style and the converter reads back as depth when nothing else marks the section; defaults to `heading_level`, else 1 with no `parents`, else one more than the first parent's |
 | `labelled` | boolean | the entry must carry `aria-label` or `aria-labelledby` |
@@ -234,9 +235,18 @@ stylesheets:
   fonts:  { path: css/fonts.css }   # the @font-face declarations, separate so a house may drop them
   vendor: null                 # one additional vendor stylesheet the house allows
 templates:
-  word:     { path: templates/word/base.dotx, sha256: null, extra_styles: [ ] }
+  word:
+    path: templates/word/base.dotx
+    sha256: null                      # written at release
+    extra_styles: [ ]                 # style names the template defines beyond the vocabulary's
+    shortcuts:                        # keyboard shortcuts for styles; Windows and Mac differ
+      - { style: Text First, windows: Ctrl+Shift+1, mac: Cmd+Shift+1 }
+    macros:                           # macros the template carries (a .dotm), each named and described
+      - { name: InsertSectionCode, description: Inserts a section code paragraph., windows: Alt+C, mac: Ctrl+Opt+C }
   indesign: { path: templates/indesign/base.indt }
 ```
+
+A Word template may carry **keyboard shortcuts** and **macros** (D43). Shortcuts are stated per style in the profile; because Windows and Mac keys differ, a house that uses them gets two generated templates, one per platform, from the one manifest. Macros are listed by name and purpose so the editorial guide can teach them; the VBA itself lives in the macro-enabled template (`.dotm`), maintained by hand, and `pubstandard word-check` reports a listed macro the template lacks. The base carries none until a working editor asks for one (M3).
 
 A stylesheet is identified by its SHA-256 and the version comment inside the file; the audit's stylesheet check compares the hash in the profile with the file in the package. **No one types a hash.** A profile in development references everything by path: the parent, the layers, the stylesheets, the templates. At release, tooling computes and writes the hashes (`pubstandard css-hash --write` for stylesheets and templates, `pubstandard release` to pin `extends` and `layers` by the content address of what the path resolved to), and the released profile is what the archive stores and the audit reads. A house editor edits paths; the hashes are the tool's record of what those paths meant on the day. A title may carry a stylesheet of its own that overrides the house's; that needs no permission in the profile, and the audit reports it and checks its selectors against the vocabulary like any other. The base and house stylesheets are authored in SCSS and compiled to plain CSS by the standard's tooling (D37); the hash is taken over the compiled file, which is what the package carries. A vendor stylesheet and a per-title stylesheet are plain CSS. A template manifest names the file, its hash when pinned, and any style names the template must define beyond those generated from the vocabulary (`extra_styles`). The Word styles a profile implies are generated from the vocabulary's style names (M1-S06), so the template is checked against the profile rather than maintained beside it.
 
@@ -378,7 +388,7 @@ Every check has a stable id, present on every finding it produces, a purpose, a 
 | `vocabulary[].meaning.{epub_type,role}` | string | no | §3.5 |
 | `vocabulary[].style.{feature,role,modifier}` | string | `role` | §3.1 |
 | `vocabulary[].css.{selector,rule}` | string | `selector` | §3 |
-| `vocabulary[].structure.*` | see §3.3 (`parents`, `required_children`, `forbidden_children`, `heading_level`, `outline_level`, `labelled`, `list_membership`, `table_kind`, `headings`) | no | §3.3 |
+| `vocabulary[].structure.*` | see §3.3 (`parents`, `required_children`, `forbidden_children`, `allowed_children`, `heading_level`, `outline_level`, `labelled`, `list_membership`, `table_kind`, `headings`) | no | §3.3 |
 | `vocabulary[].severity` | enum | no | §3.4 |
 | `vocabulary[].weight` | number | no | §3.4 |
 | `vocabulary[].asserts[].{id,test,message,severity,citation,disabled}` | see §3.6 | `id`, `test`, `message`, `severity`, `citation` | §3.6 |
@@ -397,7 +407,7 @@ Every check has a stable id, present on every finding it produces, a purpose, a 
 | `metadata_policy.required[]`, `.prohibited[]` | rule: `id`, `element`, `attributes`, `text`, `citation`, `since`, `tool_conditions`, `severity`, `reason`, `disabled` | `id`, `element`, `citation` | §4.1 |
 | `metadata_policy.guidance[].{source,version,date,url}` | string | `source`, `date` | §4.2 |
 | `stylesheets.{house,fonts,vendor}.{path,sha256,version}` | string | `path` | §5 |
-| `templates.{word,indesign}.{path,sha256,extra_styles}` | string, string, list | `path` | §5 |
+| `templates.{word,indesign}.{path,sha256,extra_styles,shortcuts,macros}` | string, string, lists | `path` | §5 |
 | `targets[].{name,path,version}` | string | `name`, `path` | §6 |
 | `conditions[].{name,kind,description}` | string, enum, string | `name`, `kind` | §6 |
 | `layers[].{name,path,hash}` | string | `name` and `path` or `hash` or both | §8 |

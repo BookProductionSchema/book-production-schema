@@ -42,7 +42,7 @@ vocabulary:
   - { name: title-page, element: section, class: title-page, kind: section, meaning: { epub_type: titlepage }, description: "The title page: title, subtitle, edition, authors, publisher.", style: { feature: Title Page, role: Title }, structure: { labelled: true } }
   - { name: title-page-edition, element: p, class: edition, kind: paragraph, description: The edition line of the title page., style: { feature: Title Page, role: Edition } }
   - { name: title-page-publisher, element: p, class: publisher, kind: paragraph, description: The publisher line of the title page., style: { feature: Title Page, role: Publisher } }
-  - { name: copyright, element: section, class: copyright, kind: section, meaning: { epub_type: copyright-page }, description: "The copyright page; front or back by the house's choice.", style: { feature: Copyright, role: Title }, structure: { labelled: true } }
+  - { name: copyright, element: section, class: copyright, kind: section, meaning: { epub_type: copyright-page }, description: "The copyright page; front or back by the house's choice.", style: { feature: Copyright, role: Title }, structure: { labelled: true, allowed_children: [copyright-text, copyright-head, copyright-break, notice, cip, colophon, columns, pagebreak] } }
   - { name: copyright-text, element: p, class: text, kind: paragraph, description: A paragraph of the copyright page., style: { feature: Copyright, role: Text } }
   - { name: copyright-head, element: p, class: head, kind: paragraph, description: A run-in head on the copyright page., style: { feature: Copyright, role: Head } }
   - { name: copyright-break, element: p, class: break, kind: paragraph, description: "A copyright paragraph after a space break, full out.", style: { feature: Copyright, role: Break } }
@@ -65,7 +65,7 @@ vocabulary:
   - { name: abbreviations, element: section, class: abbreviations, kind: section, meaning: { epub_type: glossary, role: doc-glossary }, description: A list of abbreviations as a term list., style: { feature: Abbreviations, role: Title }, structure: { labelled: true } }
   - { name: chronology, element: section, class: chronology, kind: section, meaning: { epub_type: frontmatter }, description: A chronology., style: { feature: Chronology, role: Title }, structure: { labelled: true } }
   - { name: front-matter, element: section, class: front-matter, kind: section, meaning: { epub_type: frontmatter }, description: Any other front matter., style: { feature: Front Matter, role: Title }, structure: { labelled: true } }
-  - { name: toc, element: nav, class: toc, kind: section, meaning: { epub_type: toc, role: doc-toc }, description: The contents., style: { feature: TOC, role: Title }, structure: { labelled: true, required_children: [toc-list] } }
+  - { name: toc, element: nav, class: toc, kind: section, meaning: { epub_type: toc, role: doc-toc }, description: The contents., style: { feature: TOC, role: Title }, structure: { labelled: true, required_children: [toc-list], allowed_children: [toc-list] } }
   - { name: toc-list, element: ol, class: list, kind: list, description: The ordered list of contents items., style: { feature: TOC, role: List }, structure: { parents: [toc, part-toc] } }
   - { name: toc-level-1, element: li, class: level-1, kind: paragraph, description: A first-level contents item., style: { feature: TOC, role: Level 1 } }
   - { name: toc-level-2, element: li, class: level-2, kind: paragraph, description: A second-level contents item., style: { feature: TOC, role: Level 2 } }
@@ -89,7 +89,7 @@ vocabulary:
     structure: { heading_level: 1, labelled: true }
     severity: failure
   - { name: part-number, element: p, class: number, kind: paragraph, description: The number line of a part opener., style: { feature: Part, role: Number } }
-  - { name: part-toc, element: nav, class: part-toc, kind: section, description: "A part's own contents list, inside its header.", style: { feature: Part TOC, role: Title }, structure: { labelled: true, parents: [part] } }
+  - { name: part-toc, element: nav, class: part-toc, kind: section, description: "A part's own contents list, inside its header.", style: { feature: Part TOC, role: Title }, structure: { labelled: true, parents: [part], allowed_children: [toc-list] } }
   - name: chapter
     element: section
     class: chapter
@@ -129,7 +129,7 @@ vocabulary:
   - { name: bibliography-entry, element: p, class: entry, kind: paragraph, meaning: { epub_type: biblioentry }, description: One work cited., style: { feature: Bibliography, role: Entry } }
   - { name: answers, element: section, class: answers, kind: section, meaning: { epub_type: answers }, description: "Answers to the questions, linked to them both ways.", style: { feature: Answers, role: Title }, structure: { labelled: true } }
   - { name: answer-text, element: p, class: text, kind: paragraph, description: An answer., style: { feature: Answers, role: Text } }
-  - { name: index, element: section, class: index, kind: section, meaning: { epub_type: index, role: doc-index }, description: The index., style: { feature: Index, role: Title }, structure: { labelled: true } }
+  - { name: index, element: section, class: index, kind: section, meaning: { epub_type: index, role: doc-index }, description: The index., style: { feature: Index, role: Title }, structure: { labelled: true, allowed_children: [index-group, index-list, pagebreak] } }
   - { name: index-group, element: section, class: index-group, kind: section, meaning: { epub_type: index-group }, description: "One letter of the index, labelled.", style: { feature: Index, role: Letter }, structure: { parents: [index], labelled: true } }
   - { name: index-list, element: ul, class: list, kind: list, description: A list of index entries at one level., style: { feature: Index, role: List } }
   - { name: index-entry-1, element: li, class: entry-1, kind: paragraph, meaning: { epub_type: index-entry }, description: A main index entry., style: { feature: Index, role: Entry 1 } }
@@ -195,7 +195,7 @@ vocabulary:
   - { name: dialogue-break, element: p, class: dialogue-break, kind: paragraph, description: A speech after a break., style: { role: Dialogue Break } }
   - { name: signature, element: p, class: signature, kind: paragraph, description: "A signature at the end of a section, lines by br.", style: { role: Signature } }
   - { name: source, element: p, class: source, kind: paragraph, meaning: { epub_type: credits, role: doc-credits }, description: A source line., style: { role: Source } }
-  - { name: columns, element: div, class: columns, kind: section, description: "A multi-column block, such as addresses on a copyright page.", style: { role: Columns } }
+  - { name: columns, element: div, class: columns, kind: section, description: "A multi-column block, such as addresses on a copyright page.", style: { role: Columns }, structure: { allowed_children: [column] } }
   - { name: column, element: div, class: column, kind: section, description: One column of a multi-column block., style: { role: Column }, structure: { parents: [columns] } }
 
   # Lists: the composed pattern list-<kind>(-sub(-sub)?)?; each is a numbering style in Word and a named list in InDesign.
@@ -452,6 +452,8 @@ stylesheets:
   fonts: { path: css/fonts.css, sha256: c19f51078b2c5d95b4dc5592b8eb2a72a4b78a0d3f7dca7a3b98bc3fb7bd6164, version: "bps-fonts.css 0.2.0 2026-11-02" }
   vendor: null
 templates:
+  # Shortcuts and macros (D43) are stated here when the base has them; a house that wants them
+  # on a Mac and on Windows gets a template for each (M3, with a working editor).
   word: { path: templates/word/bps-base.dotx }
   # The InDesign template joins in M4, with the ICML export.
 targets:

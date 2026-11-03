@@ -4,8 +4,8 @@ The base grammar of a content document: a RELAX NG compact schema for the strict
 
 | File | Written | What it says |
 |---|---|---|
-| `base.rnc` | by hand | what may contain what: the frame, sections, blocks, tables, inline content; attributes limited to what the vocabulary needs plus `id`, `lang`, `dir`, `epub:type`, `role`, the ARIA labelling attributes and the `bps:` attributes |
-| `classes.rnc` | generated | one class-choice pattern per element (`bps.class.p = "text" \| "text-first" \| …`), from the profile's vocabulary |
+| `base.rnc` | by hand | what may contain what: the frame, sections, blocks, tables, inline content. Attributes are the few the vocabulary needs, each on the elements that carry them: `id`, `lang`, `dir` and the `bps:` attributes everywhere; `epub:type` and `role` on the elements the vocabulary gives a meaning; `aria-label` and `aria-labelledby` on sections, asides and navs; `aria-details` on a figure; `aria-level` on a paragraph standing as a deep heading |
+| `classes.rnc` | generated | one class-choice pattern per element (`bps.class.p = "text" \| "text-first" \| …`), from the profile's vocabulary; and for every entry with `structure.allowed_children` its own content model (`bps.entry.copyright`), offered per container element as `bps.specific.section` |
 | `house.rnc` | by hand | the include point for a house's own elements; empty in the base |
 | `bps.rnc` | by hand | the Book Production Schema extension namespace in content documents (`kruxia-production/docs/knowledge/extensions.md`) |
 | `schematron/base.sch` | generated | one pattern per rule: a rule for each `meaning` and `structure` field of each entry (`vocab.<entry>.<aspect>`) and one for each assertion in the profile, each with its id, its severity as `role`, its citation and catalogue check as properties |

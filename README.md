@@ -26,7 +26,7 @@ Production extensions live in `https://bookproductionschema.org/ns`, prefix `bps
 
 ## Licence
 
-Apache License 2.0 (see `LICENSE`): the profiles, grammar, stylesheets, templates, targets and documentation may be used, modified and redistributed by anyone, with attribution and a patent grant. Choosing Apache 2.0 for the whole repository is a proposal recorded in the Kruxia decision register, pending confirmation; the licence is open either way.
+Apache License 2.0 (see `LICENSE`): the profiles, grammar, stylesheets, templates, targets and documentation may be used, modified and redistributed by anyone, with attribution and a patent grant. Apache 2.0 for the whole repository, prose included, is the decision (D8, confirmed 2 November 2026); a dual licence with CC BY for the prose, as TEI uses, was considered and not taken for now.
 
 ## Status
 

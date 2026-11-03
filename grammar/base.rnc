@@ -2,16 +2,25 @@
 # of the canonical XML may use. RELAX NG, compact syntax.
 #
 # What may contain what is stated here; which classes an element may carry is generated from
-# the profile into classes.rnc (`pubstandard grammar-classes`); everything the grammar cannot
-# state (context, meaning, labelling, sequence) is Schematron generated from the same profile
-# into schematron/base.sch (`pubstandard grammar-schematron`). This file is written by hand and
-# changes only when the base adds an element.
+# the profile into classes.rnc (`pubstandard grammar-classes`), as is the content model of any
+# entry that states `allowed_children` (bps.entry.<name>, offered per container element as
+# bps.specific.<element>); everything the grammar cannot state (context, meaning, labelling,
+# sequence) is Schematron generated from the same profile into schematron/base.sch
+# (`pubstandard grammar-schematron`). This file is written by hand and changes only when the
+# base adds an element or gives one a new attribute.
+#
+# Attributes are the few the vocabulary needs, each on the elements that carry them: the
+# semantic pair (epub:type, role) on the elements the vocabulary gives a meaning; the label
+# on sections, asides and navs; aria-details on a figure; aria-level on a paragraph standing
+# as a heading deeper than six.
 #
 # Include points:
-#   classes.rnc   generated: one class-choice pattern per element (bps.class.*)
+#   classes.rnc   generated: bps.class.* (class lists), bps.entry.* and bps.specific.* (content models)
 #   house.rnc     a house's additional elements (bps.house.flow, bps.house.inline); empty here
 #   bps.rnc       the Book Production Schema extension namespace (extensions.md)
 #
+# Each element the generator may name as an allowed child is factored into <pattern>.attrs
+# and <pattern>.content, so a generated model can say "this element with exactly this class".
 # Content documents are validated after XInclude resolution.
 
 default namespace h = "http://www.w3.org/1999/xhtml"
@@ -35,15 +44,16 @@ attr.common =
   attr.id?,
   attr.lang?,
   attribute dir { "ltr" | "rtl" | "auto" }?,
-  attribute epub:type { text }?,
-  attribute role { text }?,
-  attribute aria-label { text }?,
-  # References are checked by Schematron, not by ID typing, so ids stay plain names.
-  attribute aria-labelledby { list { xsd:NCName+ } }?,
-  attribute aria-describedby { list { xsd:NCName+ } }?,
-  attribute aria-details { xsd:NCName }?,
-  attribute aria-level { xsd:positiveInteger }?,
   bps.attributes
+# The semantic attributes, on the elements the vocabulary gives a meaning.
+attr.semantic =
+  attribute epub:type { text }?,
+  attribute role { text }?
+# The label of a section, aside or nav. References are checked by Schematron, not by ID typing,
+# so ids stay plain names.
+attr.labelled =
+  attribute aria-label { text }?,
+  attribute aria-labelledby { list { xsd:NCName+ } }?
 
 # ------------------------------------------------------------------ the frame
 
@@ -94,29 +104,25 @@ header =
 
 section.head = (header | heading)?
 
+# A container is its general form, taking any class of the profile's list, or the form of an
+# entry with its own content model, chosen by that entry's class.
+section.attrs = attr.common, attr.semantic, attr.labelled
+section.content = section.head, flow*
 section =
-  element section {
-    attr.common,
-    attribute class { bps.class.section }?,
-    section.head,
-    flow*
-  }
+  element section { section.attrs, attribute class { bps.class.section }?, section.content }
+  | bps.specific.section
 
+aside.attrs = section.attrs
+aside.content = section.content
 aside =
-  element aside {
-    attr.common,
-    attribute class { bps.class.aside }?,
-    section.head,
-    flow*
-  }
+  element aside { aside.attrs, attribute class { bps.class.aside }?, aside.content }
+  | bps.specific.aside
 
+nav.attrs = section.attrs
+nav.content = section.head, (ol | ul | p)*
 nav =
-  element nav {
-    attr.common,
-    attribute class { bps.class.nav }?,
-    section.head,
-    (ol | ul | p)*
-  }
+  element nav { nav.attrs, attribute class { bps.class.nav }?, nav.content }
+  | bps.specific.nav
 
 # ------------------------------------------------------------------ blocks
 # (`div` is a keyword of the compact syntax, so its pattern is named `division`.)
@@ -136,58 +142,53 @@ flow =
   | m.math
   | bps.house.flow
 
-p = element p { attr.common, attribute class { bps.class.p }?, inline* }
+p.attrs = attr.common, attr.semantic, attribute aria-level { xsd:positiveInteger }?
+p.content = inline*
+p = element p { p.attrs, attribute class { bps.class.p }?, p.content }
 
+blockquote.attrs = attr.common, attribute cite { xsd:anyURI }?
+blockquote.content = flow+
 blockquote =
-  element blockquote {
-    attr.common,
-    attribute class { bps.class.blockquote }?,
-    attribute cite { xsd:anyURI }?,
-    flow+
-  }
+  element blockquote { blockquote.attrs, attribute class { bps.class.blockquote }?, blockquote.content }
+  | bps.specific.blockquote
 
+division.attrs = attr.common, attribute tabindex { "0" | "-1" }?
+division.content = (flow | table)*
 division =
-  element div {
-    attr.common,
-    attribute class { bps.class.div }?,
-    attribute tabindex { "0" | "-1" }?,
-    (flow | table)*
-  }
+  element div { division.attrs, attribute class { bps.class.div }?, division.content }
+  | bps.specific.div
 
 li.content = mixed { (inline.element | flow)* }
 
-ol =
-  element ol {
-    attr.common,
-    attribute class { bps.class.ol }?,
-    attribute start { xsd:integer }?,
-    attribute reversed { "reversed" }?,
-    li+
-  }
+ol.attrs =
+  attr.common,
+  attribute start { xsd:integer }?,
+  attribute reversed { "reversed" }?
+ol.content = li+
+ol = element ol { ol.attrs, attribute class { bps.class.ol }?, ol.content }
 
-ul = element ul { attr.common, attribute class { bps.class.ul }?, li+ }
+ul.attrs = attr.common
+ul.content = li+
+ul = element ul { ul.attrs, attribute class { bps.class.ul }?, ul.content }
 
-li = element li { attr.common, attribute class { bps.class.li }?, li.content }
+li = element li { attr.common, attr.semantic, attribute class { bps.class.li }?, li.content }
 
-dl =
-  element dl {
-    attr.common,
-    attribute class { bps.class.dl }?,
-    (dt | dd)+
-  }
-dt = element dt { attr.common, attribute class { bps.class.dt }?, inline* }
-dd = element dd { attr.common, attribute class { bps.class.dd }?, li.content }
+dl.attrs = attr.common
+dl.content = (dt | dd)+
+dl = element dl { dl.attrs, attribute class { bps.class.dl }?, dl.content }
+dt = element dt { attr.common, attr.semantic, attribute class { bps.class.dt }?, inline* }
+dd = element dd { attr.common, attr.semantic, attribute class { bps.class.dd }?, li.content }
 
 # One caption, anywhere among the figure's blocks: the media first and credits and notes after
 # it, or the caption first as a table figure has it.
+figure.attrs = attr.common, attribute aria-details { xsd:NCName }?
+figure.content =
+  (flow | table)*,
+  figcaption?,
+  (flow | table)*
 figure =
-  element figure {
-    attr.common,
-    attribute class { bps.class.figure }?,
-    (flow | table)*,
-    figcaption?,
-    (flow | table)*
-  }
+  element figure { figure.attrs, attribute class { bps.class.figure }?, figure.content }
+  | bps.specific.figure
 
 figcaption =
   element figcaption {
@@ -196,26 +197,22 @@ figcaption =
     mixed { (inline.element | p)* }
   }
 
-details =
-  element details {
-    attr.common,
-    attribute class { bps.class.details }?,
-    element summary { attr.common, inline* },
-    (flow | table)*
-  }
+details.attrs = attr.common
+details.content =
+  element summary { attr.common, inline* },
+  (flow | table)*
+details = element details { details.attrs, attribute class { bps.class.details }?, details.content }
 
 # ------------------------------------------------------------------ tables
 
-table =
-  element table {
-    attr.common,
-    attribute class { bps.class.table }?,
-    element caption { attr.common, inline* }?,
-    element colgroup { attr.common, element col { attr.common, attribute span { xsd:positiveInteger }? }* }*,
-    element thead { attr.common, tr+ }?,
-    element tbody { attr.common, tr+ }+,
-    element tfoot { attr.common, tr+ }?
-  }
+table.attrs = attr.common, attr.semantic
+table.content =
+  element caption { attr.common, inline* }?,
+  element colgroup { attr.common, element col { attr.common, attribute span { xsd:positiveInteger }? }* }*,
+  element thead { attr.common, tr+ }?,
+  element tbody { attr.common, tr+ }+,
+  element tfoot { attr.common, tr+ }?
+table = element table { table.attrs, attribute class { bps.class.table }?, table.content }
 
 tr = element tr { attr.common, (th | td)+ }
 
@@ -257,7 +254,10 @@ inline.element =
   | bps.ref
   | bps.house.inline
 
-span = element span { attr.common, attribute class { bps.class.span }?, inline* }
+# The page marker's label is its folio.
+span.attrs = attr.common, attr.semantic, attribute aria-label { text }?
+span.content = inline*
+span = element span { span.attrs, attribute class { bps.class.span }?, span.content }
 
 # A page marker may stand between blocks as well as inside a paragraph.
 pagebreak.block = span
@@ -265,20 +265,21 @@ pagebreak.block = span
 a =
   element a {
     attr.common,
+    attr.semantic,
     attribute class { bps.class.a }?,
     attribute href { xsd:anyURI }?,
     inline*
   }
 
-img =
-  element img {
-    attr.common,
-    attribute class { bps.class.img }?,
-    attribute src { xsd:anyURI },
-    attribute alt { text }?,
-    attribute width { xsd:positiveInteger }?,
-    attribute height { xsd:positiveInteger }?
-  }
+img.attrs =
+  attr.common,
+  attr.semantic,
+  attribute src { xsd:anyURI },
+  attribute alt { text }?,
+  attribute width { xsd:positiveInteger }?,
+  attribute height { xsd:positiveInteger }?
+img.content = empty
+img = element img { img.attrs, attribute class { bps.class.img }?, img.content }
 
 # MathML is validated by its own schema at build (D32); here any MathML element is allowed.
 m.math = element m:math { m.attributes, m.content* }
