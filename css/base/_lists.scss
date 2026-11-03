@@ -1,0 +1,116 @@
+// Lists: the marker by the list's kind, nested lists by -sub and -sub-sub.
+@use "settings" as *;
+
+ol,
+ul {
+  margin: 0.7em 0;
+  padding: 0 0 0 2em;
+}
+
+ol.list-number,
+ol.list-number-sub,
+ol.list-number-sub-sub,
+ol.list-legal,
+ol.list-legal-sub,
+ol.list-legal-sub-sub {
+  list-style-type: decimal;
+}
+
+ol.list-alpha-upper,
+ol.list-alpha-upper-sub,
+ol.list-alpha-upper-sub-sub {
+  list-style-type: upper-alpha;
+}
+
+ol.list-alpha-lower,
+ol.list-alpha-lower-sub,
+ol.list-alpha-lower-sub-sub {
+  list-style-type: lower-alpha;
+}
+
+ol.list-roman-upper,
+ol.list-roman-upper-sub,
+ol.list-roman-upper-sub-sub {
+  list-style-type: upper-roman;
+}
+
+ol.list-roman-lower,
+ol.list-roman-lower-sub,
+ol.list-roman-lower-sub-sub {
+  list-style-type: lower-roman;
+}
+
+ol.list-unnumbered,
+ol.list-unnumbered-sub,
+ol.list-unnumbered-sub-sub,
+ul.list,
+ul.list-sub,
+ul.list-sub-sub {
+  list-style-type: none;
+}
+
+ul.list-bullet,
+ul.list-bullet-sub,
+ul.list-bullet-sub-sub {
+  list-style-type: disc;
+}
+
+ul.list-dash,
+ul.list-dash-sub,
+ul.list-dash-sub-sub,
+ul.list-tick,
+ul.list-tick-sub,
+ul.list-tick-sub-sub {
+  list-style-type: none;
+}
+
+ul.list-dash > li:before {
+  content: "\2013\00a0";
+  margin-left: -1em;
+}
+
+ul.list-tick > li:before {
+  content: "\2713\00a0";
+  margin-left: -1em;
+}
+
+dl.list-definition,
+dl.list-term {
+  margin: 0.7em 0;
+
+  > dt {
+    font-weight: bold;
+  }
+
+  > dd {
+    margin: 0 0 0.5em $indent;
+  }
+}
+
+nav.toc,
+nav.loi,
+nav.lot {
+  > ol.list {
+    list-style-type: none;
+    padding: 0;
+  }
+
+  li.level-2 {
+    margin-left: $indent;
+  }
+
+  li.part {
+    font-weight: bold;
+    margin-top: 0.7em;
+  }
+}
+
+section.glossary > dl {
+  > dt.term {
+    font-weight: bold;
+  }
+
+  > dd.definition {
+    margin: 0 0 0.5em $indent;
+  }
+}

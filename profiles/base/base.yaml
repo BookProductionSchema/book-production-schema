@@ -414,7 +414,9 @@ metadata_policy:
     - { source: EPUB Accessibility 1.1, date: "2026-11-01", url: https://www.w3.org/TR/epub-a11y-11/ }
     - { source: DAISY Knowledge Base, date: "2026-11-01", url: https://kb.daisy.org/publishing/ }
 stylesheets:
-  house: { path: css/base.css }
+  # Hashes and version comments are written by `pubstandard css-hash --write` (`just standard`).
+  house: { path: css/base.css, sha256: 5efaf1ddc72edd414522d65b5c81a65a6f45fe5e95273a271714c5d297b48a23, version: "bps-base.css 0.2.0 2026-11-02" }
+  fonts: { path: css/fonts.css, sha256: c19f51078b2c5d95b4dc5592b8eb2a72a4b78a0d3f7dca7a3b98bc3fb7bd6164, version: "bps-fonts.css 0.2.0 2026-11-02" }
   vendor: null
 templates:
   word: { path: templates/word/bps-base.dotx }

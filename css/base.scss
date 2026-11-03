@@ -1,0 +1,21 @@
+/*! bps-base.css 0.2.0 2026-11-02 */
+// The Book Production Schema base stylesheet (M1-S04, D37): the one look every house overrides.
+//
+// Authored in SCSS and compiled to plain CSS by `pubstandard css-build` (grass); the compiled
+// base.css is what a package carries and what the profile hashes. Selectors nest the way the
+// class rule does: a paragraph's class is its role and modifier, its feature is the enclosing
+// element's class, so `Box Text First` is `aside.box > p.text-first`.
+//
+// Rules for every partial: sizes in em from the reading system's own root size; no media
+// queries, which reading systems ignore or misapply; no backgrounds or fixed colours, so a
+// reader's dark or sepia theme stays readable (rules and borders use currentColor); nothing
+// beyond what the DAISY Knowledge Base lists as safe for reading systems.
+
+@use "base/frame";
+@use "base/headings";
+@use "base/box";
+@use "base/figure";
+@use "base/table";
+@use "base/notes";
+@use "base/lists";
+@use "base/index";

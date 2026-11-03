@@ -223,7 +223,8 @@ A house that follows a certifier beyond the public specifications does not write
 
 ```yaml
 stylesheets:
-  house:  { path: css/base.css, sha256: null, version: "base.css 0.1.0" }   # sha256 written at release
+  house:  { path: css/base.css, sha256: …, version: "bps-base.css 0.2.0 2026-11-02" }   # sha256 and version written by css-hash
+  fonts:  { path: css/fonts.css }   # the @font-face declarations, separate so a house may drop them
   vendor: null                 # one additional vendor stylesheet the house allows
 templates:
   word:     { path: templates/word/base.dotx, sha256: null, extra_styles: [ ] }
@@ -388,7 +389,7 @@ Every check has a stable id, present on every finding it produces, a purpose, a 
 | `asserts[].{id,context,test,message,severity,citation,disabled}` | see §3.6 | `id`, `context`, `test`, `message`, `severity`, `citation` | §3.6 |
 | `metadata_policy.required[]`, `.prohibited[]` | rule | no | §4.1 |
 | `metadata_policy.guidance[].{source,version,date,url}` | string | `source`, `date` | §4.2 |
-| `stylesheets.{house,vendor}.{path,sha256,version}` | string | `path` | §5 |
+| `stylesheets.{house,fonts,vendor}.{path,sha256,version}` | string | `path` | §5 |
 | `templates.{word,indesign}.{path,sha256,extra_styles}` | string, string, list | `path` | §5 |
 | `targets[].{name,path,version}` | string | `name`, `path` | §6 |
 | `conditions[].{name,kind,description}` | string, enum, string | `name`, `kind` | §6 |

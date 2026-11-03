@@ -1,0 +1,23 @@
+// The type scale, the measure and the font stacks. A house overrides these by its own
+// settings partial; the selectors stay the base's.
+
+// Font stacks: the fonts in fonts.css first, then what reading systems commonly have.
+$serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+$sans: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+
+// The body text: the root size is the reading system's (1em); the line is 1.4 of it.
+$line: 1.4;
+$indent: 1.5em;
+$space: 1.4em;
+
+// A modular scale of 1.2 from the body size.
+$scale-1: 1.2em;
+$scale-2: 1.44em;
+$scale-3: 1.728em;
+$small: 0.833em;
+
+// The measure, for blocks that are set narrower than the page.
+$measure: 30em;
+
+// A rule takes the text colour, so it inverts with a dark theme.
+$rule: 1px solid currentColor;

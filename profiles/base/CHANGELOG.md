@@ -10,6 +10,7 @@ The whole vocabulary of `vocabulary.md` (in `kruxia-production/docs/knowledge/`)
 - **Profile principles.** The profile validator in `pubprofile` now enforces the vocabulary principles that are properties of the profile (no heading elements as entries, the class rule, one-to-one style mapping, constraints naming entries, non-nesting styled spans); see `docs/profile-format.md` §3.7.
 - **Base parameters** of the 0.1.0 draft are gone (as the format decided in M0): the content-document unit is the EPUB target's, the override policy is `audit.overrides`, heading behaviour in boxes is `structure.headings`.
 - The Word template path is `templates/word/bps-base.dotx` (M1-S06).
+- **Stylesheets** (M1-S04): `css/base.css`, compiled from `css/base.scss` and its eight feature partials, and `css/fonts.css` with Source Serif 4 and Source Sans 3 (OFL), each recorded in `stylesheets` with its SHA-256 and version comment by `pubstandard css-hash --write`. The profile format gains the `fonts` slot.
 
 The resolved profile's content address is pinned by `pubprofile`'s `tests/base.rs`.
 

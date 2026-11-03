@@ -1,0 +1,39 @@
+// Boxed matter: set apart, its title a heading at its depth, its paragraphs unindented first.
+@use "settings" as *;
+@use "mixins" as *;
+
+aside.box,
+aside.tip,
+aside.notice,
+aside.warning,
+aside.learning-objectives,
+aside.learning-outcomes,
+aside.practice,
+aside.case-study {
+  @include set-apart;
+
+  > h1.title,
+  > h2.title,
+  > h3.title,
+  > h4.title,
+  > h5.title,
+  > h6.title {
+    @include heading($scale-1);
+    margin-top: 0;
+  }
+
+  > p.text {
+    text-indent: $indent;
+  }
+
+  > p.text-first {
+    @include full-out;
+  }
+}
+
+aside.pullquote {
+  font-size: $scale-1;
+  font-style: italic;
+  text-align: center;
+  margin: $space $indent;
+}

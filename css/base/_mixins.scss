@@ -1,0 +1,47 @@
+// The patterns that recur across features.
+@use "settings" as *;
+
+// The first paragraph after a heading or a block, and a paragraph after a space break.
+@mixin full-out {
+  text-indent: 0;
+}
+
+// A heading: sans, bold, kept with what follows. The element is the depth; the size is the
+// class's, so a heading three sections deep can still look like a chapter title.
+@mixin heading($size) {
+  font-family: $sans;
+  font-weight: bold;
+  font-size: $size;
+  line-height: 1.2;
+  text-align: left;
+  text-indent: 0;
+  margin: 1.5em 0 0.5em 0;
+  page-break-after: avoid;
+  break-after: avoid;
+  -webkit-hyphens: manual;
+  hyphens: manual;
+}
+
+// A caption or credit line under a figure or table.
+@mixin caption {
+  font-family: $sans;
+  font-size: $small;
+  line-height: 1.3;
+  text-indent: 0;
+  margin: 0.5em 0 0 0;
+}
+
+// The text of a note.
+@mixin note-text {
+  font-size: $small;
+  line-height: 1.3;
+  text-indent: 0;
+}
+
+// A block set apart, ruled above and below.
+@mixin set-apart {
+  margin: $space 0;
+  padding: 0.5em 0;
+  border-top: $rule;
+  border-bottom: $rule;
+}

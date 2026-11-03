@@ -1,0 +1,140 @@
+// The frame and the running text: body, paragraphs, block quotations, verse, inline styles.
+@use "settings" as *;
+@use "mixins" as *;
+
+body {
+  font-family: $serif;
+  line-height: $line;
+  margin: 0;
+}
+
+p {
+  margin: 0;
+  text-indent: 0;
+}
+
+p.text {
+  text-indent: $indent;
+}
+
+p.text-first {
+  @include full-out;
+}
+
+p.text-break {
+  @include full-out;
+  margin-top: $space;
+}
+
+p.block {
+  margin: 0 $indent;
+}
+
+blockquote {
+  margin: $space $indent;
+
+  > p.block-quote {
+    text-indent: 0;
+  }
+
+  > p.block-quote + p.block-quote {
+    text-indent: $indent;
+  }
+}
+
+p.block-equation {
+  text-align: center;
+  margin: $space 0;
+}
+
+p.subtitle {
+  font-family: $sans;
+  font-size: $scale-1;
+  margin: 0 0 $space 0;
+}
+
+p.authors {
+  font-family: $sans;
+  margin: 0 0 $space 0;
+}
+
+p.signature {
+  text-align: right;
+  margin-top: $space;
+}
+
+p.source {
+  font-size: $small;
+  text-align: right;
+}
+
+p.poetry-title {
+  font-weight: bold;
+  margin-top: $space;
+}
+
+p.poetry-1,
+p.poetry-1-break {
+  margin-left: 2em;
+  text-indent: -1em;
+}
+
+p.poetry-2,
+p.poetry-2-break {
+  margin-left: 3em;
+  text-indent: -1em;
+}
+
+p.poetry-1-break,
+p.poetry-2-break {
+  margin-top: 0.7em;
+}
+
+p.poetry-credits {
+  font-size: $small;
+  text-align: right;
+}
+
+p.dialogue-title {
+  font-weight: bold;
+  margin-top: $space;
+}
+
+p.dialogue-1 {
+  margin-left: 2em;
+  text-indent: -2em;
+}
+
+p.dialogue-2 {
+  margin-left: 4em;
+  text-indent: -2em;
+}
+
+p.dialogue-break {
+  margin-top: 0.7em;
+}
+
+div.columns {
+  margin: $space 0;
+}
+
+div.column {
+  margin-bottom: 0.7em;
+}
+
+span.small-caps {
+  font-variant: small-caps;
+}
+
+span.url,
+span.url-no-link {
+  word-break: break-all;
+}
+
+span.equation-inline {
+  white-space: nowrap;
+}
+
+a {
+  color: inherit;
+}

@@ -1,0 +1,43 @@
+// The index: hanging entries, letter groups.
+@use "settings" as *;
+@use "mixins" as *;
+
+section.index {
+  font-size: $small;
+
+  ul.list {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  li.entry-1 {
+    margin-left: 1em;
+    text-indent: -1em;
+  }
+
+  li.entry-2 {
+    margin-left: 2em;
+    text-indent: -1em;
+  }
+
+  li.entry-3 {
+    margin-left: 3em;
+    text-indent: -1em;
+  }
+
+  li.entry-4 {
+    margin-left: 4em;
+    text-indent: -1em;
+  }
+}
+
+section.index-group {
+  margin-top: $space;
+
+  > h1.title,
+  > h2.title,
+  > h3.title {
+    @include heading(1em);
+  }
+}

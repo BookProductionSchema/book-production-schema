@@ -1,0 +1,112 @@
+// Section titles. A section's title is the heading with its style's class; the element is the
+// depth (vocabulary.md §1, principle 1), so the selectors name the class, not the element.
+@use "settings" as *;
+@use "mixins" as *;
+
+.title {
+  @include heading($scale-2);
+}
+
+section.part {
+  text-align: center;
+
+  > h1.title,
+  > header > h1.title {
+    @include heading($scale-3);
+    text-align: center;
+    margin-top: 3em;
+  }
+
+  > p.number,
+  > header > p.number {
+    font-family: $sans;
+    text-align: center;
+    margin-top: 3em;
+  }
+}
+
+section.chapter,
+section.appendix {
+  > h1.title,
+  > header > h1.title {
+    @include heading($scale-3);
+    margin-top: 2em;
+  }
+
+  > p.number,
+  > header > p.number {
+    font-family: $sans;
+    margin-top: 2em;
+  }
+}
+
+.head-a {
+  @include heading($scale-2);
+}
+
+.head-b {
+  @include heading($scale-1);
+}
+
+.head-c {
+  @include heading(1em);
+}
+
+.head-d {
+  @include heading(1em);
+  font-weight: normal;
+  font-style: italic;
+}
+
+section.half-title > p.half-title,
+section.title-page > h1.title {
+  @include heading($scale-3);
+  text-align: center;
+  margin-top: 3em;
+}
+
+section.title-page {
+  text-align: center;
+
+  > p.edition,
+  > p.publisher {
+    font-family: $sans;
+    margin-top: $space;
+  }
+}
+
+section.copyright {
+  font-size: $small;
+
+  > p.text,
+  > p.head,
+  > section > p {
+    text-indent: 0;
+    margin-bottom: 0.5em;
+  }
+
+  > p.head {
+    font-weight: bold;
+  }
+
+  > p.break {
+    margin-top: $space;
+  }
+}
+
+section.dedication > p.text,
+section.epigraph > p.text {
+  font-style: italic;
+  text-align: center;
+  margin: 3em $indent 0 $indent;
+}
+
+section.epigraph > p.credits,
+section.endorsements > p.credits {
+  text-align: right;
+  margin-bottom: $space;
+}
+
+section.endorsements > p.text {
+  margin-top: $space;
+}

@@ -1,0 +1,51 @@
+// Figures and their captions; images never wider than the page.
+@use "settings" as *;
+@use "mixins" as *;
+
+figure.figure,
+figure.table {
+  margin: $space 0;
+  page-break-inside: avoid;
+  break-inside: avoid;
+
+  > figcaption > p.caption {
+    @include caption;
+  }
+
+  > p.credits,
+  > p.note {
+    @include caption;
+  }
+}
+
+figure.figure > p.media {
+  text-align: center;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+img.image-inline {
+  vertical-align: baseline;
+}
+
+img.image-left {
+  float: left;
+  margin: 0 1em 0.5em 0;
+}
+
+img.image-right {
+  float: right;
+  margin: 0 0 0.5em 1em;
+}
+
+details {
+  margin: 0 0 $space 0;
+
+  > summary {
+    font-family: $sans;
+    font-size: $small;
+  }
+}
