@@ -11,7 +11,7 @@ vocabulary:
     class: code-listing
     kind: paragraph
     description: "A code listing, preformatted, with the language in a data attribute."
-    style: { feature: Code, role: Listing }
+    style: { role: Code Listing }
   - name: code-inline
     element: code
     kind: character

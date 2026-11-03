@@ -76,7 +76,7 @@ A style name is held as three parts, **feature**, **role** and **modifier**, and
 
 In XHTML and CSS the feature is not repeated on every paragraph: it is the class of the enclosing element, and the paragraph carries role and modifier only, so `Box Text First` is `aside.box > p.text-first` and the stylesheet nests. This is the base rule (the pattern of the business-book publisher's stylesheet); a house whose stylesheet wants the feature repeated on each class is a parameter to add when one asks.
 
-`feature` is the apparatus the style belongs to (a box, a case study, a figure) and is empty for body text; `role` is the part within it (Title, Body, Caption); `modifier` distinguishes variants (First, Continued). Only `role` is required. For a `section` the style is the paragraph style that opens it; for an `object` it is the paragraph style of its caption. A house that does not adopt the three-part naming writes the whole style name in `role` and leaves the other parts empty; the generated spellings are the same, and only the grouping of styles by feature is lost.
+`feature` is the apparatus the style belongs to (a box, a case study, a figure) and is empty for body text; `role` is the part within it (Title, Body, Caption); `modifier` distinguishes variants (First, Continued). Only `role` is required. For a `section` the style is the paragraph style that opens it, and the section's heading carries that style's class: `Chapter Title` opens `section.chapter`, whose heading is `h1.title` (the element is the depth, the class is the style); `Head A` opens an interior `section.section` whose heading is `h2.head-a` or deeper. For an `object` the style is the paragraph style of its caption. A feature names the class of a section or object entry: `Box` is `aside.box`, `Copyright` is `section.copyright`, `Figure` is `figure.figure`. A house that does not adopt the three-part naming writes the whole style name in `role` and leaves the other parts empty; the generated spellings are the same, and only the grouping of styles by feature is lost.
 
 ### 3.2 Kind
 
@@ -165,7 +165,27 @@ asserts:
 
 The grammar generator emits one Schematron rule per assertion and per `structure` field, with the id, severity and citation carried as rule properties, so a finding from the validator names the rule the way every other finding does and the audit section (§9) can list it as must-review. The base's own constraints are written this way, in `base.yaml`, each with its check-catalogue id and public citation; a house adds its own with a citation to its style guide. Ids are unique across the resolved profile, a profile-level assertion must have a context and an entry's must not, and the generator rejects a test that does not parse. A child overrides a base assertion by restating its id and disables one with `disabled: true`, as with entries.
 
+**Namespaces.** Schematron has no default namespace, so XPath in an assertion names XHTML elements with the prefix `h`: `h:section`, `.//h:a`. The other prefixes bound for every assertion are `epub` (`http://www.idpf.org/2007/ops`, for `@epub:type`), `bps` (`https://bookproductionschema.org/ns`), `m` (MathML) and the standard `xs`, `xml`. The context the generator writes for an entry uses the same prefixes: `h:aside[contains-token(@class, 'footnote')]`.
+
 What this does not allow, deliberately: a house cannot ship a hand-written Schematron file. Generated rules keep ids, severities and citations in the profile with the rest of the house's knowledge, and keep the audit able to explain every finding by rule id.
+
+### 3.7 What the validator enforces
+
+The vocabulary has principles a profile must keep (`vocabulary.md` §1 in `kruxia-production/docs/knowledge/`). Those that are properties of the profile are checked by `pubprofile` every time a profile resolves, and every problem is reported, one per line; those that are properties of a document are assertions in the base (§3.6) and run on every document.
+
+| Rule | Why |
+|---|---|
+| Entry names are unique | a name is a key and a section code |
+| No entry's element is `h1` to `h6` | a heading's element is its depth; the section entry carries the heading's style |
+| A `section` entry's element contains paragraphs: `section`, `aside`, `nav`, `blockquote`, `div`, `li`, `bps:unit` | a section is a container |
+| `heading_level` is on a `section` entry and between 1 and 6 | it is the depth of that section's heading |
+| A `paragraph`, `character` or `list` entry's class is its style's class (role and modifier, hyphenated) | one spelling, generated |
+| A style's feature names the class of a `section` or `object` entry | the feature is the enclosing element |
+| No two active entries share a style name, and no two share a feature and class within one kind of style | a composed class maps one to one to a Word and an InDesign style |
+| Names in `structure` are entries; none is both required and forbidden | constraints survive a house renaming its classes |
+| A styled `character` entry requires no styled `character` child | spans do not nest; generated spans (a number around its ordinal) have no style and may group |
+
+A disabled entry is kept but takes no part in the one-to-one rules, so a house that disables an entry may reuse its style name.
 
 ## 4. The metadata policy
 
@@ -330,7 +350,7 @@ Every check has a stable id, present on every finding it produces, a purpose, a 
 - **The library.** `pubprofile` loads (`yaml::from_path`), resolves (`Resolver::resolve_path`), hashes (`ResolvedProfile::hash`) and queries (`semantics_of`, `expect`, `word_style_for`, `indesign_style_for`, `metadata_policy`) a profile; YAML errors carry file, line and column. The tests in `crates/pubprofile/tests/profiles.rs` are worked examples of each operation over the synthetic fixtures in `fixtures/profiles/`.
 - **The examples.** `profiles/base/base.yaml` is the base; `profiles/book-production-press/book-production-press.yaml` is a house profile that extends it by path, adds four entries and one metadata rule, and sets its own stylesheet and template.
 - **The semantics query.** `semantics_of(element, class)` returns the entry's `meaning`; `expect(element)` returns every entry an element may carry.
-- **What is still to come.** There is no command-line validator yet: checking a hand-edited profile today means the library or its tests. `pubstandard` (M1) gains the generators that read a profile, and a `profile check` command that loads, resolves and prints lineage, hash and findings belongs with them (M1-S01).
+- **The command line.** `pubstandard profile-check <profile>` loads, validates and resolves a profile and prints its lineage, layers, hash and counts, or every problem with its file, line and column; `--release-dir` supplies parents pinned by hash alone. The generators that read a profile (the grammar's class lists and Schematron, the stylesheet build, the Word manifest and template, the documentation) are `pubstandard` subcommands too (M1).
 
 ## 11. Field index
 
