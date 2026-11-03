@@ -1,8 +1,8 @@
-<!-- Generated from bps-base 0.2.0 by `pubstandard docs vocabulary`; the profile is the source, and the next release regenerates this file. -->
+<!-- Generated from bps-base 0.3.0 by `pubstandard docs vocabulary`; the profile is the source, and the next release regenerates this file. -->
 
 # Vocabulary reference
 
-The parts of a book that `bps-base 0.2.0` names: what each means, how it is carried in XHTML, and the style an editor or typesetter uses for it. For vendors, editors and the course; the schema pages (`schema/`) have the detail.
+The parts of a book that `bps-base 0.3.0` names: what each means, how it is carried in XHTML, and the style an editor or typesetter uses for it. For vendors, editors and the course; the schema pages (`schema/`) have the detail.
 
 ## The frame
 
@@ -95,7 +95,7 @@ The parts of a book that `bps-base 0.2.0` names: what each means, how it is carr
 | appendix-number | The number line of an appendix. | `p.number` | `Appendix Number` |
 | endnotes | The collected notes. | `section.endnotes` | `Endnotes Title` |
 | endnote-list | The ordered list of endnotes. | `ol.list` | `Endnotes List` |
-| endnote | One endnote, generated from a Word endnote; its first link is a backlink. | `li.endnote` | generated |
+| endnote | One endnote, generated from a Word endnote; its first link is a backlink. No role: DPUB-ARIA 1.1 deprecates doc-endnote, and the list's section carries doc-endnotes. | `li.endnote` | generated |
 | endnote-text | The text of an endnote. | `p.text` | `Endnote Text` |
 | glossary | The glossary. | `section.glossary` | `Glossary Title` |
 | glossary-term | A glossary term. | `dt.term` | `Glossary Term` |
@@ -123,7 +123,7 @@ The parts of a book that `bps-base 0.2.0` names: what each means, how it is carr
 | box-list | A bulleted list in a box. | `ul.list` | `Box List` |
 | tip | A tip. | `aside.tip` | `Tip Title` |
 | tip-text | A paragraph in a tip. | `p.text` | `Tip Text` |
-| notice-box | An advisory notice set apart from the text. | `aside.notice` | `Notice Title` |
+| notice-box | An advisory notice set apart from the text. Its role is note: ARIA in HTML allows no doc-notice on an aside. | `aside.notice` | `Notice Title` |
 | notice-text | A paragraph in a notice. | `p.text` | `Notice Text` |
 | warning | A warning. | `aside.warning` | `Warning Title` |
 | warning-text | A paragraph in a warning. | `p.text` | `Warning Text` |

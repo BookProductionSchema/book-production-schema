@@ -1,8 +1,8 @@
-<!-- Generated from bps-base 0.2.0 by `pubstandard docs conversion`; the profile is the source, and the next release regenerates this file. -->
+<!-- Generated from bps-base 0.3.0 by `pubstandard docs conversion`; the profile is the source, and the next release regenerates this file. -->
 
 # Conversion specification: Word to the canonical XML
 
-What a converter must produce from a Word manuscript under `bps-base 0.2.0`, in a form a vendor's engineers can implement from. The output is XHTML in the base grammar (`grammar/base.rnc`) with the `bps:` extensions; every style and code below maps to exactly one element and class, and nothing in a manuscript is dropped without a finding.
+What a converter must produce from a Word manuscript under `bps-base 0.3.0`, in a form a vendor's engineers can implement from. The output is XHTML in the base grammar (`grammar/base.rnc`) with the `bps:` extensions; every style and code below maps to exactly one element and class, and nothing in a manuscript is dropped without a finding.
 
 ## 1. Sections
 
@@ -58,7 +58,7 @@ A section is opened in a manuscript by any of three marks, and the converter rec
 | `<further-reading>` | `Further Reading Title` | `section.further-reading`, heading `h*.title` | `id`, `aria-labelledby` | `chapter` |
 | `<appendix>` | `Appendix Title` | `section.appendix`, heading `h*.title` | `epub:type="appendix"`, `role="doc-appendix"`, `id`, `aria-labelledby` | anywhere sections may be |
 | `<endnotes>` | `Endnotes Title` | `section.endnotes`, heading `h*.title` | `epub:type="endnotes"`, `role="doc-endnotes"`, `id`, `aria-labelledby` | anywhere sections may be |
-| `<endnote>` | (generated) | `li.endnote` | `epub:type="endnote"`, `role="doc-endnote"`, `id`, `aria-labelledby` | anywhere sections may be |
+| `<endnote>` | (generated) | `li.endnote` | `epub:type="endnote"`, `id`, `aria-labelledby` | anywhere sections may be |
 | `<glossary>` | `Glossary Title` | `section.glossary`, heading `h*.title` | `epub:type="glossary"`, `role="doc-glossary"`, `id`, `aria-labelledby` | anywhere sections may be |
 | `<bibliography>` | `Bibliography Title` | `section.bibliography`, heading `h*.title` | `epub:type="bibliography"`, `role="doc-bibliography"`, `id`, `aria-labelledby` | anywhere sections may be |
 | `<answers>` | `Answers Title` | `section.answers`, heading `h*.title` | `epub:type="answers"`, `id`, `aria-labelledby` | anywhere sections may be |
@@ -67,7 +67,7 @@ A section is opened in a manuscript by any of three marks, and the converter rec
 | `<back-matter>` | `Back Matter Title` | `section.back-matter`, heading `h*.title` | `epub:type="backmatter"`, `id`, `aria-labelledby` | anywhere sections may be |
 | `<box>` | `Box Title` | `aside.box`, heading `h*.title` | `id`, `aria-labelledby` | anywhere sections may be |
 | `<tip>` | `Tip Title` | `aside.tip`, heading `h*.title` | `epub:type="tip"`, `role="doc-tip"`, `id`, `aria-labelledby` | anywhere sections may be |
-| `<notice-box>` | `Notice Title` | `aside.notice`, heading `h*.title` | `epub:type="notice"`, `role="doc-notice"`, `id`, `aria-labelledby` | anywhere sections may be |
+| `<notice-box>` | `Notice Title` | `aside.notice`, heading `h*.title` | `epub:type="notice"`, `role="note"`, `id`, `aria-labelledby` | anywhere sections may be |
 | `<warning>` | `Warning Title` | `aside.warning`, heading `h*.title` | `epub:type="warning"`, `id`, `aria-labelledby` | anywhere sections may be |
 | `<learning-objectives>` | `Learning Objectives Title` | `aside.learning-objectives`, heading `h*.title` | `epub:type="learning-objectives"`, `id`, `aria-labelledby` | anywhere sections may be |
 | `<learning-outcomes>` | `Learning Outcomes Title` | `aside.learning-outcomes`, heading `h*.title` | `epub:type="learning-outcomes"`, `id`, `aria-labelledby` | anywhere sections may be |

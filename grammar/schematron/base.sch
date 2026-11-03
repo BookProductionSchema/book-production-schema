@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Generated from bps-base 0.2.0 by `pubstandard grammar-schematron`; the profile is the source, and the next release regenerates this file. -->
+<!-- Generated from bps-base 0.3.0 by `pubstandard grammar-schematron`; the profile is the source, and the next release regenerates this file. -->
 <schema xmlns="http://purl.oclc.org/dsdl/schematron" queryBinding="xslt3">
-  <title>bps-base 0.2.0</title>
+  <title>bps-base 0.3.0</title>
   <ns prefix="h" uri="http://www.w3.org/1999/xhtml"/>
   <ns prefix="epub" uri="http://www.idpf.org/2007/ops"/>
   <ns prefix="bps" uri="https://bookproductionschema.org/ns"/>
@@ -534,7 +534,7 @@
   </pattern>
   <pattern id="pattern.vocab.endnote.meaning">
     <rule context="h:li[contains-token(@class, 'endnote')]">
-      <assert id="vocab.endnote.meaning" role="failure" properties="citation.vocab.endnote.meaning check.vocab.endnote.meaning" test="contains-token(@epub:type, 'endnote') and contains-token(@role, 'doc-endnote')">`endnote` (li.endnote) carries epub:type `endnote` and role `doc-endnote`.</assert>
+      <assert id="vocab.endnote.meaning" role="failure" properties="citation.vocab.endnote.meaning check.vocab.endnote.meaning" test="contains-token(@epub:type, 'endnote')">`endnote` (li.endnote) carries epub:type `endnote`.</assert>
     </rule>
   </pattern>
   <pattern id="pattern.vocab.glossary.meaning">
@@ -659,7 +659,7 @@
   </pattern>
   <pattern id="pattern.vocab.notice-box.meaning">
     <rule context="h:aside[contains-token(@class, 'notice')]">
-      <assert id="vocab.notice-box.meaning" role="failure" properties="citation.vocab.notice-box.meaning check.vocab.notice-box.meaning" test="contains-token(@epub:type, 'notice') and contains-token(@role, 'doc-notice')">`notice-box` (aside.notice) carries epub:type `notice` and role `doc-notice`.</assert>
+      <assert id="vocab.notice-box.meaning" role="failure" properties="citation.vocab.notice-box.meaning check.vocab.notice-box.meaning" test="contains-token(@epub:type, 'notice') and contains-token(@role, 'note')">`notice-box` (aside.notice) carries epub:type `notice` and role `note`.</assert>
     </rule>
   </pattern>
   <pattern id="pattern.vocab.notice-box.labelled">

@@ -1,8 +1,8 @@
-<!-- Generated from bps-base 0.2.0 by `pubstandard docs editorial`; the profile is the source, and the next release regenerates this file. -->
+<!-- Generated from bps-base 0.3.0 by `pubstandard docs editorial`; the profile is the source, and the next release regenerates this file. -->
 
 # Editorial guide (skeleton)
 
-*Generated from `bps-base 0.2.0`; the sections marked for completion are written by a working editor in M3. Everything else regenerates with the profile.*
+*Generated from `bps-base 0.3.0`; the sections marked for completion are written by a working editor in M3. Everything else regenerates with the profile.*
 
 ## 1. How a manuscript is styled
 
@@ -123,7 +123,7 @@ Every paragraph has a style from the template, and every run of text that is not
 | `Box List` | A bulleted list in a box. |
 | `Tip Title`, or the code `<tip>` | A tip. |
 | `Tip Text` | A paragraph in a tip. |
-| `Notice Title`, or the code `<notice-box>` | An advisory notice set apart from the text. |
+| `Notice Title`, or the code `<notice-box>` | An advisory notice set apart from the text. Its role is note: ARIA in HTML allows no doc-notice on an aside. |
 | `Notice Text` | A paragraph in a notice. |
 | `Warning Title`, or the code `<warning>` | A warning. |
 | `Warning Text` | A paragraph in a warning. |

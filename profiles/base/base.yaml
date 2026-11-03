@@ -120,7 +120,7 @@ vocabulary:
   - { name: appendix-number, element: p, class: number, kind: paragraph, description: The number line of an appendix., style: { feature: Appendix, role: Number } }
   - { name: endnotes, element: section, class: endnotes, kind: section, meaning: { epub_type: endnotes, role: doc-endnotes }, description: The collected notes., style: { feature: Endnotes, role: Title }, structure: { labelled: true, required_children: [endnote-list] } }
   - { name: endnote-list, element: ol, class: list, kind: list, description: The ordered list of endnotes., style: { feature: Endnotes, role: List } }
-  - { name: endnote, element: li, class: endnote, kind: section, meaning: { epub_type: endnote, role: doc-endnote }, description: "One endnote, generated from a Word endnote; its first link is a backlink." }
+  - { name: endnote, element: li, class: endnote, kind: section, meaning: { epub_type: endnote }, description: "One endnote, generated from a Word endnote; its first link is a backlink. No role: DPUB-ARIA 1.1 deprecates doc-endnote, and the list's section carries doc-endnotes." }
   - { name: endnote-text, element: p, class: text, kind: paragraph, description: The text of an endnote., style: { feature: Endnote, role: Text } }
   - { name: glossary, element: section, class: glossary, kind: section, meaning: { epub_type: glossary, role: doc-glossary }, description: The glossary., style: { feature: Glossary, role: Title }, structure: { labelled: true } }
   - { name: glossary-term, element: dt, class: term, kind: paragraph, meaning: { role: term }, description: A glossary term., style: { feature: Glossary, role: Term } }
@@ -152,7 +152,7 @@ vocabulary:
   - { name: box-list, element: ul, class: list, kind: list, description: A bulleted list in a box., style: { feature: Box, role: List } }
   - { name: tip, element: aside, class: tip, kind: section, meaning: { epub_type: tip, role: doc-tip }, description: A tip., style: { feature: Tip, role: Title }, structure: { labelled: true } }
   - { name: tip-text, element: p, class: text, kind: paragraph, description: A paragraph in a tip., style: { feature: Tip, role: Text } }
-  - { name: notice-box, element: aside, class: notice, kind: section, meaning: { epub_type: notice, role: doc-notice }, description: An advisory notice set apart from the text., style: { feature: Notice, role: Title }, structure: { labelled: true } }
+  - { name: notice-box, element: aside, class: notice, kind: section, meaning: { epub_type: notice, role: note }, description: "An advisory notice set apart from the text. Its role is note: ARIA in HTML allows no doc-notice on an aside.", style: { feature: Notice, role: Title }, structure: { labelled: true } }
   - { name: notice-text, element: p, class: text, kind: paragraph, description: A paragraph in a notice., style: { feature: Notice, role: Text } }
   - { name: warning, element: aside, class: warning, kind: section, meaning: { epub_type: warning }, description: A warning., style: { feature: Warning, role: Title }, structure: { labelled: true } }
   - { name: warning-text, element: p, class: text, kind: paragraph, description: A paragraph in a warning., style: { feature: Warning, role: Text } }

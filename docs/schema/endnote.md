@@ -1,22 +1,21 @@
-<!-- Generated from bps-base 0.2.0 by `pubstandard docs schema`; the profile is the source, and the next release regenerates this file. -->
+<!-- Generated from bps-base 0.3.0 by `pubstandard docs schema`; the profile is the source, and the next release regenerates this file. -->
 
 # endnote
 
-One endnote, generated from a Word endnote; its first link is a backlink.
+One endnote, generated from a Word endnote; its first link is a backlink. No role: DPUB-ARIA 1.1 deprecates doc-endnote, and the list's section carries doc-endnotes.
 
 | | |
 |---|---|
 | Element and class | `li.endnote` |
 | Kind | section |
 | `epub:type` | `endnote` |
-| `role` | `doc-endnote` |
 | Section code | `<endnote>` |
 
 ## Rules
 
 | Rule | Severity | What it says | Citation |
 |---|---|---|---|
-| `vocab.endnote.meaning` | failure | `endnote` (li.endnote) carries epub:type `endnote` and role `doc-endnote`. | EPUB 3 Structural Semantics Vocabulary 1.1; DPUB-ARIA 1.1 §4; EPUB 3.3 Content Documents §2.4 |
+| `vocab.endnote.meaning` | failure | `endnote` (li.endnote) carries epub:type `endnote`. | EPUB 3 Structural Semantics Vocabulary 1.1; DPUB-ARIA 1.1 §4; EPUB 3.3 Content Documents §2.4 |
 
 ## CSS
 

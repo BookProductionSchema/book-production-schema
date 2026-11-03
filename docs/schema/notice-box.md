@@ -1,15 +1,15 @@
-<!-- Generated from bps-base 0.2.0 by `pubstandard docs schema`; the profile is the source, and the next release regenerates this file. -->
+<!-- Generated from bps-base 0.3.0 by `pubstandard docs schema`; the profile is the source, and the next release regenerates this file. -->
 
 # notice-box
 
-An advisory notice set apart from the text.
+An advisory notice set apart from the text. Its role is note: ARIA in HTML allows no doc-notice on an aside.
 
 | | |
 |---|---|
 | Element and class | `aside.notice` |
 | Kind | section |
 | `epub:type` | `notice` |
-| `role` | `doc-notice` |
+| `role` | `note` |
 | Word and InDesign style | `Notice Title` (opens the section; its heading is `.title`) |
 | Section code | `<notice-box>` |
 | Outline level in a manuscript | 1 |
@@ -22,7 +22,7 @@ An advisory notice set apart from the text.
 
 | Rule | Severity | What it says | Citation |
 |---|---|---|---|
-| `vocab.notice-box.meaning` | failure | `notice-box` (aside.notice) carries epub:type `notice` and role `doc-notice`. | EPUB 3 Structural Semantics Vocabulary 1.1; DPUB-ARIA 1.1 §4; EPUB 3.3 Content Documents §2.4 |
+| `vocab.notice-box.meaning` | failure | `notice-box` (aside.notice) carries epub:type `notice` and role `note`. | EPUB 3 Structural Semantics Vocabulary 1.1; DPUB-ARIA 1.1 §4; EPUB 3.3 Content Documents §2.4 |
 | `vocab.notice-box.labelled` | failure | `notice-box` (aside.notice) carries aria-label, or an aria-labelledby that resolves inside it. | WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections |
 
 ## CSS
