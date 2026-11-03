@@ -1,6 +1,6 @@
 # The profile format
 
-*The grammar of a Book Production Schema profile document: what a profile is, every field it may carry, how a house profile layers on the base, and how a profile is validated and identified. This is the narrative reference; the field-by-field schema documentation is generated from the same types (M1-S07). The types are the source of truth: `crates/pubprofile/src/profile.rs` and `audit.rs` in `kruxia-production`, from which `contracts/profile.schema.json` is generated.*
+*The grammar of a Book Production Schema profile document: what a profile is, every field it may carry, how a house profile layers on the base, and how a profile is validated and identified. This is the narrative reference, checked by hand against the generated field-by-field reference, [`profile-fields.md`](profile-fields.md), at each base release. The types are the source of truth: `crates/pubprofile/src/profile.rs` and `audit.rs` in `kruxia-production`, from which `contracts/profile.schema.json` is generated.*
 
 ## 1. What a profile is
 
