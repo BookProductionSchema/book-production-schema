@@ -564,6 +564,7 @@ audit:
     - { tool: epubcheck, from: ERROR, to: failure }
     - { tool: epubcheck, from: WARNING, to: warning }
     - { tool: epubcheck, from: USAGE, to: notice }
+    - { tool: epubcheck, from: INFO, to: notice }
     - { tool: ace, from: critical, to: failure }
     - { tool: ace, from: serious, to: failure }
     - { tool: ace, from: moderate, to: warning }
