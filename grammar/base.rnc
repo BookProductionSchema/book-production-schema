@@ -178,11 +178,15 @@ dl =
 dt = element dt { attr.common, attribute class { bps.class.dt }?, inline* }
 dd = element dd { attr.common, attribute class { bps.class.dd }?, li.content }
 
+# One caption, anywhere among the figure's blocks: the media first and credits and notes after
+# it, or the caption first as a table figure has it.
 figure =
   element figure {
     attr.common,
     attribute class { bps.class.figure }?,
-    ((figcaption, (flow | table)*) | ((flow | table)*, figcaption?))
+    (flow | table)*,
+    figcaption?,
+    (flow | table)*
   }
 
 figcaption =

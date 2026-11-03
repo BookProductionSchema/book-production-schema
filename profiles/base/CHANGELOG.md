@@ -14,6 +14,9 @@ The whole vocabulary of `vocabulary.md` (in `kruxia-production/docs/knowledge/`)
 - **Word template** (M1-S06): `templates/word/bps-base.dotx` and its `manifest.yaml`, generated from the profile over a hand-written skeleton; the four interior heads carry `structure.outline_level` (2 to 5), a field the format gains for a section's opening style.
 - **Stylesheets** (M1-S04): `css/base.css`, compiled from `css/base.scss` and its eight feature partials, and `css/fonts.css` with Source Serif 4 and Source Sans 3 (OFL), each recorded in `stylesheets` with its SHA-256 and version comment by `pubstandard css-hash --write`. The profile format gains the `fonts` slot.
 
+- **The check catalogue** (M1-S08, D39): `checks/nav.toc.present/`, `checks/nav.pagelist.present/` and `checks/cover.pixels.min/`, each with its specification and a failing and a passing EPUB; the base's checks point at them in `fixtures`, and their citations are corrected to EPUB 3.3 Appendix D.6 and EPUB Accessibility 1.1 §3.4.1. The cover image no longer requires the cover section as its direct parent (an image sits in a paragraph), and the InDesign template, which joins in M4, is no longer named.
+- **Release fixture**: `kruxia-production/fixtures/xml/base-exemplar/`, which uses every entry of the base at least once, package hash `2ff502174bb8c5c4902e669d69b0f1c15c27205550c02364476d5d9e5d298911`. `pubcli release-check` verifies it validates against this grammar and profile with no findings.
+
 The resolved profile's content address is pinned by `pubprofile`'s `tests/base.rs`.
 
 ## 0.1.0 (unreleased, M0)

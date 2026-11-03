@@ -36,7 +36,7 @@ vocabulary:
     kind: section
     description: The cover document, first in the spine and not linear; one image.
     structure: { required_children: [cover-image] }
-  - { name: cover-image, element: img, class: cover, kind: object, meaning: { epub_type: cover, role: doc-cover }, description: The cover image., structure: { parents: [cover] } }
+  - { name: cover-image, element: img, class: cover, kind: object, meaning: { epub_type: cover, role: doc-cover }, description: "The cover image, in a paragraph of the cover document." }
   - { name: half-title, element: section, class: half-title, kind: section, meaning: { epub_type: halftitlepage }, description: The half-title page., style: { role: Half Title } }
   - { name: series-page, element: section, class: series-page, kind: section, meaning: { epub_type: seriespage }, description: The list of the series the book belongs to; precedes the title page., style: { feature: Series Page, role: Title } }
   - { name: title-page, element: section, class: title-page, kind: section, meaning: { epub_type: titlepage }, description: "The title page: title, subtitle, edition, authors, publisher.", style: { feature: Title Page, role: Title } }
@@ -453,7 +453,7 @@ stylesheets:
   vendor: null
 templates:
   word: { path: templates/word/bps-base.dotx }
-  indesign: { path: templates/indesign/base.indt }
+  # The InDesign template joins in M4, with the ICML export.
 targets:
   - { name: epub, path: targets/epub.yaml }       # the EPUB rendering's choices live in its target file (D29: the content-document unit)
   - { name: kindle, path: targets/kindle.yaml }
@@ -537,25 +537,30 @@ asserts:
     severity: warning
     citation: DAISY Knowledge Base html/links
 audit:
-  # The checks implemented in code, tuned here (D38). Each is specified with its fixtures in the
-  # standard's checks/<id>/ catalogue (D39). M2 implements them.
+  # The checks implemented in code, tuned here (D38). Each is specified with its failing and
+  # passing fixtures in the standard's checks/<id>/ catalogue (D39), which any implementation
+  # implements; `pubstandard check-catalogue` verifies the catalogue is complete. M2 implements
+  # them in Kruxia Production.
   checks:
     - id: nav.toc.present
       purpose: A nav document with a toc nav exists and is in the manifest with properties="nav".
-      citation: EPUB 3.3 Packages §5.7.1; EPUB 3.3 Content Documents §7
+      citation: EPUB 3.3 §D.6.3 (the nav property), §7.4.2 (the toc nav)
       severity: failure
       weight: 3
+      fixtures: { failing: checks/nav.toc.present/failing, passing: checks/nav.toc.present/passing }
     - id: nav.pagelist.present
       purpose: Where interior page breaks exist, a page-list nav exists and is complete.
-      citation: EPUB Accessibility 1.1 §2.4.3; DAISY Knowledge Base navigation/pagelist
+      citation: EPUB Accessibility 1.1 §3.4.1 (page navigation); EPUB 3.3 §7.4.3 (the page-list nav)
       severity: failure
       weight: 2
+      fixtures: { failing: checks/nav.pagelist.present/failing, passing: checks/nav.pagelist.present/passing }
     - id: cover.pixels.min
       purpose: Each side of the cover image is at least the minimum.
       citation: Kindle Publishing Guidelines (cover); Apple Books Asset Guide
       parameters: { min_width: 1000, min_height: 625 }
       severity: warning
       weight: 1
+      fixtures: { failing: checks/cover.pixels.min/failing, passing: checks/cover.pixels.min/passing }
   tool_severity_map:
     - { tool: epubcheck, from: FATAL, to: failure }
     - { tool: epubcheck, from: ERROR, to: failure }

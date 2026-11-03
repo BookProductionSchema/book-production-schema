@@ -9,13 +9,14 @@ The Book Production Schema (BPS) is a house-profile system for publishers: a bas
 ```
 profiles/base/               base.yaml, versioned; CHANGELOG
 profiles/book-production-press/  the demonstration house profile (Book Production Press, the standard's own imprint; its one title is the exemplar)
-grammar/                     base .rnc (modular, with include points); Schematron per rule with citation and stable rule id
-css/                         base.css, fonts
-templates/word/              base .dotx and its style manifest
-templates/indesign/          base .indt and its IDML style manifest (paragraph, character, object, table and cell styles)
+grammar/                     base.rnc (hand-written, with include points), classes.rnc and schematron/base.sch (generated), package.rnc
+css/                         base.scss and its partials, the compiled base.css, fonts.css and the fonts
+templates/word/              the skeleton, the generated bps-base.dotx and its style manifest
+templates/indesign/          the base .indt and its IDML style manifest (M4)
 checks/                      the check catalogue (D39): one folder per check id with its specification and its failing and passing fixtures; conformance is defined here, and any implementation may implement it
 targets/                     vendor rendering targets (kindle.yaml first): downgrade rules citing each vendor's guidelines, each dated
-docs/                        the public explanation, generated schema docs, conversion spec, editorial guide
+docs/                        the profile format and the package (by hand); the field reference, schema pages, vocabulary reference, conversion specification and editorial guide (generated)
+justfile                     `just contracts` regenerates every generated file, `just check` fails on drift (the generators are kruxia-production's `pubstandard`)
 exemplar/                    the open-access exemplar title: manuscript, canonical XML package, EPUB, ICML, PDF, reports
 ```
 
