@@ -104,10 +104,10 @@ vocabulary:
   - { name: conclusion, element: section, class: conclusion, kind: section, meaning: { epub_type: conclusion, role: doc-conclusion }, description: A conclusion., style: { feature: Conclusion, role: Title } }
   - { name: epilogue, element: section, class: epilogue, kind: section, meaning: { epub_type: epilogue, role: doc-epilogue }, description: An epilogue., style: { feature: Epilogue, role: Title } }
   - { name: afterword, element: section, class: afterword, kind: section, meaning: { epub_type: afterword, role: doc-afterword }, description: An afterword., style: { feature: Afterword, role: Title } }
-  - { name: section-a, element: section, class: section, kind: section, description: "An interior section at the first level below a chapter; its heading element is its depth.", style: { role: Head A } }
-  - { name: section-b, element: section, class: section, kind: section, description: An interior section at the second level., style: { role: Head B } }
-  - { name: section-c, element: section, class: section, kind: section, description: "An interior section at the third level; its heading is not wholly italic.", style: { role: Head C } }
-  - { name: section-d, element: section, class: section, kind: section, description: An interior section at the fourth level., style: { role: Head D } }
+  - { name: section-a, element: section, class: section, kind: section, description: "An interior section at the first level below a chapter; its heading element is its depth.", style: { role: Head A }, structure: { outline_level: 2 } }
+  - { name: section-b, element: section, class: section, kind: section, description: An interior section at the second level., style: { role: Head B }, structure: { outline_level: 3 } }
+  - { name: section-c, element: section, class: section, kind: section, description: "An interior section at the third level; its heading is not wholly italic.", style: { role: Head C }, structure: { outline_level: 4 } }
+  - { name: section-d, element: section, class: section, kind: section, description: An interior section at the fourth level., style: { role: Head D }, structure: { outline_level: 5 } }
   - { name: chapter-endnotes, element: section, class: chapter-endnotes, kind: section, meaning: { epub_type: endnotes, role: doc-endnotes }, description: "A chapter's own notes, at its end.", style: { feature: Chapter Endnotes, role: Title }, structure: { parents: [chapter] } }
   - { name: chapter-references, element: section, class: chapter-references, kind: section, meaning: { epub_type: bibliography, role: doc-bibliography }, description: "A chapter's references.", style: { feature: Chapter References, role: Title }, structure: { parents: [chapter] } }
   - { name: questions, element: section, class: questions, kind: section, meaning: { epub_type: assessments }, description: Questions for review at the end of a chapter., style: { feature: Questions, role: Title }, structure: { parents: [chapter] } }

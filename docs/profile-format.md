@@ -106,6 +106,7 @@ The element does not decide whether an entry is a section; the kind does. The ba
 | `required_children` | list of entry names | entries that must appear inside |
 | `forbidden_children` | list of entry names | entries that must not appear inside |
 | `heading_level` | integer | outline depth where the element is a heading; depth, not visual class |
+| `outline_level` | integer, 1 to 9 | on a section: the outline level of its opening style in a manuscript (1 for a chapter title, 2 for the first interior head), which a template sets on the style and the converter reads back as depth when nothing else marks the section; defaults to `heading_level`, else 1 with no `parents`, else one more than the first parent's |
 | `labelled` | boolean | the entry must carry `aria-label` or `aria-labelledby` |
 | `list_membership` | `loi` \| `lot` \| `none` | membership of a generated list (illustrations, tables) |
 | `table_kind` | `data` \| `layout` | where the element is a table; the audit flags `layout` |
@@ -375,7 +376,7 @@ Every check has a stable id, present on every finding it produces, a purpose, a 
 | `vocabulary[].meaning.{epub_type,role}` | string | no | §3.5 |
 | `vocabulary[].style.{feature,role,modifier}` | string | `role` | §3.1 |
 | `vocabulary[].css.{selector,rule}` | string | `selector` | §3 |
-| `vocabulary[].structure.*` | see §3.3 (`parents`, `required_children`, `forbidden_children`, `heading_level`, `labelled`, `list_membership`, `table_kind`, `headings`) | no | §3.3 |
+| `vocabulary[].structure.*` | see §3.3 (`parents`, `required_children`, `forbidden_children`, `heading_level`, `outline_level`, `labelled`, `list_membership`, `table_kind`, `headings`) | no | §3.3 |
 | `vocabulary[].severity` | enum | no | §3.4 |
 | `vocabulary[].weight` | number | no | §3.4 |
 | `vocabulary[].asserts[].{id,test,message,severity,citation,disabled}` | see §3.6 | `id`, `test`, `message`, `severity`, `citation` | §3.6 |
