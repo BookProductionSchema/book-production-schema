@@ -370,49 +370,82 @@ vocabulary:
   - { name: reference, element: "bps:ref", kind: character, description: "A reference-addressed link: a range or list of addresses in one scheme, resolved per text and edition at build." }
 
 metadata_policy:
+  # Package metadata the base requires (design §6, D36; M1-S05). Every value is a regular
+  # expression matched in full. Citations are to the current texts: EPUB 3.3 (W3C Recommendation,
+  # revised 13 January 2026) and EPUB Accessibility 1.1 (W3C Recommendation, 17 October 2024),
+  # read on 2 November 2026. A specification's MUST is a failure; its SHOULD is a warning.
+  # Certifier-neutral: a certifier's requirements are a layer under certifiers/, never here.
   required:
-    - id: title
-      element: dc:title
-      citation: EPUB 3.3 §3.4.3
     - id: identifier
       element: dc:identifier
-      citation: EPUB 3.3 §3.4.3
+      citation: EPUB 3.3 §5.5.3.1.1 (the dc:identifier element)
+      since: EPUB 3.3 (2026-01-13)
+      reason: Every publication is identified; the package's unique-identifier names one (pkg.metadata.identifier).
+    - id: title
+      element: dc:title
+      citation: EPUB 3.3 §5.5.3.1.2 (the dc:title element)
+      since: EPUB 3.3 (2026-01-13)
     - id: language
       element: dc:language
-      citation: EPUB 3.3 §3.4.3
+      text: "[A-Za-z]{2,3}(-[A-Za-z0-9]{1,8})*"
+      citation: EPUB 3.3 §5.5.3.1.3 (the dc:language element); BCP 47
+      since: EPUB 3.3 (2026-01-13)
+      reason: The language of the content, as a well-formed BCP 47 tag.
     - id: modified
       element: meta
       attributes: { property: dcterms:modified }
-      citation: EPUB 3.3 §3.4.4
+      text: "[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z"
+      citation: EPUB 3.3 §5.5.5 (last modified date)
+      since: EPUB 3.3 (2026-01-13)
+      reason: The last modification date, in the form CCYY-MM-DDThh:mm:ssZ the specification fixes.
     - id: access-mode
       element: meta
       attributes: { property: schema:accessMode }
-      citation: EPUB Accessibility 1.1 §4.1.1
-    - id: access-mode-sufficient
-      element: meta
-      attributes: { property: schema:accessModeSufficient }
-      citation: EPUB Accessibility 1.1 §4.1.1
+      text: "auditory|chartOnVisual|chemOnVisual|colorDependent|diagramOnTactile|diagramOnVisual|mathOnAuditory|mathOnVisual|musicOnVisual|tactile|textOnVisual|textual|visual"
+      citation: EPUB Accessibility 1.1 §2.2 (package metadata); schema.org accessMode
+      since: EPUB Accessibility 1.1 (2024-10-17)
+      reason: The senses the content needs, from the schema.org vocabulary of access modes.
     - id: accessibility-feature
       element: meta
       attributes: { property: schema:accessibilityFeature }
-      citation: EPUB Accessibility 1.1 §4.1.1
+      citation: EPUB Accessibility 1.1 §2.2 (package metadata); schema.org accessibilityFeature
+      since: EPUB Accessibility 1.1 (2024-10-17)
     - id: accessibility-hazard
       element: meta
       attributes: { property: schema:accessibilityHazard }
-      citation: EPUB Accessibility 1.1 §4.1.1
+      text: "flashing|noFlashingHazard|motionSimulation|noMotionSimulationHazard|sound|noSoundHazard|unknown|none"
+      citation: EPUB Accessibility 1.1 §2.2 (package metadata); schema.org accessibilityHazard
+      since: EPUB Accessibility 1.1 (2024-10-17)
     - id: accessibility-summary
       element: meta
       attributes: { property: schema:accessibilitySummary }
-      citation: EPUB Accessibility 1.1 §4.1.2
+      text: "(?s)\\S.*"
+      citation: EPUB Accessibility 1.1 §2.2 (package metadata), a SHOULD; schema.org accessibilitySummary
+      since: EPUB Accessibility 1.1 (2024-10-17)
+      severity: warning
+      reason: A plain-language summary that complements the other metadata and names known deficiencies.
+    - id: access-mode-sufficient
+      element: meta
+      attributes: { property: schema:accessModeSufficient }
+      citation: EPUB Accessibility 1.1 §2.2 (package metadata), a SHOULD; schema.org accessModeSufficient
+      since: EPUB Accessibility 1.1 (2024-10-17)
+      severity: warning
     - id: conforms-to
       element: meta
       attributes: { property: dcterms:conformsTo }
-      citation: EPUB Accessibility 1.1 §4.3
+      text: "EPUB Accessibility 1\\.[1-9][0-9]* - WCAG [2-9]\\.[0-9]+ Level (A|AA|AAA)"
+      citation: EPUB Accessibility 1.1 §3.5.2 (publication conformance)
+      since: EPUB Accessibility 1.1 (2024-10-17)
+      severity: warning
+      reason: A conformance claim in exactly the form the specification gives; the base asks for one and warns without it, since a claim is the publisher's to make.
+  # No public specification forbids a value the base would forbid; a house or a certifier's
+  # layer adds prohibitions, each with its reason and date.
   prohibited: []
   guidance:
-    - { source: EPUB 3.3, date: "2026-11-01", url: https://www.w3.org/TR/epub-33/ }
-    - { source: EPUB Accessibility 1.1, date: "2026-11-01", url: https://www.w3.org/TR/epub-a11y-11/ }
-    - { source: DAISY Knowledge Base, date: "2026-11-01", url: https://kb.daisy.org/publishing/ }
+    - { source: EPUB 3.3, version: W3C Recommendation 2026-01-13, date: "2026-11-02", url: https://www.w3.org/TR/epub-33/ }
+    - { source: EPUB Accessibility 1.1, version: W3C Recommendation 2024-10-17, date: "2026-11-02", url: https://www.w3.org/TR/epub-a11y-11/ }
+    - { source: schema.org accessibility properties, date: "2026-11-02", url: https://schema.org/accessibilitySummary }
+    - { source: DAISY Knowledge Base, date: "2026-11-02", url: https://kb.daisy.org/publishing/docs/metadata/schema.org/ }
 stylesheets:
   # Hashes and version comments are written by `pubstandard css-hash --write` (`just standard`).
   house: { path: css/base.css, sha256: 5efaf1ddc72edd414522d65b5c81a65a6f45fe5e95273a271714c5d297b48a23, version: "bps-base.css 0.2.0 2026-11-02" }

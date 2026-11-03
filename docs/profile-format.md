@@ -201,6 +201,8 @@ metadata_policy:
       citation: EPUB 3.3 §3.4.3         # required: the public specification or guidance cited
       since: null                       # the guidance version and date the rule was taken from
       tool_conditions: [ ]              # tool versions the rule is conditional on, such as "epubcheck >=5.0"
+      severity: null                    # failure when not set; a specification's SHOULD is a warning
+      reason: null                      # why the rule exists, in a sentence (every prohibition has one)
       disabled: false                   # set through a metadata patch (§8)
   prohibited: [ ]                       # the same rule shape: entries that must be absent
   guidance:                             # the public guidance the policy follows
@@ -209,7 +211,9 @@ metadata_policy:
 
 ### 4.1 A rule
 
-A rule matches a package-document element by name, by its attributes and optionally by its text. Every value in a rule is a regular expression matched in full, attribute values and text alike; a literal with no metacharacters is its own regex, so `property: schema:accessMode` means exactly that and `refines: "#.*"` is a pattern. `required` rules must match at least one element; `prohibited` rules must match none. Every rule carries a public citation; a rule without one is rejected at load. `tool_conditions` lets a rule apply only under given tool versions, so a policy can follow EPUBCheck across releases without forking.
+A rule matches a package-document element by name, by its attributes and optionally by its text. Every value in a rule is a regular expression matched in full, attribute values and text alike; a literal with no metacharacters is its own regex, so `property: schema:accessMode` means exactly that and `refines: "#.*"` is a pattern. `required` rules must match at least one element; `prohibited` rules must match none. Every rule carries a public citation; a rule without one is rejected at load. A finding is a failure unless the rule sets `severity`: the base follows its sources, so a specification's MUST is a failure and its SHOULD a warning (EPUB Accessibility 1.1 §2.2 makes `accessMode`, `accessibilityFeature` and `accessibilityHazard` a MUST and the summary and `accessModeSufficient` a SHOULD). `since` records the guidance version the rule was taken from and `reason` why it exists; a prohibition always says why. `tool_conditions` lets a rule apply only under given tool versions (`epubcheck >=5.1` holds when the run names EPUBCheck 5.1 or later; a rule whose tool is not named is not applied), so a policy can follow EPUBCheck across releases without forking. A value that is not a valid regular expression is a finding against the profile (`profile.metadata.pattern`), and that rule is not applied.
+
+The same policy governs the package document of a built EPUB and the control file of a package (`docs/package.md`), whose metadata has the same shape, so a metadata finding is the same before and after the build. `pubstandard metadata-check <profile> <document>` evaluates it against either, with `--tool name=version` for the tool conditions.
 
 ### 4.2 Guidance
 
@@ -387,7 +391,7 @@ Every check has a stable id, present on every finding it produces, a purpose, a 
 | `audit.overrides.{roles,expires_after_days,vendor_visibility}` | list, integer, enum | no | §9 |
 | `check_patches[].{id,parameters,severity,weight,disabled}` | see §8 | `id` | §8 |
 | `asserts[].{id,context,test,message,severity,citation,disabled}` | see §3.6 | `id`, `context`, `test`, `message`, `severity`, `citation` | §3.6 |
-| `metadata_policy.required[]`, `.prohibited[]` | rule | no | §4.1 |
+| `metadata_policy.required[]`, `.prohibited[]` | rule: `id`, `element`, `attributes`, `text`, `citation`, `since`, `tool_conditions`, `severity`, `reason`, `disabled` | `id`, `element`, `citation` | §4.1 |
 | `metadata_policy.guidance[].{source,version,date,url}` | string | `source`, `date` | §4.2 |
 | `stylesheets.{house,fonts,vendor}.{path,sha256,version}` | string | `path` | §5 |
 | `templates.{word,indesign}.{path,sha256,extra_styles}` | string, string, list | `path` | §5 |
