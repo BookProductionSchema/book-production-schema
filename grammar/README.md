@@ -1,3 +1,29 @@
 # grammar
 
-The base grammar: a modular RELAX NG compact schema for the strict XHTML subset with include points, and Schematron rules per constraint, each with a public citation and a stable rule id. The class-choice patterns are generated from `profiles/base/base.yaml` by `pubstandard` (M1).
+The base grammar of a content document: a RELAX NG compact schema for the strict XHTML subset the base allows, with Schematron for everything a grammar cannot state (D41).
+
+| File | Written | What it says |
+|---|---|---|
+| `base.rnc` | by hand | what may contain what: the frame, sections, blocks, tables, inline content; attributes limited to what the vocabulary needs plus `id`, `lang`, `dir`, `epub:type`, `role`, the ARIA labelling attributes and the `bps:` attributes |
+| `classes.rnc` | generated | one class-choice pattern per element (`bps.class.p = "text" \| "text-first" \| …`), from the profile's vocabulary |
+| `house.rnc` | by hand | the include point for a house's own elements; empty in the base |
+| `bps.rnc` | by hand | the Book Production Schema extension namespace in content documents (`kruxia-production/docs/knowledge/extensions.md`) |
+| `schematron/base.sch` | generated | one pattern per rule: a rule for each `meaning` and `structure` field of each entry (`vocab.<entry>.<aspect>`) and one for each assertion in the profile, each with its id, its severity as `role`, its citation and catalogue check as properties |
+
+The generated files name the profile and its content address in their first lines and are never edited by hand. To regenerate them after a change to `profiles/base/base.yaml`, from `kruxia-production` beside this repository:
+
+```sh
+just standard            # pubstandard grammar-classes and grammar-schematron over the base
+```
+
+`kruxia-production`'s tests fail when a generated file is out of date with the profile.
+
+**Validating a document.** `pubcli validate <package-dir> --profile profiles/base/base.yaml -o <out>` runs Jing over `base.rnc` and the compiled Schematron (SchXslt2 on Saxon-HE) in the `kruxia/xmltools` image and writes the findings, each with its rule id, file, line and XPath, to `stage.json` in `<out>`. A grammar violation is `struct.grammar`; a Schematron finding carries its rule's id. The same tools can be run by hand:
+
+```sh
+jing -c grammar/base.rnc chapter.xhtml
+saxon -xsl:schxslt2/transpile.xsl -s:grammar/schematron/base.sch -o:base.xsl
+saxon -xsl:base.xsl -s:chapter.xhtml -o:chapter.svrl
+```
+
+Content documents are validated after XInclude resolution. XPath in the profile's assertions binds `h` to XHTML (`docs/profile-format.md` §3.6).

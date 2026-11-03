@@ -1,0 +1,283 @@
+# The Book Production Schema base grammar (M1-S02): the strict XHTML subset a content document
+# of the canonical XML may use. RELAX NG, compact syntax.
+#
+# What may contain what is stated here; which classes an element may carry is generated from
+# the profile into classes.rnc (`pubstandard grammar-classes`); everything the grammar cannot
+# state (context, meaning, labelling, sequence) is Schematron generated from the same profile
+# into schematron/base.sch (`pubstandard grammar-schematron`). This file is written by hand and
+# changes only when the base adds an element.
+#
+# Include points:
+#   classes.rnc   generated: one class-choice pattern per element (bps.class.*)
+#   house.rnc     a house's additional elements (bps.house.flow, bps.house.inline); empty here
+#   bps.rnc       the Book Production Schema extension namespace (extensions.md)
+#
+# Content documents are validated after XInclude resolution.
+
+default namespace h = "http://www.w3.org/1999/xhtml"
+namespace epub = "http://www.idpf.org/2007/ops"
+namespace bps = "https://bookproductionschema.org/ns"
+namespace m = "http://www.w3.org/1998/Math/MathML"
+
+include "classes.rnc"
+include "house.rnc"
+include "bps.rnc"
+
+start = html
+
+# ------------------------------------------------------------------ attributes
+
+attr.id = attribute id { xsd:NCName }
+attr.lang =
+  attribute lang { xsd:language },
+  attribute xml:lang { xsd:language }
+attr.common =
+  attr.id?,
+  attr.lang?,
+  attribute dir { "ltr" | "rtl" | "auto" }?,
+  attribute epub:type { text }?,
+  attribute role { text }?,
+  attribute aria-label { text }?,
+  # References are checked by Schematron, not by ID typing, so ids stay plain names.
+  attribute aria-labelledby { list { xsd:NCName+ } }?,
+  attribute aria-describedby { list { xsd:NCName+ } }?,
+  attribute aria-details { xsd:NCName }?,
+  attribute aria-level { xsd:positiveInteger }?,
+  bps.attributes
+
+# ------------------------------------------------------------------ the frame
+
+html =
+  element html {
+    attr.lang,
+    attr.id?,
+    bps.root.attributes,
+    head,
+    body
+  }
+
+# The charset meta and the stylesheet count are checked by Schematron.
+head =
+  element head {
+    element title { text }
+    & element meta {
+        attribute charset { "UTF-8" }
+        | (attribute name { text }, attribute content { text })
+      }*
+    & element link {
+        attribute rel { "stylesheet" },
+        attribute type { "text/css" }?,
+        attribute href { xsd:anyURI }
+      }*
+  }
+
+body = element body { attr.common, sectioning+ }
+
+# ------------------------------------------------------------------ sections
+
+sectioning = section | aside | nav | bps.unit
+
+heading =
+  element h1 { heading.content }
+  | element h2 { heading.content }
+  | element h3 { heading.content }
+  | element h4 { heading.content }
+  | element h5 { heading.content }
+  | element h6 { heading.content }
+heading.content = attr.common, attribute class { bps.class.heading }?, inline*
+
+header =
+  element header {
+    attr.common,
+    (heading | p | nav)+
+  }
+
+section.head = (header | heading)?
+
+section =
+  element section {
+    attr.common,
+    attribute class { bps.class.section }?,
+    section.head,
+    flow*
+  }
+
+aside =
+  element aside {
+    attr.common,
+    attribute class { bps.class.aside }?,
+    section.head,
+    flow*
+  }
+
+nav =
+  element nav {
+    attr.common,
+    attribute class { bps.class.nav }?,
+    section.head,
+    (ol | ul | p)*
+  }
+
+# ------------------------------------------------------------------ blocks
+# (`div` is a keyword of the compact syntax, so its pattern is named `division`.)
+
+flow =
+  p
+  | blockquote
+  | division
+  | ol
+  | ul
+  | dl
+  | figure
+  | details
+  | sectioning
+  | pagebreak.block
+  | bps.milestone
+  | m.math
+  | bps.house.flow
+
+p = element p { attr.common, attribute class { bps.class.p }?, inline* }
+
+blockquote =
+  element blockquote {
+    attr.common,
+    attribute class { bps.class.blockquote }?,
+    attribute cite { xsd:anyURI }?,
+    flow+
+  }
+
+division =
+  element div {
+    attr.common,
+    attribute class { bps.class.div }?,
+    attribute tabindex { "0" | "-1" }?,
+    (flow | table)*
+  }
+
+li.content = mixed { (inline.element | flow)* }
+
+ol =
+  element ol {
+    attr.common,
+    attribute class { bps.class.ol }?,
+    attribute start { xsd:integer }?,
+    attribute reversed { "reversed" }?,
+    li+
+  }
+
+ul = element ul { attr.common, attribute class { bps.class.ul }?, li+ }
+
+li = element li { attr.common, attribute class { bps.class.li }?, li.content }
+
+dl =
+  element dl {
+    attr.common,
+    attribute class { bps.class.dl }?,
+    (dt | dd)+
+  }
+dt = element dt { attr.common, attribute class { bps.class.dt }?, inline* }
+dd = element dd { attr.common, attribute class { bps.class.dd }?, li.content }
+
+figure =
+  element figure {
+    attr.common,
+    attribute class { bps.class.figure }?,
+    ((figcaption, (flow | table)*) | ((flow | table)*, figcaption?))
+  }
+
+figcaption =
+  element figcaption {
+    attr.common,
+    attribute class { bps.class.figcaption }?,
+    mixed { (inline.element | p)* }
+  }
+
+details =
+  element details {
+    attr.common,
+    attribute class { bps.class.details }?,
+    element summary { attr.common, inline* },
+    (flow | table)*
+  }
+
+# ------------------------------------------------------------------ tables
+
+table =
+  element table {
+    attr.common,
+    attribute class { bps.class.table }?,
+    element caption { attr.common, inline* }?,
+    element colgroup { attr.common, element col { attr.common, attribute span { xsd:positiveInteger }? }* }*,
+    element thead { attr.common, tr+ }?,
+    element tbody { attr.common, tr+ }+,
+    element tfoot { attr.common, tr+ }?
+  }
+
+tr = element tr { attr.common, (th | td)+ }
+
+cell.attributes =
+  attribute colspan { xsd:positiveInteger }?,
+  attribute rowspan { xsd:positiveInteger }?
+th =
+  element th {
+    attr.common,
+    attribute class { bps.class.th }?,
+    attribute scope { "col" | "row" | "colgroup" | "rowgroup" }?,
+    cell.attributes,
+    li.content
+  }
+td =
+  element td {
+    attr.common,
+    attribute class { bps.class.td }?,
+    cell.attributes,
+    li.content
+  }
+
+# ------------------------------------------------------------------ inline
+
+inline = text | inline.element
+
+inline.element =
+  span
+  | a
+  | element i { attr.common, attribute class { bps.class.i }?, inline* }
+  | element b { attr.common, attribute class { bps.class.b }?, inline* }
+  | element sup { attr.common, attribute class { bps.class.sup }?, inline* }
+  | element sub { attr.common, attribute class { bps.class.sub }?, inline* }
+  | element cite { attr.common, attribute class { bps.class.cite }?, inline* }
+  | element br { attr.common }
+  | img
+  | m.math
+  | bps.milestone
+  | bps.ref
+  | bps.house.inline
+
+span = element span { attr.common, attribute class { bps.class.span }?, inline* }
+
+# A page marker may stand between blocks as well as inside a paragraph.
+pagebreak.block = span
+
+a =
+  element a {
+    attr.common,
+    attribute class { bps.class.a }?,
+    attribute href { xsd:anyURI }?,
+    inline*
+  }
+
+img =
+  element img {
+    attr.common,
+    attribute class { bps.class.img }?,
+    attribute src { xsd:anyURI },
+    attribute alt { text }?,
+    attribute width { xsd:positiveInteger }?,
+    attribute height { xsd:positiveInteger }?
+  }
+
+# MathML is validated by its own schema at build (D32); here any MathML element is allowed.
+m.math = element m:math { m.attributes, m.content* }
+m.any = element m:* { m.attributes, m.content* }
+m.attributes = attribute * - (bps:* | epub:*) { text }*
+m.content = text | m.any
