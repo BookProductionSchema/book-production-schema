@@ -156,13 +156,15 @@ Everything the grammar cannot state is Schematron, and the profile is where Sche
 
 ```yaml
 asserts:
-  - id: struct.section.labelled
-    context: "section | aside | nav"
-    test: "@aria-label or (@aria-labelledby and id(@aria-labelledby))"
-    message: Every section, aside and nav carries aria-label or an aria-labelledby that resolves.
+  - id: struct.lang.document
+    context: "/h:html"
+    test: "exists(@lang) and @lang = @xml:lang"
+    message: The document declares its language in lang and xml:lang, equal.
     severity: failure
-    citation: WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections
+    citation: EPUB 3.3 Content Documents §2.4.3; WCAG 2.2 3.1.1
 ```
+
+A constraint an entry can state for itself is stated on the entry, not as a profile-level assertion over every element of its kind: labelling is `structure.labelled`, from which the generator writes one rule per entry (`vocab.chapter.labelled`), so one missing label is one finding with one id. Profile-level assertions are for what crosses entries: the document's language, heading sequence, the uniqueness of labels.
 
 The grammar generator emits one Schematron rule per assertion and per `structure` field, with the id, severity and citation carried as rule properties, so a finding from the validator names the rule the way every other finding does and the audit section (§9) can list it as must-review. The base's own constraints are written this way, in `base.yaml`, each with its check-catalogue id and public citation; a house adds its own with a citation to its style guide. Ids are unique across the resolved profile, a profile-level assertion must have a context and an entry's must not, and the generator rejects a test that does not parse. A child overrides a base assertion by restating its id and disables one with `disabled: true`, as with entries.
 

@@ -35,37 +35,37 @@ vocabulary:
     class: cover
     kind: section
     description: The cover document, first in the spine and not linear; one image.
-    structure: { required_children: [cover-image] }
+    structure: { labelled: true, required_children: [cover-image] }
   - { name: cover-image, element: img, class: cover, kind: object, meaning: { epub_type: cover, role: doc-cover }, description: "The cover image, in a paragraph of the cover document." }
-  - { name: half-title, element: section, class: half-title, kind: section, meaning: { epub_type: halftitlepage }, description: The half-title page., style: { role: Half Title } }
-  - { name: series-page, element: section, class: series-page, kind: section, meaning: { epub_type: seriespage }, description: The list of the series the book belongs to; precedes the title page., style: { feature: Series Page, role: Title } }
-  - { name: title-page, element: section, class: title-page, kind: section, meaning: { epub_type: titlepage }, description: "The title page: title, subtitle, edition, authors, publisher.", style: { feature: Title Page, role: Title } }
+  - { name: half-title, element: section, class: half-title, kind: section, meaning: { epub_type: halftitlepage }, description: The half-title page., style: { role: Half Title }, structure: { labelled: true } }
+  - { name: series-page, element: section, class: series-page, kind: section, meaning: { epub_type: seriespage }, description: The list of the series the book belongs to; precedes the title page., style: { feature: Series Page, role: Title }, structure: { labelled: true } }
+  - { name: title-page, element: section, class: title-page, kind: section, meaning: { epub_type: titlepage }, description: "The title page: title, subtitle, edition, authors, publisher.", style: { feature: Title Page, role: Title }, structure: { labelled: true } }
   - { name: title-page-edition, element: p, class: edition, kind: paragraph, description: The edition line of the title page., style: { feature: Title Page, role: Edition } }
   - { name: title-page-publisher, element: p, class: publisher, kind: paragraph, description: The publisher line of the title page., style: { feature: Title Page, role: Publisher } }
-  - { name: copyright, element: section, class: copyright, kind: section, meaning: { epub_type: copyright-page }, description: "The copyright page; front or back by the house's choice.", style: { feature: Copyright, role: Title } }
+  - { name: copyright, element: section, class: copyright, kind: section, meaning: { epub_type: copyright-page }, description: "The copyright page; front or back by the house's choice.", style: { feature: Copyright, role: Title }, structure: { labelled: true } }
   - { name: copyright-text, element: p, class: text, kind: paragraph, description: A paragraph of the copyright page., style: { feature: Copyright, role: Text } }
   - { name: copyright-head, element: p, class: head, kind: paragraph, description: A run-in head on the copyright page., style: { feature: Copyright, role: Head } }
   - { name: copyright-break, element: p, class: break, kind: paragraph, description: "A copyright paragraph after a space break, full out.", style: { feature: Copyright, role: Break } }
-  - { name: notice, element: section, class: notice, kind: section, meaning: { epub_type: notice, role: doc-notice }, description: "The publisher's notice, within the copyright page.", style: { feature: Copyright, role: Notice }, structure: { parents: [copyright] } }
-  - { name: cip, element: section, class: cip, kind: section, description: "The cataloguing-in-publication data, within the copyright page.", style: { feature: Copyright, role: CIP }, structure: { parents: [copyright] } }
-  - { name: colophon, element: section, class: colophon, kind: section, meaning: { epub_type: colophon, role: doc-colophon }, description: "The colophon, within the copyright page.", style: { feature: Copyright, role: Colophon }, structure: { parents: [copyright] } }
-  - { name: dedication, element: section, class: dedication, kind: section, meaning: { epub_type: dedication, role: doc-dedication }, description: The dedication; follows the title page., style: { feature: Dedication, role: Text } }
-  - { name: epigraph, element: section, class: epigraph, kind: section, meaning: { epub_type: epigraph, role: doc-epigraph }, description: A book epigraph., style: { feature: Epigraph, role: Text } }
+  - { name: notice, element: section, class: notice, kind: section, meaning: { epub_type: notice, role: doc-notice }, description: "The publisher's notice, within the copyright page.", style: { feature: Copyright, role: Notice }, structure: { labelled: true, parents: [copyright] } }
+  - { name: cip, element: section, class: cip, kind: section, description: "The cataloguing-in-publication data, within the copyright page.", style: { feature: Copyright, role: CIP }, structure: { labelled: true, parents: [copyright] } }
+  - { name: colophon, element: section, class: colophon, kind: section, meaning: { epub_type: colophon, role: doc-colophon }, description: "The colophon, within the copyright page.", style: { feature: Copyright, role: Colophon }, structure: { labelled: true, parents: [copyright] } }
+  - { name: dedication, element: section, class: dedication, kind: section, meaning: { epub_type: dedication, role: doc-dedication }, description: The dedication; follows the title page., style: { feature: Dedication, role: Text }, structure: { labelled: true } }
+  - { name: epigraph, element: section, class: epigraph, kind: section, meaning: { epub_type: epigraph, role: doc-epigraph }, description: A book epigraph., style: { feature: Epigraph, role: Text }, structure: { labelled: true } }
   - { name: epigraph-credits, element: p, class: credits, kind: paragraph, meaning: { epub_type: credits, role: doc-credits }, description: "The source of an epigraph.", style: { feature: Epigraph, role: Credits } }
-  - { name: endorsements, element: section, class: endorsements, kind: section, meaning: { epub_type: frontmatter }, description: The praise page., style: { feature: Endorsements, role: Title } }
+  - { name: endorsements, element: section, class: endorsements, kind: section, meaning: { epub_type: frontmatter }, description: The praise page., style: { feature: Endorsements, role: Title }, structure: { labelled: true } }
   - { name: endorsement-text, element: p, class: text, kind: paragraph, description: One endorsement., style: { feature: Endorsements, role: Text } }
   - { name: endorsement-credits, element: p, class: credits, kind: paragraph, meaning: { epub_type: credits, role: doc-credits }, description: Who gave an endorsement., style: { feature: Endorsements, role: Credits } }
-  - { name: foreword, element: section, class: foreword, kind: section, meaning: { epub_type: foreword, role: doc-foreword }, description: A foreword., style: { feature: Foreword, role: Title } }
-  - { name: preface, element: section, class: preface, kind: section, meaning: { epub_type: preface, role: doc-preface }, description: A preface., style: { feature: Preface, role: Title } }
-  - { name: acknowledgements, element: section, class: acknowledgements, kind: section, meaning: { epub_type: acknowledgments, role: doc-acknowledgments }, description: The acknowledgements., style: { feature: Acknowledgements, role: Title } }
-  - { name: introduction, element: section, class: introduction, kind: section, meaning: { epub_type: introduction, role: doc-introduction }, description: An introduction., style: { feature: Introduction, role: Title } }
-  - { name: prologue, element: section, class: prologue, kind: section, meaning: { epub_type: prologue, role: doc-prologue }, description: A prologue., style: { feature: Prologue, role: Title } }
-  - { name: contributors, element: section, class: contributors, kind: section, meaning: { epub_type: contributors }, description: Notes on the contributors., style: { feature: Contributors, role: Title } }
-  - { name: about-the-author, element: section, class: about-the-author, kind: section, meaning: { epub_type: contributors }, description: About the author., style: { feature: About the Author, role: Title } }
-  - { name: abbreviations, element: section, class: abbreviations, kind: section, meaning: { epub_type: glossary, role: doc-glossary }, description: A list of abbreviations as a term list., style: { feature: Abbreviations, role: Title } }
-  - { name: chronology, element: section, class: chronology, kind: section, meaning: { epub_type: frontmatter }, description: A chronology., style: { feature: Chronology, role: Title } }
-  - { name: front-matter, element: section, class: front-matter, kind: section, meaning: { epub_type: frontmatter }, description: Any other front matter., style: { feature: Front Matter, role: Title } }
-  - { name: toc, element: nav, class: toc, kind: section, meaning: { epub_type: toc, role: doc-toc }, description: The contents., style: { feature: TOC, role: Title }, structure: { required_children: [toc-list] } }
+  - { name: foreword, element: section, class: foreword, kind: section, meaning: { epub_type: foreword, role: doc-foreword }, description: A foreword., style: { feature: Foreword, role: Title }, structure: { labelled: true } }
+  - { name: preface, element: section, class: preface, kind: section, meaning: { epub_type: preface, role: doc-preface }, description: A preface., style: { feature: Preface, role: Title }, structure: { labelled: true } }
+  - { name: acknowledgements, element: section, class: acknowledgements, kind: section, meaning: { epub_type: acknowledgments, role: doc-acknowledgments }, description: The acknowledgements., style: { feature: Acknowledgements, role: Title }, structure: { labelled: true } }
+  - { name: introduction, element: section, class: introduction, kind: section, meaning: { epub_type: introduction, role: doc-introduction }, description: An introduction., style: { feature: Introduction, role: Title }, structure: { labelled: true } }
+  - { name: prologue, element: section, class: prologue, kind: section, meaning: { epub_type: prologue, role: doc-prologue }, description: A prologue., style: { feature: Prologue, role: Title }, structure: { labelled: true } }
+  - { name: contributors, element: section, class: contributors, kind: section, meaning: { epub_type: contributors }, description: Notes on the contributors., style: { feature: Contributors, role: Title }, structure: { labelled: true } }
+  - { name: about-the-author, element: section, class: about-the-author, kind: section, meaning: { epub_type: contributors }, description: About the author., style: { feature: About the Author, role: Title }, structure: { labelled: true } }
+  - { name: abbreviations, element: section, class: abbreviations, kind: section, meaning: { epub_type: glossary, role: doc-glossary }, description: A list of abbreviations as a term list., style: { feature: Abbreviations, role: Title }, structure: { labelled: true } }
+  - { name: chronology, element: section, class: chronology, kind: section, meaning: { epub_type: frontmatter }, description: A chronology., style: { feature: Chronology, role: Title }, structure: { labelled: true } }
+  - { name: front-matter, element: section, class: front-matter, kind: section, meaning: { epub_type: frontmatter }, description: Any other front matter., style: { feature: Front Matter, role: Title }, structure: { labelled: true } }
+  - { name: toc, element: nav, class: toc, kind: section, meaning: { epub_type: toc, role: doc-toc }, description: The contents., style: { feature: TOC, role: Title }, structure: { labelled: true, required_children: [toc-list] } }
   - { name: toc-list, element: ol, class: list, kind: list, description: The ordered list of contents items., style: { feature: TOC, role: List }, structure: { parents: [toc, part-toc] } }
   - { name: toc-level-1, element: li, class: level-1, kind: paragraph, description: A first-level contents item., style: { feature: TOC, role: Level 1 } }
   - { name: toc-level-2, element: li, class: level-2, kind: paragraph, description: A second-level contents item., style: { feature: TOC, role: Level 2 } }
@@ -73,10 +73,10 @@ vocabulary:
   - { name: toc-front, element: li, class: front, kind: paragraph, description: A front-matter item in the contents., style: { feature: TOC, role: Front } }
   - { name: toc-back, element: li, class: back, kind: paragraph, description: A back-matter item in the contents., style: { feature: TOC, role: Back } }
   - { name: toc-authors, element: span, class: authors, kind: character, description: "A chapter's authors, inside a contents item.", style: { feature: TOC, role: Authors } }
-  - { name: loi, element: nav, class: loi, kind: section, meaning: { epub_type: loi }, description: "The list of illustrations, required when numbered figures exist.", style: { feature: LOI, role: Title } }
-  - { name: lot, element: nav, class: lot, kind: section, meaning: { epub_type: lot }, description: "The list of tables, required when numbered tables exist.", style: { feature: LOT, role: Title } }
-  - { name: loa, element: nav, class: loa, kind: section, meaning: { epub_type: loa }, description: The list of audio., style: { feature: LOA, role: Title } }
-  - { name: lov, element: nav, class: lov, kind: section, meaning: { epub_type: lov }, description: The list of video., style: { feature: LOV, role: Title } }
+  - { name: loi, element: nav, class: loi, kind: section, meaning: { epub_type: loi }, description: "The list of illustrations, required when numbered figures exist.", style: { feature: LOI, role: Title }, structure: { labelled: true } }
+  - { name: lot, element: nav, class: lot, kind: section, meaning: { epub_type: lot }, description: "The list of tables, required when numbered tables exist.", style: { feature: LOT, role: Title }, structure: { labelled: true } }
+  - { name: loa, element: nav, class: loa, kind: section, meaning: { epub_type: loa }, description: The list of audio., style: { feature: LOA, role: Title }, structure: { labelled: true } }
+  - { name: lov, element: nav, class: lov, kind: section, meaning: { epub_type: lov }, description: The list of video., style: { feature: LOV, role: Title }, structure: { labelled: true } }
 
   # ------------------------------------------------------------- body sections (vocabulary.md §5)
   - name: part
@@ -89,7 +89,7 @@ vocabulary:
     structure: { heading_level: 1, labelled: true }
     severity: failure
   - { name: part-number, element: p, class: number, kind: paragraph, description: The number line of a part opener., style: { feature: Part, role: Number } }
-  - { name: part-toc, element: nav, class: part-toc, kind: section, description: "A part's own contents list, inside its header.", style: { feature: Part TOC, role: Title }, structure: { parents: [part] } }
+  - { name: part-toc, element: nav, class: part-toc, kind: section, description: "A part's own contents list, inside its header.", style: { feature: Part TOC, role: Title }, structure: { labelled: true, parents: [part] } }
   - name: chapter
     element: section
     class: chapter
@@ -101,42 +101,42 @@ vocabulary:
     severity: failure
     weight: 2
   - { name: chapter-number, element: p, class: number, kind: paragraph, description: The number line of a chapter opener., style: { feature: Chapter, role: Number } }
-  - { name: conclusion, element: section, class: conclusion, kind: section, meaning: { epub_type: conclusion, role: doc-conclusion }, description: A conclusion., style: { feature: Conclusion, role: Title } }
-  - { name: epilogue, element: section, class: epilogue, kind: section, meaning: { epub_type: epilogue, role: doc-epilogue }, description: An epilogue., style: { feature: Epilogue, role: Title } }
-  - { name: afterword, element: section, class: afterword, kind: section, meaning: { epub_type: afterword, role: doc-afterword }, description: An afterword., style: { feature: Afterword, role: Title } }
-  - { name: section-a, element: section, class: section, kind: section, description: "An interior section at the first level below a chapter; its heading element is its depth.", style: { role: Head A }, structure: { outline_level: 2 } }
-  - { name: section-b, element: section, class: section, kind: section, description: An interior section at the second level., style: { role: Head B }, structure: { outline_level: 3 } }
-  - { name: section-c, element: section, class: section, kind: section, description: "An interior section at the third level; its heading is not wholly italic.", style: { role: Head C }, structure: { outline_level: 4 } }
-  - { name: section-d, element: section, class: section, kind: section, description: An interior section at the fourth level., style: { role: Head D }, structure: { outline_level: 5 } }
-  - { name: chapter-endnotes, element: section, class: chapter-endnotes, kind: section, meaning: { epub_type: endnotes, role: doc-endnotes }, description: "A chapter's own notes, at its end.", style: { feature: Chapter Endnotes, role: Title }, structure: { parents: [chapter] } }
-  - { name: chapter-references, element: section, class: chapter-references, kind: section, meaning: { epub_type: bibliography, role: doc-bibliography }, description: "A chapter's references.", style: { feature: Chapter References, role: Title }, structure: { parents: [chapter] } }
-  - { name: questions, element: section, class: questions, kind: section, meaning: { epub_type: assessments }, description: Questions for review at the end of a chapter., style: { feature: Questions, role: Title }, structure: { parents: [chapter] } }
-  - { name: review, element: section, class: review, kind: section, description: A chapter review., style: { feature: Review, role: Title }, structure: { parents: [chapter] } }
-  - { name: summary, element: section, class: summary, kind: section, description: A chapter summary., style: { feature: Summary, role: Title }, structure: { parents: [chapter] } }
-  - { name: further-reading, element: section, class: further-reading, kind: section, description: Further reading for a chapter., style: { feature: Further Reading, role: Title }, structure: { parents: [chapter] } }
+  - { name: conclusion, element: section, class: conclusion, kind: section, meaning: { epub_type: conclusion, role: doc-conclusion }, description: A conclusion., style: { feature: Conclusion, role: Title }, structure: { labelled: true } }
+  - { name: epilogue, element: section, class: epilogue, kind: section, meaning: { epub_type: epilogue, role: doc-epilogue }, description: An epilogue., style: { feature: Epilogue, role: Title }, structure: { labelled: true } }
+  - { name: afterword, element: section, class: afterword, kind: section, meaning: { epub_type: afterword, role: doc-afterword }, description: An afterword., style: { feature: Afterword, role: Title }, structure: { labelled: true } }
+  - { name: section-a, element: section, class: section, kind: section, description: "An interior section at the first level below a chapter; its heading element is its depth.", style: { role: Head A }, structure: { labelled: true, outline_level: 2 } }
+  - { name: section-b, element: section, class: section, kind: section, description: An interior section at the second level., style: { role: Head B }, structure: { labelled: true, outline_level: 3 } }
+  - { name: section-c, element: section, class: section, kind: section, description: "An interior section at the third level; its heading is not wholly italic.", style: { role: Head C }, structure: { labelled: true, outline_level: 4 } }
+  - { name: section-d, element: section, class: section, kind: section, description: An interior section at the fourth level., style: { role: Head D }, structure: { labelled: true, outline_level: 5 } }
+  - { name: chapter-endnotes, element: section, class: chapter-endnotes, kind: section, meaning: { epub_type: endnotes, role: doc-endnotes }, description: "A chapter's own notes, at its end.", style: { feature: Chapter Endnotes, role: Title }, structure: { labelled: true, parents: [chapter] } }
+  - { name: chapter-references, element: section, class: chapter-references, kind: section, meaning: { epub_type: bibliography, role: doc-bibliography }, description: "A chapter's references.", style: { feature: Chapter References, role: Title }, structure: { labelled: true, parents: [chapter] } }
+  - { name: questions, element: section, class: questions, kind: section, meaning: { epub_type: assessments }, description: Questions for review at the end of a chapter., style: { feature: Questions, role: Title }, structure: { labelled: true, parents: [chapter] } }
+  - { name: review, element: section, class: review, kind: section, description: A chapter review., style: { feature: Review, role: Title }, structure: { labelled: true, parents: [chapter] } }
+  - { name: summary, element: section, class: summary, kind: section, description: A chapter summary., style: { feature: Summary, role: Title }, structure: { labelled: true, parents: [chapter] } }
+  - { name: further-reading, element: section, class: further-reading, kind: section, description: Further reading for a chapter., style: { feature: Further Reading, role: Title }, structure: { labelled: true, parents: [chapter] } }
 
   # ------------------------------------------------------------- back matter (vocabulary.md §6)
   - { name: appendix, element: section, class: appendix, kind: section, meaning: { epub_type: appendix, role: doc-appendix }, description: An appendix., style: { feature: Appendix, role: Title }, structure: { labelled: true } }
   - { name: appendix-number, element: p, class: number, kind: paragraph, description: The number line of an appendix., style: { feature: Appendix, role: Number } }
-  - { name: endnotes, element: section, class: endnotes, kind: section, meaning: { epub_type: endnotes, role: doc-endnotes }, description: The collected notes., style: { feature: Endnotes, role: Title }, structure: { required_children: [endnote-list] } }
+  - { name: endnotes, element: section, class: endnotes, kind: section, meaning: { epub_type: endnotes, role: doc-endnotes }, description: The collected notes., style: { feature: Endnotes, role: Title }, structure: { labelled: true, required_children: [endnote-list] } }
   - { name: endnote-list, element: ol, class: list, kind: list, description: The ordered list of endnotes., style: { feature: Endnotes, role: List } }
   - { name: endnote, element: li, class: endnote, kind: section, meaning: { epub_type: endnote, role: doc-endnote }, description: "One endnote, generated from a Word endnote; its first link is a backlink." }
   - { name: endnote-text, element: p, class: text, kind: paragraph, description: The text of an endnote., style: { feature: Endnote, role: Text } }
-  - { name: glossary, element: section, class: glossary, kind: section, meaning: { epub_type: glossary, role: doc-glossary }, description: The glossary., style: { feature: Glossary, role: Title } }
+  - { name: glossary, element: section, class: glossary, kind: section, meaning: { epub_type: glossary, role: doc-glossary }, description: The glossary., style: { feature: Glossary, role: Title }, structure: { labelled: true } }
   - { name: glossary-term, element: dt, class: term, kind: paragraph, meaning: { role: term }, description: A glossary term., style: { feature: Glossary, role: Term } }
   - { name: glossary-definition, element: dd, class: definition, kind: paragraph, meaning: { role: definition }, description: "A glossary term's definition.", style: { feature: Glossary, role: Definition } }
-  - { name: bibliography, element: section, class: bibliography, kind: section, meaning: { epub_type: bibliography, role: doc-bibliography }, description: Works cited., style: { feature: Bibliography, role: Title } }
+  - { name: bibliography, element: section, class: bibliography, kind: section, meaning: { epub_type: bibliography, role: doc-bibliography }, description: Works cited., style: { feature: Bibliography, role: Title }, structure: { labelled: true } }
   - { name: bibliography-entry, element: p, class: entry, kind: paragraph, meaning: { epub_type: biblioentry }, description: One work cited., style: { feature: Bibliography, role: Entry } }
-  - { name: answers, element: section, class: answers, kind: section, meaning: { epub_type: answers }, description: "Answers to the questions, linked to them both ways.", style: { feature: Answers, role: Title } }
+  - { name: answers, element: section, class: answers, kind: section, meaning: { epub_type: answers }, description: "Answers to the questions, linked to them both ways.", style: { feature: Answers, role: Title }, structure: { labelled: true } }
   - { name: answer-text, element: p, class: text, kind: paragraph, description: An answer., style: { feature: Answers, role: Text } }
-  - { name: index, element: section, class: index, kind: section, meaning: { epub_type: index, role: doc-index }, description: The index., style: { feature: Index, role: Title } }
+  - { name: index, element: section, class: index, kind: section, meaning: { epub_type: index, role: doc-index }, description: The index., style: { feature: Index, role: Title }, structure: { labelled: true } }
   - { name: index-group, element: section, class: index-group, kind: section, meaning: { epub_type: index-group }, description: "One letter of the index, labelled.", style: { feature: Index, role: Letter }, structure: { parents: [index], labelled: true } }
   - { name: index-list, element: ul, class: list, kind: list, description: A list of index entries at one level., style: { feature: Index, role: List } }
   - { name: index-entry-1, element: li, class: entry-1, kind: paragraph, meaning: { epub_type: index-entry }, description: A main index entry., style: { feature: Index, role: Entry 1 } }
   - { name: index-entry-2, element: li, class: entry-2, kind: paragraph, meaning: { epub_type: index-entry }, description: A subentry., style: { feature: Index, role: Entry 2 } }
   - { name: index-entry-3, element: li, class: entry-3, kind: paragraph, meaning: { epub_type: index-entry }, description: A sub-subentry., style: { feature: Index, role: Entry 3 } }
   - { name: index-entry-4, element: li, class: entry-4, kind: paragraph, meaning: { epub_type: index-entry }, description: A fourth-level entry., style: { feature: Index, role: Entry 4 } }
-  - { name: back-matter, element: section, class: back-matter, kind: section, meaning: { epub_type: backmatter }, description: Any other back matter., style: { feature: Back Matter, role: Title } }
+  - { name: back-matter, element: section, class: back-matter, kind: section, meaning: { epub_type: backmatter }, description: Any other back matter., style: { feature: Back Matter, role: Title }, structure: { labelled: true } }
 
   # ------------------------------------------------------------- boxed matter (vocabulary.md §7)
   - name: box
@@ -173,7 +173,7 @@ vocabulary:
         message: A note's first link is a backlink to its reference.
         severity: failure
         citation: DPUB-ARIA 1.1 doc-backlink; DAISY Knowledge Base html/notes
-  - { name: pullquote, element: aside, class: pullquote, kind: section, meaning: { epub_type: pullquote, role: doc-pullquote }, description: "A pull quote, repeating text from the page.", style: { role: Pull Quote } }
+  - { name: pullquote, element: aside, class: pullquote, kind: section, meaning: { epub_type: pullquote, role: doc-pullquote }, description: "A pull quote, repeating text from the page.", style: { role: Pull Quote }, structure: { labelled: true } }
 
   # ------------------------------------------------------------- block content (vocabulary.md §8)
   - { name: text, element: p, class: text, kind: paragraph, description: An indented body paragraph., style: { role: Text } }
@@ -469,13 +469,9 @@ conditions:
   - { name: app, kind: target, description: "Content only an app export carries." }
   # The edition facet is house-defined; the base declares none.
 asserts:
-  # What a document must keep that the grammar cannot state (check-catalogue.md §4 to §7).
-  - id: struct.section.labelled
-    context: "h:section | h:aside[not(contains-token(@class, 'footnote'))] | h:nav"
-    test: "exists(@aria-label) or (exists(@aria-labelledby) and (every $l in tokenize(@aria-labelledby) satisfies exists(.//*[@id = $l])))"
-    message: Every section, aside and nav carries aria-label, or an aria-labelledby that resolves inside it.
-    severity: failure
-    citation: WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections
+  # What a document must keep that the grammar cannot state (check-catalogue.md §4 to §7). What
+  # an entry can state for itself is on the entry: labelling is `structure.labelled`, so one
+  # missing label is one finding, from the entry's own rule.
   - id: struct.heading.sequence
     context: "h:h1 | h:h2 | h:h3 | h:h4 | h:h5 | h:h6"
     test: "xs:integer(substring(local-name(), 2)) = count(ancestor::h:section | ancestor::h:aside | ancestor::h:nav) and (exists(parent::h:header) or empty(preceding-sibling::*[not(self::h:span[contains-token(@class, 'pagebreak')])]))"

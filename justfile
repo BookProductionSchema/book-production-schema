@@ -16,4 +16,4 @@ contracts:
 # Fail if a generated file is out of date with the profile, or the profile does not resolve.
 check:
     cd "{{kp}}" && BPS_DIR="{{justfile_directory()}}" cargo run -q -p pubstandard -- profile-check "{{justfile_directory()}}/profiles/base/base.yaml"
-    cd "{{kp}}" && BPS_DIR="{{justfile_directory()}}" cargo nextest run -p pubstandard -p pubprofile -E 'binary(drift) | binary(base) | binary(metadata) | binary(word)'
+    cd "{{kp}}" && BPS_DIR="{{justfile_directory()}}" cargo nextest run -p pubstandard -p pubprofile -E 'binary(drift) | binary(base) | binary(metadata) | binary(word) | binary(release)'

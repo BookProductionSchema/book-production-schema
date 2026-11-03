@@ -13,12 +13,14 @@ jobs:
       - uses: actions/checkout@v4
         with:
           path: book-production-schema
-      - uses: actions/checkout@v4
-        with:
-          repository: kruxia/kruxia-production
-          ref: ${{ github.head_ref || github.ref_name }}
-          token: ${{ secrets.KP_READ_TOKEN }}
-          path: kruxia-production
+      # The same branch when kruxia-production has one (a milestone branch), else its default.
+      - name: Check out kruxia-production
+        env:
+          REF: ${{ github.head_ref || github.ref_name }}
+          REPO: https://x-access-token:${{ secrets.KP_READ_TOKEN }}@github.com/kruxia/kruxia-production.git
+        run: |
+          git clone --depth 1 --branch "$REF" "$REPO" kruxia-production \
+            || git clone --depth 1 "$REPO" kruxia-production
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
         with:

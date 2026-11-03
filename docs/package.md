@@ -70,4 +70,4 @@ The package hash is the SHA-256 of the RFC 8785 canonical JSON of the list of `{
 | `pkg.metadata.required`, `pkg.metadata.prohibited` | the profile's metadata policy, rule by rule, with each rule's id and citation |
 | `struct.grammar` | the control file does not follow `grammar/package.rnc` (from `pubcli validate`) |
 
-`pubcli package check <dir> --profile <profile> -o <out>` runs every check but the grammar and prints the package hash; `pubcli validate` runs the grammars over the control file and the spine's documents.
+`pubcli package <dir> --profile <profile> -o <out>` runs every check but the grammar and prints the package hash (`--update-hashes` first writes the manifest hashes); `pubcli validate` runs the grammars over the control file and the spine's documents.
