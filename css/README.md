@@ -20,6 +20,6 @@ The base stylesheet and fonts: the one look every house overrides (D37).
 just standard     # css-build base.scss -> base.css; css-hash --write; then the grammar
 ```
 
-`pubstandard css-build` compiles with `grass` (a Rust implementation of Sass that tracks dart-sass) and keeps the source's version comment as the first line (`/* bps-base.css 0.2.0 2026-11-02 */`). `pubstandard css-hash --write` records each stylesheet's SHA-256 and version comment in the profile's `stylesheets` block; no one types a hash. `pubstandard css-selectors` lists any selector no vocabulary entry reaches (there are none) and the entries no rule styles. `kruxia-production`'s tests fail when `base.css`, the hashes or the selectors drift from their sources.
+`pubstandard css-build` compiles with `grass` (a Rust implementation of Sass that tracks dart-sass) and keeps the source's version comment as the first line (`/* bps-base.css 0.2.0 2026-11-02 */`). `pubstandard css-hash --write` records each stylesheet's SHA-256 and version comment in the profile's `stylesheets` block; no one types a hash. `pubstandard css-selectors` lists any selector no vocabulary entry reaches (there are none) and the entries no rule styles. `kruxia-production`'s tests fail when `base.css`, the hashes or the selectors drift from their sources. The compiled `base.css` is committed and complete as it stands; compiling it from the SCSS is how Kruxia maintains it (D44).
 
 A title may carry its own stylesheet over the house's; a profile allows one additional vendor stylesheet. Both are plain CSS.

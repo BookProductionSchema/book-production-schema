@@ -10,13 +10,7 @@ The base grammar of a content document: a RELAX NG compact schema for the strict
 | `bps.rnc` | by hand | the Book Production Schema extension namespace in content documents (`kruxia-production/docs/knowledge/extensions.md`) |
 | `schematron/base.sch` | generated | one pattern per rule: a rule for each `meaning` and `structure` field of each entry (`vocab.<entry>.<aspect>`) and one for each assertion in the profile, each with its id, its severity as `role`, its citation and catalogue check as properties |
 
-The generated files name the profile and its content address in their first lines and are never edited by hand. To regenerate them after a change to `profiles/base/base.yaml`, from `kruxia-production` beside this repository:
-
-```sh
-just standard            # pubstandard grammar-classes and grammar-schematron over the base
-```
-
-`kruxia-production`'s tests fail when a generated file is out of date with the profile.
+The generated files name the profile they come from in their first line. They are committed and complete as they stand: generating them from the profile is how Kruxia maintains them (D44), and `just regenerate` in this repository does it with `kruxia-production` beside it; a fork may maintain them by any means. `kruxia-production`'s tests fail when a committed file is out of date with the profile.
 
 **Validating a document.** `pubcli validate <package-dir> --profile profiles/base/base.yaml -o <out>` runs Jing over `base.rnc` and the compiled Schematron (SchXslt2 on Saxon-HE) in the `kruxia/xmltools` image and writes the findings, each with its rule id, file, line and XPath, to `stage.json` in `<out>`. A grammar violation is `struct.grammar`; a Schematron finding carries its rule's id. The same tools can be run by hand:
 

@@ -10,4 +10,4 @@
 | [`conversion-spec.md`](conversion-spec.md) | generated | what a converter must produce for each Word style and section code |
 | [`editorial-guide.md`](editorial-guide.md) | generated skeleton | which style for what, Word's own features, what not to type; completed by a working editor in M3 |
 
-The generated documents name the profile and its content address in their first line and regenerate with `just contracts`; `just check` fails when one is out of date. The narrative documents are checked by hand against the generated ones at each base release.
+The documents marked generated are produced from the profile by Kruxia's tooling and committed; that is a convenience of the maintainers, not a property of the standard (D44): they are the standard's documents, complete as they stand, and a fork may maintain them by hand. The narrative documents are checked by hand against the generated ones at each base release.
