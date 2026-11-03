@@ -4,7 +4,7 @@ The base Word template and its style manifest (M1-S06). The template's styles co
 
 | File | Written | What it is |
 |---|---|---|
-| `skeleton.dotx` | once, by hand | a plain template: US Letter, one-inch margins, Times New Roman 12 pt, and only the four defaults Word requires (Normal, Default Paragraph Font, Normal Table, No List). Written part by part from the Office Open XML specification (ISO/IEC 29500) with fixed timestamps, so it is reproducible; opened in LibreOffice to confirm it loads. A house that wants its own page setup or a designer's type replaces this file and regenerates |
+| `skeleton.dotx` | once, by hand | a plain template: US Letter, one-inch margins, Times New Roman 12 pt, and only the four defaults Word requires (Normal, Default Paragraph Font, Normal Table, No List). Written part by part from the Office Open XML specification (ISO/IEC 29500), then opened and saved once in Word (16.0, 2 November 2026), which added its theme, font table and web settings and kept the four default styles. A house that wants its own page setup or a designer's type replaces this file and regenerates |
 | `manifest.yaml` | generated | every Word style the profile implies: its name, type, the style it is based on, the outline level of a section's opening style, the entry it carries and the section code beside it |
 | `bps-base.dotx` | generated | the skeleton with every manifest style added |
 

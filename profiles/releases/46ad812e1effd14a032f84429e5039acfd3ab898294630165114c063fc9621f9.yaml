@@ -2262,7 +2262,7 @@ stylesheets:
 templates:
   word:
     path: templates/word/bps-base.dotx
-    sha256: 71e65ec7c596a8f616caaf678efae0a9ce7f54a22aa2f12365733d9a919cbfa1
+    sha256: ae3af89c81f2e64a5be48333edce7d61d0bf3cfb8954e75de1cf0d8a22b11f61
 targets:
 - name: epub
   path: targets/epub.yaml
