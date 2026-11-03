@@ -352,6 +352,7 @@ audit:
     - { tool: ace, from: serious, to: failure }
   determination:
     must_review: [cover.pixels.min]     # warnings on these make a title conditional rather than clean
+    isbn: required                      # required (the default) | optional: whether a submission names its ISBN
   override_vocabulary: [false-positive, accepted-risk, house-exception, vendor-limitation]
   overrides:                            # D36
     roles: [production]                 # who may record an override
@@ -363,6 +364,8 @@ check_patches:                          # a house changes one field of a base ch
 ```
 
 Every check has a stable id, present on every finding it produces, a purpose, a public citation (a house check cites the house's style guide) and the pair of fixtures that must and must not produce the finding. For the base, each check is specified in the standard's `checks/<id>/` catalogue, with its fixtures, precisely enough for any implementation to implement it (D39): conformance is defined by the catalogue, and the application that runs the checks is one implementation of it. Assertion ids (§3.6) and check ids share one space. The base's audit section works with no house profile at all, because a publisher's first contact with the audit is on their existing files.
+
+The determination is a function of every stage's findings and this section (the check catalogue's determination rules): `failed` when any finding is a failure; `conditional` when none is but a warning comes from a rule in `must_review`; `clean` otherwise; `error` when a stage did not run, since then nothing is known. `isbn: required` makes a submission that names no ISBN `failed` (`det.isbn.missing`); with `optional` it may name none. Either way an ISBN the submission names must have a valid check digit (`det.isbn.invalid`) and must be one the package states when it states any (`det.isbn.mismatch`); a package that states none is a warning (`det.isbn.absent`). An override in force removes the findings it matches before the determination is made.
 
 ## 10. Reading and validating a profile
 
