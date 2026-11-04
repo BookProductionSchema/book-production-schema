@@ -1,0 +1,35 @@
+/*! book-production-press.css 0.2.0 2026-11-03 */
+// The Book Production Press house stylesheet (M3-S03, D37): the base's rules under the house's
+// settings, and the house's own entries.
+//
+// Compiled to plain CSS by `pubstandard css-build` (`just standard`); the compiled house.css is
+// what a book of the house links and what the profile hashes. It is complete: a book links this
+// one stylesheet (and fonts.css), not the base's beside it.
+//
+// The house keeps the base's rules for every partial: sizes in em from the reading system's own
+// root size; no media queries; no backgrounds or fixed colours, rules and borders in
+// currentColor; nothing beyond what the DAISY Knowledge Base lists as safe for reading systems.
+// The reasons for the house's settings are in the house's README.md ("The house's look").
+
+// The house's settings first: they configure the base's settings module before any base partial
+// loads it, so every base rule below is compiled with the house's values.
+@use "house/settings";
+
+// The base's rules, every feature, under the house's settings.
+@use "../../../css/base/frame";
+@use "../../../css/base/headings";
+@use "../../../css/base/box";
+@use "../../../css/base/figure";
+@use "../../../css/base/media";
+@use "../../../css/base/table";
+@use "../../../css/base/notes";
+@use "../../../css/base/lists";
+@use "../../../css/base/index";
+
+// The house's entries.
+@use "house/code";
+@use "house/terms";
+@use "house/specification";
+@use "house/conformance";
+@use "house/advanced";
+@use "house/specimen";

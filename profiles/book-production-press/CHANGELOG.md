@@ -11,6 +11,7 @@ The house complete, for its one title, the exemplar.
 - **Judgement**: `cover.alt` raised to a failure; the landmarks must name the contents, the body and the index.
 - **Conditions**: the edition `edition-1`.
 - **Grammar** (M3-S02): `grammar/house.rnc`, the house's `pre`, `code` and `dfn` in place of the base's empty include point, named by `grammar.house` with its hash; `grammar/classes.rnc` and `grammar/schematron/house.sch` generated for the resolved profile.
+- **Stylesheet and fonts** (M3-S03): `css/house.scss` compiles the base's partials under the house's settings (`css/house/_settings.scss`: line 1.35, measure 33em, a monospace stack, a specimen rule, a margin mark) with partials for the house's entries (`_code`, `_terms`, `_specification`, `_conformance`, `_advanced`, `_specimen`), to the complete `css/house.css` (`book-production-press.css 0.2.0 2026-11-03`). `css/fonts.css` declares the base's two families and Source Code Pro, whose four WOFF2 files and licence are in `css/fonts/`. `stylesheets.house` and `.fonts` name them with their hashes. The README's "The house's look" gives the reason for each setting.
 
 ## 0.1.0 (M0)
 

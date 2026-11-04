@@ -1,0 +1,29 @@
+// Conformance statements (M3-S03): set apart, each statement's number hanging, its later lines
+// indented past it.
+@use "settings" as *;
+@use "../../../../css/base/mixins" as *;
+
+aside.conformance {
+  @include set-apart;
+
+  > h1.title,
+  > h2.title,
+  > h3.title,
+  > h4.title,
+  > h5.title,
+  > h6.title {
+    @include heading($scale-1);
+    margin-top: 0;
+  }
+
+  // Each statement is its own paragraph, its number (in bold, in the text) hanging.
+  p.text {
+    margin: 0 0 0.5em 2em;
+    text-indent: -2em;
+  }
+
+  ul,
+  ol {
+    margin-left: 2em;
+  }
+}

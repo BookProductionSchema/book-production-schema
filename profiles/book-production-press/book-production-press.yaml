@@ -73,6 +73,14 @@ grammar:
   # include point. Its hash is written by `pubstandard grammar-hash --write` (`just standard`).
   house: { path: profiles/book-production-press/grammar/house.rnc, sha256: a1c54384fe377a812992b016f320bec96ee76a8f31291a4b545a4e7c3e9c83cb }
 
+stylesheets:
+  # The house's own (M3-S03), in place of the base's: house.css is complete, the base's rules
+  # compiled under the house's settings with the house's entries (css/house.scss), so a book
+  # links it alone; fonts.css declares the base's two families and Source Code Pro. Hashes and
+  # version comments are written by `pubstandard css-hash --write` (`just standard`).
+  house: { path: profiles/book-production-press/css/house.css, sha256: 33d8e2e110a12aa6d070e250b737764f7015e5cf6be243e47bcc76132f480818, version: "book-production-press.css 0.2.0 2026-11-03" }
+  fonts: { path: profiles/book-production-press/css/fonts.css, sha256: 090640e3b1065688aca605aa6a90bf05dd97008e8f8d9514c51ff857a8cef509, version: "book-production-press-fonts.css 0.2.0 2026-11-03" }
+
 metadata_policy:
   required:
     - id: publisher

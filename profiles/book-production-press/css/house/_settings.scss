@@ -1,0 +1,34 @@
+// The house's settings (M3-S03): the base's settings module configured with the house's values,
+// forwarded so that the house's partials see them, and the house's own settings beside them.
+// README.md ("The house's look") gives the reason for each value.
+
+@forward "../../../../css/base/settings" with (
+  // The body text: the root size is the reading system's (1em). The line is 1.35 of it, inside
+  // Practical Typography's 120 to 145 per cent.
+  $line: 1.35,
+  // A first-line indent, never space between paragraphs as well.
+  $indent: 1.5em,
+  // A space break, and the space around a block, is one line of the text.
+  $space: 1.35em,
+  // A modular scale of 1.2 from the body size.
+  $scale-1: 1.2em,
+  $scale-2: 1.44em,
+  $scale-3: 1.728em,
+  $small: 0.833em,
+  // The measure of a block set narrower than the page: about 66 characters of the text face.
+  $measure: 33em
+);
+
+// Code: the monospace stack, the house's font first, then what reading systems commonly have.
+$mono: "Source Code Pro", Menlo, Consolas, "DejaVu Sans Mono", monospace;
+
+// Code is set a little smaller than the text around it, since every character of a monospaced
+// face is as wide as its widest; a listing's lines are closer than the text's.
+$code-size: 0.9em;
+$code-line: 1.3;
+
+// The set-apart rule of a specimen: a double rule, so that a specimen is never taken for a box.
+$specimen-rule: 0.2em double currentColor;
+
+// The house's mark for a passage a first reading may skip: a heavy rule down its margin.
+$margin-mark: 0.3em solid currentColor;
