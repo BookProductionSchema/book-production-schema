@@ -16,6 +16,7 @@ A house profile as authored (before `extends` resolution).
 | `conditions` | list of [ConditionToken](#conditiontoken) |  | The conditions vocabulary (design §5.2): whole tokens, never substrings. |
 | `description` | string |  | Plain-language description. |
 | `extends` | [Extends](#extends) |  | The parent profile, if any. |
+| `grammar` | [Grammar](#grammar) |  | The house's own grammar: its `house.rnc`, which replaces the base's include point. |
 | `layers` | list of [LayerRef](#layerref) |  | Layers applied in order between the parent and this profile's own sections: a certifier's rules, or any shared fragment, each a profile file with no `extends` of its own. Empty after resolution. |
 | `metadata_patches` | list of [MetadataPatch](#metadatapatch) |  | Field-level changes to the parent's metadata rules, by id. Empty after resolution. |
 | `metadata_policy` | [MetadataPolicy](#metadatapolicy) |  | Required and prohibited package metadata, with citations and certifier guidance. |
@@ -135,6 +136,23 @@ The parent profile: by path (relative to this file) while developing, by content
 |---|---|---|---|
 | `hash` | string |  | The parent's SHA-256 content address (hex), when pinned. |
 | `path` | string |  | The parent's path, relative to this file. |
+
+## FileRef
+
+A file the profile names by path and, when pinned, by hash.
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `path` | string | yes | Path in the standard repository. |
+| `sha256` | string |  | SHA-256 of the file, hex, when pinned. |
+
+## Grammar
+
+A house's own grammar (M3-S02): the hand-written `house.rnc` that replaces the base grammar's include point (`bps.house.flow`, `bps.house.inline`) with the XHTML elements the house adds. The base names none; its `grammar/house.rnc` is the empty include point.
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `house` | [FileRef](#fileref) |  | The house's `house.rnc`, by path in the standard repository and by hash when pinned (`pubstandard grammar-hash --write`, `pubstandard release`). |
 
 ## Guidance
 

@@ -68,6 +68,11 @@ vocabulary:
   - { name: advanced-text, element: p, class: text, kind: paragraph, description: A paragraph of a passage a first reading may skip., style: { feature: Advanced, role: Text } }
   - { name: specimen, element: aside, class: specimen, kind: section, description: "A vocabulary entry shown in use, in the reference part; it holds whatever flow the entry it shows may sit in.", style: { feature: Specimen, role: Title }, structure: { labelled: true } }
 
+grammar:
+  # The house's own elements (pre, code, dfn), written by hand in place of the base's empty
+  # include point. Its hash is written by `pubstandard grammar-hash --write` (`just standard`).
+  house: { path: profiles/book-production-press/grammar/house.rnc, sha256: a1c54384fe377a812992b016f320bec96ee76a8f31291a4b545a4e7c3e9c83cb }
+
 metadata_policy:
   required:
     - id: publisher

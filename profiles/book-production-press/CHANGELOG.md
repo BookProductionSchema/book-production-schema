@@ -10,6 +10,7 @@ The house complete, for its one title, the exemplar.
 - **Metadata**: the publisher and the Apache 2.0 rights statement required; the house's accessibility summary and hazard by patch.
 - **Judgement**: `cover.alt` raised to a failure; the landmarks must name the contents, the body and the index.
 - **Conditions**: the edition `edition-1`.
+- **Grammar** (M3-S02): `grammar/house.rnc`, the house's `pre`, `code` and `dfn` in place of the base's empty include point, named by `grammar.house` with its hash; `grammar/classes.rnc` and `grammar/schematron/house.sch` generated for the resolved profile.
 
 ## 0.1.0 (M0)
 

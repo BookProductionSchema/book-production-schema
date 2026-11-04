@@ -30,6 +30,7 @@ These are the rules the house's assertions and patches state, in sentences. An a
 - Every code listing names its language, in `data-language`: `xml`, `rnc`, `yaml`, `css`, `shell`, `json`. A listing that is not in any language says `text`.
 - A listing holds exactly one code listing and its caption, and no image. A picture of code is never code.
 - Names in the running text are set as names: an element is `code-name`, a file is `code-path`, a value is `code-inline`.
+- A listing or a piece of code carries only the house's classes, and a defined term none; the house grammar refuses any other. A code listing may stand on its own in the text, unnumbered; a numbered one is a `listing`.
 
 ### Quotation
 
@@ -61,7 +62,7 @@ The house names one reference scheme, `bps-conformance`, for the standard's conf
 
 The profile is written by hand. Everything else is generated from it, by `just standard` in `kruxia-production`, or written by hand where it says so:
 
-- `grammar/house.rnc` by hand; `grammar/classes.rnc` and `grammar/schematron/house.sch` generated for the resolved profile, base included.
+- `grammar/house.rnc` by hand, its hash recorded in the profile (`grammar.house`); `grammar/classes.rnc` and `grammar/schematron/house.sch` generated for the resolved profile, base included. `pubcli validate --profile book-production-press.yaml` composes them with the base's grammar.
 - `css/house.scss` by hand, compiled to `css/house.css`; its hash and version comment are recorded in the profile.
 - `templates/word/`: the Word templates and their manifest, generated from the profile over the base's saved skeleton.
 - `docs/`: the house's schema pages, conversion specification, vocabulary reference and editorial guide, generated.

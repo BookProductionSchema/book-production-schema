@@ -11,8 +11,8 @@
 #
 # Attributes are the few the vocabulary needs, each on the elements that carry them: the
 # semantic pair (epub:type, role) on the elements the vocabulary gives a meaning; the label
-# on sections, asides and navs; aria-details on a figure; aria-level on a paragraph standing
-# as a heading deeper than six.
+# on sections, asides, navs and quotations; aria-details on a figure; aria-level on a
+# paragraph standing as a heading deeper than six.
 #
 # Include points:
 #   classes.rnc   generated: bps.class.* (class lists), bps.entry.* and bps.specific.* (content models)
@@ -148,7 +148,8 @@ p.attrs = attr.common, attr.semantic, attribute aria-level { xsd:positiveInteger
 p.content = inline*
 p = element p { p.attrs, attribute class { bps.class.p }?, p.content }
 
-blockquote.attrs = attr.common, attribute cite { xsd:anyURI }?
+# A quotation may be labelled, as a house's labelled excerpt is (M3-S02).
+blockquote.attrs = attr.common, attr.labelled, attribute cite { xsd:anyURI }?
 blockquote.content = flow+
 blockquote =
   element blockquote { blockquote.attrs, attribute class { bps.class.blockquote }?, blockquote.content }

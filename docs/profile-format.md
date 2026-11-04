@@ -23,6 +23,7 @@ extends: { path: ../base/base.yaml }   # optional: the parent, by path, by hash,
 description: …                   # optional
 vocabulary: [ … ]                # §3
 metadata_policy: { … }           # §4
+grammar: { … }                   # §5: a house's own grammar file
 stylesheets: { … }               # §5
 templates: { … }                 # §5
 targets: [ … ]                   # §6
@@ -227,9 +228,11 @@ The same policy governs the package document of a built EPUB and the control fil
 
 A house that follows a certifier beyond the public specifications does not write the certifier's rules into its own policy. It includes a **layer** (§8): a dated profile fragment, maintained once in the standard repository under `certifiers/`, that carries the certifier's metadata rules, assertions and guidance. Dropping the certifier is removing one line from `layers`; a change in the certifier's requirements is a new dated layer file, and every house that pins the old one by hash is unaffected until it moves.
 
-## 5. Stylesheets and templates
+## 5. The house grammar, stylesheets and templates
 
 ```yaml
+grammar:
+  house: { path: profiles/book-production-press/grammar/house.rnc, sha256: … }   # sha256 written by grammar-hash
 stylesheets:
   house:  { path: css/base.css, sha256: …, version: "bps-base.css 0.2.0 2026-11-02" }   # sha256 and version written by css-hash
   fonts:  { path: css/fonts.css }   # the @font-face declarations, separate so a house may drop them
@@ -246,9 +249,13 @@ templates:
   indesign: { path: templates/indesign/base.indt }
 ```
 
+**The house grammar.** The base grammar (`grammar/base.rnc`) includes `house.rnc`, the include point where a house adds the XHTML elements its vocabulary names that the base grammar lacks: `bps.house.flow` for block elements and `bps.house.inline` for inline ones, each `notAllowed` in the base. A house that adds such elements writes its own `house.rnc` by hand, under `profiles/<house>/grammar/`, defining them with their class patterns from the house's generated `classes.rnc` (Book Production Press's adds `pre`, `code` and `dfn`), and names it in `grammar.house`. It adds XHTML elements there and `bps:` tokens in its vocabulary, never `bps:` elements (`kruxia-production/docs/knowledge/extensions.md` §10). The house's `classes.rnc` and `schematron/house.sch` are generated beside it for the resolved profile, the base's entries and rules included, and a validation under the house composes the base's `base.rnc`, `bps.rnc` and `package.rnc` with the house's `classes.rnc` and `house.rnc` and runs the house's Schematron in place of the base's. Like a stylesheet, the file is named by path and identified by its SHA-256, which `pubstandard grammar-hash --write` writes beside the path in development and `pubstandard release` pins at release; a released profile names it by hash. Under `extends`, `grammar.house` is the child's when set, else the parent's, and a layer may not carry it. The base names none.
+
+**The profile bundle.** A stage that runs in a workflow has no checkout of the standard, so the files a profile names by hash travel with it: the profile bundle is one zip of `profile.json`, the resolved profile, and `files/<sha256>` for every file the profile names with a hash (the house grammar, and the house, fonts and vendor stylesheets). A file whose bytes do not hash to its name is refused when the bundle is read (`kruxia-production`'s `pubprofile::bundle`).
+
 A Word template may carry **keyboard shortcuts** and **macros** (D43). Shortcuts are stated per style in the profile; because Windows and Mac keys differ, a house that uses them gets two generated templates, one per platform, from the one manifest. Macros are listed by name and purpose so the editorial guide can teach them; the VBA itself lives in the macro-enabled template (`.dotm`), maintained by hand, and `pubstandard word-check` reports a listed macro the template lacks. The base carries none until a working editor asks for one (M3).
 
-A stylesheet is identified by its SHA-256 and the version comment inside the file; the audit's stylesheet check compares the hash in the profile with the file in the package. **No one types a hash.** A profile in development references everything by path: the parent, the layers, the stylesheets, the templates. At release, tooling computes and writes the hashes (`pubstandard css-hash --write` for stylesheets and templates, `pubstandard release` to pin `extends` and `layers` by the content address of what the path resolved to), and the released profile is what the archive stores and the audit reads. A house editor edits paths; the hashes are the tool's record of what those paths meant on the day. A title may carry a stylesheet of its own that overrides the house's; that needs no permission in the profile, and the audit reports it and checks its selectors against the vocabulary like any other. The base and house stylesheets are authored in SCSS and compiled to plain CSS by the standard's tooling (D37); the hash is taken over the compiled file, which is what the package carries. A vendor stylesheet and a per-title stylesheet are plain CSS. A template manifest names the file, its hash when pinned, and any style names the template must define beyond those generated from the vocabulary (`extra_styles`). The Word styles a profile implies are generated from the vocabulary's style names (M1-S06), so the template is checked against the profile rather than maintained beside it.
+A stylesheet is identified by its SHA-256 and the version comment inside the file; the audit's stylesheet check compares the hash in the profile with the file in the package. **No one types a hash.** A profile in development references everything by path: the parent, the layers, the stylesheets, the templates. At release, tooling computes and writes the hashes (`pubstandard css-hash --write` for stylesheets and templates, `pubstandard grammar-hash --write` for the house grammar, `pubstandard release` to pin `extends` and `layers` by the content address of what the path resolved to), and the released profile is what the archive stores and the audit reads. A house editor edits paths; the hashes are the tool's record of what those paths meant on the day. A title may carry a stylesheet of its own that overrides the house's; that needs no permission in the profile, and the audit reports it and checks its selectors against the vocabulary like any other. The base and house stylesheets are authored in SCSS and compiled to plain CSS by the standard's tooling (D37); the hash is taken over the compiled file, which is what the package carries. A vendor stylesheet and a per-title stylesheet are plain CSS. A template manifest names the file, its hash when pinned, and any style names the template must define beyond those generated from the vocabulary (`extra_styles`). The Word styles a profile implies are generated from the vocabulary's style names (M1-S06), so the template is checked against the profile rather than maintained beside it.
 
 ## 6. Targets and conditions
 
@@ -298,6 +305,7 @@ Resolution merges the child over the resolved parent, section by section:
 | `audit.overrides` | the child's when set, else the parent's |
 | `check_patches` | as `vocabulary_patches`, by `id`, over `audit.checks` |
 | `metadata_policy.guidance` | appended |
+| `grammar.house` | the child's when set, else the parent's |
 | `stylesheets.house`, `.vendor` | the child's when set, else the parent's |
 | `templates.word`, `.indesign` | the child's when set, else the parent's |
 | `targets`, `conditions` | by `name`: a child entry replaces the parent's, else is added |
@@ -327,7 +335,7 @@ layers:
   - { name: gca, path: ../certifiers/gca-2025-10.yaml }     # by hash at release
 ```
 
-A layer file has the shape of a child profile (its own `name`, `version` and description; entries, patches, metadata rules, guidance, assertions, conditions, targets) but no `extends` and no `layers` of its own, because its parent is whichever profile includes it, and none of what a house alone decides (`stylesheets`, `templates`). Layers apply in order, each merged over the result so far by the rules above, and the house's own sections apply last, so the house can still patch what a layer added. The resolved profile records the layers applied as `name version`; the content hash is over the result, so removing a layer changes the hash of every house that used it, which is what should happen when a certifier's rules are dropped.
+A layer file has the shape of a child profile (its own `name`, `version` and description; entries, patches, metadata rules, guidance, assertions, conditions, targets) but no `extends` and no `layers` of its own, because its parent is whichever profile includes it, and none of what a house alone decides (`grammar`, `stylesheets`, `templates`). Layers apply in order, each merged over the result so far by the rules above, and the house's own sections apply last, so the house can still patch what a layer added. The resolved profile records the layers applied as `name version`; the content hash is over the result, so removing a layer changes the hash of every house that used it, which is what should happen when a certifier's rules are dropped.
 
 Three consequences follow. A child never deletes a parent entry silently: it disables it with a patch, the entry stays in the resolved profile, and patching a name the parent does not have is an error, so a typo cannot pass as a disablement. A profile with no `extends` may carry no patches. The resolved profile has no `extends`, no patches (they are consumed) and carries its `lineage`, the chain of names from the base to the house.
 
@@ -409,6 +417,7 @@ The determination is a function of every stage's findings and this section (the 
 | `asserts[].{id,context,test,message,severity,citation,disabled}` | see §3.6 | `id`, `context`, `test`, `message`, `severity`, `citation` | §3.6 |
 | `metadata_policy.required[]`, `.prohibited[]` | rule: `id`, `element`, `attributes`, `text`, `citation`, `since`, `tool_conditions`, `severity`, `reason`, `disabled` | `id`, `element`, `citation` | §4.1 |
 | `metadata_policy.guidance[].{source,version,date,url}` | string | `source`, `date` | §4.2 |
+| `grammar.house.{path,sha256}` | string | `path` | §5 |
 | `stylesheets.{house,fonts,vendor}.{path,sha256,version}` | string | `path` | §5 |
 | `templates.{word,indesign}.{path,sha256,extra_styles,shortcuts,macros}` | string, string, lists | `path` | §5 |
 | `targets[].{name,path,version}` | string | `name`, `path` | §6 |
