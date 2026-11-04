@@ -1,0 +1,25 @@
+<!-- Generated from book-production-press 0.2.0 by `pubstandard docs schema`; the profile is the source, and the next release regenerates this file. -->
+
+# right-to-left
+
+A right-to-left run, followed by a left-to-right mark where needed.
+
+| | |
+|---|---|
+| Element and class | `span.rtl` |
+| Kind | character |
+| Word and InDesign style | `RTL` |
+
+## Rules
+
+| Rule | Severity | What it says | Citation |
+|---|---|---|---|
+| `struct.dir` | warning | A right-to-left run carries dir="rtl". | WCAG 2.2 1.3.2; DAISY Knowledge Base html/dir |
+
+## Content model
+
+From `grammar/base.rnc`; the classes it may carry are `bps.class.*` in `profiles/book-production-press/grammar/classes.rnc`.
+
+```rnc
+span = element span { span.attrs, attribute class { bps.class.span }?, span.content }
+```
