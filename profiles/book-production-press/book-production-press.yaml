@@ -140,6 +140,6 @@ check_patches:
 audit:
   determination:
     # A house sells where Apple Books' 5.6-million-pixel limit applies and where it does not:
-    # an image over it makes a title conditional, so a person decides (M3-S06). table.as-text
-    # joins with its check (M3-S07).
-    must_review: [fig.image.pixels]
+    # an image over it makes a title conditional, so a person decides (M3-S06). A table over
+    # the measure Kindle recommends is decided the same way: kept, set as text, or split (M3-S07).
+    must_review: [fig.image.pixels, table.as-text]

@@ -572,6 +572,177 @@ asserts:
     message: A cross-reference points at the container, not at the heading inside it.
     severity: warning
     citation: DAISY Knowledge Base html/links
+  # The structural rows of the check catalogue that read one content document (M3-S07). What a
+  # house may tune is a parameter beside the test, never a constant in it: the generator writes
+  # each as a Schematron let (docs/profile-format.md §3.6).
+  - id: struct.semantics.prohibited
+    context: "*[@role or @epub:type]"
+    parameters:
+      roles: { section: [doc-tip, doc-noteref, doc-backlink, doc-pagebreak], aside: [doc-notice, complementary], li: [doc-endnote] }
+      types: { section: [noteref, pagebreak], aside: [noteref, pagebreak] }
+    test: >-
+      let $r := $roles(local-name()), $t := $types(local-name())
+      return empty(tokenize(@role)[. = $r]) and empty(tokenize(@epub:type)[. = $t])
+    message: No element carries a role or epub:type the profile prohibits on it.
+    severity: warning
+    citation: "ARIA in HTML (W3C Recommendation), allowed roles per element (no doc-tip on a section, no doc-notice on an aside, no implicit role restated); DPUB-ARIA 1.1 (doc-endnote deprecated); EPUB 3 Structural Semantics Vocabulary 1.1 (noteref, pagebreak); DAISY Knowledge Base html/roles"
+  - id: struct.heading.format
+    context: "h:h1 | h:h2 | h:h3 | h:h4 | h:h5 | h:h6"
+    test: >-
+      (empty(.//text()[normalize-space()])
+      or exists(.//text()[normalize-space()][empty(ancestor::*[self::h:i or self::h:b or self::h:em or self::h:strong])]))
+      and (exists(following-sibling::*[not(self::h:span[contains-token(@class, 'pagebreak')])])
+      or exists(parent::h:header/following-sibling::*))
+    message: A heading is not wholly italic or bold by inline markup, and has content after it.
+    severity: warning
+    citation: WCAG 2.2 1.3.1 (presentation is not structure); DAISY Knowledge Base html/headings
+  - id: struct.heading.as-paragraph
+    context: "h:p"
+    parameters: { classes: [title, head-a, head-b, head-c, head-d] }
+    test: "empty(tokenize(@class)[. = $classes]) or (@role = 'heading' and exists(@aria-level))"
+    message: A paragraph does not carry a heading's class unless it stands as a heading deeper than six (role heading, aria-level).
+    severity: failure
+    citation: WCAG 2.2 1.3.1; DAISY Knowledge Base html/headings
+  - id: struct.list.as-divs
+    context: "h:p"
+    parameters:
+      markers: ['^[•◦▪▫‣⁃·*–—\-]\s', '^\(?[0-9]+[.)]\s', '^\(?[a-zA-Z][.)]\s']
+    test: >-
+      exists(ancestor::h:li)
+      or not((some $m in $markers satisfies matches(normalize-space(.), $m))
+      and (some $m in $markers satisfies matches(normalize-space(following-sibling::*[1][self::h:p]), $m))
+      and not(some $m in $markers satisfies matches(normalize-space(preceding-sibling::*[1][self::h:p]), $m)))
+    message: A run of paragraphs that open with a number or a bullet is a list, not paragraphs.
+    severity: failure
+    citation: WCAG 2.2 1.3.1; DAISY Knowledge Base html/lists
+  - id: struct.title.matches
+    context: "/h:html"
+    parameters:
+      fixed: { cover: Cover, title-page: Title page, copyright: Copyright, dedication: Dedication }
+    test: >-
+      let $t := lower-case(replace(string(h:head/h:title), '[^\p{L}\p{N}]', '')),
+      $h := (h:body//(h:h1 | h:h2 | h:h3 | h:h4 | h:h5 | h:h6))[1],
+      $s := (h:body/(h:section | h:nav | h:aside))[1],
+      $f := for $c in tokenize($s/@class) return $fixed($c)
+      return (empty($h) and empty($f))
+      or $t = lower-case(replace(string($h), '[^\p{L}\p{N}]', ''))
+      or (some $x in $f satisfies $t = lower-case(replace($x, '[^\p{L}\p{N}]', '')))
+    message: The document's title is its first heading, or the profile's fixed text for its first section, compared on letters and digits.
+    severity: failure
+    citation: WCAG 2.2 2.4.2 (page titled); DAISY Knowledge Base html/title
+  - id: struct.frontmatter.order
+    context: "h:section"
+    parameters: { order: [series-page, title-page, dedication], copyright-page: copyright, copyright: front, body: [part, chapter, bodymatter] }
+    test: >-
+      let $c := tokenize(@class), $k := ($c[. = $order])[1]
+      return (empty($k) or (let $i := index-of($order, $k)[1]
+      return empty(preceding::h:section[tokenize(@class) = subsequence($order, $i + 1)])))
+      and (not($c = $copyright-page)
+      or (if ($copyright = 'back') then empty(following::h:section[tokenize(@epub:type) = $body])
+      else empty(preceding::h:section[tokenize(@epub:type) = $body])))
+    message: "The front matter is in the profile's order: the series page before the title page, the dedication after it, and the copyright page where the profile places it."
+    severity: warning
+    citation: DAISY Knowledge Base html/sections; house practice as a profile parameter
+  - id: struct.scripts
+    context: "*"
+    test: >-
+      not(self::h:script) and empty(@*[starts-with(local-name(), 'on')])
+      and empty((@href | @src)[matches(normalize-space(.), '^javascript:', 'i')])
+    message: "A static document has no script: no script element, no event handler attribute and no javascript: address."
+    severity: warning
+    citation: EPUB 3.3 Content Documents §4 (scripting); DAISY Knowledge Base script
+  - id: table.data-vs-layout
+    context: "h:table"
+    parameters: { classes: [table] }
+    test: >-
+      exists(ancestor::h:figure[tokenize(@class) = $classes])
+      or (if (@role = ('presentation', 'none')) then empty(.//h:th | h:thead | h:caption)
+      else exists(.//h:th))
+    message: A table outside the profile's table figures has header cells, or is marked role presentation and has none.
+    severity: failure
+    citation: WCAG 2.2 1.3.1; DAISY Knowledge Base html/tables
+  - id: table.rowgroups
+    context: "h:table"
+    test: >-
+      @role = ('presentation', 'none') or empty(.//h:th)
+      or (exists(h:tbody) and (exists(h:thead) or exists((h:tbody/h:tr)[1]/h:td)))
+    message: A data table's header row is in thead, its data rows in tbody.
+    severity: warning
+    citation: DAISY Knowledge Base html/tables; WAI-ARIA 1.2 rowgroup
+  - id: table.skip-link
+    context: "h:table"
+    parameters: { class: table-skip, text: Skip the table }
+    test: >-
+      @role = ('presentation', 'none') or empty(.//h:th)
+      or (let $b := (ancestor::h:figure[1], parent::h:div, .)[1],
+      $a := $b/preceding-sibling::*[1][self::h:p][contains-token(@class, $class)]/h:a[normalize-space(.) = $text][starts-with(@href, '#')]
+      return exists($a) and exists($b/following-sibling::*[1][@id = substring($a[1]/@href, 2)]))
+    message: A skip link with the profile's text comes just before a data table and targets the element just after it.
+    severity: warning
+    citation: DAISY Knowledge Base html/tables (skip links); WCAG 2.2 2.4.1 (bypass blocks)
+  - id: table.summary
+    context: "h:table"
+    parameters: { header_rows: 2 }
+    test: >-
+      @role = ('presentation', 'none')
+      or not(exists(.//*[self::h:th or self::h:td][xs:integer((@colspan, 1)[1]) gt 1 or xs:integer((@rowspan, 1)[1]) gt 1])
+      or count(h:thead/h:tr) ge $header_rows)
+      or exists(h:caption)
+      or (let $f := ancestor::h:figure[1]
+      return exists($f/@aria-details) and exists($f/following-sibling::*[1][self::h:details][@id = $f/@aria-details]))
+    message: A complex table (a spanned cell, or more header rows than the profile allows) carries a caption, or its figure a long description.
+    severity: warning
+    citation: DAISY Knowledge Base html/tables (summaries); WCAG 2.2 1.3.1
+  - id: note.body.structure
+    context: "*[tokenize(@epub:type) = ('footnote', 'endnote') or tokenize(@role) = ('doc-footnote', 'doc-endnote')]"
+    parameters: { list: list, note: endnote, paragraph: text }
+    test: >-
+      if (tokenize(@epub:type) = 'footnote' or tokenize(@role) = 'doc-footnote') then exists(self::h:aside)
+      else (exists(self::h:li[contains-token(@class, $note)])
+      and exists(parent::h:ol[contains-token(@class, $list)][parent::h:section])
+      and exists(h:p) and (every $c in * satisfies exists($c[self::h:p][contains-token(@class, $paragraph)])))
+    message: A footnote is an aside; an endnote is an item of the profile's ordered list in its section, holding paragraphs of the note class.
+    severity: failure
+    citation: "EPUB 3 Structural Semantics Vocabulary 1.1 (footnote, endnote, endnotes); DPUB-ARIA 1.1 (doc-footnote, doc-endnotes); DAISY Knowledge Base html/notes"
+  - id: index.structure
+    context: "h:li[tokenize(@epub:type) = 'index-entry'] | h:section[tokenize(@epub:type) = 'index-group']"
+    parameters: { entries: [entry-1, entry-2, entry-3, entry-4], list: list }
+    test: >-
+      if (self::h:section) then (every $c in * satisfies exists($c[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6
+      or self::h:ul[contains-token(@class, $list)] or self::h:span[contains-token(@class, 'pagebreak')]]))
+      else (let $d := count(ancestor::h:li) + 1
+      return exists(parent::h:ul[contains-token(@class, $list)]) and tokenize(@class) = $entries[$d])
+    message: "Index entries are nested lists, each entry carrying the profile's class for its level; a letter group holds its heading and its list only."
+    severity: failure
+    citation: "DPUB-ARIA 1.1 doc-index; EPUB Indexes 1.0 (index-group, index-entry); DAISY Knowledge Base html/indexes"
+  - id: index.links
+    context: "h:a[ancestor::h:section[tokenize(@epub:type) = 'index' or tokenize(@role) = 'doc-index']]"
+    test: "exists(@href) and empty(@role)"
+    message: An index locator is a link with no role.
+    severity: failure
+    citation: DAISY Knowledge Base html/indexes; DPUB-ARIA 1.1 doc-index
+  - id: link.external.wrapped
+    context: "h:a[matches(@href, '^https?://', 'i')]"
+    parameters: { class: url, blocked: [] }
+    test: >-
+      let $t := normalize-space(.)
+      return (not(matches($t, '^(https?://|www\.)', 'i')) or exists(h:span[contains-token(@class, $class)][normalize-space(.) = $t]))
+      and not(some $h in $blocked satisfies matches(@href, concat('^https?://([^/]*\.)?', replace($h, '\.', '\\.'), '([/:?#]|$)'), 'i'))
+    message: An external link whose text is an address wraps it in the profile's class, so a long address can break, and no link goes to a host the profile blocks.
+    severity: warning
+    citation: WCAG 2.2 2.4.4; DAISY Knowledge Base html/links; house practice (blocked hosts) as a profile parameter
+  - id: link.adjacent
+    context: "h:a[@href]"
+    test: "empty(following-sibling::node()[not(self::text()[normalize-space() = ''])][1][self::h:a[@href]])"
+    message: Two links are not adjacent without text between them.
+    severity: warning
+    citation: WCAG 2.2 2.5.8 (target size, minimum)
+  - id: fig.details.no-table
+    context: "h:details"
+    test: "empty(.//h:table[not(@role = ('presentation', 'none'))])"
+    message: A long description holds no data table; a table belongs in the body.
+    severity: warning
+    citation: DAISY Knowledge Base html/tables, html/images (extended descriptions)
 audit:
   # The checks implemented in code, tuned here (D38). Each is specified with its failing and
   # passing fixtures in the standard's checks/<id>/ catalogue (D39), which any implementation
@@ -847,6 +1018,43 @@ audit:
       severity: warning
       weight: 1
       fixtures: { failing: checks/css.units/failing, passing: checks/css.units/passing }
+    - id: struct.entities
+      purpose: "No named character reference but XML's five, and no ligature code point, in a content document's bytes."
+      citation: "XML 1.0 \u00a74.6 (predefined entities); EPUB 3.3 \u00a76.1 (XHTML content documents, in the XML syntax); DAISY Knowledge Base, html/text"
+      severity: failure
+      weight: 1
+      fixtures: { failing: checks/struct.entities/failing, passing: checks/struct.entities/passing }
+    - id: struct.ids.unique
+      purpose: "Every id is used once across the reading order, and every ARIA reference names an id of its document."
+      citation: "XML 1.0 \u00a73.3.1 (validity constraint: ID); WAI-ARIA 1.2 (the ID reference list value type of aria-describedby, aria-details and aria-labelledby)"
+      severity: failure
+      weight: 2
+      fixtures: { failing: checks/struct.ids.unique/failing, passing: checks/struct.ids.unique/passing }
+    - id: note.orphans
+      purpose: "Every note has a note reference to it, and every note reference that resolves resolves to a note."
+      citation: "DPUB-ARIA 1.1 (doc-noteref, doc-footnote); EPUB 3 Structural Semantics Vocabulary 1.1 (noteref, footnote, endnote); DAISY Knowledge Base, html/notes"
+      severity: warning
+      weight: 1
+      fixtures: { failing: checks/note.orphans/failing, passing: checks/note.orphans/passing }
+    - id: link.internal.resolve
+      purpose: "Every link within the publication names a file it holds and an id of it; a link within its own file is the fragment alone."
+      citation: "EPUB 3.3 \u00a76.1 (XHTML content documents); WCAG 2.2 SC 2.4.4 (link purpose)"
+      severity: failure
+      weight: 2
+      fixtures: { failing: checks/link.internal.resolve/failing, passing: checks/link.internal.resolve/passing }
+    - id: index.generated
+      purpose: "Every index carries its generator's marker, and its text and locators are what the generator wrote."
+      citation: "Book Production Schema indexing (an index is generated from its entries, never edited by hand); DPUB-ARIA 1.1 (doc-index)"
+      severity: warning
+      weight: 1
+      fixtures: { failing: checks/index.generated/failing, passing: checks/index.generated/passing }
+    - id: table.as-text
+      purpose: "Each table is measured; one over the profile's rows, columns, cells or characters is reported with its measure."
+      citation: "Kindle Direct Publishing help, Table Guidelines - Reflowable (tables of fewer than 100 rows and 10 columns recommended; more than 1,800 cells and 20,000 characters not supported; read 2026-11-03); DAISY Knowledge Base, html/tables"
+      parameters: { max_rows: 99, max_columns: 9, max_cells: 1800, max_characters: 20000 }
+      severity: notice
+      weight: 1
+      fixtures: { failing: checks/table.as-text/failing, passing: checks/table.as-text/passing }
   tool_severity_map:
     - { tool: epubcheck, from: FATAL, to: failure }
     - { tool: epubcheck, from: ERROR, to: failure }

@@ -1,0 +1,719 @@
+/* bps-base.css 0.4.0 2026-11-04 */
+body {
+  font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
+  line-height: 1.4;
+  margin: 0;
+}
+
+p {
+  margin: 0;
+  text-indent: 0;
+}
+
+p.text {
+  text-indent: 1.5em;
+}
+
+p.text-first {
+  text-indent: 0;
+}
+
+p.text-break {
+  text-indent: 0;
+  margin-top: 1.4em;
+}
+
+p.block {
+  margin: 0 1.5em;
+}
+
+blockquote {
+  margin: 1.4em 1.5em;
+}
+blockquote > p.block-quote {
+  text-indent: 0;
+}
+blockquote > p.block-quote + p.block-quote {
+  text-indent: 1.5em;
+}
+
+p.block-equation {
+  text-align: center;
+  margin: 1.4em 0;
+}
+
+p.subtitle {
+  font-family: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+  font-size: 1.2em;
+  margin: 0 0 1.4em 0;
+}
+
+p.authors {
+  font-family: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+  margin: 0 0 1.4em 0;
+}
+
+p.signature {
+  text-align: right;
+  margin-top: 1.4em;
+}
+
+p.source {
+  font-size: 0.833em;
+  text-align: right;
+}
+
+p.poetry-title {
+  font-weight: bold;
+  margin-top: 1.4em;
+}
+
+p.poetry-1,
+p.poetry-1-break {
+  margin-left: 2em;
+  text-indent: -1em;
+}
+
+p.poetry-2,
+p.poetry-2-break {
+  margin-left: 3em;
+  text-indent: -1em;
+}
+
+p.poetry-1-break,
+p.poetry-2-break {
+  margin-top: 0.7em;
+}
+
+p.poetry-credits {
+  font-size: 0.833em;
+  text-align: right;
+}
+
+p.dialogue-title {
+  font-weight: bold;
+  margin-top: 1.4em;
+}
+
+p.dialogue-1 {
+  margin-left: 2em;
+  text-indent: -2em;
+}
+
+p.dialogue-2 {
+  margin-left: 4em;
+  text-indent: -2em;
+}
+
+p.dialogue-break {
+  margin-top: 0.7em;
+}
+
+div.columns {
+  margin: 1.4em 0;
+}
+
+div.column {
+  margin-bottom: 0.7em;
+}
+
+span.small-caps {
+  font-variant: small-caps;
+}
+
+span.url,
+span.url-no-link {
+  word-break: break-all;
+}
+
+span.equation-inline {
+  white-space: nowrap;
+}
+
+a {
+  color: inherit;
+}
+
+.title {
+  font-family: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+  font-weight: bold;
+  font-size: 1.44em;
+  line-height: 1.2;
+  text-align: left;
+  text-indent: 0;
+  margin: 1.5em 0 0.5em 0;
+  page-break-after: avoid;
+  break-after: avoid;
+  -webkit-hyphens: manual;
+  hyphens: manual;
+}
+
+section.part {
+  text-align: center;
+}
+section.part > h1.title,
+section.part > header > h1.title {
+  font-family: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+  font-weight: bold;
+  font-size: 1.728em;
+  line-height: 1.2;
+  text-align: left;
+  text-indent: 0;
+  margin: 1.5em 0 0.5em 0;
+  page-break-after: avoid;
+  break-after: avoid;
+  -webkit-hyphens: manual;
+  hyphens: manual;
+  text-align: center;
+  margin-top: 3em;
+}
+section.part > p.number,
+section.part > header > p.number {
+  font-family: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+  text-align: center;
+  margin-top: 3em;
+}
+
+section.chapter > h1.title,
+section.chapter > header > h1.title,
+section.appendix > h1.title,
+section.appendix > header > h1.title {
+  font-family: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+  font-weight: bold;
+  font-size: 1.728em;
+  line-height: 1.2;
+  text-align: left;
+  text-indent: 0;
+  margin: 1.5em 0 0.5em 0;
+  page-break-after: avoid;
+  break-after: avoid;
+  -webkit-hyphens: manual;
+  hyphens: manual;
+  margin-top: 2em;
+}
+section.chapter > p.number,
+section.chapter > header > p.number,
+section.appendix > p.number,
+section.appendix > header > p.number {
+  font-family: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+  margin-top: 2em;
+}
+
+.head-a {
+  font-family: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+  font-weight: bold;
+  font-size: 1.44em;
+  line-height: 1.2;
+  text-align: left;
+  text-indent: 0;
+  margin: 1.5em 0 0.5em 0;
+  page-break-after: avoid;
+  break-after: avoid;
+  -webkit-hyphens: manual;
+  hyphens: manual;
+}
+
+.head-b {
+  font-family: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+  font-weight: bold;
+  font-size: 1.2em;
+  line-height: 1.2;
+  text-align: left;
+  text-indent: 0;
+  margin: 1.5em 0 0.5em 0;
+  page-break-after: avoid;
+  break-after: avoid;
+  -webkit-hyphens: manual;
+  hyphens: manual;
+}
+
+.head-c {
+  font-family: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+  font-weight: bold;
+  font-size: 1em;
+  line-height: 1.2;
+  text-align: left;
+  text-indent: 0;
+  margin: 1.5em 0 0.5em 0;
+  page-break-after: avoid;
+  break-after: avoid;
+  -webkit-hyphens: manual;
+  hyphens: manual;
+}
+
+.head-d {
+  font-family: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+  font-weight: bold;
+  font-size: 1em;
+  line-height: 1.2;
+  text-align: left;
+  text-indent: 0;
+  margin: 1.5em 0 0.5em 0;
+  page-break-after: avoid;
+  break-after: avoid;
+  -webkit-hyphens: manual;
+  hyphens: manual;
+  font-weight: normal;
+  font-style: italic;
+}
+
+section.half-title > p.half-title,
+section.title-page > h1.title {
+  font-family: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+  font-weight: bold;
+  font-size: 1.728em;
+  line-height: 1.2;
+  text-align: left;
+  text-indent: 0;
+  margin: 1.5em 0 0.5em 0;
+  page-break-after: avoid;
+  break-after: avoid;
+  -webkit-hyphens: manual;
+  hyphens: manual;
+  text-align: center;
+  margin-top: 3em;
+}
+
+section.title-page {
+  text-align: center;
+}
+section.title-page > p.edition,
+section.title-page > p.publisher {
+  font-family: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+  margin-top: 1.4em;
+}
+
+section.copyright {
+  font-size: 0.833em;
+}
+section.copyright > p.text,
+section.copyright > p.head,
+section.copyright > section > p {
+  text-indent: 0;
+  margin-bottom: 0.5em;
+}
+section.copyright > p.head {
+  font-weight: bold;
+}
+section.copyright > p.break {
+  margin-top: 1.4em;
+}
+
+section.dedication > p.text,
+section.epigraph > p.text {
+  font-style: italic;
+  text-align: center;
+  margin: 3em 1.5em 0 1.5em;
+}
+
+section.epigraph > p.credits,
+section.endorsements > p.credits {
+  text-align: right;
+  margin-bottom: 1.4em;
+}
+
+section.endorsements > p.text {
+  margin-top: 1.4em;
+}
+
+aside.box,
+aside.tip,
+aside.notice,
+aside.warning,
+aside.learning-objectives,
+aside.learning-outcomes,
+aside.practice,
+aside.case-study {
+  margin: 1.4em 0;
+  padding: 0.5em 0;
+  border-top: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+}
+aside.box > h1.title,
+aside.box > h2.title,
+aside.box > h3.title,
+aside.box > h4.title,
+aside.box > h5.title,
+aside.box > h6.title,
+aside.tip > h1.title,
+aside.tip > h2.title,
+aside.tip > h3.title,
+aside.tip > h4.title,
+aside.tip > h5.title,
+aside.tip > h6.title,
+aside.notice > h1.title,
+aside.notice > h2.title,
+aside.notice > h3.title,
+aside.notice > h4.title,
+aside.notice > h5.title,
+aside.notice > h6.title,
+aside.warning > h1.title,
+aside.warning > h2.title,
+aside.warning > h3.title,
+aside.warning > h4.title,
+aside.warning > h5.title,
+aside.warning > h6.title,
+aside.learning-objectives > h1.title,
+aside.learning-objectives > h2.title,
+aside.learning-objectives > h3.title,
+aside.learning-objectives > h4.title,
+aside.learning-objectives > h5.title,
+aside.learning-objectives > h6.title,
+aside.learning-outcomes > h1.title,
+aside.learning-outcomes > h2.title,
+aside.learning-outcomes > h3.title,
+aside.learning-outcomes > h4.title,
+aside.learning-outcomes > h5.title,
+aside.learning-outcomes > h6.title,
+aside.practice > h1.title,
+aside.practice > h2.title,
+aside.practice > h3.title,
+aside.practice > h4.title,
+aside.practice > h5.title,
+aside.practice > h6.title,
+aside.case-study > h1.title,
+aside.case-study > h2.title,
+aside.case-study > h3.title,
+aside.case-study > h4.title,
+aside.case-study > h5.title,
+aside.case-study > h6.title {
+  font-family: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+  font-weight: bold;
+  font-size: 1.2em;
+  line-height: 1.2;
+  text-align: left;
+  text-indent: 0;
+  margin: 1.5em 0 0.5em 0;
+  page-break-after: avoid;
+  break-after: avoid;
+  -webkit-hyphens: manual;
+  hyphens: manual;
+  margin-top: 0;
+}
+aside.box > p.text,
+aside.tip > p.text,
+aside.notice > p.text,
+aside.warning > p.text,
+aside.learning-objectives > p.text,
+aside.learning-outcomes > p.text,
+aside.practice > p.text,
+aside.case-study > p.text {
+  text-indent: 1.5em;
+}
+aside.box > p.text-first,
+aside.tip > p.text-first,
+aside.notice > p.text-first,
+aside.warning > p.text-first,
+aside.learning-objectives > p.text-first,
+aside.learning-outcomes > p.text-first,
+aside.practice > p.text-first,
+aside.case-study > p.text-first {
+  text-indent: 0;
+}
+
+aside.pullquote {
+  font-size: 1.2em;
+  font-style: italic;
+  text-align: center;
+  margin: 1.4em 1.5em;
+}
+
+figure.figure,
+figure.table {
+  margin: 1.4em 0;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+figure.figure > figcaption > p.caption,
+figure.table > figcaption > p.caption {
+  font-family: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.833em;
+  line-height: 1.3;
+  text-indent: 0;
+  margin: 0.5em 0 0 0;
+}
+figure.figure > p.credits,
+figure.figure > p.note,
+figure.table > p.credits,
+figure.table > p.note {
+  font-family: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.833em;
+  line-height: 1.3;
+  text-indent: 0;
+  margin: 0.5em 0 0 0;
+}
+
+figure.figure > p.media {
+  text-align: center;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+img.image-inline {
+  vertical-align: baseline;
+}
+
+img.image-left {
+  float: left;
+  margin: 0 1em 0.5em 0;
+}
+
+img.image-right {
+  float: right;
+  margin: 0 0 0.5em 1em;
+}
+
+details {
+  margin: 0 0 1.4em 0;
+}
+details > summary {
+  font-family: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.833em;
+}
+
+audio,
+video {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin: 1.4em 0;
+}
+
+video {
+  height: auto;
+}
+
+details.transcript {
+  margin: 0 0 1.4em 0;
+}
+details.transcript > summary {
+  font-family: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.833em;
+}
+
+div.table {
+  overflow-x: auto;
+}
+
+table {
+  border-collapse: collapse;
+  margin: 0;
+  font-size: 0.833em;
+  line-height: 1.3;
+}
+
+th,
+td {
+  border-top: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  padding: 0.3em 0.5em;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  font-family: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+  font-weight: bold;
+}
+
+figure.table p.head {
+  font-family: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+  font-weight: bold;
+}
+figure.table p.subhead {
+  font-family: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+  font-style: italic;
+}
+
+p.table-skip {
+  font-size: 0.833em;
+}
+
+span.note-reference {
+  font-size: 0.75em;
+  vertical-align: super;
+  line-height: 0;
+}
+
+aside.footnote {
+  font-size: 0.833em;
+  line-height: 1.3;
+  text-indent: 0;
+  margin: 0.5em 0;
+}
+aside.footnote > p {
+  font-size: 0.833em;
+  line-height: 1.3;
+  text-indent: 0;
+}
+
+section.endnotes > ol.list,
+section.chapter-endnotes > ol.list {
+  margin: 0;
+  padding: 0 0 0 1.5em;
+}
+section.endnotes li.endnote,
+section.chapter-endnotes li.endnote {
+  font-size: 0.833em;
+  line-height: 1.3;
+  text-indent: 0;
+  margin-bottom: 0.5em;
+}
+
+ol,
+ul {
+  margin: 0.7em 0;
+  padding: 0 0 0 2em;
+}
+
+ol.list-number,
+ol.list-number-sub,
+ol.list-number-sub-sub,
+ol.list-legal,
+ol.list-legal-sub,
+ol.list-legal-sub-sub {
+  list-style-type: decimal;
+}
+
+ol.list-alpha-upper,
+ol.list-alpha-upper-sub,
+ol.list-alpha-upper-sub-sub {
+  list-style-type: upper-alpha;
+}
+
+ol.list-alpha-lower,
+ol.list-alpha-lower-sub,
+ol.list-alpha-lower-sub-sub {
+  list-style-type: lower-alpha;
+}
+
+ol.list-roman-upper,
+ol.list-roman-upper-sub,
+ol.list-roman-upper-sub-sub {
+  list-style-type: upper-roman;
+}
+
+ol.list-roman-lower,
+ol.list-roman-lower-sub,
+ol.list-roman-lower-sub-sub {
+  list-style-type: lower-roman;
+}
+
+ol.list-unnumbered,
+ol.list-unnumbered-sub,
+ol.list-unnumbered-sub-sub,
+ul.list,
+ul.list-sub,
+ul.list-sub-sub {
+  list-style-type: none;
+}
+
+ul.list-bullet,
+ul.list-bullet-sub,
+ul.list-bullet-sub-sub {
+  list-style-type: disc;
+}
+
+ul.list-dash,
+ul.list-dash-sub,
+ul.list-dash-sub-sub,
+ul.list-tick,
+ul.list-tick-sub,
+ul.list-tick-sub-sub {
+  list-style-type: none;
+}
+
+ul.list-dash > li:before {
+  content: "– ";
+  margin-left: -1em;
+}
+
+ul.list-tick > li:before {
+  content: "✓ ";
+  margin-left: -1em;
+}
+
+dl.list-definition,
+dl.list-term {
+  margin: 0.7em 0;
+}
+dl.list-definition > dt,
+dl.list-term > dt {
+  font-weight: bold;
+}
+dl.list-definition > dd,
+dl.list-term > dd {
+  margin: 0 0 0.5em 1.5em;
+}
+
+nav.toc > ol.list,
+nav.loi > ol.list,
+nav.lot > ol.list {
+  list-style-type: none;
+  padding: 0;
+}
+nav.toc li.level-2,
+nav.loi li.level-2,
+nav.lot li.level-2 {
+  margin-left: 1.5em;
+}
+nav.toc li.part,
+nav.loi li.part,
+nav.lot li.part {
+  font-weight: bold;
+  margin-top: 0.7em;
+}
+
+section.glossary > dl > dt.term {
+  font-weight: bold;
+}
+section.glossary > dl > dd.definition {
+  margin: 0 0 0.5em 1.5em;
+}
+
+section.index {
+  font-size: 0.833em;
+}
+section.index ul.list {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+}
+section.index li.entry-1 {
+  margin-left: 1em;
+  text-indent: -1em;
+}
+section.index li.entry-2 {
+  margin-left: 2em;
+  text-indent: -1em;
+}
+section.index li.entry-3 {
+  margin-left: 3em;
+  text-indent: -1em;
+}
+section.index li.entry-4 {
+  margin-left: 4em;
+  text-indent: -1em;
+}
+
+section.index-group {
+  margin-top: 1.4em;
+}
+section.index-group > h1.title,
+section.index-group > h2.title,
+section.index-group > h3.title {
+  font-family: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+  font-weight: bold;
+  font-size: 1em;
+  line-height: 1.2;
+  text-align: left;
+  text-indent: 0;
+  margin: 1.5em 0 0.5em 0;
+  page-break-after: avoid;
+  break-after: avoid;
+  -webkit-hyphens: manual;
+  hyphens: manual;
+}

@@ -9,7 +9,7 @@ description: Use when writing, checking, repairing or converting to a book packa
 
 The Book Production Schema (BPS) is an open standard for producing books. It names every part of a book once - a chapter, a footnote, a figure's caption, an index entry - and says how each is carried: as an XHTML element and class in the canonical XML, as a Word style, and as an EPUB `epub:type` and ARIA role. A publisher's house states what it requires in a profile, which extends the base.
 
-This skill was generated from the profile `bps-base 0.4.0` (hash `d20639687b5cfb1af4db0b33284319e01a5a98b7b83e4c9f07c9d52ba62c3404`): 205 entries, 65 of them sections.
+This skill was generated from the profile `bps-base 0.4.0` (hash `f4e7c1ca5b2ad37bc6290611fc654294130d115543fe3dc6a32d4f635c8e5037`): 205 entries, 65 of them sections.
 
 ## The loop
 

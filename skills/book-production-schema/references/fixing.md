@@ -261,3 +261,39 @@ Delete each `style` element and `style` attribute. If the look matters, it belon
 Font sizes are relative, rem only where the profile allows it, and media queries only for a medium a target allows (warning).
 
 Set font sizes in `em` or `%`, relative to the body text. Move what a media query does into the default rules, or into a query of a media type the house's targets read.
+
+## `struct.entities`
+
+No named character reference but XML's five, and no ligature code point, in a content document's bytes (failure).
+
+Write the character itself in UTF-8 (a no-break space, an em dash) or as a numeric reference (`&#160;`). Replace each ligature code point with the letters it stands for (`ﬁ` with `fi`) and leave ligatures to the font, which sets them where the stylesheet allows (`font-variant-ligatures`).
+
+## `struct.ids.unique`
+
+Every id is used once across the reading order, and every ARIA reference names an id of its document (failure).
+
+Give each element its own id; where two documents share one, rename the later and every link to it. Point each ARIA reference at an id of the same document, or remove it.
+
+## `note.orphans`
+
+Every note has a note reference to it, and every note reference that resolves resolves to a note (warning).
+
+Link each note from its place in the text with a note reference (`<a epub:type="noteref" role="doc-noteref" href="#note-id">`), or remove a note the text no longer refers to; point each note reference at the note itself, not at a paragraph inside it or near it.
+
+## `link.internal.resolve`
+
+Every link within the publication names a file it holds and an id of it; a link within its own file is the fragment alone (failure).
+
+Point the link at an id the target document has, adding the id to the element the link means, or remove the link. Within one file, write the fragment alone (`#s1`).
+
+## `index.generated`
+
+Every index carries its generator's marker, and its text and locators are what the generator wrote (warning).
+
+Make the correction in the index entries of the source and generate the index again, which writes a new marker. An index made by hand, with no entries behind it, is converted to entries first.
+
+## `table.as-text`
+
+Each table is measured; one over the profile's rows, columns, cells or characters is reported with its measure (notice).
+
+Split a long table into tables of fewer rows, each with its header row; split a wide one by columns, repeating the row headers; or, where the data reads as well in sentences or a list, set it as text. Keep it an HTML table rather than an image.

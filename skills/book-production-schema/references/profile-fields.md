@@ -39,6 +39,7 @@ One Schematron assertion, carried in the profile so that every rule has its id, 
 | `disabled` | boolean |  | A child disables a base assertion with `disabled: true`. |
 | `id` | string | yes | Stable id, unique across the resolved profile; the key for `extends` overrides. |
 | `message` | string | yes | What a reader is told when it does not hold. |
+| `parameters` | map |  | The values the test reads as variables (`$name`), so that what a house may tune is data beside the test, never a constant in it: a string, number or boolean, a list of them (an XPath sequence), or a map of them by string key (an XPath map). The generator writes each as a Schematron `let` in the assertion's rule (M3-S07). |
 | `severity` | [Severity](#severity) | yes | The severity of a finding. |
 | `test` | string | yes | The test (XPath 3.1) that must hold for every node in the context. |
 

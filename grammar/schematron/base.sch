@@ -892,6 +892,111 @@
       <assert id="link.cross-reference.target" role="warning" properties="citation.link.cross-reference.target" test="let $t := substring(@href, 2) return empty(//*[@id = $t][self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6])">A cross-reference points at the container, not at the heading inside it.</assert>
     </rule>
   </pattern>
+  <pattern id="pattern.struct.semantics.prohibited">
+    <rule context="*[@role or @epub:type]">
+      <let name="roles" value="map { 'section': ('doc-tip', 'doc-noteref', 'doc-backlink', 'doc-pagebreak'), 'aside': ('doc-notice', 'complementary'), 'li': ('doc-endnote') }"/>
+      <let name="types" value="map { 'section': ('noteref', 'pagebreak'), 'aside': ('noteref', 'pagebreak') }"/>
+      <assert id="struct.semantics.prohibited" role="warning" properties="citation.struct.semantics.prohibited" test="let $r := $roles(local-name()), $t := $types(local-name()) return empty(tokenize(@role)[. = $r]) and empty(tokenize(@epub:type)[. = $t])">No element carries a role or epub:type the profile prohibits on it.</assert>
+    </rule>
+  </pattern>
+  <pattern id="pattern.struct.heading.format">
+    <rule context="h:h1 | h:h2 | h:h3 | h:h4 | h:h5 | h:h6">
+      <assert id="struct.heading.format" role="warning" properties="citation.struct.heading.format" test="(empty(.//text()[normalize-space()]) or exists(.//text()[normalize-space()][empty(ancestor::*[self::h:i or self::h:b or self::h:em or self::h:strong])])) and (exists(following-sibling::*[not(self::h:span[contains-token(@class, 'pagebreak')])]) or exists(parent::h:header/following-sibling::*))">A heading is not wholly italic or bold by inline markup, and has content after it.</assert>
+    </rule>
+  </pattern>
+  <pattern id="pattern.struct.heading.as-paragraph">
+    <rule context="h:p">
+      <let name="classes" value="('title', 'head-a', 'head-b', 'head-c', 'head-d')"/>
+      <assert id="struct.heading.as-paragraph" role="failure" properties="citation.struct.heading.as-paragraph" test="empty(tokenize(@class)[. = $classes]) or (@role = 'heading' and exists(@aria-level))">A paragraph does not carry a heading's class unless it stands as a heading deeper than six (role heading, aria-level).</assert>
+    </rule>
+  </pattern>
+  <pattern id="pattern.struct.list.as-divs">
+    <rule context="h:p">
+      <let name="markers" value="('^[•◦▪▫‣⁃·*–—\-]\s', '^\(?[0-9]+[.)]\s', '^\(?[a-zA-Z][.)]\s')"/>
+      <assert id="struct.list.as-divs" role="failure" properties="citation.struct.list.as-divs" test="exists(ancestor::h:li) or not((some $m in $markers satisfies matches(normalize-space(.), $m)) and (some $m in $markers satisfies matches(normalize-space(following-sibling::*[1][self::h:p]), $m)) and not(some $m in $markers satisfies matches(normalize-space(preceding-sibling::*[1][self::h:p]), $m)))">A run of paragraphs that open with a number or a bullet is a list, not paragraphs.</assert>
+    </rule>
+  </pattern>
+  <pattern id="pattern.struct.title.matches">
+    <rule context="/h:html">
+      <let name="fixed" value="map { 'cover': 'Cover', 'title-page': 'Title page', 'copyright': 'Copyright', 'dedication': 'Dedication' }"/>
+      <assert id="struct.title.matches" role="failure" properties="citation.struct.title.matches" test="let $t := lower-case(replace(string(h:head/h:title), '[^\p{L}\p{N}]', '')), $h := (h:body//(h:h1 | h:h2 | h:h3 | h:h4 | h:h5 | h:h6))[1], $s := (h:body/(h:section | h:nav | h:aside))[1], $f := for $c in tokenize($s/@class) return $fixed($c) return (empty($h) and empty($f)) or $t = lower-case(replace(string($h), '[^\p{L}\p{N}]', '')) or (some $x in $f satisfies $t = lower-case(replace($x, '[^\p{L}\p{N}]', '')))">The document's title is its first heading, or the profile's fixed text for its first section, compared on letters and digits.</assert>
+    </rule>
+  </pattern>
+  <pattern id="pattern.struct.frontmatter.order">
+    <rule context="h:section">
+      <let name="body" value="('part', 'chapter', 'bodymatter')"/>
+      <let name="copyright" value="'front'"/>
+      <let name="copyright-page" value="'copyright'"/>
+      <let name="order" value="('series-page', 'title-page', 'dedication')"/>
+      <assert id="struct.frontmatter.order" role="warning" properties="citation.struct.frontmatter.order" test="let $c := tokenize(@class), $k := ($c[. = $order])[1] return (empty($k) or (let $i := index-of($order, $k)[1] return empty(preceding::h:section[tokenize(@class) = subsequence($order, $i + 1)]))) and (not($c = $copyright-page) or (if ($copyright = 'back') then empty(following::h:section[tokenize(@epub:type) = $body]) else empty(preceding::h:section[tokenize(@epub:type) = $body])))">The front matter is in the profile's order: the series page before the title page, the dedication after it, and the copyright page where the profile places it.</assert>
+    </rule>
+  </pattern>
+  <pattern id="pattern.struct.scripts">
+    <rule context="*">
+      <assert id="struct.scripts" role="warning" properties="citation.struct.scripts" test="not(self::h:script) and empty(@*[starts-with(local-name(), 'on')]) and empty((@href | @src)[matches(normalize-space(.), '^javascript:', 'i')])">A static document has no script: no script element, no event handler attribute and no javascript: address.</assert>
+    </rule>
+  </pattern>
+  <pattern id="pattern.table.data-vs-layout">
+    <rule context="h:table">
+      <let name="classes" value="('table')"/>
+      <assert id="table.data-vs-layout" role="failure" properties="citation.table.data-vs-layout" test="exists(ancestor::h:figure[tokenize(@class) = $classes]) or (if (@role = ('presentation', 'none')) then empty(.//h:th | h:thead | h:caption) else exists(.//h:th))">A table outside the profile's table figures has header cells, or is marked role presentation and has none.</assert>
+    </rule>
+  </pattern>
+  <pattern id="pattern.table.rowgroups">
+    <rule context="h:table">
+      <assert id="table.rowgroups" role="warning" properties="citation.table.rowgroups" test="@role = ('presentation', 'none') or empty(.//h:th) or (exists(h:tbody) and (exists(h:thead) or exists((h:tbody/h:tr)[1]/h:td)))">A data table's header row is in thead, its data rows in tbody.</assert>
+    </rule>
+  </pattern>
+  <pattern id="pattern.table.skip-link">
+    <rule context="h:table">
+      <let name="class" value="'table-skip'"/>
+      <let name="text" value="'Skip the table'"/>
+      <assert id="table.skip-link" role="warning" properties="citation.table.skip-link" test="@role = ('presentation', 'none') or empty(.//h:th) or (let $b := (ancestor::h:figure[1], parent::h:div, .)[1], $a := $b/preceding-sibling::*[1][self::h:p][contains-token(@class, $class)]/h:a[normalize-space(.) = $text][starts-with(@href, '#')] return exists($a) and exists($b/following-sibling::*[1][@id = substring($a[1]/@href, 2)]))">A skip link with the profile's text comes just before a data table and targets the element just after it.</assert>
+    </rule>
+  </pattern>
+  <pattern id="pattern.table.summary">
+    <rule context="h:table">
+      <let name="header_rows" value="2"/>
+      <assert id="table.summary" role="warning" properties="citation.table.summary" test="@role = ('presentation', 'none') or not(exists(.//*[self::h:th or self::h:td][xs:integer((@colspan, 1)[1]) gt 1 or xs:integer((@rowspan, 1)[1]) gt 1]) or count(h:thead/h:tr) ge $header_rows) or exists(h:caption) or (let $f := ancestor::h:figure[1] return exists($f/@aria-details) and exists($f/following-sibling::*[1][self::h:details][@id = $f/@aria-details]))">A complex table (a spanned cell, or more header rows than the profile allows) carries a caption, or its figure a long description.</assert>
+    </rule>
+  </pattern>
+  <pattern id="pattern.note.body.structure">
+    <rule context="*[tokenize(@epub:type) = ('footnote', 'endnote') or tokenize(@role) = ('doc-footnote', 'doc-endnote')]">
+      <let name="list" value="'list'"/>
+      <let name="note" value="'endnote'"/>
+      <let name="paragraph" value="'text'"/>
+      <assert id="note.body.structure" role="failure" properties="citation.note.body.structure" test="if (tokenize(@epub:type) = 'footnote' or tokenize(@role) = 'doc-footnote') then exists(self::h:aside) else (exists(self::h:li[contains-token(@class, $note)]) and exists(parent::h:ol[contains-token(@class, $list)][parent::h:section]) and exists(h:p) and (every $c in * satisfies exists($c[self::h:p][contains-token(@class, $paragraph)])))">A footnote is an aside; an endnote is an item of the profile's ordered list in its section, holding paragraphs of the note class.</assert>
+    </rule>
+  </pattern>
+  <pattern id="pattern.index.structure">
+    <rule context="h:li[tokenize(@epub:type) = 'index-entry'] | h:section[tokenize(@epub:type) = 'index-group']">
+      <let name="entries" value="('entry-1', 'entry-2', 'entry-3', 'entry-4')"/>
+      <let name="list" value="'list'"/>
+      <assert id="index.structure" role="failure" properties="citation.index.structure" test="if (self::h:section) then (every $c in * satisfies exists($c[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6 or self::h:ul[contains-token(@class, $list)] or self::h:span[contains-token(@class, 'pagebreak')]])) else (let $d := count(ancestor::h:li) + 1 return exists(parent::h:ul[contains-token(@class, $list)]) and tokenize(@class) = $entries[$d])">Index entries are nested lists, each entry carrying the profile's class for its level; a letter group holds its heading and its list only.</assert>
+    </rule>
+  </pattern>
+  <pattern id="pattern.index.links">
+    <rule context="h:a[ancestor::h:section[tokenize(@epub:type) = 'index' or tokenize(@role) = 'doc-index']]">
+      <assert id="index.links" role="failure" properties="citation.index.links" test="exists(@href) and empty(@role)">An index locator is a link with no role.</assert>
+    </rule>
+  </pattern>
+  <pattern id="pattern.link.external.wrapped">
+    <rule context="h:a[matches(@href, '^https?://', 'i')]">
+      <let name="blocked" value="()"/>
+      <let name="class" value="'url'"/>
+      <assert id="link.external.wrapped" role="warning" properties="citation.link.external.wrapped" test="let $t := normalize-space(.) return (not(matches($t, '^(https?://|www\.)', 'i')) or exists(h:span[contains-token(@class, $class)][normalize-space(.) = $t])) and not(some $h in $blocked satisfies matches(@href, concat('^https?://([^/]*\.)?', replace($h, '\.', '\\.'), '([/:?#]|$)'), 'i'))">An external link whose text is an address wraps it in the profile's class, so a long address can break, and no link goes to a host the profile blocks.</assert>
+    </rule>
+  </pattern>
+  <pattern id="pattern.link.adjacent">
+    <rule context="h:a[@href]">
+      <assert id="link.adjacent" role="warning" properties="citation.link.adjacent" test="empty(following-sibling::node()[not(self::text()[normalize-space() = ''])][1][self::h:a[@href]])">Two links are not adjacent without text between them.</assert>
+    </rule>
+  </pattern>
+  <pattern id="pattern.fig.details.no-table">
+    <rule context="h:details">
+      <assert id="fig.details.no-table" role="warning" properties="citation.fig.details.no-table" test="empty(.//h:table[not(@role = ('presentation', 'none'))])">A long description holds no data table; a table belongs in the body.</assert>
+    </rule>
+  </pattern>
   <properties>
     <property id="citation.vocab.subtitle.meaning" role="citation">EPUB 3 Structural Semantics Vocabulary 1.1; DPUB-ARIA 1.1 §4; EPUB 3.3 Content Documents §2.4</property>
     <property id="check.vocab.subtitle.meaning" role="check">struct.semantics.required</property>
@@ -1226,5 +1331,22 @@
     <property id="citation.fig.img.alt" role="citation">WCAG 2.2 1.1.1; DAISY Knowledge Base html/images</property>
     <property id="citation.table.th.scope" role="citation">WCAG 2.2 1.3.1 (H63); DAISY Knowledge Base html/tables</property>
     <property id="citation.link.cross-reference.target" role="citation">DAISY Knowledge Base html/links</property>
+    <property id="citation.struct.semantics.prohibited" role="citation">ARIA in HTML (W3C Recommendation), allowed roles per element (no doc-tip on a section, no doc-notice on an aside, no implicit role restated); DPUB-ARIA 1.1 (doc-endnote deprecated); EPUB 3 Structural Semantics Vocabulary 1.1 (noteref, pagebreak); DAISY Knowledge Base html/roles</property>
+    <property id="citation.struct.heading.format" role="citation">WCAG 2.2 1.3.1 (presentation is not structure); DAISY Knowledge Base html/headings</property>
+    <property id="citation.struct.heading.as-paragraph" role="citation">WCAG 2.2 1.3.1; DAISY Knowledge Base html/headings</property>
+    <property id="citation.struct.list.as-divs" role="citation">WCAG 2.2 1.3.1; DAISY Knowledge Base html/lists</property>
+    <property id="citation.struct.title.matches" role="citation">WCAG 2.2 2.4.2 (page titled); DAISY Knowledge Base html/title</property>
+    <property id="citation.struct.frontmatter.order" role="citation">DAISY Knowledge Base html/sections; house practice as a profile parameter</property>
+    <property id="citation.struct.scripts" role="citation">EPUB 3.3 Content Documents §4 (scripting); DAISY Knowledge Base script</property>
+    <property id="citation.table.data-vs-layout" role="citation">WCAG 2.2 1.3.1; DAISY Knowledge Base html/tables</property>
+    <property id="citation.table.rowgroups" role="citation">DAISY Knowledge Base html/tables; WAI-ARIA 1.2 rowgroup</property>
+    <property id="citation.table.skip-link" role="citation">DAISY Knowledge Base html/tables (skip links); WCAG 2.2 2.4.1 (bypass blocks)</property>
+    <property id="citation.table.summary" role="citation">DAISY Knowledge Base html/tables (summaries); WCAG 2.2 1.3.1</property>
+    <property id="citation.note.body.structure" role="citation">EPUB 3 Structural Semantics Vocabulary 1.1 (footnote, endnote, endnotes); DPUB-ARIA 1.1 (doc-footnote, doc-endnotes); DAISY Knowledge Base html/notes</property>
+    <property id="citation.index.structure" role="citation">DPUB-ARIA 1.1 doc-index; EPUB Indexes 1.0 (index-group, index-entry); DAISY Knowledge Base html/indexes</property>
+    <property id="citation.index.links" role="citation">DAISY Knowledge Base html/indexes; DPUB-ARIA 1.1 doc-index</property>
+    <property id="citation.link.external.wrapped" role="citation">WCAG 2.2 2.4.4; DAISY Knowledge Base html/links; house practice (blocked hosts) as a profile parameter</property>
+    <property id="citation.link.adjacent" role="citation">WCAG 2.2 2.5.8 (target size, minimum)</property>
+    <property id="citation.fig.details.no-table" role="citation">DAISY Knowledge Base html/tables, html/images (extended descriptions)</property>
   </properties>
 </schema>

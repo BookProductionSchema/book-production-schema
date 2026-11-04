@@ -15,6 +15,7 @@ A figure's long description, immediately after the figure, which points at it wi
 | Rule | Severity | What it says | Citation |
 |---|---|---|---|
 | `fig.details.pairing` | failure | A long description immediately follows the figure that points at it with aria-details, and has a summary. | WAI-ARIA 1.2 aria-details; DAISY Knowledge Base html/images |
+| `fig.details.no-table` | warning | A long description holds no data table; a table belongs in the body. | DAISY Knowledge Base html/tables, html/images (extended descriptions) |
 
 ## Content model
 

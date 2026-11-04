@@ -168,6 +168,19 @@ asserts:
     citation: EPUB 3.3 Content Documents §2.4.3; WCAG 2.2 3.1.1
 ```
 
+**Parameters.** What a house may tune in an assertion is a parameter beside its test, never a constant inside it. `parameters` maps a variable name to a string, a number, a boolean, a list of them (an XPath sequence) or a map of them by string key (an XPath map, whose values may be lists); the test reads each as `$name`, and the generator writes each as a Schematron `let` in the assertion's rule, so the Schematron a house generates carries the house's values. A house that tunes a base assertion restates it whole under its id, with its own parameters.
+
+```yaml
+asserts:
+  - id: table.skip-link
+    context: "h:table"
+    parameters: { class: table-skip, text: Skip the table }
+    test: "… $b/preceding-sibling::*[1][self::h:p][contains-token(@class, $class)]/h:a[normalize-space(.) = $text] …"
+    message: A skip link with the profile's text comes just before a data table and targets the element just after it.
+    severity: warning
+    citation: DAISY Knowledge Base html/tables (skip links); WCAG 2.2 2.4.1 (bypass blocks)
+```
+
 A constraint an entry can state for itself is stated on the entry, not as a profile-level assertion over every element of its kind: labelling is `structure.labelled`, from which the generator writes one rule per entry (`vocab.chapter.labelled`), so one missing label is one finding with one id. Profile-level assertions are for what crosses entries: the document's language, heading sequence, the uniqueness of labels.
 
 The grammar generator emits one Schematron rule per assertion and per `structure` field, with the id, severity and citation carried as rule properties, so a finding from the validator names the rule the way every other finding does and the audit section (§9) can list it as must-review. The base's own constraints are written this way, in `base.yaml`, each with its check-catalogue id and public citation; a house adds its own with a citation to its style guide. Ids are unique across the resolved profile, a profile-level assertion must have a context and an entry's must not, and the generator rejects a test that does not parse. A child overrides a base assertion by restating its id and disables one with `disabled: true`, as with entries.
@@ -404,7 +417,7 @@ The determination is a function of every stage's findings and this section (the 
 | `vocabulary[].structure.*` | see §3.3 (`parents`, `required_children`, `forbidden_children`, `allowed_children`, `heading_level`, `outline_level`, `labelled`, `list_membership`, `table_kind`, `headings`) | no | §3.3 |
 | `vocabulary[].severity` | enum | no | §3.4 |
 | `vocabulary[].weight` | number | no | §3.4 |
-| `vocabulary[].asserts[].{id,test,message,severity,citation,disabled}` | see §3.6 | `id`, `test`, `message`, `severity`, `citation` | §3.6 |
+| `vocabulary[].asserts[].{id,test,parameters,message,severity,citation,disabled}` | see §3.6 | `id`, `test`, `message`, `severity`, `citation` | §3.6 |
 | `vocabulary[].disabled` | boolean | no | §8 |
 | `vocabulary_patches[].name` | string | yes | §8 |
 | `vocabulary_patches[].*` | every entry field, optional, plus `disabled` | no | §8 |
@@ -416,7 +429,7 @@ The determination is a function of every stage's findings and this section (the 
 | `audit.override_vocabulary` | list of strings | no | §9 |
 | `audit.overrides.{roles,expires_after_days,vendor_visibility}` | list, integer, enum | no | §9 |
 | `check_patches[].{id,parameters,severity,weight,disabled}` | see §8 | `id` | §8 |
-| `asserts[].{id,context,test,message,severity,citation,disabled}` | see §3.6 | `id`, `context`, `test`, `message`, `severity`, `citation` | §3.6 |
+| `asserts[].{id,context,test,parameters,message,severity,citation,disabled}` | see §3.6 | `id`, `context`, `test`, `message`, `severity`, `citation` | §3.6 |
 | `metadata_policy.required[]`, `.prohibited[]` | rule: `id`, `element`, `attributes`, `text`, `citation`, `since`, `tool_conditions`, `severity`, `reason`, `disabled` | `id`, `element`, `citation` | §4.1 |
 | `metadata_policy.guidance[].{source,version,date,url}` | string | `source`, `date` | §4.2 |
 | `grammar.house.{path,sha256}` | string | `path` | §5 |
