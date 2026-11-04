@@ -1,0 +1,30 @@
+{
+  "stage": "scan",
+  "tools": [
+    {
+      "name": "clamav",
+      "version": "1.5.4 signatures 2026-11-02"
+    }
+  ],
+  "metrics": {
+    "engine": "1.5.4",
+    "failures": 0,
+    "notices": 0,
+    "signature_date": "2026-11-02",
+    "verdict": "clean",
+    "warnings": 0
+  },
+  "status": {
+    "state": "completed",
+    "outcome": "pass"
+  },
+  "findings": [],
+  "summary": "clean (ClamAV 1.5.4, signatures 2026-11-02)",
+  "parameters": {
+    "timeout_seconds": 540,
+    "max_input_bytes": 2147483648
+  },
+  "scope": {
+    "kind": "package"
+  }
+}

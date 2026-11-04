@@ -1,0 +1,196 @@
+{
+  "stage": "ace",
+  "tools": [
+    {
+      "name": "ace",
+      "version": "1.4.6",
+      "image_digest": "sha256:9474ba6995db9731e821aba405edee9606f2d0887030621f2debdec62b5ab7a2"
+    }
+  ],
+  "documents_evaluated": [
+    "EPUB/nav.xhtml",
+    "EPUB/package.opf",
+    "EPUB/text/cover.xhtml",
+    "EPUB/text/series-page.xhtml",
+    "EPUB/text/half-title.xhtml",
+    "EPUB/text/title-page.xhtml",
+    "EPUB/text/copyright.xhtml",
+    "EPUB/text/dedication.xhtml",
+    "EPUB/text/epigraph.xhtml",
+    "EPUB/text/endorsements.xhtml",
+    "EPUB/text/contents.xhtml",
+    "EPUB/text/lists.xhtml",
+    "EPUB/text/foreword.xhtml",
+    "EPUB/text/preface.xhtml",
+    "EPUB/text/acknowledgements.xhtml",
+    "EPUB/text/introduction.xhtml",
+    "EPUB/text/abbreviations.xhtml",
+    "EPUB/text/chronology.xhtml",
+    "EPUB/text/prologue.xhtml",
+    "EPUB/text/note-on-text.xhtml",
+    "EPUB/text/part-1.xhtml",
+    "EPUB/text/ch01.xhtml",
+    "EPUB/text/ch02.xhtml",
+    "EPUB/text/ch03.xhtml",
+    "EPUB/text/ch04.xhtml",
+    "EPUB/text/ch05.xhtml",
+    "EPUB/text/ch06.xhtml",
+    "EPUB/text/ch07.xhtml",
+    "EPUB/text/ch08.xhtml",
+    "EPUB/text/part-2.xhtml",
+    "EPUB/text/ch09.xhtml",
+    "EPUB/text/ch10.xhtml",
+    "EPUB/text/ch11.xhtml",
+    "EPUB/text/conclusion.xhtml",
+    "EPUB/text/epilogue.xhtml",
+    "EPUB/text/afterword.xhtml",
+    "EPUB/text/appendix-a.xhtml",
+    "EPUB/text/endnotes.xhtml",
+    "EPUB/text/glossary.xhtml",
+    "EPUB/text/bibliography.xhtml",
+    "EPUB/text/answers.xhtml",
+    "EPUB/text/contributors.xhtml",
+    "EPUB/text/about-the-author.xhtml",
+    "EPUB/text/licence.xhtml",
+    "EPUB/text/index.xhtml",
+    "EPUB/nav.xhtml"
+  ],
+  "metrics": {
+    "assertions": 1,
+    "failures": 0,
+    "notices": 0,
+    "warnings": 1
+  },
+  "status": {
+    "state": "completed",
+    "outcome": "warning"
+  },
+  "findings": [
+    {
+      "rule": "ace.epub-type-has-matching-role",
+      "severity": "warning",
+      "provenance": {
+        "tool": "ace",
+        "tool_rule": "epub-type-has-matching-role"
+      },
+      "location": {
+        "file": "EPUB/text/ch09.xhtml",
+        "line": null,
+        "xpath": null
+      },
+      "message": "Ensure the element has an ARIA role matching its epub:type",
+      "suggestion": "ARIA role should be used in addition to epub:type",
+      "cluster_key": "ace.epub-type-has-matching-role",
+      "excerpt": {
+        "kind": "markup",
+        "hash": "f8b565ebdb6a26f0ecf1ddfa3525d1d3896fafa80f7d7a12e9ab26d43608ccca",
+        "ref": "ace-00001.json"
+      }
+    }
+  ],
+  "raw": [
+    {
+      "path": "ace/data/EPUB/images/ch02-f1.svg",
+      "sha256": "8abddda5e48329269f6431dede8b8273abc1cab6524cd7a94dbc075e375ef8ad",
+      "media_type": "application/octet-stream"
+    },
+    {
+      "path": "ace/data/EPUB/images/ch03-f1.svg",
+      "sha256": "30ea70fab1663a624201216964829526b1fed524295c669d7ca544fc7eb29291",
+      "media_type": "application/octet-stream"
+    },
+    {
+      "path": "ace/data/EPUB/images/ch04-f1.svg",
+      "sha256": "6ed95be3ff25f02afa9e2ea4184742f06ce87f411630698b6c65d85c0128e098",
+      "media_type": "application/octet-stream"
+    },
+    {
+      "path": "ace/data/EPUB/images/ch05-f1.svg",
+      "sha256": "29decad62ecf51f99af9ca7e2e1c965c06291715f59103546ca9fbd13bb1e067",
+      "media_type": "application/octet-stream"
+    },
+    {
+      "path": "ace/data/EPUB/images/ch08-f1.svg",
+      "sha256": "67960adadbde9ae5b9c5bb193edf86e00f3b02f1da9578d96e6b2b2b9e7f6c67",
+      "media_type": "application/octet-stream"
+    },
+    {
+      "path": "ace/data/EPUB/images/ch09-f1.svg",
+      "sha256": "b40702f42053b5631871e8faa7d77f94ace54a2c541b79edd655defd44e70eb7",
+      "media_type": "application/octet-stream"
+    },
+    {
+      "path": "ace/data/EPUB/images/ch09-i1.svg",
+      "sha256": "3fde91f597f50326362a631bf567af982796632d7729bb617fa3080289297b2c",
+      "media_type": "application/octet-stream"
+    },
+    {
+      "path": "ace/data/EPUB/images/ch09-i2.svg",
+      "sha256": "829605eb8dd142b4e3df020659dc644485be1db2edf9621eff0083ecb144edfb",
+      "media_type": "application/octet-stream"
+    },
+    {
+      "path": "ace/data/EPUB/images/ch09-i3.svg",
+      "sha256": "82826723a8f1c06040d2c77ddd37818cd7a85df0f7950e72601accc3b637929f",
+      "media_type": "application/octet-stream"
+    },
+    {
+      "path": "ace/data/EPUB/images/cover.png",
+      "sha256": "6bd706fc0f941ea7448b86b75da8375689364c5784341918ee18b0ab5310941c",
+      "media_type": "application/octet-stream"
+    },
+    {
+      "path": "ace/report-html-files/bootstrap.min.css",
+      "sha256": "414caa66bb79bc88c1ba6a2a415d2333c0a01aab1c15f74684dfa7542a97d2f7",
+      "media_type": "application/octet-stream"
+    },
+    {
+      "path": "ace/report-html-files/bootstrap.min.js",
+      "sha256": "1886bc561dec7c44a7541d82377ad81a40ff32496f32ad259884f0790c44d6a5",
+      "media_type": "application/octet-stream"
+    },
+    {
+      "path": "ace/report-html-files/dataTables.bootstrap4.min.css",
+      "sha256": "13775e6a705fbe07512f1d3c93280f14bdb9c841c916c9f3aa0504afb10a73e9",
+      "media_type": "application/octet-stream"
+    },
+    {
+      "path": "ace/report-html-files/dataTables.bootstrap4.min.js",
+      "sha256": "3da84326475ad659af89682a7dfcb809cac408814f2425a86bd100a95c7b4dff",
+      "media_type": "application/octet-stream"
+    },
+    {
+      "path": "ace/report-html-files/jquery-3.2.1.slim.min.js",
+      "sha256": "9365920887b11b33a3dc4ba28a0f93951f200341263e3b9cefd384798e4be398",
+      "media_type": "application/octet-stream"
+    },
+    {
+      "path": "ace/report-html-files/jquery.dataTables.min.js",
+      "sha256": "8f4d3b47b47a8a31163dad5d7fb15e27a0056d07b0c34c6089fd9225664e847c",
+      "media_type": "application/octet-stream"
+    },
+    {
+      "path": "ace/report-html-files/popper.min.js",
+      "sha256": "8e95b881702116fa860c3e41ef7ebaac83c3ecf0db026aaae023b46671db74ce",
+      "media_type": "application/octet-stream"
+    },
+    {
+      "path": "ace/report.html",
+      "sha256": "768a6480832c8faa34be80c338aaa2ba4bf9aab3d77293880a5fe083b15f8d81",
+      "media_type": "text/html"
+    },
+    {
+      "path": "ace/report.json",
+      "sha256": "04e2e24f93d4b8a0b014702f97dfedc1e55c9c015a1fb961003978a68f496678",
+      "media_type": "application/json"
+    }
+  ],
+  "summary": "ace: 46 documents, 0 failures, 1 warnings, 0 notices",
+  "parameters": {
+    "timeout_seconds": 1740,
+    "max_input_bytes": 2147483648
+  },
+  "scope": {
+    "kind": "package"
+  }
+}

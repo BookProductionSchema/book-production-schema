@@ -1,0 +1,70 @@
+{
+  "stage": "determine",
+  "tools": [
+    {
+      "name": "pubcli",
+      "version": "0.1.0"
+    },
+    {
+      "name": "pubaudit",
+      "version": "0.1.0"
+    }
+  ],
+  "metrics": {
+    "clusters": [
+      {
+        "cluster_key": "ace.epub-type-has-matching-role",
+        "rule": "ace.epub-type-has-matching-role",
+        "severity": "warning",
+        "message_template": "Ensure the element has an ARIA role matching its epub:type",
+        "count": 1,
+        "first_location": {
+          "file": "EPUB/text/ch09.xhtml",
+          "line": null,
+          "xpath": null
+        },
+        "locations": [
+          {
+            "file": "EPUB/text/ch09.xhtml",
+            "line": null,
+            "xpath": null
+          }
+        ],
+        "stage": "ace",
+        "citation": "DAISY Ace 1.4.6 (EPUB Accessibility 1.1, WCAG 2.2)",
+        "suggestion": "ARIA role should be used in addition to epub:type"
+      }
+    ],
+    "counts": {
+      "failure": 0,
+      "notice": 0,
+      "warning": 1
+    },
+    "determination": "clean",
+    "failures": 0,
+    "notices": 0,
+    "reason": "Clean.",
+    "stages": {
+      "ace": "warning",
+      "audit": "pass",
+      "epubcheck": "pass",
+      "scan": "pass",
+      "schema": "pass",
+      "unpack": "pass"
+    },
+    "warnings": 0
+  },
+  "status": {
+    "state": "completed",
+    "outcome": "pass"
+  },
+  "findings": [],
+  "summary": "clean: Clean.",
+  "parameters": {
+    "timeout_seconds": 240,
+    "max_input_bytes": 2147483648
+  },
+  "scope": {
+    "kind": "package"
+  }
+}

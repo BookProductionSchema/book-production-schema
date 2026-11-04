@@ -14,6 +14,10 @@ What the lists of audio and video list, and the rest of the check catalogue that
 - **Assertion parameters**: an assertion gains `parameters`, values its test reads as `$name`, written as Schematron `let`s by the generator, so what a house may tune is data beside the test (`profile-format.md` §3.6).
 - **The base exemplar** gains what the new rules ask of a clean book: each document's title is its first heading (or `Cover`, the fixed text for its first section), the back matter's endnote is referenced by a note reference, and its index carries the generator's marker; the grammar fixtures' table gains its skip link. Its package hash is `dd2ae8904c21be6b18ac26c293dfc7e25fdf314e32d92f8a77cbd555cc908224`.
 
+- **The catalogue's audio and video rows**: `av.audio.transcript`, `av.video.captions` and `av.transcript.pairing` are in the check catalogue with the rest, and every row of the catalogue names its degraded twin (M3-S10).
+- **The open skill** (`skills/book-production-schema/`) is regenerated over 0.4.0: the media entries in its vocabulary, and all 49 checks in its checks and repairs, each `check.md` with its Repair section (M3-S11).
+- **The house's exemplar** (M3-S08 to S12): the standard's documentation as a book under Book Production Press uses every base entry, and its EPUB is clean under the house through the reference implementation's `verify` workflow (`exemplar/reports/`).
+
 ## 0.3.0 (unreleased, M2)
 
 The first set of checks implemented in code (M2-S04), the determination's ISBN policy, and four corrections the first EPUBs made from the exemplar showed.

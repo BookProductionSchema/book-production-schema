@@ -17,6 +17,7 @@ checks/                      the check catalogue (D39): one folder per check id 
 targets/                     vendor rendering targets (kindle.yaml first): downgrade rules citing each vendor's guidelines, each dated
 docs/                        the profile format and the package (by hand); the field reference, schema pages, vocabulary reference, conversion specification and editorial guide (generated)
 justfile                     a maintainer's convenience: `just regenerate` and `just check` with kruxia-production's `pubstandard` beside this repository; nothing here is needed to use the standard
+skills/                      the agent skills (D49): book-production-schema, the open skill, and one per house (book-production-press), generated
 exemplar/                    the open-access exemplar title: manuscript, canonical XML package, EPUB, ICML, PDF, reports
 ```
 
@@ -30,4 +31,4 @@ Apache License 2.0 (see `LICENSE`): the profiles, grammar, stylesheets, template
 
 ## Status
 
-M0 (November 2026): repository skeleton and first profile drafts. The base profile, grammar and templates are built in M1 to M3 of the Kruxia Production engineering plan.
+M3 (November 2026), unreleased: base profile 0.4.0, with its grammar, stylesheet, Word template and the 49 checks of its catalogue that can be audited on an EPUB, each specified in `checks/` with its repair; the house profile Book Production Press 0.2.0 with its grammar, stylesheet, fonts, Word templates, documents and skill; the open agent skill; and the exemplar, the standard's own documentation as a book under that house, whose EPUB the reference implementation audits clean (`exemplar/reports/`). The exemplar's ISBN is a test ISBN, its recordings are placeholders, and its voice and about-the-author text await review; `exemplar/README.md` lists what remains. The InDesign templates and the typeset edition follow in later milestones of the Kruxia Production engineering plan.

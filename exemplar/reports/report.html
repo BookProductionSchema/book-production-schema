@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>The Book Production Schema: audit report</title>
+<style>
+/* The audit report (M2-S08): one stylesheet, inlined; no script, no external resource. */
+:root { --ink: #1d2433; --muted: #5b6475; --rule: #d8dce4; --paper: #ffffff; --wash: #f5f6f9;
+  --failure: #a1261b; --warning: #8a5a00; --notice: #2f5d8a; --clean: #1f6b3a; }
+@media (prefers-color-scheme: dark) {
+  :root { --ink: #e7e9ef; --muted: #a2a9b8; --rule: #3a4150; --paper: #171a21; --wash: #1f232c;
+    --failure: #f08a80; --warning: #e8b45a; --notice: #8fb6e0; --clean: #7fd09a; } }
+body { margin: 0; background: var(--paper); color: var(--ink);
+  font: 15px/1.5 "Source Sans 3", system-ui, sans-serif; }
+main { max-width: 60rem; margin: 0 auto; padding: 2rem 1rem 4rem; }
+h1 { font-size: 1.6rem; margin: 0 0 .25rem; } h2 { font-size: 1.15rem; margin: 2rem 0 .5rem;
+  border-bottom: 1px solid var(--rule); padding-bottom: .25rem; }
+.meta { color: var(--muted); margin: 0 0 1rem; }
+.determination { display: inline-block; padding: .2rem .7rem; border-radius: 1rem; font-weight: 600;
+  text-transform: uppercase; letter-spacing: .04em; font-size: .85rem; border: 1px solid currentColor; }
+.clean { color: var(--clean); } .conditional, .warning { color: var(--warning); }
+.failed, .failure, .error { color: var(--failure); } .notice { color: var(--notice); }
+table { border-collapse: collapse; width: 100%; } th, td { text-align: left; padding: .35rem .5rem;
+  border-bottom: 1px solid var(--rule); vertical-align: top; } th { color: var(--muted); font-weight: 600; }
+.cluster { border: 1px solid var(--rule); border-radius: .4rem; padding: .75rem 1rem; margin: .75rem 0;
+  background: var(--wash); } .cluster h3 { margin: 0; font-size: 1rem; }
+.rule { font-family: ui-monospace, monospace; font-size: .85rem; }
+pre { background: var(--paper); border: 1px solid var(--rule); padding: .5rem; overflow-x: auto;
+  font-size: .8rem; white-space: pre-wrap; word-break: break-word; }
+.figure { border: 1px solid var(--rule); border-radius: .4rem; padding: 1rem; margin: 1rem 0; }
+.figure img { max-width: 100%; } dl.attrs { display: grid; grid-template-columns: max-content 1fr;
+  gap: .2rem 1rem; } dl.attrs dt { color: var(--muted); }
+
+</style>
+</head>
+<body>
+<main>
+<h1>The Book Production Schema</h1>
+<p class="meta">ISBN 9780000000019 · Round 226 · submitted 2026-11-04T14:01:18Z · submission <span class="rule">01a1a6dd3ab671b1bd0f3aa26655</span> · profile book-production-press 0.2.0</p>
+<p><span class="determination clean">clean</span> Clean.</p>
+<table><thead><tr><th>Failures</th><th>Warnings</th><th>Notices</th><th>Clusters</th><th>Overrides applied</th></tr></thead><tbody><tr><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td></tr></tbody></table>
+<h2>Findings</h2>
+<section class="cluster">
+<h3><span class="warning">warning</span> <span class="rule">ace.epub-type-has-matching-role</span> × 1</h3>
+<p>Ensure the element has an ARIA role matching its epub:type</p>
+<p><b>What to do:</b> ARIA role should be used in addition to epub:type</p>
+<p class="meta">At EPUB/text/ch09.xhtml · ace · cited: DAISY Ace 1.4.6 (EPUB Accessibility 1.1, WCAG 2.2)</p>
+<pre>{
+  "html": "&lt;aside id=\"ch09-notice1\" class=\"notice\" epub:type=\"notice\" role=\"note\" aria-labelledby=\"ch09-notice1-t\"&gt;",
+  "pointer": {
+    "cfi": [
+      "/4/2[ch09]/24[ch09-boxed]/16[ch09-sp-advisory]/6[ch09-notice1]"
+    ],
+    "css": [
+      "#ch09-notice1"
+    ]
+  },
+  "description": "Element has no ARIA role matching its epub:type"
+}</pre>
+</section>
+<h2>Tools</h2>
+<table><thead><tr><th>Tool</th><th>Version</th><th>Image</th><th>Stage</th></tr></thead><tbody>
+<tr><td>clamav</td><td>1.5.4 signatures 2026-11-02</td><td class="rule">—</td><td>scan</td></tr>
+<tr><td>pubcli</td><td>0.1.0</td><td class="rule">—</td><td>unpack</td></tr>
+<tr><td>epubcheck</td><td>5.4.0</td><td class="rule">sha256:e1c5dab588c5b447f11312a14b40c1c9ff41893dcd07a581b323918c482723dd</td><td>epubcheck</td></tr>
+<tr><td>ace</td><td>1.4.6</td><td class="rule">sha256:9474ba6995db9731e821aba405edee9606f2d0887030621f2debdec62b5ab7a2</td><td>ace</td></tr>
+<tr><td>jing</td><td>20241231</td><td class="rule">sha256:e1c5dab588c5b447f11312a14b40c1c9ff41893dcd07a581b323918c482723dd</td><td>schema</td></tr>
+<tr><td>saxon-he</td><td>12.7</td><td class="rule">sha256:e1c5dab588c5b447f11312a14b40c1c9ff41893dcd07a581b323918c482723dd</td><td>schema</td></tr>
+<tr><td>schxslt2</td><td>1.11.2</td><td class="rule">sha256:e1c5dab588c5b447f11312a14b40c1c9ff41893dcd07a581b323918c482723dd</td><td>schema</td></tr>
+<tr><td>pubaudit-metadata</td><td>0.1.0</td><td class="rule">—</td><td>schema</td></tr>
+<tr><td>pubcli</td><td>0.1.0</td><td class="rule">—</td><td>audit</td></tr>
+<tr><td>pubaudit</td><td>0.1.0</td><td class="rule">—</td><td>audit</td></tr>
+<tr><td>pubcli</td><td>0.1.0</td><td class="rule">—</td><td>determine</td></tr>
+<tr><td>pubaudit</td><td>0.1.0</td><td class="rule">—</td><td>determine</td></tr>
+</tbody></table>
+<h2>Stages</h2>
+<table><thead><tr><th>Stage</th><th>Outcome</th><th>Summary</th></tr></thead><tbody>
+<tr><td>scan</td><td class="pass">pass</td><td>clean (ClamAV 1.5.4, signatures 2026-11-02)</td></tr>
+<tr><td>unpack</td><td class="pass">pass</td><td>epub: 78 entries, 2159744 bytes</td></tr>
+<tr><td>epubcheck</td><td class="pass">pass</td><td>epubcheck: 0 documents, 0 failures, 0 warnings, 0 notices</td></tr>
+<tr><td>ace</td><td class="warning">warning</td><td>ace: 46 documents, 0 failures, 1 warnings, 0 notices</td></tr>
+<tr><td>schema</td><td class="pass">pass</td><td>43 documents: 0 failures, 0 warnings, 0 notices</td></tr>
+<tr><td>audit</td><td class="pass">pass</td><td>audit: 43 documents, 0 failures, 0 warnings, 0 notices</td></tr>
+<tr><td>determine</td><td class="pass">pass</td><td>clean: Clean.</td></tr>
+</tbody></table>
+</main>
+</body>
+</html>

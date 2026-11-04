@@ -1,0 +1,356 @@
+{
+  "stage": "schema",
+  "tools": [
+    {
+      "name": "jing",
+      "version": "20241231",
+      "image_digest": "sha256:e1c5dab588c5b447f11312a14b40c1c9ff41893dcd07a581b323918c482723dd"
+    },
+    {
+      "name": "saxon-he",
+      "version": "12.7",
+      "image_digest": "sha256:e1c5dab588c5b447f11312a14b40c1c9ff41893dcd07a581b323918c482723dd"
+    },
+    {
+      "name": "schxslt2",
+      "version": "1.11.2",
+      "image_digest": "sha256:e1c5dab588c5b447f11312a14b40c1c9ff41893dcd07a581b323918c482723dd"
+    },
+    {
+      "name": "pubaudit-metadata",
+      "version": "0.1.0"
+    }
+  ],
+  "documents_evaluated": [
+    "EPUB/text/cover.xhtml",
+    "EPUB/text/series-page.xhtml",
+    "EPUB/text/half-title.xhtml",
+    "EPUB/text/title-page.xhtml",
+    "EPUB/text/copyright.xhtml",
+    "EPUB/text/dedication.xhtml",
+    "EPUB/text/epigraph.xhtml",
+    "EPUB/text/endorsements.xhtml",
+    "EPUB/text/contents.xhtml",
+    "EPUB/text/lists.xhtml",
+    "EPUB/text/foreword.xhtml",
+    "EPUB/text/preface.xhtml",
+    "EPUB/text/acknowledgements.xhtml",
+    "EPUB/text/introduction.xhtml",
+    "EPUB/text/abbreviations.xhtml",
+    "EPUB/text/chronology.xhtml",
+    "EPUB/text/prologue.xhtml",
+    "EPUB/text/note-on-text.xhtml",
+    "EPUB/text/part-1.xhtml",
+    "EPUB/text/ch01.xhtml",
+    "EPUB/text/ch02.xhtml",
+    "EPUB/text/ch03.xhtml",
+    "EPUB/text/ch04.xhtml",
+    "EPUB/text/ch05.xhtml",
+    "EPUB/text/ch06.xhtml",
+    "EPUB/text/ch07.xhtml",
+    "EPUB/text/ch08.xhtml",
+    "EPUB/text/part-2.xhtml",
+    "EPUB/text/ch09.xhtml",
+    "EPUB/text/ch10.xhtml",
+    "EPUB/text/ch11.xhtml",
+    "EPUB/text/conclusion.xhtml",
+    "EPUB/text/epilogue.xhtml",
+    "EPUB/text/afterword.xhtml",
+    "EPUB/text/appendix-a.xhtml",
+    "EPUB/text/endnotes.xhtml",
+    "EPUB/text/glossary.xhtml",
+    "EPUB/text/bibliography.xhtml",
+    "EPUB/text/answers.xhtml",
+    "EPUB/text/contributors.xhtml",
+    "EPUB/text/about-the-author.xhtml",
+    "EPUB/text/licence.xhtml",
+    "EPUB/text/index.xhtml"
+  ],
+  "metrics": {
+    "documents": 43,
+    "elapsed_ms": 2838,
+    "failures": 0,
+    "notices": 0,
+    "warnings": 0
+  },
+  "status": {
+    "state": "completed",
+    "outcome": "pass"
+  },
+  "findings": [],
+  "raw": [
+    {
+      "path": "jing.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "media_type": "text/plain"
+    },
+    {
+      "path": "svrl/EPUB__text__cover.xhtml.svrl",
+      "sha256": "320d8a2ef23daa4ceeffd24c45820b33b3d045138ab3b8842efbc7a3d4e38fca",
+      "media_type": "application/xml"
+    },
+    {
+      "path": "svrl/EPUB__text__series-page.xhtml.svrl",
+      "sha256": "fa0a781b48cc6f63ee6f7c9d69163a0af463c4ee54c7f79c52cf9c920f191fe6",
+      "media_type": "application/xml"
+    },
+    {
+      "path": "svrl/EPUB__text__half-title.xhtml.svrl",
+      "sha256": "a481dbaf1f635242f6c8b889c550f89fcb3b4c46d9aba63746e653d4f35e9423",
+      "media_type": "application/xml"
+    },
+    {
+      "path": "svrl/EPUB__text__title-page.xhtml.svrl",
+      "sha256": "15eebb220be51da9e98b3f102226a5b18fd093a99b6a75a6d2b7368443d6e378",
+      "media_type": "application/xml"
+    },
+    {
+      "path": "svrl/EPUB__text__copyright.xhtml.svrl",
+      "sha256": "bb411c419fef1b0094b553da2b09ffb9b32a662aead8ee2a1b86e81bc1d725a8",
+      "media_type": "application/xml"
+    },
+    {
+      "path": "svrl/EPUB__text__dedication.xhtml.svrl",
+      "sha256": "dbf70e8e44bc76680a566eff2933ddd783446859e0fe55327ebc2623322e0d02",
+      "media_type": "application/xml"
+    },
+    {
+      "path": "svrl/EPUB__text__epigraph.xhtml.svrl",
+      "sha256": "2c04ead833626e0936a653ce0bb7c6e931346571bb071b1acbd048a03cd9f58d",
+      "media_type": "application/xml"
+    },
+    {
+      "path": "svrl/EPUB__text__endorsements.xhtml.svrl",
+      "sha256": "774363b3cde56cff42ef44c2fc701acaf90b52e6478156a30682b23772f17538",
+      "media_type": "application/xml"
+    },
+    {
+      "path": "svrl/EPUB__text__contents.xhtml.svrl",
+      "sha256": "03db6b1a847f8505001239b2501d054d2abb18ef9dc18e0f226bd1bfb603fa83",
+      "media_type": "application/xml"
+    },
+    {
+      "path": "svrl/EPUB__text__lists.xhtml.svrl",
+      "sha256": "c4e25611a0daf4dd14f2d1bc5e820f9fdb83f5f48e45edcdecc43a9c8e88ff27",
+      "media_type": "application/xml"
+    },
+    {
+      "path": "svrl/EPUB__text__foreword.xhtml.svrl",
+      "sha256": "1ad8ba6020283057c6d96354f03d14aca1e0a63fc1ec10db29d315216cb2a900",
+      "media_type": "application/xml"
+    },
+    {
+      "path": "svrl/EPUB__text__preface.xhtml.svrl",
+      "sha256": "40783b5e180316ff10aeff0bd4fbe1f435ff55b9166dde26c201fde1243cab5d",
+      "media_type": "application/xml"
+    },
+    {
+      "path": "svrl/EPUB__text__acknowledgements.xhtml.svrl",
+      "sha256": "9088a54cf4ac8688c98f9ec502003e8da1f3e02d314ca3b6c0bc33c297b52ff2",
+      "media_type": "application/xml"
+    },
+    {
+      "path": "svrl/EPUB__text__introduction.xhtml.svrl",
+      "sha256": "6ee4b5ce15779a535b6d4eb36ee876c167382fc3355dc12a5e0c874844a79d42",
+      "media_type": "application/xml"
+    },
+    {
+      "path": "svrl/EPUB__text__abbreviations.xhtml.svrl",
+      "sha256": "ce01debfa65b9eeaf37fe5671248e8bb429b6613213d364e78a535b83d9638b4",
+      "media_type": "application/xml"
+    },
+    {
+      "path": "svrl/EPUB__text__chronology.xhtml.svrl",
+      "sha256": "310026f08e8fb37594aeed2d97c08719463450994cfc0f736417bd4d80150e57",
+      "media_type": "application/xml"
+    },
+    {
+      "path": "svrl/EPUB__text__prologue.xhtml.svrl",
+      "sha256": "126fe2da1d2c20622e961c53e6ad04c1633e87cfceffa1f2e62e0bddd74624f1",
+      "media_type": "application/xml"
+    },
+    {
+      "path": "svrl/EPUB__text__note-on-text.xhtml.svrl",
+      "sha256": "8bb7dff238a69aae5be2dbbccb793f8085dfcd722330196a38bae39b030e0426",
+      "media_type": "application/xml"
+    },
+    {
+      "path": "svrl/EPUB__text__part-1.xhtml.svrl",
+      "sha256": "7728a22e699ea0f11e24cf8d27bf2f788fb18e12f26dfa7b2f9eed87b0274903",
+      "media_type": "application/xml"
+    },
+    {
+      "path": "svrl/EPUB__text__ch01.xhtml.svrl",
+      "sha256": "42cbe11754e112cfa6889e7af03b24867d663af0da273f28b97b85b48c8fea6e",
+      "media_type": "application/xml"
+    },
+    {
+      "path": "svrl/EPUB__text__ch02.xhtml.svrl",
+      "sha256": "3107f22a120f96a74a33f4d1fb1d5ee80409b2451c2b958c1e85aea62c24129a",
+      "media_type": "application/xml"
+    },
+    {
+      "path": "svrl/EPUB__text__ch03.xhtml.svrl",
+      "sha256": "6ddf0211bd052a0e352fe918b58b263bc5444f1b048e5deb55467585d5573d59",
+      "media_type": "application/xml"
+    },
+    {
+      "path": "svrl/EPUB__text__ch04.xhtml.svrl",
+      "sha256": "cc5b4a508a76e301c0e37ee9bb391438a9cfbaebeff6a19ee418d155324d9bd4",
+      "media_type": "application/xml"
+    },
+    {
+      "path": "svrl/EPUB__text__ch05.xhtml.svrl",
+      "sha256": "15b29f54ac05318820deb0e719d20bc9b6041d4d486139866a2547a507358035",
+      "media_type": "application/xml"
+    },
+    {
+      "path": "svrl/EPUB__text__ch06.xhtml.svrl",
+      "sha256": "bcff0fb3bcb38a51ebe8be3e3b2409aeebb661ea348a5a3f3360ede323424158",
+      "media_type": "application/xml"
+    },
+    {
+      "path": "svrl/EPUB__text__ch07.xhtml.svrl",
+      "sha256": "f5354d2349e389ab98165b9d5a364716f90f33ca1f1f287c66ee9faab501744f",
+      "media_type": "application/xml"
+    },
+    {
+      "path": "svrl/EPUB__text__ch08.xhtml.svrl",
+      "sha256": "796f22eea43bb804753b247033329b17929fd25ddc1f76099b0e481c84dd1fdb",
+      "media_type": "application/xml"
+    },
+    {
+      "path": "svrl/EPUB__text__part-2.xhtml.svrl",
+      "sha256": "67ffae6462c4265af0610cefce034625ddf51ef2dae45d5b15e19eccddaae473",
+      "media_type": "application/xml"
+    },
+    {
+      "path": "svrl/EPUB__text__ch09.xhtml.svrl",
+      "sha256": "7a0478864fa00f027dfb1bfff4234a1de0c77058d04b53b43deb03b3e567047c",
+      "media_type": "application/xml"
+    },
+    {
+      "path": "svrl/EPUB__text__ch10.xhtml.svrl",
+      "sha256": "dabd760d30330724e41c0a549d3bfb3e459dffc97551395aefaf7f56b263f793",
+      "media_type": "application/xml"
+    },
+    {
+      "path": "svrl/EPUB__text__ch11.xhtml.svrl",
+      "sha256": "7bba7ddb521ed7b68fb826c144a99daae03872001ee22db1d310a9f4d54c1dbe",
+      "media_type": "application/xml"
+    },
+    {
+      "path": "svrl/EPUB__text__conclusion.xhtml.svrl",
+      "sha256": "05e1bcd5cce6dd2fd4dad288d5648ee690c09bfb308a8c32d9023b447bc75d77",
+      "media_type": "application/xml"
+    },
+    {
+      "path": "svrl/EPUB__text__epilogue.xhtml.svrl",
+      "sha256": "586fb90e598d7e32bb12bffc590dc4e2a042a70a5a18a215a792bd0ca789a71c",
+      "media_type": "application/xml"
+    },
+    {
+      "path": "svrl/EPUB__text__afterword.xhtml.svrl",
+      "sha256": "bcdf6d40da12dbd72af1494f91ccd4a2a826dbbefac7290573ce44b66f81c515",
+      "media_type": "application/xml"
+    },
+    {
+      "path": "svrl/EPUB__text__appendix-a.xhtml.svrl",
+      "sha256": "a306186ea727e75869f747274d1c013ee7ea983f35f45c1ae5b72f194c34dae4",
+      "media_type": "application/xml"
+    },
+    {
+      "path": "svrl/EPUB__text__endnotes.xhtml.svrl",
+      "sha256": "5216b8f3f34b19a3a1a3e1eef3a5ec2a489b2dfe5f2389dc7a36266aef711c40",
+      "media_type": "application/xml"
+    },
+    {
+      "path": "svrl/EPUB__text__glossary.xhtml.svrl",
+      "sha256": "4074d85a7f575d6f06abd15de3c3630f7e69982a6d072acade319f484d7f16c9",
+      "media_type": "application/xml"
+    },
+    {
+      "path": "svrl/EPUB__text__bibliography.xhtml.svrl",
+      "sha256": "85d8077ed2e84903dbef9b3c978fcc46daad60beb66d51d0f6b535a967374fa2",
+      "media_type": "application/xml"
+    },
+    {
+      "path": "svrl/EPUB__text__answers.xhtml.svrl",
+      "sha256": "95c8930d0c471ce7a61976e51077b8f3c5aa8b8a9d66ca476ed5f62b4266ce16",
+      "media_type": "application/xml"
+    },
+    {
+      "path": "svrl/EPUB__text__contributors.xhtml.svrl",
+      "sha256": "f97668c46acf8486297b81e3573ddcfad18601def532c97048ddf216fa1580a3",
+      "media_type": "application/xml"
+    },
+    {
+      "path": "svrl/EPUB__text__about-the-author.xhtml.svrl",
+      "sha256": "15d3aa5cd66d1c63119a0c397ead6f47eae75de5465e37ad1daed96a13513b0e",
+      "media_type": "application/xml"
+    },
+    {
+      "path": "svrl/EPUB__text__licence.xhtml.svrl",
+      "sha256": "b1f9be5c3a91063c06995441ef84673c3f1722165c09024f0d08999f6dd2bac1",
+      "media_type": "application/xml"
+    },
+    {
+      "path": "svrl/EPUB__text__index.xhtml.svrl",
+      "sha256": "6fc978d89d96480301b26154b3f63de237ffb55cdfb247d81486f445cdc2463d",
+      "media_type": "application/xml"
+    }
+  ],
+  "summary": "43 documents: 0 failures, 0 warnings, 0 notices",
+  "parameters": {
+    "timeout_seconds": 1740,
+    "max_input_bytes": 2147483648
+  },
+  "scope": {
+    "kind": "package",
+    "documents": [
+      "EPUB/text/cover.xhtml",
+      "EPUB/text/series-page.xhtml",
+      "EPUB/text/half-title.xhtml",
+      "EPUB/text/title-page.xhtml",
+      "EPUB/text/copyright.xhtml",
+      "EPUB/text/dedication.xhtml",
+      "EPUB/text/epigraph.xhtml",
+      "EPUB/text/endorsements.xhtml",
+      "EPUB/text/contents.xhtml",
+      "EPUB/text/lists.xhtml",
+      "EPUB/text/foreword.xhtml",
+      "EPUB/text/preface.xhtml",
+      "EPUB/text/acknowledgements.xhtml",
+      "EPUB/text/introduction.xhtml",
+      "EPUB/text/abbreviations.xhtml",
+      "EPUB/text/chronology.xhtml",
+      "EPUB/text/prologue.xhtml",
+      "EPUB/text/note-on-text.xhtml",
+      "EPUB/text/part-1.xhtml",
+      "EPUB/text/ch01.xhtml",
+      "EPUB/text/ch02.xhtml",
+      "EPUB/text/ch03.xhtml",
+      "EPUB/text/ch04.xhtml",
+      "EPUB/text/ch05.xhtml",
+      "EPUB/text/ch06.xhtml",
+      "EPUB/text/ch07.xhtml",
+      "EPUB/text/ch08.xhtml",
+      "EPUB/text/part-2.xhtml",
+      "EPUB/text/ch09.xhtml",
+      "EPUB/text/ch10.xhtml",
+      "EPUB/text/ch11.xhtml",
+      "EPUB/text/conclusion.xhtml",
+      "EPUB/text/epilogue.xhtml",
+      "EPUB/text/afterword.xhtml",
+      "EPUB/text/appendix-a.xhtml",
+      "EPUB/text/endnotes.xhtml",
+      "EPUB/text/glossary.xhtml",
+      "EPUB/text/bibliography.xhtml",
+      "EPUB/text/answers.xhtml",
+      "EPUB/text/contributors.xhtml",
+      "EPUB/text/about-the-author.xhtml",
+      "EPUB/text/licence.xhtml",
+      "EPUB/text/index.xhtml"
+    ]
+  }
+}
