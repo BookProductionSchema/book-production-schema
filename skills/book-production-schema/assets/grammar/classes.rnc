@@ -1,0 +1,256 @@
+# Generated from bps-base 0.2.0 by `pubstandard grammar-classes`; the profile is the source, and the next release regenerates this file.
+# One class-choice pattern per element; base.rnc uses them as `attribute class { bps.class.p }?`.
+# An entry with allowed_children is not in its element's list: it has its own form below.
+
+bps.class.heading =
+  "cip"
+  | "colophon"
+  | "column"
+  | "columns"
+  | "half-title"
+  | "head-a"
+  | "head-b"
+  | "head-c"
+  | "head-d"
+  | "letter"
+  | "notice"
+  | "pull-quote"
+  | "quote"
+  | "text"
+  | "title"
+bps.class.section =
+  "abbreviations"
+  | "about-the-author"
+  | "acknowledgements"
+  | "afterword"
+  | "answers"
+  | "appendix"
+  | "back-matter"
+  | "bibliography"
+  | "chapter"
+  | "chapter-endnotes"
+  | "chapter-references"
+  | "chronology"
+  | "cip"
+  | "colophon"
+  | "conclusion"
+  | "contributors"
+  | "cover"
+  | "dedication"
+  | "endnotes"
+  | "endorsements"
+  | "epigraph"
+  | "epilogue"
+  | "foreword"
+  | "front-matter"
+  | "further-reading"
+  | "glossary"
+  | "half-title"
+  | "index-group"
+  | "introduction"
+  | "notice"
+  | "part"
+  | "preface"
+  | "prologue"
+  | "questions"
+  | "review"
+  | "section"
+  | "series-page"
+  | "summary"
+  | "title-page"
+bps.class.aside =
+  "box"
+  | "case-study"
+  | "footnote"
+  | "learning-objectives"
+  | "learning-outcomes"
+  | "notice"
+  | "practice"
+  | "pullquote"
+  | "tip"
+  | "warning"
+bps.class.nav = "loa" | "loi" | "lot" | "lov"
+bps.class.p =
+  "alt"
+  | "alt-long"
+  | "authors"
+  | "block"
+  | "block-equation"
+  | "block-quote"
+  | "break"
+  | "caption"
+  | "cip"
+  | "colophon"
+  | "column"
+  | "columns"
+  | "credits"
+  | "dialogue-1"
+  | "dialogue-2"
+  | "dialogue-break"
+  | "dialogue-title"
+  | "edition"
+  | "entry"
+  | "half-title"
+  | "head"
+  | "head-a"
+  | "head-b"
+  | "head-c"
+  | "head-d"
+  | "letter"
+  | "media"
+  | "note"
+  | "notice"
+  | "number"
+  | "poetry-1"
+  | "poetry-1-break"
+  | "poetry-2"
+  | "poetry-2-break"
+  | "poetry-credits"
+  | "poetry-title"
+  | "publisher"
+  | "pull-quote"
+  | "quote"
+  | "signature"
+  | "source"
+  | "subhead"
+  | "subtitle"
+  | "table-skip"
+  | "text"
+  | "text-break"
+  | "text-first"
+  | "title"
+bps.class.blockquote = notAllowed
+bps.class.div = "column" | "table"
+bps.class.ol =
+  "list"
+  | "list-alpha-lower"
+  | "list-alpha-lower-sub"
+  | "list-alpha-lower-sub-sub"
+  | "list-alpha-upper"
+  | "list-alpha-upper-sub"
+  | "list-alpha-upper-sub-sub"
+  | "list-legal"
+  | "list-legal-sub"
+  | "list-legal-sub-sub"
+  | "list-number"
+  | "list-number-sub"
+  | "list-number-sub-sub"
+  | "list-roman-lower"
+  | "list-roman-lower-sub"
+  | "list-roman-lower-sub-sub"
+  | "list-roman-upper"
+  | "list-roman-upper-sub"
+  | "list-roman-upper-sub-sub"
+  | "list-unnumbered"
+  | "list-unnumbered-sub"
+  | "list-unnumbered-sub-sub"
+bps.class.ul =
+  "list"
+  | "list-bullet"
+  | "list-bullet-sub"
+  | "list-bullet-sub-sub"
+  | "list-dash"
+  | "list-dash-sub"
+  | "list-dash-sub-sub"
+  | "list-sub"
+  | "list-sub-sub"
+  | "list-tick"
+  | "list-tick-sub"
+  | "list-tick-sub-sub"
+bps.class.li =
+  "back"
+  | "endnote"
+  | "entry-1"
+  | "entry-2"
+  | "entry-3"
+  | "entry-4"
+  | "front"
+  | "level-1"
+  | "level-2"
+  | "part"
+bps.class.dl = "list-definition" | "list-term"
+bps.class.dt = "term"
+bps.class.dd = "definition"
+bps.class.figure = "figure" | "table"
+bps.class.figcaption = notAllowed
+bps.class.details = notAllowed
+bps.class.table = notAllowed
+bps.class.th = notAllowed
+bps.class.td = notAllowed
+bps.class.span =
+  "anchor"
+  | "authors"
+  | "default"
+  | "equation-inline"
+  | "label"
+  | "lang"
+  | "list-legal-number"
+  | "note-reference"
+  | "number"
+  | "ordinal"
+  | "pagebreak"
+  | "rtl"
+  | "small-caps"
+  | "title"
+  | "url"
+  | "url-no-link"
+bps.class.a = notAllowed
+bps.class.i = notAllowed
+bps.class.b = notAllowed
+bps.class.sup = notAllowed
+bps.class.sub = notAllowed
+bps.class.cite = notAllowed
+bps.class.img = "cover" | "image-inline" | "image-left" | "image-right"
+
+# Entries with their own content model (structure.allowed_children): the element, exactly the
+# entry's class, the section head or caption the element always takes, and only the listed children.
+bps.entry.columns =
+  element div {
+    division.attrs,
+    attribute class { "columns" },
+    (element div { division.attrs, attribute class { "column" }, division.content })*
+  }
+bps.entry.copyright =
+  element section {
+    section.attrs,
+    attribute class { "copyright" },
+    section.head,
+    (element p { p.attrs, attribute class { "text" }, p.content }
+      | element p { p.attrs, attribute class { "head" }, p.content }
+      | element p { p.attrs, attribute class { "break" }, p.content }
+      | element section { section.attrs, attribute class { "notice" }, section.content }
+      | element section { section.attrs, attribute class { "cip" }, section.content }
+      | element section { section.attrs, attribute class { "colophon" }, section.content }
+      | bps.entry.columns
+      | element span { span.attrs, attribute class { "pagebreak" }, span.content })*
+  }
+bps.entry.index =
+  element section {
+    section.attrs,
+    attribute class { "index" },
+    section.head,
+    (element section { section.attrs, attribute class { "index-group" }, section.content }
+      | element ul { ul.attrs, attribute class { "list" }, ul.content }
+      | element span { span.attrs, attribute class { "pagebreak" }, span.content })*
+  }
+bps.entry.part-toc =
+  element nav {
+    nav.attrs,
+    attribute class { "part-toc" },
+    section.head,
+    (element ol { ol.attrs, attribute class { "list" }, ol.content })*
+  }
+bps.entry.toc =
+  element nav {
+    nav.attrs,
+    attribute class { "toc" },
+    section.head,
+    (element ol { ol.attrs, attribute class { "list" }, ol.content })*
+  }
+
+bps.specific.section = bps.entry.copyright | bps.entry.index
+bps.specific.aside = notAllowed
+bps.specific.nav = bps.entry.part-toc | bps.entry.toc
+bps.specific.div = bps.entry.columns
+bps.specific.blockquote = notAllowed
+bps.specific.figure = notAllowed
