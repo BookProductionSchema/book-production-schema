@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" width="600" height="420" role="img" aria-labelledby="t d" font-family="Source Sans 3, sans-serif" font-size="14">
+  <title id="t">The grammar's files, and what reads them</title>
+  <desc id="d">The profile generates classes.rnc and schematron/base.sch. base.rnc includes classes.rnc, house.rnc and bps.rnc. Jing checks a content document against base.rnc, and Saxon checks it against the compiled Schematron; both report their findings.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+    </marker>
+  </defs>
+  <rect width="600" height="420" fill="#fff"/>
+  <g fill="#fff" stroke="#000" stroke-width="1.5">
+    <rect x="230" y="20" width="140" height="40"/>
+    <rect x="40" y="130" width="150" height="40"/>
+    <rect x="410" y="130" width="160" height="40"/>
+    <rect x="40" y="230" width="150" height="40"/>
+    <rect x="230" y="230" width="140" height="40"/>
+    <rect x="230" y="130" width="140" height="40"/>
+    <rect x="200" y="350" width="200" height="40"/>
+  </g>
+  <g fill="#000" text-anchor="middle">
+    <text x="300" y="45">the profile</text>
+    <text x="115" y="155">classes.rnc</text>
+    <text x="490" y="155">schematron/base.sch</text>
+    <text x="115" y="255">house.rnc</text>
+    <text x="300" y="255">bps.rnc</text>
+    <text x="300" y="155">base.rnc</text>
+    <text x="300" y="375">a content document</text>
+    <text x="150" y="85" font-size="12">generates</text>
+    <text x="450" y="85" font-size="12">generates</text>
+    <text x="205" y="125" font-size="12">includes</text>
+    <text x="150" y="205" font-size="12">includes</text>
+    <text x="330" y="205" font-size="12">includes</text>
+    <text x="205" y="315" font-size="12" text-anchor="end">Jing</text>
+    <text x="490" y="300" font-size="12" text-anchor="start">Saxon</text>
+  </g>
+  <g stroke="#000" stroke-width="1.5" fill="none" marker-end="url(#a)">
+    <line x1="250" y1="60" x2="140" y2="128"/>
+    <line x1="350" y1="60" x2="470" y2="128"/>
+    <line x1="230" y1="150" x2="192" y2="150"/>
+    <line x1="260" y1="170" x2="150" y2="228"/>
+    <line x1="300" y1="170" x2="300" y2="228"/>
+    <path d="M232,170 C200,300 230,330 250,348"/>
+    <path d="M490,170 C490,300 420,340 402,365"/>
+  </g>
+</svg>

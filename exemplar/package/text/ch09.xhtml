@@ -1,0 +1,839 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The exemplar, chapter 9: the vocabulary. Its head names its sources:
+     profiles/base/base.yaml and profiles/book-production-press/book-production-press.yaml (every table row, from
+     the resolved profile's 218 active entries, grouped by the files' own group comments), the house's style guide
+     profiles/book-production-press/README.md (the house's entries, its rules and the reference scheme), and
+     docs/profile-format.md (§3.1, the excerpt and the class rule; §3.7, the conformance statements). -->
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" xmlns:bps="https://bookproductionschema.org/ns" xmlns:m="http://www.w3.org/1998/Math/MathML" lang="en" xml:lang="en">
+  <head>
+    <meta charset="UTF-8"/>
+    <title>Chapter 9 The vocabulary</title>
+    <link rel="stylesheet" type="text/css" href="../css/fonts.css"/>
+    <link rel="stylesheet" type="text/css" href="../css/house.css"/>
+    <meta name="bps:source" content="ch09 profiles/base/base.yaml sha256:8cbc1cef40a40d8b3c085b7460a9adb570bf3f608e4c4dc262baf303d04fefce"/>
+    <meta name="bps:source" content="ch09 profiles/book-production-press/book-production-press.yaml sha256:917e057da9b51a9e86caf0a0e349336d79e884d39d87b38de040b877277c2b0d"/>
+    <meta name="bps:source" content="ch09 profiles/book-production-press/README.md sha256:c85b53bd639e05dcea2a5da5164500413a55cf009f0eeaec3174b5b8ef778caf"/>
+    <meta name="bps:source" content="ch09 docs/profile-format.md sha256:a5ca0689dcbc592fb2a4778e5f64670d629692cfcf294b5f734f35c31ae4a1bb"/>
+  </head>
+  <body>
+<section id="ch09" class="chapter" epub:type="chapter" role="doc-chapter" aria-labelledby="ch09-t">
+  <header>
+    <p class="number">Chapter 9</p>
+    <h1 id="ch09-t" class="title"><span class="number"><span class="label" epub:type="label">Chapter</span> <span class="ordinal" epub:type="ordinal">9</span></span> <span class="title" epub:type="title">The vocabulary</span></h1>
+  </header>
+    <span id="ch09-p91" class="pagebreak" epub:type="pagebreak" role="doc-pagebreak" aria-label="91"/>
+
+  <p class="text-first" id="ix-ch09-vocabulary">This chapter is the vocabulary of the book you are holding, all of it: the 205 entries of the base profile and the 13 that the Book Production Press house profile adds, 218 in all, none of them disabled. Part I met them a few at a time, as the narrative needed them. Here they stand in rows, grouped as the profile files group them, so that you can look an entry up the way you look up a word.</p>
+  <p class="text">Each group has a table, and every table has the same five columns.</p>
+  <ul class="list-bullet">
+    <li><b>Name</b> is the entry's stable key: what a house patches it by and, for a section, the code that opens it in a manuscript, so the chapter entry's code is <code>&lt;chapter&gt;</code>.</li>
+    <li><b>What it is</b> is the entry's own description, word for word. Where the profile allows an entry only inside another, the cell says so.</li>
+    <li><b>XHTML</b> is the element and class that carry it. <code class="code-name">aside.box</code> is an <code class="code-name">aside</code> element with the class <code>box</code>; an element alone, like <code class="code-name">blockquote</code>, carries no class.</li>
+    <li><b>epub:type / role</b> is the entry's meaning: the two semantic attributes a processor writes on the element and the audit expects to find there. "None" means the entry has no value for that attribute.</li>
+    <li><b>Word style</b> is the style name composed from the entry's three parts, feature, role and modifier, or "generated" where tooling writes the thing and nobody types it.</li>
+  </ul>
+  <p class="text" id="ix-ch09-specimen">After the tables come the specimens. A <dfn id="ix-ch09-specimen-term">specimen</dfn> is an entry shown in use: a box labelled "Specimen", holding the entry marked up exactly as the profile requires, so that the example is this book's own markup and not a picture of it. Every entry that can stand inside a box in the flow of a chapter has one. Those that cannot, a chapter, a part, the index, the cover, stand only at the top level of a book, and the book shows them by being one: this chapter is a chapter, and the index is at the back. An entry is shown as it is used, or not at all.</p>
+  <p class="text">The rows are taken from <code class="code-path">profiles/base/base.yaml</code> and <code class="code-path">profiles/book-production-press/book-production-press.yaml</code>, row for row. Where a row here and the profile disagree, the profile is right and this page is out of date. The standard's own generated references say the same things for the base alone: <code class="code-path">docs/vocabulary-reference.md</code>, and the open skill's <code class="code-path">references/vocabulary.md</code>, which adds each section's code.</p>
+
+  <section id="ch09-frame" class="section" aria-labelledby="ch09-frame-t">
+    <h2 id="ch09-frame-t" class="head-a">The frame</h2>
+    <p class="text-first">The frame is what titles and captions are made of, and two small markers that stand outside any text. Most of it is generated. Nobody types the word "Chapter" or the number 9: the tooling writes them in <code class="code-name">span.label</code> and <code class="code-name">span.ordinal</code>, grouped in <code class="code-name">span.number</code>, beside the title proper in <code class="code-name">span.title</code>. Look up at this chapter's title, or down at any table's caption, and you are looking at all four.</p>
+    <p class="text">A page break marks where a print page began, labelled with its bare folio; it is produced on the return path from the typeset pages, and never typed. An anchor is a link target with no content, which is what a Word bookmark or an InDesign hyperlink destination becomes. Every table in this chapter ends with one, for its skip link to land on.</p>
+    <p class="table-skip"><a href="#ch09-t1-end">Skip the table</a></p>
+    <figure id="ch09-t1" class="table">
+      <figcaption><p class="caption"><span class="label" epub:type="label">Table</span> <span class="ordinal" epub:type="ordinal">9.1</span> The frame</p></figcaption>
+      <div class="table" tabindex="0">
+        <table role="table">
+          <thead><tr><th scope="col"><p class="head">Name</p></th><th scope="col"><p class="head">What it is</p></th><th scope="col"><p class="head">XHTML</p></th><th scope="col"><p class="head">epub:type / role</p></th><th scope="col"><p class="head">Word style</p></th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code class="code-name">subtitle</code></th><td><p class="text">A section subtitle, inside the section's header.</p></td><td><p class="text"><code class="code-name">p.subtitle</code></p></td><td><p class="text"><code>subtitle</code> / <code>doc-subtitle</code></p></td><td><p class="text">Subtitle</p></td></tr>
+            <tr><th scope="row"><code class="code-name">authors</code></th><td><p class="text">One author line of a section or the title page.</p></td><td><p class="text"><code class="code-name">p.authors</code></p></td><td><p class="text"><code>contributors</code> / none</p></td><td><p class="text">Authors</p></td></tr>
+            <tr><th scope="row"><code class="code-name">label</code></th><td><p class="text">The generated word of a title or caption: Chapter, Figure, Table. Generated, never typed.</p></td><td><p class="text"><code class="code-name">span.label</code></p></td><td><p class="text"><code>label</code> / none</p></td><td><p class="text">generated</p></td></tr>
+            <tr><th scope="row"><code class="code-name">ordinal</code></th><td><p class="text">The generated number of a title or caption. Generated, never typed.</p></td><td><p class="text"><code class="code-name">span.ordinal</code></p></td><td><p class="text"><code>ordinal</code> / none</p></td><td><p class="text">generated</p></td></tr>
+            <tr><th scope="row"><code class="code-name">number</code></th><td><p class="text">The label and ordinal together, inside a title.</p></td><td><p class="text"><code class="code-name">span.number</code></p></td><td><p class="text">none</p></td><td><p class="text">generated</p></td></tr>
+            <tr><th scope="row"><code class="code-name">title-proper</code></th><td><p class="text">The title proper inside a numbered title, beside its number.</p></td><td><p class="text"><code class="code-name">span.title</code></p></td><td><p class="text"><code>title</code> / none</p></td><td><p class="text">generated</p></td></tr>
+            <tr><th scope="row"><code class="code-name">pagebreak</code></th><td><p class="text">The print page marker, empty, labelled with the bare folio. Produced by the return path, never typed.</p></td><td><p class="text"><code class="code-name">span.pagebreak</code></p></td><td><p class="text"><code>pagebreak</code> / <code>doc-pagebreak</code></p></td><td><p class="text">generated</p></td></tr>
+            <tr><th scope="row"><code class="code-name">anchor</code></th><td><p class="text">A link target with no content: a Word bookmark, an InDesign hyperlink destination.</p></td><td><p class="text"><code class="code-name">span.anchor</code></p></td><td><p class="text">none</p></td><td><p class="text">generated</p></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="credits" epub:type="credits" role="doc-credits">From <code class="code-path">profiles/base/base.yaml</code>, version 0.4.0</p>
+    </figure>
+    <span id="ch09-t1-end" class="anchor"/>
+    <aside id="ch09-sp-header" class="specimen" aria-labelledby="ch09-sp-header-t">
+      <header>
+        <h3 id="ch09-sp-header-t" class="title">Specimen: a subtitle and an author line</h3>
+        <p class="subtitle" epub:type="subtitle" role="doc-subtitle">What stands under a title</p>
+        <p class="authors" epub:type="contributors">Alice and Bob</p>
+      </header>
+      <p class="text-first">A section's header holds its heading and whatever stands with it. Here that is a subtitle and one author line, each a paragraph after the heading, inside the header of this box.</p>
+    </aside>
+    <p class="text">The page break has no specimen. Its folio is a fact about a printed book, and one typed here would point a reader at a page that was never printed.</p>
+  </section>
+
+  <section id="ch09-front" class="section" aria-labelledby="ch09-front-t">
+    <h2 id="ch09-front-t" class="head-a">Front matter</h2>
+    <p class="text-first">Front matter is everything before the first chapter: the cover; the pages that name the book; the copyright page, with its notice, its cataloguing data and its colophon; the dedication and the epigraph; the praise; the forewords, prefaces and introductions; and the contents and the lists that let a reader find the rest. <a href="#ch09-t2">Table 9.2</a> has the pages, and <a href="#ch09-t3">table 9.3</a> the contents and the lists of illustrations, tables, audio and video.</p>
+    <p class="text">Most entries here are sections that stand at the top level of a book, so none of the group has a specimen: this book's own front matter uses each of them once. The few that are paragraphs, such as the title page's edition line or an endorsement's credit, take their feature from the section they sit in, so that <code class="code-name">p.credits</code> in an endorsements section is <code class="code-name">Endorsements Credits</code>, and they are shown there too. Three sections live only inside the copyright page, and the contents list only in the contents or a part's own contents.</p>
+    <p class="table-skip"><a href="#ch09-t2-end">Skip the table</a></p>
+    <figure id="ch09-t2" class="table">
+      <figcaption><p class="caption"><span class="label" epub:type="label">Table</span> <span class="ordinal" epub:type="ordinal">9.2</span> Front matter: the pages</p></figcaption>
+      <div class="table" tabindex="0">
+        <table role="table">
+          <thead><tr><th scope="col"><p class="head">Name</p></th><th scope="col"><p class="head">What it is</p></th><th scope="col"><p class="head">XHTML</p></th><th scope="col"><p class="head">epub:type / role</p></th><th scope="col"><p class="head">Word style</p></th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code class="code-name">cover</code></th><td><p class="text">The cover document, first in the spine and not linear; one image.</p></td><td><p class="text"><code class="code-name">section.cover</code></p></td><td><p class="text">none</p></td><td><p class="text">generated</p></td></tr>
+            <tr><th scope="row"><code class="code-name">cover-image</code></th><td><p class="text">The cover image, in a paragraph of the cover document.</p></td><td><p class="text"><code class="code-name">img.cover</code></p></td><td><p class="text"><code>cover</code> / <code>doc-cover</code></p></td><td><p class="text">generated</p></td></tr>
+            <tr><th scope="row"><code class="code-name">half-title</code></th><td><p class="text">The half-title page.</p></td><td><p class="text"><code class="code-name">section.half-title</code></p></td><td><p class="text"><code>halftitlepage</code> / none</p></td><td><p class="text">Half Title</p></td></tr>
+            <tr><th scope="row"><code class="code-name">series-page</code></th><td><p class="text">The list of the series the book belongs to; precedes the title page.</p></td><td><p class="text"><code class="code-name">section.series-page</code></p></td><td><p class="text"><code>seriespage</code> / none</p></td><td><p class="text">Series Page Title</p></td></tr>
+            <tr><th scope="row"><code class="code-name">title-page</code></th><td><p class="text">The title page: title, subtitle, edition, authors, publisher.</p></td><td><p class="text"><code class="code-name">section.title-page</code></p></td><td><p class="text"><code>titlepage</code> / none</p></td><td><p class="text">Title Page Title</p></td></tr>
+            <tr><th scope="row"><code class="code-name">title-page-edition</code></th><td><p class="text">The edition line of the title page.</p></td><td><p class="text"><code class="code-name">p.edition</code></p></td><td><p class="text">none</p></td><td><p class="text">Title Page Edition</p></td></tr>
+            <tr><th scope="row"><code class="code-name">title-page-publisher</code></th><td><p class="text">The publisher line of the title page.</p></td><td><p class="text"><code class="code-name">p.publisher</code></p></td><td><p class="text">none</p></td><td><p class="text">Title Page Publisher</p></td></tr>
+            <tr><th scope="row"><code class="code-name">copyright</code></th><td><p class="text">The copyright page; front or back by the house's choice.</p></td><td><p class="text"><code class="code-name">section.copyright</code></p></td><td><p class="text"><code>copyright-page</code> / none</p></td><td><p class="text">Copyright Title</p></td></tr>
+            <tr><th scope="row"><code class="code-name">copyright-text</code></th><td><p class="text">A paragraph of the copyright page.</p></td><td><p class="text"><code class="code-name">p.text</code></p></td><td><p class="text">none</p></td><td><p class="text">Copyright Text</p></td></tr>
+            <tr><th scope="row"><code class="code-name">copyright-head</code></th><td><p class="text">A run-in head on the copyright page.</p></td><td><p class="text"><code class="code-name">p.head</code></p></td><td><p class="text">none</p></td><td><p class="text">Copyright Head</p></td></tr>
+            <tr><th scope="row"><code class="code-name">copyright-break</code></th><td><p class="text">A copyright paragraph after a space break, full out.</p></td><td><p class="text"><code class="code-name">p.break</code></p></td><td><p class="text">none</p></td><td><p class="text">Copyright Break</p></td></tr>
+            <tr><th scope="row"><code class="code-name">notice</code></th><td><p class="text">The publisher's notice, within the copyright page.</p><p class="text">Inside: <code class="code-name">copyright</code>.</p></td><td><p class="text"><code class="code-name">section.notice</code></p></td><td><p class="text"><code>notice</code> / <code>doc-notice</code></p></td><td><p class="text">Copyright Notice</p></td></tr>
+            <tr><th scope="row"><code class="code-name">cip</code></th><td><p class="text">The cataloguing-in-publication data, within the copyright page.</p><p class="text">Inside: <code class="code-name">copyright</code>.</p></td><td><p class="text"><code class="code-name">section.cip</code></p></td><td><p class="text">none</p></td><td><p class="text">Copyright CIP</p></td></tr>
+            <tr><th scope="row"><code class="code-name">colophon</code></th><td><p class="text">The colophon, within the copyright page.</p><p class="text">Inside: <code class="code-name">copyright</code>.</p></td><td><p class="text"><code class="code-name">section.colophon</code></p></td><td><p class="text"><code>colophon</code> / <code>doc-colophon</code></p></td><td><p class="text">Copyright Colophon</p></td></tr>
+            <tr><th scope="row"><code class="code-name">dedication</code></th><td><p class="text">The dedication; follows the title page.</p></td><td><p class="text"><code class="code-name">section.dedication</code></p></td><td><p class="text"><code>dedication</code> / <code>doc-dedication</code></p></td><td><p class="text">Dedication Text</p></td></tr>
+            <tr><th scope="row"><code class="code-name">epigraph</code></th><td><p class="text">A book epigraph.</p></td><td><p class="text"><code class="code-name">section.epigraph</code></p></td><td><p class="text"><code>epigraph</code> / <code>doc-epigraph</code></p></td><td><p class="text">Epigraph Text</p></td></tr>
+            <tr><th scope="row"><code class="code-name">epigraph-credits</code></th><td><p class="text">The source of an epigraph.</p></td><td><p class="text"><code class="code-name">p.credits</code></p></td><td><p class="text"><code>credits</code> / <code>doc-credits</code></p></td><td><p class="text">Epigraph Credits</p></td></tr>
+            <tr><th scope="row"><code class="code-name">endorsements</code></th><td><p class="text">The praise page.</p></td><td><p class="text"><code class="code-name">section.endorsements</code></p></td><td><p class="text"><code>frontmatter</code> / none</p></td><td><p class="text">Endorsements Title</p></td></tr>
+            <tr><th scope="row"><code class="code-name">endorsement-text</code></th><td><p class="text">One endorsement.</p></td><td><p class="text"><code class="code-name">p.text</code></p></td><td><p class="text">none</p></td><td><p class="text">Endorsements Text</p></td></tr>
+            <tr><th scope="row"><code class="code-name">endorsement-credits</code></th><td><p class="text">Who gave an endorsement.</p></td><td><p class="text"><code class="code-name">p.credits</code></p></td><td><p class="text"><code>credits</code> / <code>doc-credits</code></p></td><td><p class="text">Endorsements Credits</p></td></tr>
+            <tr><th scope="row"><code class="code-name">foreword</code></th><td><p class="text">A foreword.</p></td><td><p class="text"><code class="code-name">section.foreword</code></p></td><td><p class="text"><code>foreword</code> / <code>doc-foreword</code></p></td><td><p class="text">Foreword Title</p></td></tr>
+            <tr><th scope="row"><code class="code-name">preface</code></th><td><p class="text">A preface.</p></td><td><p class="text"><code class="code-name">section.preface</code></p></td><td><p class="text"><code>preface</code> / <code>doc-preface</code></p></td><td><p class="text">Preface Title</p></td></tr>
+            <tr><th scope="row"><code class="code-name">acknowledgements</code></th><td><p class="text">The acknowledgements.</p></td><td><p class="text"><code class="code-name">section.acknowledgements</code></p></td><td><p class="text"><code>acknowledgments</code> / <code>doc-acknowledgments</code></p></td><td><p class="text">Acknowledgements Title</p></td></tr>
+            <tr><th scope="row"><code class="code-name">introduction</code></th><td><p class="text">An introduction.</p></td><td><p class="text"><code class="code-name">section.introduction</code></p></td><td><p class="text"><code>introduction</code> / <code>doc-introduction</code></p></td><td><p class="text">Introduction Title</p></td></tr>
+            <tr><th scope="row"><code class="code-name">prologue</code></th><td><p class="text">A prologue.</p></td><td><p class="text"><code class="code-name">section.prologue</code></p></td><td><p class="text"><code>prologue</code> / <code>doc-prologue</code></p></td><td><p class="text">Prologue Title</p></td></tr>
+            <tr><th scope="row"><code class="code-name">contributors</code></th><td><p class="text">Notes on the contributors.</p></td><td><p class="text"><code class="code-name">section.contributors</code></p></td><td><p class="text"><code>contributors</code> / none</p></td><td><p class="text">Contributors Title</p></td></tr>
+            <tr><th scope="row"><code class="code-name">about-the-author</code></th><td><p class="text">About the author.</p></td><td><p class="text"><code class="code-name">section.about-the-author</code></p></td><td><p class="text"><code>contributors</code> / none</p></td><td><p class="text">About the Author Title</p></td></tr>
+            <tr><th scope="row"><code class="code-name">abbreviations</code></th><td><p class="text">A list of abbreviations as a term list.</p></td><td><p class="text"><code class="code-name">section.abbreviations</code></p></td><td><p class="text"><code>glossary</code> / <code>doc-glossary</code></p></td><td><p class="text">Abbreviations Title</p></td></tr>
+            <tr><th scope="row"><code class="code-name">chronology</code></th><td><p class="text">A chronology.</p></td><td><p class="text"><code class="code-name">section.chronology</code></p></td><td><p class="text"><code>frontmatter</code> / none</p></td><td><p class="text">Chronology Title</p></td></tr>
+            <tr><th scope="row"><code class="code-name">front-matter</code></th><td><p class="text">Any other front matter.</p></td><td><p class="text"><code class="code-name">section.front-matter</code></p></td><td><p class="text"><code>frontmatter</code> / none</p></td><td><p class="text">Front Matter Title</p></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="credits" epub:type="credits" role="doc-credits">From <code class="code-path">profiles/base/base.yaml</code>, version 0.4.0</p>
+    </figure>
+    <span id="ch09-t2-end" class="anchor"/>
+    <p class="table-skip"><a href="#ch09-t3-end">Skip the table</a></p>
+    <figure id="ch09-t3" class="table">
+      <figcaption><p class="caption"><span class="label" epub:type="label">Table</span> <span class="ordinal" epub:type="ordinal">9.3</span> Front matter: the contents and the lists</p></figcaption>
+      <div class="table" tabindex="0">
+        <table role="table">
+          <thead><tr><th scope="col"><p class="head">Name</p></th><th scope="col"><p class="head">What it is</p></th><th scope="col"><p class="head">XHTML</p></th><th scope="col"><p class="head">epub:type / role</p></th><th scope="col"><p class="head">Word style</p></th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code class="code-name">toc</code></th><td><p class="text">The contents.</p></td><td><p class="text"><code class="code-name">nav.toc</code></p></td><td><p class="text"><code>toc</code> / <code>doc-toc</code></p></td><td><p class="text">TOC Title</p></td></tr>
+            <tr><th scope="row"><code class="code-name">toc-list</code></th><td><p class="text">The ordered list of contents items.</p><p class="text">Inside: <code class="code-name">toc</code>, <code class="code-name">part-toc</code>.</p></td><td><p class="text"><code class="code-name">ol.list</code></p></td><td><p class="text">none</p></td><td><p class="text">TOC List</p></td></tr>
+            <tr><th scope="row"><code class="code-name">toc-level-1</code></th><td><p class="text">A first-level contents item.</p></td><td><p class="text"><code class="code-name">li.level-1</code></p></td><td><p class="text">none</p></td><td><p class="text">TOC Level 1</p></td></tr>
+            <tr><th scope="row"><code class="code-name">toc-level-2</code></th><td><p class="text">A second-level contents item.</p></td><td><p class="text"><code class="code-name">li.level-2</code></p></td><td><p class="text">none</p></td><td><p class="text">TOC Level 2</p></td></tr>
+            <tr><th scope="row"><code class="code-name">toc-part</code></th><td><p class="text">A part in the contents.</p></td><td><p class="text"><code class="code-name">li.part</code></p></td><td><p class="text">none</p></td><td><p class="text">TOC Part</p></td></tr>
+            <tr><th scope="row"><code class="code-name">toc-front</code></th><td><p class="text">A front-matter item in the contents.</p></td><td><p class="text"><code class="code-name">li.front</code></p></td><td><p class="text">none</p></td><td><p class="text">TOC Front</p></td></tr>
+            <tr><th scope="row"><code class="code-name">toc-back</code></th><td><p class="text">A back-matter item in the contents.</p></td><td><p class="text"><code class="code-name">li.back</code></p></td><td><p class="text">none</p></td><td><p class="text">TOC Back</p></td></tr>
+            <tr><th scope="row"><code class="code-name">toc-authors</code></th><td><p class="text">A chapter's authors, inside a contents item.</p></td><td><p class="text"><code class="code-name">span.authors</code></p></td><td><p class="text">none</p></td><td><p class="text">TOC Authors</p></td></tr>
+            <tr><th scope="row"><code class="code-name">loi</code></th><td><p class="text">The list of illustrations, required when numbered figures exist.</p></td><td><p class="text"><code class="code-name">nav.loi</code></p></td><td><p class="text"><code>loi</code> / none</p></td><td><p class="text">LOI Title</p></td></tr>
+            <tr><th scope="row"><code class="code-name">lot</code></th><td><p class="text">The list of tables, required when numbered tables exist.</p></td><td><p class="text"><code class="code-name">nav.lot</code></p></td><td><p class="text"><code>lot</code> / none</p></td><td><p class="text">LOT Title</p></td></tr>
+            <tr><th scope="row"><code class="code-name">loa</code></th><td><p class="text">The list of audio.</p></td><td><p class="text"><code class="code-name">nav.loa</code></p></td><td><p class="text"><code>loa</code> / none</p></td><td><p class="text">LOA Title</p></td></tr>
+            <tr><th scope="row"><code class="code-name">lov</code></th><td><p class="text">The list of video.</p></td><td><p class="text"><code class="code-name">nav.lov</code></p></td><td><p class="text"><code>lov</code> / none</p></td><td><p class="text">LOV Title</p></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="credits" epub:type="credits" role="doc-credits">From <code class="code-path">profiles/base/base.yaml</code>, version 0.4.0</p>
+    </figure>
+    <span id="ch09-t3-end" class="anchor"/>
+  </section>
+
+  <section id="ch09-body" class="section" aria-labelledby="ch09-body-t">
+    <h2 id="ch09-body-t" class="head-a">Body sections</h2>
+    <p class="text-first">The body is parts and chapters, and the sections inside a chapter. In the base, parts and chapters stand side by side at the top level, and the navigation nests the chapters under their part. A numbered chapter's title carries the number group of the frame, and its opener has a number line in its header. A chapter's closing sections, its notes, references, questions, review, summary and further reading, stand only directly inside a chapter.</p>
+    <p class="text">Interior sections are one element, <code class="code-name">section.section</code>, at four depths. The heading's element is its depth and its class is the style: a first-level head directly under a chapter is an <code class="code-name">h2.head-a</code>, and each level down adds one, to <code class="code-name">Head D</code>.</p>
+    <p class="table-skip"><a href="#ch09-t4-end">Skip the table</a></p>
+    <figure id="ch09-t4" class="table">
+      <figcaption><p class="caption"><span class="label" epub:type="label">Table</span> <span class="ordinal" epub:type="ordinal">9.4</span> Body sections</p></figcaption>
+      <div class="table" tabindex="0">
+        <table role="table">
+          <thead><tr><th scope="col"><p class="head">Name</p></th><th scope="col"><p class="head">What it is</p></th><th scope="col"><p class="head">XHTML</p></th><th scope="col"><p class="head">epub:type / role</p></th><th scope="col"><p class="head">Word style</p></th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code class="code-name">part</code></th><td><p class="text">A part. In the base, parts and chapters stand side by side at the top level and the nav nests chapters under parts (flat hierarchy).</p></td><td><p class="text"><code class="code-name">section.part</code></p></td><td><p class="text"><code>part</code> / <code>doc-part</code></p></td><td><p class="text">Part Title</p></td></tr>
+            <tr><th scope="row"><code class="code-name">part-number</code></th><td><p class="text">The number line of a part opener.</p></td><td><p class="text"><code class="code-name">p.number</code></p></td><td><p class="text">none</p></td><td><p class="text">Part Number</p></td></tr>
+            <tr><th scope="row"><code class="code-name">part-toc</code></th><td><p class="text">A part's own contents list, inside its header.</p><p class="text">Inside: <code class="code-name">part</code>.</p></td><td><p class="text"><code class="code-name">nav.part-toc</code></p></td><td><p class="text">none</p></td><td><p class="text">Part TOC Title</p></td></tr>
+            <tr><th scope="row"><code class="code-name">chapter</code></th><td><p class="text">A chapter; a numbered chapter's title carries the number group.</p></td><td><p class="text"><code class="code-name">section.chapter</code></p></td><td><p class="text"><code>chapter</code> / <code>doc-chapter</code></p></td><td><p class="text">Chapter Title</p></td></tr>
+            <tr><th scope="row"><code class="code-name">chapter-number</code></th><td><p class="text">The number line of a chapter opener.</p></td><td><p class="text"><code class="code-name">p.number</code></p></td><td><p class="text">none</p></td><td><p class="text">Chapter Number</p></td></tr>
+            <tr><th scope="row"><code class="code-name">conclusion</code></th><td><p class="text">A conclusion.</p></td><td><p class="text"><code class="code-name">section.conclusion</code></p></td><td><p class="text"><code>conclusion</code> / <code>doc-conclusion</code></p></td><td><p class="text">Conclusion Title</p></td></tr>
+            <tr><th scope="row"><code class="code-name">epilogue</code></th><td><p class="text">An epilogue.</p></td><td><p class="text"><code class="code-name">section.epilogue</code></p></td><td><p class="text"><code>epilogue</code> / <code>doc-epilogue</code></p></td><td><p class="text">Epilogue Title</p></td></tr>
+            <tr><th scope="row"><code class="code-name">afterword</code></th><td><p class="text">An afterword.</p></td><td><p class="text"><code class="code-name">section.afterword</code></p></td><td><p class="text"><code>afterword</code> / <code>doc-afterword</code></p></td><td><p class="text">Afterword Title</p></td></tr>
+            <tr><th scope="row"><code class="code-name">section-a</code></th><td><p class="text">An interior section at the first level below a chapter; its heading element is its depth.</p></td><td><p class="text"><code class="code-name">section.section</code></p></td><td><p class="text">none</p></td><td><p class="text">Head A</p></td></tr>
+            <tr><th scope="row"><code class="code-name">section-b</code></th><td><p class="text">An interior section at the second level.</p></td><td><p class="text"><code class="code-name">section.section</code></p></td><td><p class="text">none</p></td><td><p class="text">Head B</p></td></tr>
+            <tr><th scope="row"><code class="code-name">section-c</code></th><td><p class="text">An interior section at the third level; its heading is not wholly italic.</p></td><td><p class="text"><code class="code-name">section.section</code></p></td><td><p class="text">none</p></td><td><p class="text">Head C</p></td></tr>
+            <tr><th scope="row"><code class="code-name">section-d</code></th><td><p class="text">An interior section at the fourth level.</p></td><td><p class="text"><code class="code-name">section.section</code></p></td><td><p class="text">none</p></td><td><p class="text">Head D</p></td></tr>
+            <tr><th scope="row"><code class="code-name">chapter-endnotes</code></th><td><p class="text">A chapter's own notes, at its end.</p><p class="text">Inside: <code class="code-name">chapter</code>.</p></td><td><p class="text"><code class="code-name">section.chapter-endnotes</code></p></td><td><p class="text"><code>endnotes</code> / <code>doc-endnotes</code></p></td><td><p class="text">Chapter Endnotes Title</p></td></tr>
+            <tr><th scope="row"><code class="code-name">chapter-references</code></th><td><p class="text">A chapter's references.</p><p class="text">Inside: <code class="code-name">chapter</code>.</p></td><td><p class="text"><code class="code-name">section.chapter-references</code></p></td><td><p class="text"><code>bibliography</code> / <code>doc-bibliography</code></p></td><td><p class="text">Chapter References Title</p></td></tr>
+            <tr><th scope="row"><code class="code-name">questions</code></th><td><p class="text">Questions for review at the end of a chapter.</p><p class="text">Inside: <code class="code-name">chapter</code>.</p></td><td><p class="text"><code class="code-name">section.questions</code></p></td><td><p class="text"><code>assessments</code> / none</p></td><td><p class="text">Questions Title</p></td></tr>
+            <tr><th scope="row"><code class="code-name">review</code></th><td><p class="text">A chapter review.</p><p class="text">Inside: <code class="code-name">chapter</code>.</p></td><td><p class="text"><code class="code-name">section.review</code></p></td><td><p class="text">none</p></td><td><p class="text">Review Title</p></td></tr>
+            <tr><th scope="row"><code class="code-name">summary</code></th><td><p class="text">A chapter summary.</p><p class="text">Inside: <code class="code-name">chapter</code>.</p></td><td><p class="text"><code class="code-name">section.summary</code></p></td><td><p class="text">none</p></td><td><p class="text">Summary Title</p></td></tr>
+            <tr><th scope="row"><code class="code-name">further-reading</code></th><td><p class="text">Further reading for a chapter.</p><p class="text">Inside: <code class="code-name">chapter</code>.</p></td><td><p class="text"><code class="code-name">section.further-reading</code></p></td><td><p class="text">none</p></td><td><p class="text">Further Reading Title</p></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="credits" epub:type="credits" role="doc-credits">From <code class="code-path">profiles/base/base.yaml</code>, version 0.4.0</p>
+    </figure>
+    <span id="ch09-t4-end" class="anchor"/>
+    <section id="ch09-body-interior" class="section" aria-labelledby="ch09-body-interior-t">
+      <h3 id="ch09-body-interior-t" class="head-b">Interior sections, in use</h3>
+      <p class="text-first">This section is its own specimen. It is an interior section at the second level, a <code class="code-name">section-b</code>: its heading is an <code class="code-name">h3</code> of the class <code>head-b</code>, because it stands inside a section inside a chapter, and in a manuscript its heading is styled <code class="code-name">Head B</code>.</p>
+      <section id="ch09-body-third" class="section" aria-labelledby="ch09-body-third-t">
+        <h4 id="ch09-body-third-t" class="head-c">The third level</h4>
+        <p class="text-first">One level down, the heading is an <code class="code-name">h4.head-c</code>. The base asks that a third-level heading not be wholly italic, which is a matter for the stylesheet and the editor rather than the markup.</p>
+        <section id="ch09-body-fourth" class="section" aria-labelledby="ch09-body-fourth-t">
+          <h5 id="ch09-body-fourth-t" class="head-d">The fourth level</h5>
+          <p class="text-first">And this is the deepest level the base names: <code class="code-name">h5.head-d</code>, styled <code class="code-name">Head D</code>. A book that needs a fifth level of heading usually has a different problem.</p>
+        </section>
+      </section>
+    </section>
+    <p class="text">The closing sections are shown by Part I, whose chapters each end with a summary, questions, further reading and references, and by chapter 11, which keeps its own notes in a <code class="code-name">chapter-endnotes</code> section.</p>
+  </section>
+
+  <section id="ch09-back" class="section" aria-labelledby="ch09-back-t">
+    <h2 id="ch09-back-t" class="head-a">Back matter</h2>
+    <p class="text-first">The back matter is the appendices, the collected notes, the glossary, the bibliography, the answers, the index, and anything else a book needs after its last chapter. Like the front matter, its sections stand at the top level, and its paragraphs take their feature from them: <code class="code-name">p.text</code> is an answer in the answers and an endnote's text in an endnote, and <code class="code-name">li.entry-2</code> is a subentry of the index.</p>
+    <p class="text">So this book's own back matter shows them. Appendix A opens with an appendix's number line, chapter 11 lists its notes in the endnote markup, and the index at the back runs to its fourth level.</p>
+    <p class="table-skip"><a href="#ch09-t5-end">Skip the table</a></p>
+    <figure id="ch09-t5" class="table">
+      <figcaption><p class="caption"><span class="label" epub:type="label">Table</span> <span class="ordinal" epub:type="ordinal">9.5</span> Back matter</p></figcaption>
+      <div class="table" tabindex="0">
+        <table role="table">
+          <thead><tr><th scope="col"><p class="head">Name</p></th><th scope="col"><p class="head">What it is</p></th><th scope="col"><p class="head">XHTML</p></th><th scope="col"><p class="head">epub:type / role</p></th><th scope="col"><p class="head">Word style</p></th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code class="code-name">appendix</code></th><td><p class="text">An appendix.</p></td><td><p class="text"><code class="code-name">section.appendix</code></p></td><td><p class="text"><code>appendix</code> / <code>doc-appendix</code></p></td><td><p class="text">Appendix Title</p></td></tr>
+            <tr><th scope="row"><code class="code-name">appendix-number</code></th><td><p class="text">The number line of an appendix.</p></td><td><p class="text"><code class="code-name">p.number</code></p></td><td><p class="text">none</p></td><td><p class="text">Appendix Number</p></td></tr>
+            <tr><th scope="row"><code class="code-name">endnotes</code></th><td><p class="text">The collected notes.</p></td><td><p class="text"><code class="code-name">section.endnotes</code></p></td><td><p class="text"><code>endnotes</code> / <code>doc-endnotes</code></p></td><td><p class="text">Endnotes Title</p></td></tr>
+            <tr><th scope="row"><code class="code-name">endnote-list</code></th><td><p class="text">The ordered list of endnotes.</p></td><td><p class="text"><code class="code-name">ol.list</code></p></td><td><p class="text">none</p></td><td><p class="text">Endnotes List</p></td></tr>
+            <tr><th scope="row"><code class="code-name">endnote</code></th><td><p class="text">One endnote, generated from a Word endnote; its first link is a backlink. No role: DPUB-ARIA 1.1 deprecates doc-endnote, and the list's section carries doc-endnotes.</p></td><td><p class="text"><code class="code-name">li.endnote</code></p></td><td><p class="text"><code>endnote</code> / none</p></td><td><p class="text">generated</p></td></tr>
+            <tr><th scope="row"><code class="code-name">endnote-text</code></th><td><p class="text">The text of an endnote.</p></td><td><p class="text"><code class="code-name">p.text</code></p></td><td><p class="text">none</p></td><td><p class="text">Endnote Text</p></td></tr>
+            <tr><th scope="row"><code class="code-name">glossary</code></th><td><p class="text">The glossary.</p></td><td><p class="text"><code class="code-name">section.glossary</code></p></td><td><p class="text"><code>glossary</code> / <code>doc-glossary</code></p></td><td><p class="text">Glossary Title</p></td></tr>
+            <tr><th scope="row"><code class="code-name">glossary-term</code></th><td><p class="text">A glossary term.</p></td><td><p class="text"><code class="code-name">dt.term</code></p></td><td><p class="text">none / <code>term</code></p></td><td><p class="text">Glossary Term</p></td></tr>
+            <tr><th scope="row"><code class="code-name">glossary-definition</code></th><td><p class="text">A glossary term's definition.</p></td><td><p class="text"><code class="code-name">dd.definition</code></p></td><td><p class="text">none / <code>definition</code></p></td><td><p class="text">Glossary Definition</p></td></tr>
+            <tr><th scope="row"><code class="code-name">bibliography</code></th><td><p class="text">Works cited.</p></td><td><p class="text"><code class="code-name">section.bibliography</code></p></td><td><p class="text"><code>bibliography</code> / <code>doc-bibliography</code></p></td><td><p class="text">Bibliography Title</p></td></tr>
+            <tr><th scope="row"><code class="code-name">bibliography-entry</code></th><td><p class="text">One work cited.</p></td><td><p class="text"><code class="code-name">p.entry</code></p></td><td><p class="text"><code>biblioentry</code> / none</p></td><td><p class="text">Bibliography Entry</p></td></tr>
+            <tr><th scope="row"><code class="code-name">answers</code></th><td><p class="text">Answers to the questions, linked to them both ways.</p></td><td><p class="text"><code class="code-name">section.answers</code></p></td><td><p class="text"><code>answers</code> / none</p></td><td><p class="text">Answers Title</p></td></tr>
+            <tr><th scope="row"><code class="code-name">answer-text</code></th><td><p class="text">An answer.</p></td><td><p class="text"><code class="code-name">p.text</code></p></td><td><p class="text">none</p></td><td><p class="text">Answers Text</p></td></tr>
+            <tr><th scope="row"><code class="code-name">index</code></th><td><p class="text">The index.</p></td><td><p class="text"><code class="code-name">section.index</code></p></td><td><p class="text"><code>index</code> / <code>doc-index</code></p></td><td><p class="text">Index Title</p></td></tr>
+            <tr><th scope="row"><code class="code-name">index-group</code></th><td><p class="text">One letter of the index, labelled.</p><p class="text">Inside: <code class="code-name">index</code>.</p></td><td><p class="text"><code class="code-name">section.index-group</code></p></td><td><p class="text"><code>index-group</code> / none</p></td><td><p class="text">Index Letter</p></td></tr>
+            <tr><th scope="row"><code class="code-name">index-list</code></th><td><p class="text">A list of index entries at one level.</p></td><td><p class="text"><code class="code-name">ul.list</code></p></td><td><p class="text">none</p></td><td><p class="text">Index List</p></td></tr>
+            <tr><th scope="row"><code class="code-name">index-entry-1</code></th><td><p class="text">A main index entry.</p></td><td><p class="text"><code class="code-name">li.entry-1</code></p></td><td><p class="text"><code>index-entry</code> / none</p></td><td><p class="text">Index Entry 1</p></td></tr>
+            <tr><th scope="row"><code class="code-name">index-entry-2</code></th><td><p class="text">A subentry.</p></td><td><p class="text"><code class="code-name">li.entry-2</code></p></td><td><p class="text"><code>index-entry</code> / none</p></td><td><p class="text">Index Entry 2</p></td></tr>
+            <tr><th scope="row"><code class="code-name">index-entry-3</code></th><td><p class="text">A sub-subentry.</p></td><td><p class="text"><code class="code-name">li.entry-3</code></p></td><td><p class="text"><code>index-entry</code> / none</p></td><td><p class="text">Index Entry 3</p></td></tr>
+            <tr><th scope="row"><code class="code-name">index-entry-4</code></th><td><p class="text">A fourth-level entry.</p></td><td><p class="text"><code class="code-name">li.entry-4</code></p></td><td><p class="text"><code>index-entry</code> / none</p></td><td><p class="text">Index Entry 4</p></td></tr>
+            <tr><th scope="row"><code class="code-name">back-matter</code></th><td><p class="text">Any other back matter.</p></td><td><p class="text"><code class="code-name">section.back-matter</code></p></td><td><p class="text"><code>backmatter</code> / none</p></td><td><p class="text">Back Matter Title</p></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="credits" epub:type="credits" role="doc-credits">From <code class="code-path">profiles/base/base.yaml</code>, version 0.4.0</p>
+    </figure>
+    <span id="ch09-t5-end" class="anchor"/>
+  </section>
+
+  <section id="ch09-boxed" class="section" aria-labelledby="ch09-boxed-t">
+    <h2 id="ch09-boxed-t" class="head-a">Boxed matter</h2>
+    <p class="text-first">Boxed matter is what a page sets apart from its running text: a box, a tip, a notice, a warning, the objectives and outcomes of a chapter, a practice exercise, a case study, a footnote and a pull quote. Each is an <code class="code-name">aside</code>, and its feature is the aside's class, so a box's first paragraph is <code class="code-name">p.text-first</code> inside <code class="code-name">aside.box</code>, which a manuscript styles <code class="code-name">Box Text First</code>.</p>
+    <p class="text">Heading levels inside a box continue from the section around it, which is the base's default and the DAISY Knowledge Base's recommendation. The boxes below stand inside a specimen inside this section, and so their headings are <code class="code-name">h4</code>. Two entries of the group have no specimen here because Part I shows them in every chapter: the learning objectives that open each one, and the footnotes in its text.</p>
+    <p class="table-skip"><a href="#ch09-t6-end">Skip the table</a></p>
+    <figure id="ch09-t6" class="table">
+      <figcaption><p class="caption"><span class="label" epub:type="label">Table</span> <span class="ordinal" epub:type="ordinal">9.6</span> Boxed matter</p></figcaption>
+      <div class="table" tabindex="0">
+        <table role="table">
+          <thead><tr><th scope="col"><p class="head">Name</p></th><th scope="col"><p class="head">What it is</p></th><th scope="col"><p class="head">XHTML</p></th><th scope="col"><p class="head">epub:type / role</p></th><th scope="col"><p class="head">Word style</p></th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code class="code-name">box</code></th><td><p class="text">Boxed matter set apart from the running text; labelled uniquely by the generator; heading levels inside continue by default.</p></td><td><p class="text"><code class="code-name">aside.box</code></p></td><td><p class="text">none</p></td><td><p class="text">Box Title</p></td></tr>
+            <tr><th scope="row"><code class="code-name">box-text</code></th><td><p class="text">A paragraph in a box.</p></td><td><p class="text"><code class="code-name">p.text</code></p></td><td><p class="text">none</p></td><td><p class="text">Box Text</p></td></tr>
+            <tr><th scope="row"><code class="code-name">box-text-first</code></th><td><p class="text">The first paragraph in a box, or after a heading in one.</p></td><td><p class="text"><code class="code-name">p.text-first</code></p></td><td><p class="text">none</p></td><td><p class="text">Box Text First</p></td></tr>
+            <tr><th scope="row"><code class="code-name">box-list</code></th><td><p class="text">A bulleted list in a box.</p></td><td><p class="text"><code class="code-name">ul.list</code></p></td><td><p class="text">none</p></td><td><p class="text">Box List</p></td></tr>
+            <tr><th scope="row"><code class="code-name">tip</code></th><td><p class="text">A tip.</p></td><td><p class="text"><code class="code-name">aside.tip</code></p></td><td><p class="text"><code>tip</code> / <code>doc-tip</code></p></td><td><p class="text">Tip Title</p></td></tr>
+            <tr><th scope="row"><code class="code-name">tip-text</code></th><td><p class="text">A paragraph in a tip.</p></td><td><p class="text"><code class="code-name">p.text</code></p></td><td><p class="text">none</p></td><td><p class="text">Tip Text</p></td></tr>
+            <tr><th scope="row"><code class="code-name">notice-box</code></th><td><p class="text">An advisory notice set apart from the text. Its role is note: ARIA in HTML allows no doc-notice on an aside.</p></td><td><p class="text"><code class="code-name">aside.notice</code></p></td><td><p class="text"><code>notice</code> / <code>note</code></p></td><td><p class="text">Notice Title</p></td></tr>
+            <tr><th scope="row"><code class="code-name">notice-text</code></th><td><p class="text">A paragraph in a notice.</p></td><td><p class="text"><code class="code-name">p.text</code></p></td><td><p class="text">none</p></td><td><p class="text">Notice Text</p></td></tr>
+            <tr><th scope="row"><code class="code-name">warning</code></th><td><p class="text">A warning.</p></td><td><p class="text"><code class="code-name">aside.warning</code></p></td><td><p class="text"><code>warning</code> / none</p></td><td><p class="text">Warning Title</p></td></tr>
+            <tr><th scope="row"><code class="code-name">warning-text</code></th><td><p class="text">A paragraph in a warning.</p></td><td><p class="text"><code class="code-name">p.text</code></p></td><td><p class="text">none</p></td><td><p class="text">Warning Text</p></td></tr>
+            <tr><th scope="row"><code class="code-name">learning-objectives</code></th><td><p class="text">What a reader will be able to do after the chapter.</p></td><td><p class="text"><code class="code-name">aside.learning-objectives</code></p></td><td><p class="text"><code>learning-objectives</code> / none</p></td><td><p class="text">Learning Objectives Title</p></td></tr>
+            <tr><th scope="row"><code class="code-name">learning-outcomes</code></th><td><p class="text">The outcomes a chapter assesses.</p></td><td><p class="text"><code class="code-name">aside.learning-outcomes</code></p></td><td><p class="text"><code>learning-outcomes</code> / none</p></td><td><p class="text">Learning Outcomes Title</p></td></tr>
+            <tr><th scope="row"><code class="code-name">practice</code></th><td><p class="text">A practice exercise.</p></td><td><p class="text"><code class="code-name">aside.practice</code></p></td><td><p class="text"><code>practice</code> / none</p></td><td><p class="text">Practice Title</p></td></tr>
+            <tr><th scope="row"><code class="code-name">case-study</code></th><td><p class="text">A case study (the Structural Semantics Vocabulary's term).</p></td><td><p class="text"><code class="code-name">aside.case-study</code></p></td><td><p class="text"><code>case-study</code> / none</p></td><td><p class="text">Case Study Title</p></td></tr>
+            <tr><th scope="row"><code class="code-name">footnote</code></th><td><p class="text">A note placed at the foot of the page in print and at the end of the section in EPUB.</p></td><td><p class="text"><code class="code-name">aside.footnote</code></p></td><td><p class="text"><code>footnote</code> / <code>doc-footnote</code></p></td><td><p class="text">Footnote Text</p></td></tr>
+            <tr><th scope="row"><code class="code-name">pullquote</code></th><td><p class="text">A pull quote, repeating text from the page.</p></td><td><p class="text"><code class="code-name">aside.pullquote</code></p></td><td><p class="text"><code>pullquote</code> / <code>doc-pullquote</code></p></td><td><p class="text">Pull Quote</p></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="credits" epub:type="credits" role="doc-credits">From <code class="code-path">profiles/base/base.yaml</code>, version 0.4.0</p>
+    </figure>
+    <span id="ch09-t6-end" class="anchor"/>
+    <aside id="ch09-sp-box" class="specimen" aria-labelledby="ch09-sp-box-t">
+      <h3 id="ch09-sp-box-t" class="title">Specimen: a box</h3>
+      <aside id="ch09-box1" class="box" aria-labelledby="ch09-box1-t">
+        <h4 id="ch09-box1-t" class="title">Reading a row</h4>
+        <p class="text-first">Read a row of these tables from left to right and you have an entry's life in every tool: what it is called, what it is for, how the XML carries it, what a screen reader is told, and what an editor picks from the style menu.</p>
+        <p class="text">This is the second paragraph of the box, and so it is <code class="code-name">Box Text</code>. A box's list is a plain list, set in the box's own way:</p>
+        <ul class="list">
+          <li>the name, the key;</li>
+          <li>the element and class, the carrier;</li>
+          <li>the style, the name an editor sees.</li>
+        </ul>
+      </aside>
+    </aside>
+    <aside id="ch09-sp-advisory" class="specimen" aria-labelledby="ch09-sp-advisory-t">
+      <h3 id="ch09-sp-advisory-t" class="title">Specimen: a tip, a notice and a warning</h3>
+      <aside id="ch09-tip1" class="tip" epub:type="tip" role="doc-tip" aria-labelledby="ch09-tip1-t">
+        <h4 id="ch09-tip1-t" class="title">Tip</h4>
+        <p class="text">To find an entry's Word style without the table, set its feature, role and modifier side by side: Box, Text and First make <code class="code-name">Box Text First</code>.</p>
+      </aside>
+      <aside id="ch09-notice1" class="notice" epub:type="notice" role="note" aria-labelledby="ch09-notice1-t">
+        <h4 id="ch09-notice1-t" class="title">Notice</h4>
+        <p class="text">The tables in this chapter describe the base profile at version 0.4.0 and the house profile at version 0.2.0. A later release may add entries; the profile a book names is the one to read.</p>
+      </aside>
+      <aside id="ch09-warning1" class="warning" epub:type="warning" aria-labelledby="ch09-warning1-t">
+        <h4 id="ch09-warning1-t" class="title">Warning</h4>
+        <p class="text">Never type a label, an ordinal or a page break. They are generated, and a typed one is a promise the tooling did not make.</p>
+      </aside>
+    </aside>
+    <aside id="ch09-sp-teaching" class="specimen" aria-labelledby="ch09-sp-teaching-t">
+      <h3 id="ch09-sp-teaching-t" class="title">Specimen: learning outcomes and a practice exercise</h3>
+      <aside id="ch09-outcomes1" class="learning-outcomes" epub:type="learning-outcomes" aria-labelledby="ch09-outcomes1-t">
+        <h4 id="ch09-outcomes1-t" class="title">Learning outcomes</h4>
+        <p class="text">A chapter about lists might assess these:</p>
+        <ul class="list-bullet">
+          <li>name the list entry for a given kind and depth;</li>
+          <li>give its Word style and its XHTML;</li>
+          <li>say where a contents list or an index list may stand.</li>
+        </ul>
+      </aside>
+      <aside id="ch09-practice1" class="practice" epub:type="practice" aria-labelledby="ch09-practice1-t">
+        <h4 id="ch09-practice1-t" class="title">Practice: name the style</h4>
+        <p class="text">Without looking at <a href="#ch09-t8">table 9.8</a>, write down the Word style of a lower-roman list nested twice, and the element and class that carry it. Then look. If you wrote <code class="code-name">List Roman Lower Sub Sub</code> and <code class="code-name">ol.list-roman-lower-sub-sub</code>, the pattern has you.</p>
+      </aside>
+    </aside>
+    <aside id="ch09-sp-case" class="specimen" aria-labelledby="ch09-sp-case-t">
+      <h3 id="ch09-sp-case-t" class="title">Specimen: a case study</h3>
+      <aside id="ch09-case1" class="case-study" epub:type="case-study" aria-labelledby="ch09-case1-t">
+        <h4 id="ch09-case1-t" class="title">Case study: the numbers that were typed</h4>
+        <p class="text">Bob's firm was sent a law textbook whose author had numbered every list by hand: "1.", "1.1", "1.1.1", typed at the start of each paragraph, with tabs after them for good measure. In Word it looked perfect. As data it was a run of paragraphs that happened to begin with digits, and when Alice moved one clause, the numbers of the twelve after it were wrong.</p>
+        <p class="text">The repair was the vocabulary. Each paragraph was styled as the list it belonged to, <code class="code-name">List Legal</code>, <code class="code-name">List Legal Sub</code> and <code class="code-name">List Legal Sub Sub</code>, and the typed numbers were deleted. From then on the numbers belonged to the list, and the only numbers written into the text were the ones a renderer writes, as <code class="code-name">span.list-legal-number</code>, for a reading system without CSS counters. "The best numbering," said Bob, "is the kind nobody typed."</p>
+      </aside>
+    </aside>
+    <aside id="ch09-sp-pullquote" class="specimen" aria-labelledby="ch09-sp-pullquote-t">
+      <h3 id="ch09-sp-pullquote-t" class="title">Specimen: a pull quote</h3>
+      <p class="text-first">A pull quote repeats text from its page; this one repeats a sentence from the opening of this chapter.</p>
+      <aside id="ch09-pq" class="pullquote" epub:type="pullquote" role="doc-pullquote" aria-label="Pull quote, chapter 9">
+        <p>An entry is shown as it is used, or not at all.</p>
+      </aside>
+    </aside>
+  </section>
+
+  <section id="ch09-block" class="section" aria-labelledby="ch09-block-t">
+    <h2 id="ch09-block-t" class="head-a">Paragraphs and blocks</h2>
+    <p class="text-first">Block content is what a chapter is made of between its headings. The profile keeps it in one long group, which this chapter takes in three: the paragraphs and blocks in <a href="#ch09-t7">table 9.7</a>, the lists in <a href="#ch09-t8">tables 9.8</a> and <a href="#ch09-t9">9.9</a>, and the figures and tables in <a href="#ch09-t10">table 9.10</a>.</p>
+    <p class="text">The paragraphs are body text and its variants, display equations, verse, dialogue, signatures and source lines. The blocks are the block quotation, which holds paragraphs, and the columns, which hold columns.</p>
+    <p class="table-skip"><a href="#ch09-t7-end">Skip the table</a></p>
+    <figure id="ch09-t7" class="table">
+      <figcaption><p class="caption"><span class="label" epub:type="label">Table</span> <span class="ordinal" epub:type="ordinal">9.7</span> Paragraphs and blocks</p></figcaption>
+      <div class="table" tabindex="0">
+        <table role="table">
+          <thead><tr><th scope="col"><p class="head">Name</p></th><th scope="col"><p class="head">What it is</p></th><th scope="col"><p class="head">XHTML</p></th><th scope="col"><p class="head">epub:type / role</p></th><th scope="col"><p class="head">Word style</p></th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code class="code-name">text</code></th><td><p class="text">An indented body paragraph.</p></td><td><p class="text"><code class="code-name">p.text</code></p></td><td><p class="text">none</p></td><td><p class="text">Text</p></td></tr>
+            <tr><th scope="row"><code class="code-name">text-first</code></th><td><p class="text">The first paragraph after a heading or a block, set full out.</p></td><td><p class="text"><code class="code-name">p.text-first</code></p></td><td><p class="text">none</p></td><td><p class="text">Text First</p></td></tr>
+            <tr><th scope="row"><code class="code-name">text-break</code></th><td><p class="text">A full-out paragraph after a space break.</p></td><td><p class="text"><code class="code-name">p.text-break</code></p></td><td><p class="text">none</p></td><td><p class="text">Text Break</p></td></tr>
+            <tr><th scope="row"><code class="code-name">block</code></th><td><p class="text">An indented block.</p></td><td><p class="text"><code class="code-name">p.block</code></p></td><td><p class="text">none</p></td><td><p class="text">Block</p></td></tr>
+            <tr><th scope="row"><code class="code-name">quote</code></th><td><p class="text">A block quotation of one or more paragraphs, opened and closed in the manuscript.</p></td><td><p class="text"><code class="code-name">blockquote</code></p></td><td><p class="text">none</p></td><td><p class="text">Quote</p></td></tr>
+            <tr><th scope="row"><code class="code-name">block-quote</code></th><td><p class="text">A paragraph of a block quotation.</p></td><td><p class="text"><code class="code-name">p.block-quote</code></p></td><td><p class="text">none</p></td><td><p class="text">Block Quote</p></td></tr>
+            <tr><th scope="row"><code class="code-name">block-equation</code></th><td><p class="text">A display equation: a MathML math element, display block.</p></td><td><p class="text"><code class="code-name">p.block-equation</code></p></td><td><p class="text">none</p></td><td><p class="text">Block Equation</p></td></tr>
+            <tr><th scope="row"><code class="code-name">poetry-title</code></th><td><p class="text">The title of a poem.</p></td><td><p class="text"><code class="code-name">p.poetry-title</code></p></td><td><p class="text">none</p></td><td><p class="text">Poetry Title</p></td></tr>
+            <tr><th scope="row"><code class="code-name">poetry-1</code></th><td><p class="text">A line of verse.</p></td><td><p class="text"><code class="code-name">p.poetry-1</code></p></td><td><p class="text">none</p></td><td><p class="text">Poetry 1</p></td></tr>
+            <tr><th scope="row"><code class="code-name">poetry-1-break</code></th><td><p class="text">The first line of a stanza.</p></td><td><p class="text"><code class="code-name">p.poetry-1-break</code></p></td><td><p class="text">none</p></td><td><p class="text">Poetry 1 Break</p></td></tr>
+            <tr><th scope="row"><code class="code-name">poetry-2</code></th><td><p class="text">An indented line of verse.</p></td><td><p class="text"><code class="code-name">p.poetry-2</code></p></td><td><p class="text">none</p></td><td><p class="text">Poetry 2</p></td></tr>
+            <tr><th scope="row"><code class="code-name">poetry-2-break</code></th><td><p class="text">The first indented line of a stanza.</p></td><td><p class="text"><code class="code-name">p.poetry-2-break</code></p></td><td><p class="text">none</p></td><td><p class="text">Poetry 2 Break</p></td></tr>
+            <tr><th scope="row"><code class="code-name">poetry-credits</code></th><td><p class="text">The source of a poem.</p></td><td><p class="text"><code class="code-name">p.poetry-credits</code></p></td><td><p class="text"><code>credits</code> / <code>doc-credits</code></p></td><td><p class="text">Poetry Credits</p></td></tr>
+            <tr><th scope="row"><code class="code-name">dialogue-title</code></th><td><p class="text">The title of a dialogue.</p></td><td><p class="text"><code class="code-name">p.dialogue-title</code></p></td><td><p class="text">none</p></td><td><p class="text">Dialogue Title</p></td></tr>
+            <tr><th scope="row"><code class="code-name">dialogue-1</code></th><td><p class="text">A speech.</p></td><td><p class="text"><code class="code-name">p.dialogue-1</code></p></td><td><p class="text">none</p></td><td><p class="text">Dialogue 1</p></td></tr>
+            <tr><th scope="row"><code class="code-name">dialogue-2</code></th><td><p class="text">An indented speech.</p></td><td><p class="text"><code class="code-name">p.dialogue-2</code></p></td><td><p class="text">none</p></td><td><p class="text">Dialogue 2</p></td></tr>
+            <tr><th scope="row"><code class="code-name">dialogue-break</code></th><td><p class="text">A speech after a break.</p></td><td><p class="text"><code class="code-name">p.dialogue-break</code></p></td><td><p class="text">none</p></td><td><p class="text">Dialogue Break</p></td></tr>
+            <tr><th scope="row"><code class="code-name">signature</code></th><td><p class="text">A signature at the end of a section, lines by br.</p></td><td><p class="text"><code class="code-name">p.signature</code></p></td><td><p class="text">none</p></td><td><p class="text">Signature</p></td></tr>
+            <tr><th scope="row"><code class="code-name">source</code></th><td><p class="text">A source line.</p></td><td><p class="text"><code class="code-name">p.source</code></p></td><td><p class="text"><code>credits</code> / <code>doc-credits</code></p></td><td><p class="text">Source</p></td></tr>
+            <tr><th scope="row"><code class="code-name">columns</code></th><td><p class="text">A multi-column block, such as addresses on a copyright page.</p></td><td><p class="text"><code class="code-name">div.columns</code></p></td><td><p class="text">none</p></td><td><p class="text">Columns</p></td></tr>
+            <tr><th scope="row"><code class="code-name">column</code></th><td><p class="text">One column of a multi-column block.</p><p class="text">Inside: <code class="code-name">columns</code>.</p></td><td><p class="text"><code class="code-name">div.column</code></p></td><td><p class="text">none</p></td><td><p class="text">Column</p></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="credits" epub:type="credits" role="doc-credits">From <code class="code-path">profiles/base/base.yaml</code>, version 0.4.0</p>
+    </figure>
+    <span id="ch09-t7-end" class="anchor"/>
+    <aside id="ch09-sp-text" class="specimen" aria-labelledby="ch09-sp-text-t">
+      <h3 id="ch09-sp-text-t" class="title">Specimen: body paragraphs</h3>
+      <p class="text-first">The first paragraph after a heading or a block is set full out, with no indent, because there is nothing above it to tell it from. This is one.</p>
+      <p class="text">Every paragraph after it is indented, which is how a reader sees where one ends and the next begins without a blank line between them. This is one of those.</p>
+      <p class="text-break">After a space break, a deliberate gap in the text, the next paragraph is set full out again, for the same reason as the first. This paragraph comes after one.</p>
+      <p class="block">An indented block stands apart from the running text on both sides, for matter that is neither a quotation nor a list: a form of words, an address, a sentence set out to be looked at.</p>
+    </aside>
+    <aside id="ch09-sp-quote" class="specimen" aria-labelledby="ch09-sp-quote-t">
+      <h3 id="ch09-sp-quote-t" class="title">Specimen: a block quotation and its source</h3>
+      <p class="text-first">A block quotation of two paragraphs, from the house's own style guide, with its source line after it.</p>
+      <blockquote>
+        <p class="block-quote">A listing holds exactly one code listing and its caption, and no image. A picture of code is never code.</p>
+        <p class="block-quote">An excerpt quotes; it never paraphrases. A paraphrase is the book's own text, with the specification cited.</p>
+      </blockquote>
+      <p class="source" epub:type="credits" role="doc-credits">From the Book Production Press style guide, <code class="code-path">profiles/book-production-press/README.md</code>, Code and Quotation</p>
+    </aside>
+    <aside id="ch09-sp-poem" class="specimen" aria-labelledby="ch09-sp-poem-t">
+      <h3 id="ch09-sp-poem-t" class="title">Specimen: a poem</h3>
+      <p class="poetry-title">The Class Rule</p>
+      <p class="poetry-1-break">A feature names the box it's in;</p>
+      <p class="poetry-2">a role, the part it plays;</p>
+      <p class="poetry-1">a modifier may add a First,</p>
+      <p class="poetry-2">and every line obeys.</p>
+      <p class="poetry-2-break">The paragraph need never bear</p>
+      <p class="poetry-1">the name of where it's set:</p>
+      <p class="poetry-2">the box around it says it there,</p>
+      <p class="poetry-1">and no tool can forget.</p>
+      <p class="poetry-credits" epub:type="credits" role="doc-credits">Written for this specimen</p>
+    </aside>
+    <aside id="ch09-sp-dialogue" class="specimen" aria-labelledby="ch09-sp-dialogue-t">
+      <h3 id="ch09-sp-dialogue-t" class="title">Specimen: a dialogue and a signature</h3>
+      <p class="dialogue-title">At the conversion desk</p>
+      <p class="dialogue-1">ALICE: Is this a heading?</p>
+      <p class="dialogue-2">BOB: Only if its style says so. I have seen a heading that was a bold paragraph, a table cell and, once, a text box with a drop shadow.</p>
+      <p class="dialogue-1">ALICE: And the reader?</p>
+      <p class="dialogue-2">BOB: The reader sees a big word. A screen reader sees nothing at all.</p>
+      <p class="dialogue-break">CHARLIE: Then it is not a heading until it is styled as one. Write that down.</p>
+      <p class="signature">Charlie<br/>Production manager, Book Production Press</p>
+    </aside>
+    <aside id="ch09-sp-math" class="specimen" aria-labelledby="ch09-sp-math-t">
+      <h3 id="ch09-sp-math-t" class="title">Specimen: equations</h3>
+      <p class="text-first">A display equation is a paragraph holding one MathML <code class="code-name">math</code> element, displayed as a block. The base's entries and the house's together make the resolved profile's vocabulary:</p>
+      <p class="block-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" alttext="205 plus 13 equals 218"><mrow><mn>205</mn><mo>+</mo><mn>13</mn><mo>=</mo><mn>218</mn></mrow></math></p>
+      <p class="text">An inline equation is a span holding one, in the line: eleven kinds of list at three depths make <span class="equation-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" alttext="11 times 3 equals 33"><mrow><mn>11</mn><mo>×</mo><mn>3</mn><mo>=</mo><mn>33</mn></mrow></math></span> list entries, before the term lists and the lists that belong to one section.</p>
+    </aside>
+    <aside id="ch09-sp-columns" class="specimen" aria-labelledby="ch09-sp-columns-t">
+      <h3 id="ch09-sp-columns-t" class="title">Specimen: columns</h3>
+      <p class="text-first">A multi-column block, here of two columns, as the addresses or credits on a copyright page might be set.</p>
+      <div class="columns">
+        <div class="column">
+          <p class="text-first">The base profile: 205 entries, in <code class="code-path">profiles/base/base.yaml</code>.</p>
+        </div>
+        <div class="column">
+          <p class="text-first">The house profile: 13 entries, in <code class="code-path">profiles/book-production-press/book-production-press.yaml</code>.</p>
+        </div>
+      </div>
+    </aside>
+  </section>
+
+  <section id="ch09-lists" class="section" aria-labelledby="ch09-lists-t">
+    <h2 id="ch09-lists-t" class="head-a">Lists</h2>
+    <p class="text-first" id="ix-ch09-list">A list is numbering or bullets shared by paragraphs: a numbering style in Word, a named list in InDesign, an <code class="code-name">ol</code> or a <code class="code-name">ul</code> in the XML. The base names its lists by one pattern, <code class="code-name">list-&lt;kind&gt;</code>, nested once as <code class="code-name">-sub</code> and twice as <code class="code-name">-sub-sub</code>: eleven kinds at three depths, thirty-three lists in all. <a href="#ch09-t8">Table 9.8</a> has the ordered ones and <a href="#ch09-t9">table 9.9</a> the rest.</p>
+    <p class="text">Beside them stand the two term lists, stacked and in two columns, and the legal number, a span that a renderer writes for a target without CSS counters. The lists that belong to one section, the contents list, the endnote list, the index list and a box's list, are in the tables of their groups. Their markup is a plain <code class="code-name">ol.list</code> or <code class="code-name">ul.list</code>, and their meaning is where they stand; the box above shows the box's list, and chapter 11 the endnote list.</p>
+    <p class="table-skip"><a href="#ch09-t8-end">Skip the table</a></p>
+    <figure id="ch09-t8" class="table">
+      <figcaption><p class="caption"><span class="label" epub:type="label">Table</span> <span class="ordinal" epub:type="ordinal">9.8</span> Lists: ordered</p></figcaption>
+      <div class="table" tabindex="0">
+        <table role="table">
+          <thead><tr><th scope="col"><p class="head">Name</p></th><th scope="col"><p class="head">What it is</p></th><th scope="col"><p class="head">XHTML</p></th><th scope="col"><p class="head">epub:type / role</p></th><th scope="col"><p class="head">Word style</p></th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code class="code-name">list-number</code></th><td><p class="text">A numbered list.</p></td><td><p class="text"><code class="code-name">ol.list-number</code></p></td><td><p class="text">none</p></td><td><p class="text">List Number</p></td></tr>
+            <tr><th scope="row"><code class="code-name">list-number-sub</code></th><td><p class="text">A numbered list nested once.</p></td><td><p class="text"><code class="code-name">ol.list-number-sub</code></p></td><td><p class="text">none</p></td><td><p class="text">List Number Sub</p></td></tr>
+            <tr><th scope="row"><code class="code-name">list-number-sub-sub</code></th><td><p class="text">A numbered list nested twice.</p></td><td><p class="text"><code class="code-name">ol.list-number-sub-sub</code></p></td><td><p class="text">none</p></td><td><p class="text">List Number Sub Sub</p></td></tr>
+            <tr><th scope="row"><code class="code-name">list-alpha-upper</code></th><td><p class="text">A list lettered A, B, C.</p></td><td><p class="text"><code class="code-name">ol.list-alpha-upper</code></p></td><td><p class="text">none</p></td><td><p class="text">List Alpha Upper</p></td></tr>
+            <tr><th scope="row"><code class="code-name">list-alpha-upper-sub</code></th><td><p class="text">An upper-alpha list nested once.</p></td><td><p class="text"><code class="code-name">ol.list-alpha-upper-sub</code></p></td><td><p class="text">none</p></td><td><p class="text">List Alpha Upper Sub</p></td></tr>
+            <tr><th scope="row"><code class="code-name">list-alpha-upper-sub-sub</code></th><td><p class="text">An upper-alpha list nested twice.</p></td><td><p class="text"><code class="code-name">ol.list-alpha-upper-sub-sub</code></p></td><td><p class="text">none</p></td><td><p class="text">List Alpha Upper Sub Sub</p></td></tr>
+            <tr><th scope="row"><code class="code-name">list-alpha-lower</code></th><td><p class="text">A list lettered a, b, c.</p></td><td><p class="text"><code class="code-name">ol.list-alpha-lower</code></p></td><td><p class="text">none</p></td><td><p class="text">List Alpha Lower</p></td></tr>
+            <tr><th scope="row"><code class="code-name">list-alpha-lower-sub</code></th><td><p class="text">A lower-alpha list nested once.</p></td><td><p class="text"><code class="code-name">ol.list-alpha-lower-sub</code></p></td><td><p class="text">none</p></td><td><p class="text">List Alpha Lower Sub</p></td></tr>
+            <tr><th scope="row"><code class="code-name">list-alpha-lower-sub-sub</code></th><td><p class="text">A lower-alpha list nested twice.</p></td><td><p class="text"><code class="code-name">ol.list-alpha-lower-sub-sub</code></p></td><td><p class="text">none</p></td><td><p class="text">List Alpha Lower Sub Sub</p></td></tr>
+            <tr><th scope="row"><code class="code-name">list-roman-upper</code></th><td><p class="text">A list numbered I, II, III.</p></td><td><p class="text"><code class="code-name">ol.list-roman-upper</code></p></td><td><p class="text">none</p></td><td><p class="text">List Roman Upper</p></td></tr>
+            <tr><th scope="row"><code class="code-name">list-roman-upper-sub</code></th><td><p class="text">An upper-roman list nested once.</p></td><td><p class="text"><code class="code-name">ol.list-roman-upper-sub</code></p></td><td><p class="text">none</p></td><td><p class="text">List Roman Upper Sub</p></td></tr>
+            <tr><th scope="row"><code class="code-name">list-roman-upper-sub-sub</code></th><td><p class="text">An upper-roman list nested twice.</p></td><td><p class="text"><code class="code-name">ol.list-roman-upper-sub-sub</code></p></td><td><p class="text">none</p></td><td><p class="text">List Roman Upper Sub Sub</p></td></tr>
+            <tr><th scope="row"><code class="code-name">list-roman-lower</code></th><td><p class="text">A list numbered i, ii, iii.</p></td><td><p class="text"><code class="code-name">ol.list-roman-lower</code></p></td><td><p class="text">none</p></td><td><p class="text">List Roman Lower</p></td></tr>
+            <tr><th scope="row"><code class="code-name">list-roman-lower-sub</code></th><td><p class="text">A lower-roman list nested once.</p></td><td><p class="text"><code class="code-name">ol.list-roman-lower-sub</code></p></td><td><p class="text">none</p></td><td><p class="text">List Roman Lower Sub</p></td></tr>
+            <tr><th scope="row"><code class="code-name">list-roman-lower-sub-sub</code></th><td><p class="text">A lower-roman list nested twice.</p></td><td><p class="text"><code class="code-name">ol.list-roman-lower-sub-sub</code></p></td><td><p class="text">none</p></td><td><p class="text">List Roman Lower Sub Sub</p></td></tr>
+            <tr><th scope="row"><code class="code-name">list-legal</code></th><td><p class="text">A list numbered 1, 1.1, 1.1.1.</p></td><td><p class="text"><code class="code-name">ol.list-legal</code></p></td><td><p class="text">none</p></td><td><p class="text">List Legal</p></td></tr>
+            <tr><th scope="row"><code class="code-name">list-legal-sub</code></th><td><p class="text">A legal list nested once.</p></td><td><p class="text"><code class="code-name">ol.list-legal-sub</code></p></td><td><p class="text">none</p></td><td><p class="text">List Legal Sub</p></td></tr>
+            <tr><th scope="row"><code class="code-name">list-legal-sub-sub</code></th><td><p class="text">A legal list nested twice.</p></td><td><p class="text"><code class="code-name">ol.list-legal-sub-sub</code></p></td><td><p class="text">none</p></td><td><p class="text">List Legal Sub Sub</p></td></tr>
+            <tr><th scope="row"><code class="code-name">list-unnumbered</code></th><td><p class="text">An ordered list whose numbers are not shown.</p></td><td><p class="text"><code class="code-name">ol.list-unnumbered</code></p></td><td><p class="text">none</p></td><td><p class="text">List Unnumbered</p></td></tr>
+            <tr><th scope="row"><code class="code-name">list-unnumbered-sub</code></th><td><p class="text">An unnumbered list nested once.</p></td><td><p class="text"><code class="code-name">ol.list-unnumbered-sub</code></p></td><td><p class="text">none</p></td><td><p class="text">List Unnumbered Sub</p></td></tr>
+            <tr><th scope="row"><code class="code-name">list-unnumbered-sub-sub</code></th><td><p class="text">An unnumbered list nested twice.</p></td><td><p class="text"><code class="code-name">ol.list-unnumbered-sub-sub</code></p></td><td><p class="text">none</p></td><td><p class="text">List Unnumbered Sub Sub</p></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="credits" epub:type="credits" role="doc-credits">From <code class="code-path">profiles/base/base.yaml</code>, version 0.4.0</p>
+    </figure>
+    <span id="ch09-t8-end" class="anchor"/>
+    <p class="table-skip"><a href="#ch09-t9-end">Skip the table</a></p>
+    <figure id="ch09-t9" class="table">
+      <figcaption><p class="caption"><span class="label" epub:type="label">Table</span> <span class="ordinal" epub:type="ordinal">9.9</span> Lists: unordered, legal numbers and term lists</p></figcaption>
+      <div class="table" tabindex="0">
+        <table role="table">
+          <thead><tr><th scope="col"><p class="head">Name</p></th><th scope="col"><p class="head">What it is</p></th><th scope="col"><p class="head">XHTML</p></th><th scope="col"><p class="head">epub:type / role</p></th><th scope="col"><p class="head">Word style</p></th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code class="code-name">list</code></th><td><p class="text">An unordered list with no marker.</p></td><td><p class="text"><code class="code-name">ul.list</code></p></td><td><p class="text">none</p></td><td><p class="text">List</p></td></tr>
+            <tr><th scope="row"><code class="code-name">list-sub</code></th><td><p class="text">An unmarked list nested once.</p></td><td><p class="text"><code class="code-name">ul.list-sub</code></p></td><td><p class="text">none</p></td><td><p class="text">List Sub</p></td></tr>
+            <tr><th scope="row"><code class="code-name">list-sub-sub</code></th><td><p class="text">An unmarked list nested twice.</p></td><td><p class="text"><code class="code-name">ul.list-sub-sub</code></p></td><td><p class="text">none</p></td><td><p class="text">List Sub Sub</p></td></tr>
+            <tr><th scope="row"><code class="code-name">list-bullet</code></th><td><p class="text">A bulleted list.</p></td><td><p class="text"><code class="code-name">ul.list-bullet</code></p></td><td><p class="text">none</p></td><td><p class="text">List Bullet</p></td></tr>
+            <tr><th scope="row"><code class="code-name">list-bullet-sub</code></th><td><p class="text">A bulleted list nested once.</p></td><td><p class="text"><code class="code-name">ul.list-bullet-sub</code></p></td><td><p class="text">none</p></td><td><p class="text">List Bullet Sub</p></td></tr>
+            <tr><th scope="row"><code class="code-name">list-bullet-sub-sub</code></th><td><p class="text">A bulleted list nested twice.</p></td><td><p class="text"><code class="code-name">ul.list-bullet-sub-sub</code></p></td><td><p class="text">none</p></td><td><p class="text">List Bullet Sub Sub</p></td></tr>
+            <tr><th scope="row"><code class="code-name">list-dash</code></th><td><p class="text">A list marked with dashes.</p></td><td><p class="text"><code class="code-name">ul.list-dash</code></p></td><td><p class="text">none</p></td><td><p class="text">List Dash</p></td></tr>
+            <tr><th scope="row"><code class="code-name">list-dash-sub</code></th><td><p class="text">A dashed list nested once.</p></td><td><p class="text"><code class="code-name">ul.list-dash-sub</code></p></td><td><p class="text">none</p></td><td><p class="text">List Dash Sub</p></td></tr>
+            <tr><th scope="row"><code class="code-name">list-dash-sub-sub</code></th><td><p class="text">A dashed list nested twice.</p></td><td><p class="text"><code class="code-name">ul.list-dash-sub-sub</code></p></td><td><p class="text">none</p></td><td><p class="text">List Dash Sub Sub</p></td></tr>
+            <tr><th scope="row"><code class="code-name">list-tick</code></th><td><p class="text">A list marked with ticks.</p></td><td><p class="text"><code class="code-name">ul.list-tick</code></p></td><td><p class="text">none</p></td><td><p class="text">List Tick</p></td></tr>
+            <tr><th scope="row"><code class="code-name">list-tick-sub</code></th><td><p class="text">A ticked list nested once.</p></td><td><p class="text"><code class="code-name">ul.list-tick-sub</code></p></td><td><p class="text">none</p></td><td><p class="text">List Tick Sub</p></td></tr>
+            <tr><th scope="row"><code class="code-name">list-tick-sub-sub</code></th><td><p class="text">A ticked list nested twice.</p></td><td><p class="text"><code class="code-name">ul.list-tick-sub-sub</code></p></td><td><p class="text">none</p></td><td><p class="text">List Tick Sub Sub</p></td></tr>
+            <tr><th scope="row"><code class="code-name">list-legal-number</code></th><td><p class="text">A hand-set legal number, emitted by a renderer for a target without CSS counters. Generated, never typed.</p></td><td><p class="text"><code class="code-name">span.list-legal-number</code></p></td><td><p class="text">none</p></td><td><p class="text">generated</p></td></tr>
+            <tr><th scope="row"><code class="code-name">list-definition</code></th><td><p class="text">A stacked term list.</p></td><td><p class="text"><code class="code-name">dl.list-definition</code></p></td><td><p class="text">none</p></td><td><p class="text">List Definition</p></td></tr>
+            <tr><th scope="row"><code class="code-name">list-term</code></th><td><p class="text">A two-column term list.</p></td><td><p class="text"><code class="code-name">dl.list-term</code></p></td><td><p class="text">none</p></td><td><p class="text">List Term</p></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="credits" epub:type="credits" role="doc-credits">From <code class="code-path">profiles/base/base.yaml</code>, version 0.4.0</p>
+    </figure>
+    <span id="ch09-t9-end" class="anchor"/>
+    <aside id="ch09-sp-lists" class="specimen" aria-labelledby="ch09-sp-lists-t">
+      <h3 id="ch09-sp-lists-t" class="title">Specimen: every kind of list, three deep</h3>
+      <p class="text-first">Each kind nested twice, as the base exemplar nests them; each item names the list it is in. The legal list's numbers are written out in the text, as a renderer writes them for a target without CSS counters.</p>
+      <ol class="list-number"><li><code class="code-name">list-number</code><ol class="list-number-sub"><li><code class="code-name">list-number-sub</code><ol class="list-number-sub-sub"><li><code class="code-name">list-number-sub-sub</code></li></ol></li></ol></li></ol>
+      <ol class="list-alpha-upper"><li><code class="code-name">list-alpha-upper</code><ol class="list-alpha-upper-sub"><li><code class="code-name">list-alpha-upper-sub</code><ol class="list-alpha-upper-sub-sub"><li><code class="code-name">list-alpha-upper-sub-sub</code></li></ol></li></ol></li></ol>
+      <ol class="list-alpha-lower"><li><code class="code-name">list-alpha-lower</code><ol class="list-alpha-lower-sub"><li><code class="code-name">list-alpha-lower-sub</code><ol class="list-alpha-lower-sub-sub"><li><code class="code-name">list-alpha-lower-sub-sub</code></li></ol></li></ol></li></ol>
+      <ol class="list-roman-upper"><li><code class="code-name">list-roman-upper</code><ol class="list-roman-upper-sub"><li><code class="code-name">list-roman-upper-sub</code><ol class="list-roman-upper-sub-sub"><li><code class="code-name">list-roman-upper-sub-sub</code></li></ol></li></ol></li></ol>
+      <ol class="list-roman-lower"><li><code class="code-name">list-roman-lower</code><ol class="list-roman-lower-sub"><li><code class="code-name">list-roman-lower-sub</code><ol class="list-roman-lower-sub-sub"><li><code class="code-name">list-roman-lower-sub-sub</code></li></ol></li></ol></li></ol>
+      <ol class="list-legal"><li><span class="list-legal-number">1</span> <code class="code-name">list-legal</code><ol class="list-legal-sub"><li><span class="list-legal-number">1.1</span> <code class="code-name">list-legal-sub</code><ol class="list-legal-sub-sub"><li><span class="list-legal-number">1.1.1</span> <code class="code-name">list-legal-sub-sub</code></li></ol></li></ol></li></ol>
+      <ol class="list-unnumbered"><li><code class="code-name">list-unnumbered</code><ol class="list-unnumbered-sub"><li><code class="code-name">list-unnumbered-sub</code><ol class="list-unnumbered-sub-sub"><li><code class="code-name">list-unnumbered-sub-sub</code></li></ol></li></ol></li></ol>
+      <ul class="list"><li><code class="code-name">list</code><ul class="list-sub"><li><code class="code-name">list-sub</code><ul class="list-sub-sub"><li><code class="code-name">list-sub-sub</code></li></ul></li></ul></li></ul>
+      <ul class="list-bullet"><li><code class="code-name">list-bullet</code><ul class="list-bullet-sub"><li><code class="code-name">list-bullet-sub</code><ul class="list-bullet-sub-sub"><li><code class="code-name">list-bullet-sub-sub</code></li></ul></li></ul></li></ul>
+      <ul class="list-dash"><li><code class="code-name">list-dash</code><ul class="list-dash-sub"><li><code class="code-name">list-dash-sub</code><ul class="list-dash-sub-sub"><li><code class="code-name">list-dash-sub-sub</code></li></ul></li></ul></li></ul>
+      <ul class="list-tick"><li><code class="code-name">list-tick</code><ul class="list-tick-sub"><li><code class="code-name">list-tick-sub</code><ul class="list-tick-sub-sub"><li><code class="code-name">list-tick-sub-sub</code></li></ul></li></ul></li></ul>
+      <p class="text">A stacked term list, each definition under its term:</p>
+      <dl class="list-definition">
+        <dt>feature</dt>
+        <dd>The apparatus a style belongs to, such as a box, a case study or a figure; empty for body text.</dd>
+        <dt>role</dt>
+        <dd>The part within the feature, such as a title, a text paragraph or a caption.</dd>
+        <dt>modifier</dt>
+        <dd>What distinguishes a variant, such as a first paragraph.</dd>
+      </dl>
+      <p class="text">And a two-column term list, each definition beside its term:</p>
+      <dl class="list-term">
+        <dt><code>notice</code></dt>
+        <dd>Informational; never affects the determination.</dd>
+        <dt><code>warning</code></dt>
+        <dd>Must be reviewed where the house says so; makes a title conditional.</dd>
+        <dt><code>failure</code></dt>
+        <dd>Blocking; makes a title failed.</dd>
+      </dl>
+    </aside>
+  </section>
+
+  <section id="ch09-figures" class="section" aria-labelledby="ch09-figures-t">
+    <h2 id="ch09-figures-t" class="head-a">Figures and tables</h2>
+    <p class="text-first">A figure is one image and its caption, and never a table. A table is a figure of its own, <code class="code-name">figure.table</code>, with its caption first and the table inside a wrapper that takes the keyboard's focus, so that a wide table scrolls without a mouse. Each carries its credits and its notes as paragraphs, and a figure that needs more than its alternative text has a long description, a <code class="code-name">details</code> element, immediately after it, which the figure names with <code class="code-name">aria-details</code>.</p>
+    <p class="text">Every table in this chapter is a specimen of most of the table entries: the skip link before it, the figure, the caption with its label and ordinal, the wrapper, the table, its header and data cells, the paragraphs in them, and the credit line under it, with the anchor that ends it. The specimen table below adds the two this chapter's tables do not need, a subhead and a note.</p>
+    <p class="table-skip"><a href="#ch09-t10-end">Skip the table</a></p>
+    <figure id="ch09-t10" class="table">
+      <figcaption><p class="caption"><span class="label" epub:type="label">Table</span> <span class="ordinal" epub:type="ordinal">9.10</span> Figures and tables</p></figcaption>
+      <div class="table" tabindex="0">
+        <table role="table">
+          <thead><tr><th scope="col"><p class="head">Name</p></th><th scope="col"><p class="head">What it is</p></th><th scope="col"><p class="head">XHTML</p></th><th scope="col"><p class="head">epub:type / role</p></th><th scope="col"><p class="head">Word style</p></th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code class="code-name">figure</code></th><td><p class="text">A figure: one image and its caption; never a table.</p></td><td><p class="text"><code class="code-name">figure.figure</code></p></td><td><p class="text">none</p></td><td><p class="text">Figure Caption</p></td></tr>
+            <tr><th scope="row"><code class="code-name">figure-media</code></th><td><p class="text">The paragraph that holds the figure's image.</p></td><td><p class="text"><code class="code-name">p.media</code></p></td><td><p class="text">none</p></td><td><p class="text">Figure Media</p></td></tr>
+            <tr><th scope="row"><code class="code-name">figure-credits</code></th><td><p class="text">The credit line of a figure.</p></td><td><p class="text"><code class="code-name">p.credits</code></p></td><td><p class="text"><code>credits</code> / <code>doc-credits</code></p></td><td><p class="text">Figure Credits</p></td></tr>
+            <tr><th scope="row"><code class="code-name">figure-note</code></th><td><p class="text">A note under a figure.</p></td><td><p class="text"><code class="code-name">p.note</code></p></td><td><p class="text">none</p></td><td><p class="text">Figure Note</p></td></tr>
+            <tr><th scope="row"><code class="code-name">figure-alt</code></th><td><p class="text">The alternative text, as typed in the manuscript; the converter moves it to the image's alt.</p></td><td><p class="text"><code class="code-name">p.alt</code></p></td><td><p class="text">none</p></td><td><p class="text">Figure Alt</p></td></tr>
+            <tr><th scope="row"><code class="code-name">long-description</code></th><td><p class="text">A figure's long description, immediately after the figure, which points at it with aria-details.</p></td><td><p class="text"><code class="code-name">details</code></p></td><td><p class="text">none</p></td><td><p class="text">Figure Alt Long</p></td></tr>
+            <tr><th scope="row"><code class="code-name">table-figure</code></th><td><p class="text">A table with its caption.</p></td><td><p class="text"><code class="code-name">figure.table</code></p></td><td><p class="text">none</p></td><td><p class="text">Table Caption</p></td></tr>
+            <tr><th scope="row"><code class="code-name">table-credits</code></th><td><p class="text">The credit line of a table.</p></td><td><p class="text"><code class="code-name">p.credits</code></p></td><td><p class="text"><code>credits</code> / <code>doc-credits</code></p></td><td><p class="text">Table Credits</p></td></tr>
+            <tr><th scope="row"><code class="code-name">table-note</code></th><td><p class="text">A note under a table.</p></td><td><p class="text"><code class="code-name">p.note</code></p></td><td><p class="text">none</p></td><td><p class="text">Table Note</p></td></tr>
+            <tr><th scope="row"><code class="code-name">table-head</code></th><td><p class="text">A paragraph in a header cell.</p></td><td><p class="text"><code class="code-name">p.head</code></p></td><td><p class="text">none</p></td><td><p class="text">Table Head</p></td></tr>
+            <tr><th scope="row"><code class="code-name">table-subhead</code></th><td><p class="text">A subheading paragraph in a cell.</p></td><td><p class="text"><code class="code-name">p.subhead</code></p></td><td><p class="text">none</p></td><td><p class="text">Table Subhead</p></td></tr>
+            <tr><th scope="row"><code class="code-name">table-text</code></th><td><p class="text">A paragraph in a data cell.</p></td><td><p class="text"><code class="code-name">p.text</code></p></td><td><p class="text">none</p></td><td><p class="text">Table Text</p></td></tr>
+            <tr><th scope="row"><code class="code-name">table-skip</code></th><td><p class="text">The skip link before a table, to an id after it. Generated.</p></td><td><p class="text"><code class="code-name">p.table-skip</code></p></td><td><p class="text">none</p></td><td><p class="text">generated</p></td></tr>
+            <tr><th scope="row"><code class="code-name">table-wrapper</code></th><td><p class="text">The scrollable wrapper around a data table, focusable so it scrolls from the keyboard.</p></td><td><p class="text"><code class="code-name">div.table</code></p></td><td><p class="text">none</p></td><td><p class="text">generated</p></td></tr>
+            <tr><th scope="row"><code class="code-name">table</code></th><td><p class="text">A data table, in its wrapper; thead and tbody as row groups; header cells scoped.</p><p class="text">Inside: <code class="code-name">table-wrapper</code>.</p></td><td><p class="text"><code class="code-name">table</code></p></td><td><p class="text">none / <code>table</code></p></td><td><p class="text">Table</p></td></tr>
+            <tr><th scope="row"><code class="code-name">header-cell</code></th><td><p class="text">A header cell, scoped by the algorithm: colgroup, rowgroup, row or col.</p></td><td><p class="text"><code class="code-name">th</code></p></td><td><p class="text">none</p></td><td><p class="text">generated</p></td></tr>
+            <tr><th scope="row"><code class="code-name">data-cell</code></th><td><p class="text">A data cell.</p></td><td><p class="text"><code class="code-name">td</code></p></td><td><p class="text">none</p></td><td><p class="text">generated</p></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="credits" epub:type="credits" role="doc-credits">From <code class="code-path">profiles/base/base.yaml</code>, version 0.4.0</p>
+    </figure>
+    <span id="ch09-t10-end" class="anchor"/>
+    <aside id="ch09-sp-figure" class="specimen" aria-labelledby="ch09-sp-figure-t">
+      <h3 id="ch09-sp-figure-t" class="title">Specimen: a figure with its credits, notes and long description</h3>
+      <p class="text-first">The figure's image is in its media paragraph; its alternative text, as a manuscript types it, is the paragraph after; then its credit, its note and its caption, and after the figure its long description.</p>
+      <figure id="ch09-f1" class="figure" aria-details="ch09-f1-desc">
+        <p class="media"><img src="../images/ch09-f1.svg" alt="The three parts of a style name, feature Box, role Text and modifier First, joined into the Word style Box Text First and split into the XHTML aside.box around p.text-first"/></p>
+        <p class="alt">The three parts of a style name, feature Box, role Text and modifier First, joined into the Word style Box Text First and split into the XHTML aside.box around p.text-first</p>
+        <p class="credits" epub:type="credits" role="doc-credits">Drawn for this book, after <code class="code-path">docs/profile-format.md</code> §3.1</p>
+        <p class="note">The dashed arrow is the feature's path: it never reaches the paragraph's class, only the class of the element around it.</p>
+        <figcaption><p class="caption"><span class="label" epub:type="label">Figure</span> <span class="ordinal" epub:type="ordinal">9.1</span> One style name, three parts, two spellings</p></figcaption>
+      </figure>
+      <details id="ch09-f1-desc">
+        <summary>Description of figure 9.1</summary>
+        <p>Three boxes across the top hold the parts of a style name: the feature, Box; the role, Text; and the modifier, First. Arrows lead from all three down to a box on the left, labelled Word and InDesign, which reads Box Text First: the three parts joined with spaces. Solid arrows lead from the role and the modifier down to a box on the right, labelled XHTML, which reads aside.box, then p.text-first: the role and modifier joined with a hyphen as the paragraph's class. A dashed arrow, labelled enclosing element, leads from the feature to the same box, where the feature becomes the class of the aside around the paragraph rather than part of the paragraph's own class.</p>
+      </details>
+    </aside>
+    <aside id="ch09-sp-table" class="specimen" aria-labelledby="ch09-sp-table-t">
+      <h3 id="ch09-sp-table-t" class="title">Specimen: a table with a subhead and a note</h3>
+      <p class="text-first">Four entries' style names, each spelled the two ways its tools need, with a subhead row for each kind and a note under the table.</p>
+      <p class="table-skip"><a href="#ch09-t11-desc">Skip the table</a></p>
+      <figure id="ch09-t11" class="table" aria-details="ch09-t11-desc">
+        <figcaption><p class="caption"><span class="label" epub:type="label">Table</span> <span class="ordinal" epub:type="ordinal">9.11</span> One style name, two spellings</p></figcaption>
+        <div class="table" tabindex="0">
+          <table role="table">
+            <thead><tr><th scope="col"><p class="head">Entry</p></th><th scope="col"><p class="head">Parts</p></th><th scope="col"><p class="head">Word and InDesign</p></th><th scope="col"><p class="head">XHTML</p></th></tr></thead>
+            <tbody>
+              <tr><td colspan="4"><p class="subhead">Body text: no feature</p></td></tr>
+              <tr><th scope="row"><code class="code-name">text</code></th><td><p class="text">role Text</p></td><td><p class="text">Text</p></td><td><p class="text"><code class="code-name">p.text</code></p></td></tr>
+              <tr><th scope="row"><code class="code-name">text-first</code></th><td><p class="text">role Text, modifier First</p></td><td><p class="text">Text First</p></td><td><p class="text"><code class="code-name">p.text-first</code></p></td></tr>
+              <tr><td colspan="4"><p class="subhead">Inside a feature</p></td></tr>
+              <tr><th scope="row"><code class="code-name">case-study</code></th><td><p class="text">feature Case Study, role Title</p></td><td><p class="text">Case Study Title</p></td><td><p class="text"><code class="code-name">aside.case-study</code>, its heading of the class <code>title</code></p></td></tr>
+              <tr><th scope="row"><code class="code-name">box-text-first</code></th><td><p class="text">feature Box, role Text, modifier First</p></td><td><p class="text">Box Text First</p></td><td><p class="text"><code class="code-name">aside.box &gt; p.text-first</code></p></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="credits" epub:type="credits" role="doc-credits">From <code class="code-path">profiles/base/base.yaml</code> and <code class="code-path">docs/profile-format.md</code> §3.1</p>
+        <p class="note">For a section, the style is the paragraph style that opens it, and the section's heading carries that style's class.</p>
+      </figure>
+      <details id="ch09-t11-desc">
+        <summary>Description of table 9.11</summary>
+        <p>The table has four columns: the entry, the parts of its style name (feature, role and modifier), its spelling in Word and InDesign, and its spelling in XHTML. Its rows fall in two groups, each under a heading row spanning the table: first the body text, which has no feature, then the paragraphs inside a feature, whose class is on the enclosing element.</p>
+      </details>
+    </aside>
+    <aside id="ch09-sp-images" class="specimen" aria-labelledby="ch09-sp-images-t">
+      <h3 id="ch09-sp-images-t" class="title">Specimen: images in the line and beside it</h3>
+      <p class="text-first"><img class="image-left" src="../images/ch09-i2.svg" alt="An open book, drawn in outline"/>An image may float to the left of the text, as the open book does here, and the lines run round it on the right. The image is in the paragraph, at the point the text flows from, and its alternative text says what it shows.</p>
+      <p class="text"><img class="image-right" src="../images/ch09-i3.svg" alt="A single stone arch over water"/>Or it may float to the right, as the arch does, with the lines running round it on the left. An arch is a fair picture of a float: it stands at the side and the traffic goes past.</p>
+      <p class="text">And an image may sit in the line itself, like this mark <img class="image-inline" src="../images/ch09-i1.svg" alt="a small black square"/>, no taller than the type around it.</p>
+    </aside>
+  </section>
+
+  <section id="ch09-av" class="section" aria-labelledby="ch09-av-t">
+    <h2 id="ch09-av-t" class="head-a">Audio and video</h2>
+    <p class="text-first">A recording is a block in the flow with the reading system's controls, and its transcript follows it, named by <code class="code-name">aria-details</code>, as a figure's long description follows the figure. A video carries its captions as a WebVTT track, with their language and label, and a poster. Neither has a Word style: a manuscript names a recording by a placeholder, which the converter maps.</p>
+    <p class="text">There is no specimen of them here, since a specimen recording would be a recording of nothing in particular. The entries are in use where the book has something to play: the reading of the poem in chapter 5, and the video in chapter 4, each with its transcript.</p>
+    <p class="table-skip"><a href="#ch09-t12-end">Skip the table</a></p>
+    <figure id="ch09-t12" class="table">
+      <figcaption><p class="caption"><span class="label" epub:type="label">Table</span> <span class="ordinal" epub:type="ordinal">9.12</span> Audio and video</p></figcaption>
+      <div class="table" tabindex="0">
+        <table role="table">
+          <thead><tr><th scope="col"><p class="head">Name</p></th><th scope="col"><p class="head">What it is</p></th><th scope="col"><p class="head">XHTML</p></th><th scope="col"><p class="head">epub:type / role</p></th><th scope="col"><p class="head">Word style</p></th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code class="code-name">audio</code></th><td><p class="text">A sound recording with the reading system's controls; its transcript follows it, named by aria-details, and the list of audio links it.</p></td><td><p class="text"><code class="code-name">audio</code></p></td><td><p class="text">none</p></td><td><p class="text">generated</p></td></tr>
+            <tr><th scope="row"><code class="code-name">video</code></th><td><p class="text">A video with the reading system's controls, a poster and captions; its transcript follows it, named by aria-details, and the list of video links it.</p></td><td><p class="text"><code class="code-name">video</code></p></td><td><p class="text">none</p></td><td><p class="text">generated</p></td></tr>
+            <tr><th scope="row"><code class="code-name">media-track</code></th><td><p class="text">A video's timed text track: WebVTT, kind captions, with srclang and label.</p></td><td><p class="text"><code class="code-name">track</code></p></td><td><p class="text">none</p></td><td><p class="text">generated</p></td></tr>
+            <tr><th scope="row"><code class="code-name">transcript</code></th><td><p class="text">The transcript of an audio or video item, immediately after it, which names it with aria-details; its summary says what it transcribes.</p></td><td><p class="text"><code class="code-name">details.transcript</code></p></td><td><p class="text">none</p></td><td><p class="text">generated</p></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="credits" epub:type="credits" role="doc-credits">From <code class="code-path">profiles/base/base.yaml</code>, version 0.4.0</p>
+    </figure>
+    <span id="ch09-t12-end" class="anchor"/>
+  </section>
+
+  <section id="ch09-inline" class="section" aria-labelledby="ch09-inline-t">
+    <h2 id="ch09-inline-t" class="head-a">Inline content</h2>
+    <p class="text-first">Inline content is the runs inside a paragraph, each a character style in Word: emphasis and strong, which are <code class="code-name">i</code> and <code class="code-name">b</code>; superscript and subscript; the title of a cited work; small capitals; a URL, linked or not; a note reference; an inline equation; a run in another language, or one written right to left; a link; and images, in the line or floated beside it.</p>
+    <p class="text">Styled runs do not nest, so that each maps to one character style, which is <bps:ref ref="9.4" scheme="bps-conformance">statement 9.4</bps:ref>. The exception is a span with no style of its own: a <code class="code-name">span.default</code>, a plain run inside a styled item, may sit inside one. The note reference is shown by chapter 11's notes, the inline equation by the equations above, and the images by the specimen before this section.</p>
+    <p class="table-skip"><a href="#ch09-t13-end">Skip the table</a></p>
+    <figure id="ch09-t13" class="table">
+      <figcaption><p class="caption"><span class="label" epub:type="label">Table</span> <span class="ordinal" epub:type="ordinal">9.13</span> Inline content</p></figcaption>
+      <div class="table" tabindex="0">
+        <table role="table">
+          <thead><tr><th scope="col"><p class="head">Name</p></th><th scope="col"><p class="head">What it is</p></th><th scope="col"><p class="head">XHTML</p></th><th scope="col"><p class="head">epub:type / role</p></th><th scope="col"><p class="head">Word style</p></th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code class="code-name">emphasis</code></th><td><p class="text">Emphasis (italic).</p></td><td><p class="text"><code class="code-name">i</code></p></td><td><p class="text">none</p></td><td><p class="text">Emphasis</p></td></tr>
+            <tr><th scope="row"><code class="code-name">strong</code></th><td><p class="text">Strong (bold).</p></td><td><p class="text"><code class="code-name">b</code></p></td><td><p class="text">none</p></td><td><p class="text">Strong</p></td></tr>
+            <tr><th scope="row"><code class="code-name">superscript</code></th><td><p class="text">Superscript.</p></td><td><p class="text"><code class="code-name">sup</code></p></td><td><p class="text">none</p></td><td><p class="text">Superscript</p></td></tr>
+            <tr><th scope="row"><code class="code-name">subscript</code></th><td><p class="text">Subscript.</p></td><td><p class="text"><code class="code-name">sub</code></p></td><td><p class="text">none</p></td><td><p class="text">Subscript</p></td></tr>
+            <tr><th scope="row"><code class="code-name">citation</code></th><td><p class="text">The title of a cited work.</p></td><td><p class="text"><code class="code-name">cite</code></p></td><td><p class="text">none</p></td><td><p class="text">Citation</p></td></tr>
+            <tr><th scope="row"><code class="code-name">small-caps</code></th><td><p class="text">Small capitals.</p></td><td><p class="text"><code class="code-name">span.small-caps</code></p></td><td><p class="text">none</p></td><td><p class="text">Small Caps</p></td></tr>
+            <tr><th scope="row"><code class="code-name">url</code></th><td><p class="text">An external URL's text, inside its link, so a long URL can break.</p></td><td><p class="text"><code class="code-name">span.url</code></p></td><td><p class="text">none</p></td><td><p class="text">URL</p></td></tr>
+            <tr><th scope="row"><code class="code-name">url-no-link</code></th><td><p class="text">A URL left unlinked.</p></td><td><p class="text"><code class="code-name">span.url-no-link</code></p></td><td><p class="text">none</p></td><td><p class="text">URL No Link</p></td></tr>
+            <tr><th scope="row"><code class="code-name">note-ref</code></th><td><p class="text">The in-text note reference, holding the link to the note.</p></td><td><p class="text"><code class="code-name">span.note-reference</code></p></td><td><p class="text">none</p></td><td><p class="text">Note Reference</p></td></tr>
+            <tr><th scope="row"><code class="code-name">equation-inline</code></th><td><p class="text">An inline equation: a MathML math element, display inline.</p></td><td><p class="text"><code class="code-name">span.equation-inline</code></p></td><td><p class="text">none</p></td><td><p class="text">Equation Inline</p></td></tr>
+            <tr><th scope="row"><code class="code-name">default</code></th><td><p class="text">A plain run inside a styled item.</p></td><td><p class="text"><code class="code-name">span.default</code></p></td><td><p class="text">none</p></td><td><p class="text">generated</p></td></tr>
+            <tr><th scope="row"><code class="code-name">language</code></th><td><p class="text">A run in another language than its surroundings.</p></td><td><p class="text"><code class="code-name">span.lang</code></p></td><td><p class="text">none</p></td><td><p class="text">Lang</p></td></tr>
+            <tr><th scope="row"><code class="code-name">right-to-left</code></th><td><p class="text">A right-to-left run, followed by a left-to-right mark where needed.</p></td><td><p class="text"><code class="code-name">span.rtl</code></p></td><td><p class="text">none</p></td><td><p class="text">RTL</p></td></tr>
+            <tr><th scope="row"><code class="code-name">link</code></th><td><p class="text">A link; internal links are fragment-only within a file and resolve. No class: a link's look is its context's.</p></td><td><p class="text"><code class="code-name">a</code></p></td><td><p class="text">none</p></td><td><p class="text">generated</p></td></tr>
+            <tr><th scope="row"><code class="code-name">image-inline</code></th><td><p class="text">An image in the line of text.</p></td><td><p class="text"><code class="code-name">img.image-inline</code></p></td><td><p class="text">none</p></td><td><p class="text">generated</p></td></tr>
+            <tr><th scope="row"><code class="code-name">image-left</code></th><td><p class="text">An image floated left.</p></td><td><p class="text"><code class="code-name">img.image-left</code></p></td><td><p class="text">none</p></td><td><p class="text">generated</p></td></tr>
+            <tr><th scope="row"><code class="code-name">image-right</code></th><td><p class="text">An image floated right.</p></td><td><p class="text"><code class="code-name">img.image-right</code></p></td><td><p class="text">none</p></td><td><p class="text">generated</p></td></tr>
+            <tr><th scope="row"><code class="code-name">image</code></th><td><p class="text">An image: alt always; empty alt only when presentational; no title.</p></td><td><p class="text"><code class="code-name">img</code></p></td><td><p class="text">none</p></td><td><p class="text">generated</p></td></tr>
+            <tr><th scope="row"><code class="code-name">equation</code></th><td><p class="text">An equation in MathML, display block or inline, with alttext; the source of every rendering (D32).</p></td><td><p class="text"><code class="code-name">m:math</code></p></td><td><p class="text">none</p></td><td><p class="text">generated</p></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="credits" epub:type="credits" role="doc-credits">From <code class="code-path">profiles/base/base.yaml</code>, version 0.4.0</p>
+    </figure>
+    <span id="ch09-t13-end" class="anchor"/>
+    <aside id="ch09-sp-runs" class="specimen" aria-labelledby="ch09-sp-runs-t">
+      <h3 id="ch09-sp-runs-t" class="title">Specimen: runs in a paragraph</h3>
+      <p class="text-first">A word may be <i>emphasised</i>, or it may be <b>strong</b>. A SHA-256 hash is one of 2<sup>256</sup> values, and log<sub>2</sub> of that number is 256. The standard reads <cite>EPUB 3.3</cite> and <cite>EPUB Accessibility 1.1</cite> by their titles, and a book may set a short name in small capitals, as <span class="small-caps">epub <span class="default">3.3</span></span>, keeping the version number in the text's own figures.</p>
+      <p class="text">A linked address breaks where it must: <a href="https://www.w3.org/TR/epub-33/"><span class="url">https://www.w3.org/TR/epub-33/</span></a>. One left unlinked is set as an address all the same: <span class="url-no-link">bookproductionschema.org/ns</span>. A link inside the book goes to a section, not to its heading, as this one goes to <a href="#ch09-lists">the lists</a>.</p>
+      <p class="text">A typesetter in Paris calls the page's layout its <span class="lang" lang="fr" xml:lang="fr">mise en page</span>, and one in Jerusalem calls a book a <span class="rtl" dir="rtl" lang="he" xml:lang="he">ספר</span>&#x200E;, written from right to left and followed by a left-to-right mark, so that the punctuation after it stays where it belongs.</p>
+    </aside>
+  </section>
+
+  <section id="ch09-refscheme" class="section" aria-labelledby="ch09-refscheme-t">
+    <h2 id="ch09-refscheme-t" class="head-a">The reference scheme</h2>
+    <p class="text-first" id="ix-ch09-reference-scheme">The reference scheme is one mechanism for numbered units that run across a book's structure: Bible verses, Stephanus pages, Bekker numbers, book and line, legal sections. A vertical profile, such as a Bible publisher's, names its scheme, its levels and its alias tables; the base names none. This book's house names one, <code>bps-conformance</code>, for the standard's conformance statements, and declares it in its style guide rather than in its profile, since nothing yet reads a profile field for it: an address is a chapter and a statement, <code>9.1</code>, its levels separated by a full stop.</p>
+    <p class="text">A statement that keeps within its structure is a <code class="code-name">bps:unit</code>, a container with its address as <code class="code-name">ref</code>. One that runs from a paragraph into its list is marked by a start milestone before it and an end milestone after it instead. Anywhere else in the book, a statement is cited by <code class="code-name">bps:ref</code> with <code>scheme="bps-conformance"</code>, as one address or a range.</p>
+    <p class="table-skip"><a href="#ch09-t14-end">Skip the table</a></p>
+    <figure id="ch09-t14" class="table">
+      <figcaption><p class="caption"><span class="label" epub:type="label">Table</span> <span class="ordinal" epub:type="ordinal">9.14</span> The reference scheme</p></figcaption>
+      <div class="table" tabindex="0">
+        <table role="table">
+          <thead><tr><th scope="col"><p class="head">Name</p></th><th scope="col"><p class="head">What it is</p></th><th scope="col"><p class="head">XHTML</p></th><th scope="col"><p class="head">epub:type / role</p></th><th scope="col"><p class="head">Word style</p></th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code class="code-name">milestone</code></th><td><p class="text">An empty marker where a numbered unit starts or ends, anywhere in flow content: its canonical address as ref, its role start, end or number-only.</p></td><td><p class="text"><code class="code-name">bps:milestone</code></p></td><td><p class="text">none</p></td><td><p class="text">generated</p></td></tr>
+            <tr><th scope="row"><code class="code-name">reference-unit</code></th><td><p class="text">A container for a numbered unit that never crosses structure; equivalent to a start and end milestone pair.</p></td><td><p class="text"><code class="code-name">bps:unit</code></p></td><td><p class="text">none</p></td><td><p class="text">generated</p></td></tr>
+            <tr><th scope="row"><code class="code-name">reference</code></th><td><p class="text">A reference-addressed link: a range or list of addresses in one scheme, resolved per text and edition at build.</p></td><td><p class="text"><code class="code-name">bps:ref</code></p></td><td><p class="text">none</p></td><td><p class="text">generated</p></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="credits" epub:type="credits" role="doc-credits">From <code class="code-path">profiles/base/base.yaml</code>, version 0.4.0</p>
+    </figure>
+    <span id="ch09-t14-end" class="anchor"/>
+    <aside id="ch09-sp-ref" class="specimen" aria-labelledby="ch09-sp-ref-t">
+      <h3 id="ch09-sp-ref-t" class="title">Specimen: a statement as a unit, one between milestones, and references to both</h3>
+      <aside id="ch09-conf1" class="conformance" aria-labelledby="ch09-conf1-t">
+        <h4 id="ch09-conf1-t" class="title">Conformance: the class rule</h4>
+        <bps:unit id="ch09-c1" ref="9.1" scheme="bps-conformance" aria-label="Statement 9.1">
+          <p class="text"><b>9.1</b> A paragraph, character or list entry's class is its style's role and modifier, hyphenated; the style's feature, where it has one, names the class of the section or object entry that encloses it.</p>
+        </bps:unit>
+        <bps:milestone id="ch09-c2-start" ref="9.2" role="start" scheme="bps-conformance"/>
+        <p class="text"><b>9.2</b> The vocabulary maps one to one, so that a composed class is one Word style and one InDesign style:</p>
+        <ul class="list-bullet">
+          <li>entry names are unique;</li>
+          <li>no two active entries share a style name;</li>
+          <li>no two active entries share a feature and a class within one kind of style.</li>
+        </ul>
+        <bps:milestone id="ch09-c2-end" ref="9.2" role="end" scheme="bps-conformance"/>
+      </aside>
+      <p class="text">Statements <bps:ref ref="9.1-9.2" scheme="bps-conformance">9.1 and 9.2</bps:ref> are cited here as a range, and statement <bps:ref ref="3.2" scheme="bps-conformance">3.2</bps:ref> of chapter 3, which says what every entry must have, by a single address.</p>
+    </aside>
+  </section>
+
+  <section id="ch09-code" class="section" aria-labelledby="ch09-code-t">
+    <h2 id="ch09-code-t" class="head-a">Code</h2>
+    <p class="text-first">From here on the entries are the house's. A book about a schema is full of things a novel never has, and Book Production Press adds them to the base, keeping every entry the base names. The first group is code: a code listing, set as it is written, line for line, with its language in <code class="code-name">data-language</code>; a listing, the numbered and captioned figure that holds one and is listed with the figures; and three runs for code in the text, a value, a name and a path.</p>
+    <p class="text">The house's own elements, <code class="code-name">pre</code>, <code class="code-name">code</code> and <code class="code-name">dfn</code>, are not in the base grammar at all. The house defines them in its grammar, <code class="code-path">grammar/house.rnc</code>, which the base's grammar includes in place of its own empty include point. A listing holds exactly one code listing and its caption, and no image.</p>
+    <p class="table-skip"><a href="#ch09-t15-end">Skip the table</a></p>
+    <figure id="ch09-t15" class="table">
+      <figcaption><p class="caption"><span class="label" epub:type="label">Table</span> <span class="ordinal" epub:type="ordinal">9.15</span> Code (the house)</p></figcaption>
+      <div class="table" tabindex="0">
+        <table role="table">
+          <thead><tr><th scope="col"><p class="head">Name</p></th><th scope="col"><p class="head">What it is</p></th><th scope="col"><p class="head">XHTML</p></th><th scope="col"><p class="head">epub:type / role</p></th><th scope="col"><p class="head">Word style</p></th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code class="code-name">code-listing</code></th><td><p class="text">Program text or markup, set as it is written, line for line; its language in data-language.</p></td><td><p class="text"><code class="code-name">pre.code-listing</code></p></td><td><p class="text">none</p></td><td><p class="text">Code Listing</p></td></tr>
+            <tr><th scope="row"><code class="code-name">listing</code></th><td><p class="text">A numbered, captioned code listing: one code listing and its caption, listed with the figures.</p></td><td><p class="text"><code class="code-name">figure.listing</code></p></td><td><p class="text">none</p></td><td><p class="text">Listing Caption</p></td></tr>
+            <tr><th scope="row"><code class="code-name">code-inline</code></th><td><p class="text">Code in the running text: a value, an expression, a command.</p></td><td><p class="text"><code class="code-name">code</code></p></td><td><p class="text">none</p></td><td><p class="text">Code</p></td></tr>
+            <tr><th scope="row"><code class="code-name">code-name</code></th><td><p class="text">The name of an element, attribute, class, field, check or style, in the running text.</p></td><td><p class="text"><code class="code-name">code.code-name</code></p></td><td><p class="text">none</p></td><td><p class="text">Code Name</p></td></tr>
+            <tr><th scope="row"><code class="code-name">code-path</code></th><td><p class="text">A file or directory path, in the running text.</p></td><td><p class="text"><code class="code-name">code.code-path</code></p></td><td><p class="text">none</p></td><td><p class="text">Code Path</p></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="credits" epub:type="credits" role="doc-credits">From <code class="code-path">profiles/book-production-press/book-production-press.yaml</code>, version 0.2.0</p>
+    </figure>
+    <span id="ch09-t15-end" class="anchor"/>
+    <aside id="ch09-sp-code" class="specimen" aria-labelledby="ch09-sp-code-t">
+      <h3 id="ch09-sp-code-t" class="title">Specimen: a listing, a code listing, and code in the text</h3>
+      <p class="text-first">A numbered listing, its caption first:</p>
+      <figure id="ch09-l1" class="listing">
+        <figcaption><p class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">9.1</span> The code listing entry, in <code class="code-path">book-production-press.yaml</code></p></figcaption>
+        <pre class="code-listing" data-language="yaml">  - name: code-listing
+    element: pre
+    class: code-listing
+    kind: paragraph
+    description: "Program text or markup, set as it is written, line for line; its language in data-language."
+    style: { role: Code Listing }
+    asserts:
+      - id: bpp.listing.language
+        test: "exists(@data-language) and normalize-space(@data-language) != ''"
+        message: Every code listing names its language in data-language.
+        severity: warning
+        citation: Book Production Press style guide (README.md, Code)</pre>
+      </figure>
+      <p class="text">A code listing standing on its own in the text, unnumbered, here a command:</p>
+      <pre class="code-listing" data-language="shell">pubcli validate --profile profiles/book-production-press/book-production-press.yaml -o out exemplar/package</pre>
+      <p class="text">And code in the running text. A value is plain code, as <code>yaml</code> is the value of <code class="code-name">data-language</code> above; a name is a code name, as <code class="code-name">code-listing</code> is; and a path is a code path, as <code class="code-path">grammar/house.rnc</code> is.</p>
+    </aside>
+  </section>
+
+  <section id="ch09-terms" class="section" aria-labelledby="ch09-terms-t">
+    <h2 id="ch09-terms-t" class="head-a">Terms and excerpts</h2>
+    <p class="text-first">A term is defined where it is first used, with <code class="code-name">dfn</code>, and linked to its glossary entry where the glossary has one. A specification excerpt is words quoted from a public specification, with the address of what it quotes in <code class="code-name">cite</code> and a closing source paragraph naming the specification, its version and its section. An excerpt quotes; it never paraphrases.</p>
+    <p class="table-skip"><a href="#ch09-t16-end">Skip the table</a></p>
+    <figure id="ch09-t16" class="table">
+      <figcaption><p class="caption"><span class="label" epub:type="label">Table</span> <span class="ordinal" epub:type="ordinal">9.16</span> Terms and excerpts (the house)</p></figcaption>
+      <div class="table" tabindex="0">
+        <table role="table">
+          <thead><tr><th scope="col"><p class="head">Name</p></th><th scope="col"><p class="head">What it is</p></th><th scope="col"><p class="head">XHTML</p></th><th scope="col"><p class="head">epub:type / role</p></th><th scope="col"><p class="head">Word style</p></th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code class="code-name">term</code></th><td><p class="text">The defining instance of a term, linked to its glossary entry where the glossary has one.</p></td><td><p class="text"><code class="code-name">dfn</code></p></td><td><p class="text">none</p></td><td><p class="text">Term</p></td></tr>
+            <tr><th scope="row"><code class="code-name">specification-excerpt</code></th><td><p class="text">Words quoted from a public specification, with its address in cite and a closing source paragraph naming it.</p></td><td><p class="text"><code class="code-name">blockquote.specification</code></p></td><td><p class="text">none</p></td><td><p class="text">Specification Excerpt</p></td></tr>
+            <tr><th scope="row"><code class="code-name">specification-text</code></th><td><p class="text">A paragraph of a specification excerpt.</p></td><td><p class="text"><code class="code-name">p.text</code></p></td><td><p class="text">none</p></td><td><p class="text">Specification Text</p></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="credits" epub:type="credits" role="doc-credits">From <code class="code-path">profiles/book-production-press/book-production-press.yaml</code>, version 0.2.0</p>
+    </figure>
+    <span id="ch09-t16-end" class="anchor"/>
+    <aside id="ch09-sp-terms" class="specimen" aria-labelledby="ch09-sp-terms-t">
+      <h3 id="ch09-sp-terms-t" class="title">Specimen: a defined term and a specification excerpt</h3>
+      <p class="text-first" id="ix-ch09-feature">A style's <dfn id="ix-ch09-feature-term">feature</dfn> is the apparatus it belongs to, such as a box, a case study or a figure, and it is empty for body text. The profile format puts it this way:</p>
+      <blockquote id="ch09-x1" class="specification" cite="https://github.com/BookProductionSchema/book-production-schema/blob/main/docs/profile-format.md#31-the-style-name" aria-label="Excerpt from the profile format, section 3.1">
+        <p class="text">In XHTML and CSS the feature is not repeated on every paragraph: it is the class of the enclosing element, and the paragraph carries role and modifier only, so <code class="code-name">Box Text First</code> is <code class="code-name">aside.box &gt; p.text-first</code> and the stylesheet nests.</p>
+        <p class="source" epub:type="credits" role="doc-credits">The Book Production Schema, <cite>The profile format</cite> (<code class="code-path">docs/profile-format.md</code>), with the base profile 0.4.0, §3.1 The style name</p>
+      </blockquote>
+    </aside>
+  </section>
+
+  <section id="ch09-house-boxed" class="section" aria-labelledby="ch09-house-boxed-t">
+    <h2 id="ch09-house-boxed-t" class="head-a">Boxed matter (the house)</h2>
+    <p class="text-first">The house's boxes are three. A conformance box states what conformance to the standard requires, as numbered statements, each a unit of the house's reference scheme. An advanced box is a passage a first reading may skip, marked in the margin in print and by its label in the EPUB; this book's labels each begin "On a second reading". And a specimen is a vocabulary entry shown in use, which you have been reading all chapter: it holds whatever flow the entry it shows may sit in.</p>
+    <p class="table-skip"><a href="#ch09-t17-end">Skip the table</a></p>
+    <figure id="ch09-t17" class="table">
+      <figcaption><p class="caption"><span class="label" epub:type="label">Table</span> <span class="ordinal" epub:type="ordinal">9.17</span> Boxed matter (the house)</p></figcaption>
+      <div class="table" tabindex="0">
+        <table role="table">
+          <thead><tr><th scope="col"><p class="head">Name</p></th><th scope="col"><p class="head">What it is</p></th><th scope="col"><p class="head">XHTML</p></th><th scope="col"><p class="head">epub:type / role</p></th><th scope="col"><p class="head">Word style</p></th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code class="code-name">conformance</code></th><td><p class="text">What conformance to the standard requires, as numbered statements, each a unit of the house's reference scheme.</p></td><td><p class="text"><code class="code-name">aside.conformance</code></p></td><td><p class="text">none</p></td><td><p class="text">Conformance Title</p></td></tr>
+            <tr><th scope="row"><code class="code-name">conformance-text</code></th><td><p class="text">A paragraph of a conformance statement.</p></td><td><p class="text"><code class="code-name">p.text</code></p></td><td><p class="text">none</p></td><td><p class="text">Conformance Text</p></td></tr>
+            <tr><th scope="row"><code class="code-name">advanced</code></th><td><p class="text">A passage a first reading may skip, marked in the margin in print and by its label in the EPUB.</p></td><td><p class="text"><code class="code-name">aside.advanced</code></p></td><td><p class="text">none</p></td><td><p class="text">Advanced Title</p></td></tr>
+            <tr><th scope="row"><code class="code-name">advanced-text</code></th><td><p class="text">A paragraph of a passage a first reading may skip.</p></td><td><p class="text"><code class="code-name">p.text</code></p></td><td><p class="text">none</p></td><td><p class="text">Advanced Text</p></td></tr>
+            <tr><th scope="row"><code class="code-name">specimen</code></th><td><p class="text">A vocabulary entry shown in use, in the reference part; it holds whatever flow the entry it shows may sit in.</p></td><td><p class="text"><code class="code-name">aside.specimen</code></p></td><td><p class="text">none</p></td><td><p class="text">Specimen Title</p></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="credits" epub:type="credits" role="doc-credits">From <code class="code-path">profiles/book-production-press/book-production-press.yaml</code>, version 0.2.0</p>
+    </figure>
+    <span id="ch09-t17-end" class="anchor"/>
+    <aside id="ch09-sp-conformance" class="specimen" aria-labelledby="ch09-sp-conformance-t">
+      <h3 id="ch09-sp-conformance-t" class="title">Specimen: a conformance box</h3>
+      <aside id="ch09-conf2" class="conformance" aria-labelledby="ch09-conf2-t">
+        <h4 id="ch09-conf2-t" class="title">Conformance: sections and spans</h4>
+        <bps:unit id="ch09-c3" ref="9.3" scheme="bps-conformance" aria-label="Statement 9.3">
+          <p class="text"><b>9.3</b> A section's style is the paragraph style that opens it, and its heading carries that style's class; the heading's element is its depth, and no entry's element is a heading.</p>
+        </bps:unit>
+        <bps:unit id="ch09-c4" ref="9.4" scheme="bps-conformance" aria-label="Statement 9.4">
+          <p class="text"><b>9.4</b> Styled spans do not nest: a styled character entry requires no styled character child, so that each run maps to one character style. Generated spans, which have no style, may group.</p>
+        </bps:unit>
+      </aside>
+    </aside>
+    <aside id="ch09-sp-advanced" class="specimen" aria-labelledby="ch09-sp-advanced-t">
+      <h3 id="ch09-sp-advanced-t" class="title">Specimen: a passage a first reading may skip</h3>
+      <aside id="ch09-adv1" class="advanced" aria-labelledby="ch09-adv1-t">
+        <h4 id="ch09-adv1-t" class="title">On a second reading: why a specimen has no paragraphs of its own</h4>
+        <p class="text">The house's specimen entry names no text paragraph, as the box and the tip do, because a specimen has nothing to say for itself: everything in it belongs to the entry it shows. The class rule reads a paragraph's feature from the element that encloses it, and so the first paragraph of the box in the specimen of a box is <code class="code-name">Box Text First</code>, however many specimens stand around it.</p>
+      </aside>
+    </aside>
+  </section>
+</section>
+  </body>
+</html>

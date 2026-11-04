@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The exemplar, chapter 3: the profile. Its head names its sources:
+     ch03 docs/profile-format.md (§1 to §8) and ch03 docs/profile-fields.md (for exactness). The worked
+     example's step: Example House's profile, extending the base and patching one entry. -->
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" xmlns:bps="https://bookproductionschema.org/ns" xmlns:m="http://www.w3.org/1998/Math/MathML" lang="en" xml:lang="en">
+  <head>
+    <meta charset="UTF-8"/>
+    <title>Chapter 3 The profile</title>
+    <link rel="stylesheet" type="text/css" href="../css/fonts.css"/>
+    <link rel="stylesheet" type="text/css" href="../css/house.css"/>
+    <meta name="bps:source" content="ch03 docs/profile-format.md sha256:a5ca0689dcbc592fb2a4778e5f64670d629692cfcf294b5f734f35c31ae4a1bb"/>
+    <meta name="bps:source" content="ch03 docs/profile-fields.md sha256:4faeec374866aff941dd2babb2e0ddbd23a131a899f9a0f48f7acb5f82f002e5"/>
+  </head>
+  <body>
+<section id="ch03" class="chapter" epub:type="chapter" role="doc-chapter" aria-labelledby="ch03-t">
+  <header>
+    <p class="number">Chapter 3</p>
+    <h1 id="ch03-t" class="title"><span class="number"><span class="label" epub:type="label">Chapter</span> <span class="ordinal" epub:type="ordinal">3</span></span> <span class="title" epub:type="title">The profile</span></h1>
+  </header>
+    <span id="ch03-p19" class="pagebreak" epub:type="pagebreak" role="doc-pagebreak" aria-label="19"/>
+
+  <aside id="ch03-objectives" class="learning-objectives" epub:type="learning-objectives" aria-labelledby="ch03-objectives-t">
+    <h2 id="ch03-objectives-t" class="title">In this chapter</h2>
+    <p class="text">When you have read it, you will be able to:</p>
+    <ul class="list-bullet">
+      <li>read a vocabulary entry and say what each of its fields does;</li>
+      <li>spell a style name in Word, in XHTML and in the stylesheet from its three parts;</li>
+      <li>tell replacing an entry from patching one, and say when to do which;</li>
+      <li>work out what a house profile resolves to, layer by layer;</li>
+      <li>write a house profile that extends the base and changes one thing.</li>
+    </ul>
+  </aside>
+
+  <p class="text-first">Every publisher has a style sheet. Usually it is a document of eleven pages, last revised by someone who has since left, that says chapter titles are 18 point and the house prefers "towards" to "toward". Every freelancer has a copy, and every copy is a slightly different version. The style sheet is consulted when somebody remembers it.</p>
+  <p class="text">A profile is that style sheet turned into data. Not the look, which is the stylesheet's job and chapter 6's, but the names: what the parts of a book are called in this house, what each one means, how each tool spells it, what the house's books must say about themselves, and what the audit holds them to. Written once, read by every tool. This chapter is about how one is written.</p>
+
+  <section id="ch03-what" class="section" aria-labelledby="ch03-what-t">
+    <h2 id="ch03-what-t" class="head-a">One file of data</h2>
+    <p class="text-first" id="ix-ch03-profile">A profile is one data file in YAML (or JSON, which says the same thing with more brackets). YAML is a way of writing data that people can read: a name, a colon, a value; a list as lines beginning with a dash; indentation for what belongs to what. The base profile, <code class="code-path">profiles/base/base.yaml</code>, is the standard's own. A house profile <i>extends</i> the base and changes only what the house needs, and an imprint can extend a group's core profile in just the same way.</p>
+    <p class="text">A profile states a house's vocabulary and what each entry means, the metadata policy, the stylesheets and templates the house uses (by identity, as we shall see), the rendering targets it produces for, and its conditions vocabulary. It also carries the audit section, which is chapter 4's.</p>
+    <p class="text">What a profile does not try to be is the grammar. The grammar, chapter 5's subject, owns what may contain what: that a list holds items, that a figure has one caption. The profile owns what things are called and what they mean. Where the two meet, in the lists of classes the grammar accepts, the grammar's lists are generated from the profile, so a new class is added in one place.</p>
+    <p class="text">Two habits run through every part of the file. A <i>thing</i> has a <code class="code-name">name</code>: an entry, a target, a condition, the profile itself. A <i>rule</i> has an <code class="code-name">id</code>: a metadata rule, an assertion, a check, and every finding a rule produces carries its id. And the loader is strict: a field it does not know is an error, not a warning, at every level, reported with its line and column. A misspelt key does not quietly do nothing; it stops the profile loading. Better a complaint now than a mystery at the printer.</p>
+  </section>
+
+  <section id="ch03-entry" class="section" aria-labelledby="ch03-entry-t">
+    <h2 id="ch03-entry-t" class="head-a">Reading an entry</h2>
+    <p class="text-first" id="ix-ch03-entry">Most of a profile is its <code class="code-name">vocabulary</code>, a list of entries. One entry is one meaning: the XHTML element and class that carry it, what it means to a reading system, how each authoring tool spells it, and the constraints the audit checks. <a href="#ch03-l1">Listing 3.1</a> is the standard's own example, every field written out and commented.</p>
+    <figure id="ch03-l1" class="listing">
+      <pre class="code-listing" data-language="yaml">- name: figure                               # required: stable key; what a child overrides by; the section code for a section
+  element: figure                            # required: the element in the canonical XHTML (D7)
+  class: null                                # optional: the class, when the element alone is not enough
+  kind: object                               # required: paragraph | character | section | list | table | cell | object (§3.2)
+  description: A figure with its caption.    # plain language
+  meaning:                                   # the semantic attributes processors write on the element (§3.5)
+    epub_type: null                          #   the epub:type value, if any
+    role: null                               #   the ARIA or DPUB-ARIA role, if any
+  style: { feature: Figure, role: Caption }  # the style name as three parts (§3.1)
+  css: null                                  # { selector, rule? } or a reference into the master stylesheet
+  structure:                                 # §3.3
+    list_membership: loi
+    required_children: [figcaption]
+  severity: failure                          # notice | warning | failure: how the audit treats a violation
+  weight: null                               # weight in measurement
+  asserts: [ ]                               # Schematron assertions with this entry as their context (§3.6)
+  disabled: false                            # set through a patch (§8); a disabled entry is kept, never deleted</pre>
+      <figcaption><p class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">3.1</span> A vocabulary entry with every field, from the standard's <code class="code-path">docs/profile-format.md</code> §3</p></figcaption>
+    </figure>
+    <p class="text">Only three fields are required: <code class="code-name">name</code>, <code class="code-name">element</code> and <code class="code-name">kind</code>. The name is the entry's key, the thing a house refers to it by. The element and class are how the canonical XML carries it. The kind says what sort of thing it is. Everything else is there when it is needed.</p>
+
+    <section id="ch03-style" class="section" aria-labelledby="ch03-style-t">
+      <h3 id="ch03-style-t" class="head-b">The style name, in three parts</h3>
+      <p class="text-first" id="ix-ch03-style-name">The same paragraph used to be spelt four ways in four tools: <code class="code-name">Box Text First</code> in Word, something else in InDesign, a third thing in the CSS and a fourth in the converter's tables. So the standard holds a <dfn id="ix-ch03-style-name-term">style name</dfn> as three parts, <i>feature</i>, <i>role</i> and <i>modifier</i>, and generates each tool's spelling from them (<a href="#ch03-t1">table 3.1</a>).</p>
+      <p class="table-skip"><a href="#ch03-t1-end">Skip the table</a></p>
+      <figure id="ch03-t1" class="table">
+        <figcaption><p class="caption"><span class="label" epub:type="label">Table</span> <span class="ordinal" epub:type="ordinal">3.1</span> One style name, three spellings</p></figcaption>
+        <div class="table" tabindex="0">
+          <table role="table">
+            <thead><tr><th scope="col"><p class="head">Parts</p></th><th scope="col"><p class="head">Word and InDesign</p></th><th scope="col"><p class="head">XHTML class</p></th><th scope="col"><p class="head">Enclosing element's class</p></th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><code>{ role: Body }</code></th><td><p class="text"><code class="code-name">Body</code></p></td><td><p class="text"><code class="code-name">body</code></p></td><td><p class="text">none</p></td></tr>
+              <tr><th scope="row"><code>{ role: Body, modifier: First }</code></th><td><p class="text"><code class="code-name">Body First</code></p></td><td><p class="text"><code class="code-name">body-first</code></p></td><td><p class="text">none</p></td></tr>
+              <tr><th scope="row"><code>{ feature: Case Study, role: Title }</code></th><td><p class="text"><code class="code-name">Case Study Title</code></p></td><td><p class="text"><code class="code-name">title</code></p></td><td><p class="text"><code class="code-name">case-study</code></p></td></tr>
+              <tr><th scope="row"><code>{ feature: Box, role: Text, modifier: First }</code></th><td><p class="text"><code class="code-name">Box Text First</code></p></td><td><p class="text"><code class="code-name">text-first</code></p></td><td><p class="text"><code class="code-name">box</code></p></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="credits" epub:type="credits" role="doc-credits">From the standard's <code class="code-path">docs/profile-format.md</code> §3.1</p>
+      </figure>
+      <span id="ch03-t1-end" class="anchor"/>
+      <p class="text">The <i>feature</i> is the apparatus a style belongs to, a box or a case study or a figure, and is empty for body text. The <i>role</i> is the part within it: Title, Text, Caption. The <i>modifier</i> tells variants apart: First, Continued. Only the role is required.</p>
+      <p class="text">In XHTML the feature is not repeated on every paragraph. It is the class of the enclosing element, and the paragraph carries the role and modifier only: <code class="code-name">Box Text First</code> is a <code class="code-name">p.text-first</code> inside an <code class="code-name">aside.box</code>. (The notation is the stylesheet's: an element, a full stop, a class.) A section entry's style is the paragraph style that opens it, so <code class="code-name">Chapter Title</code> opens a <code class="code-name">section.chapter</code> whose heading is <code class="code-name">h1.title</code>. The element is the depth, the class is the style: an <code class="code-name">h1</code> because a chapter is at the top, <code class="code-name">title</code> because that is what the style is called.</p>
+    </section>
+
+    <section id="ch03-kind" class="section" aria-labelledby="ch03-kind-t">
+      <h3 id="ch03-kind-t" class="head-b">Kind, structure and severity</h3>
+      <p class="text-first" id="ix-ch03-kind">The <dfn id="ix-ch03-kind-term">kind</dfn> says what sort of thing an entry is, in the words editors and typesetters use: <code>paragraph</code>, <code>character</code> (a span within a paragraph), <code>section</code>, <code>list</code>, <code>table</code>, <code>cell</code> or <code>object</code> (a frame, an image, a box as a whole). Each tool's style type follows from it, so a profile never has to name a program's style menu: a <code>paragraph</code> is a paragraph style in Word and InDesign, a <code>character</code> a character style, and a <code>section</code>, which Word has no element for, is marked in a manuscript by its opening style, a code or a section break. Chapter 7 shows how.</p>
+      <p class="text">The <code class="code-name">structure</code> block holds what the audit checks and the grammar generator reads for the entry: its allowed <code class="code-name">parents</code>, its <code class="code-name">required_children</code> and <code class="code-name">forbidden_children</code>, its <code class="code-name">heading_level</code>, whether it must be <code class="code-name">labelled</code> for assistive technology, whether it belongs in the list of illustrations or of tables (<code class="code-name">list_membership</code>), and a few more. Every name in it is an entry's name, not an element's, so a constraint survives a house renaming its classes.</p>
+      <p class="text" id="ix-ch03-severity">The <code class="code-name">severity</code> is how the audit treats a violation, and it is drawn from the one vocabulary the whole system uses, which is short enough to learn by heart (<a href="#ch03-t2">table 3.2</a>).</p>
+      <p class="table-skip"><a href="#ch03-t2-end">Skip the table</a></p>
+      <figure id="ch03-t2" class="table">
+        <figcaption><p class="caption"><span class="label" epub:type="label">Table</span> <span class="ordinal" epub:type="ordinal">3.2</span> The three severities</p></figcaption>
+        <div class="table" tabindex="0">
+          <table role="table">
+            <thead><tr><th scope="col"><p class="head">Severity</p></th><th scope="col"><p class="head">Effect</p></th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><code>notice</code></th><td><p class="text">informational; never affects the determination</p></td></tr>
+              <tr><th scope="row"><code>warning</code></th><td><p class="text">must be reviewed where the house says so; makes a title <code>conditional</code></p></td></tr>
+              <tr><th scope="row"><code>failure</code></th><td><p class="text">blocking; makes a title <code>failed</code></p></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="credits" epub:type="credits" role="doc-credits">From the standard's <code class="code-path">docs/profile-format.md</code> §3.4</p>
+      </figure>
+      <span id="ch03-t2-end" class="anchor"/>
+      <p class="text">The <code class="code-name">weight</code> beside it is the entry's weight in measurement, for the day someone asks which problems cost the most.</p>
+    </section>
+
+    <section id="ch03-meaning" class="section" aria-labelledby="ch03-meaning-t">
+      <h3 id="ch03-meaning-t" class="head-b">Meaning and assertions</h3>
+      <p class="text-first" id="ix-ch03-meaning">The <code class="code-name">meaning</code> holds exactly the attributes a processor writes on the element and the audit expects to find there, each from a published vocabulary: <code class="code-name">epub_type</code>, from the EPUB 3 Structural Semantics Vocabulary, which reading systems act on for a few things such as pop-up footnotes; and <code class="code-name">role</code>, from WAI-ARIA and DPUB-ARIA, which is what assistive technology reads. A chapter's are <code>chapter</code> and <code>doc-chapter</code>. A screen reader that says "chapter" is reading the second.</p>
+      <p class="text" id="ix-ch03-assertion">Some rules no grammar can state. "A note's first link goes back to its reference" is not a matter of what contains what; it is a matter of which link comes first and what it says about itself. For these the profile holds <dfn id="ix-ch03-assertion-term">assertions</dfn>: one rule each, an XPath test that must hold, the message a reader sees when it does not, a severity, a citation of the public specification it comes from, and a stable id. The base's footnote entry carries exactly that rule, as <code class="code-name">note.backlink</code>. XPath is a small language for pointing into an XML document: <code>(.//h:a)[1]</code> means "the first link anywhere inside this", and the <code class="code-name">h:</code> says the link is XHTML's.<span class="note-reference"><a id="ch03-r1" href="#ch03-n1" epub:type="noteref" role="doc-noteref">1</a></span></p>
+      <aside id="ch03-n1" class="footnote" epub:type="footnote" role="doc-footnote">
+        <p class="text"><a href="#ch03-r1" role="doc-backlink">1</a> The tests are run as Schematron, which has no default namespace, so every XHTML element in a test is written with the prefix <code class="code-name">h</code>. Forgetting the <code class="code-name">h:</code> gives a test that finds nothing and therefore never fails, which is the most cheerful kind of bug.</p>
+      </aside>
+      <p class="text">An assertion on an entry has the entry's element and class as its context, unwritten. One at the top level of the profile names its own <code class="code-name">context</code>, and is for what crosses entries: the document's language, the sequence of headings. What an entry can say for itself, it says on the entry: a missing label is <code class="code-name">structure.labelled</code>, from which the generator writes a rule for that entry alone, so one missing label is one finding with one id. A house cannot ship a hand-written Schematron file. That is deliberate: every rule keeps its id, severity and citation in the profile with the rest of the house's knowledge, and the audit can explain every finding by its id.</p>
+      <p class="text">The loader checks the vocabulary's own rules every time a profile is resolved, and reports every problem it finds: that names are unique, that no entry's element is a heading (a heading's element is its depth, remember), that a section's element can hold paragraphs, that no two active entries share a style name. You do not have to remember them. You only have to read the messages.</p>
+    </section>
+  </section>
+
+  <section id="ch03-rest" class="section" aria-labelledby="ch03-rest-t">
+    <h2 id="ch03-rest-t" class="head-a">The rest of the file</h2>
+    <p class="text-first" id="ix-ch03-metadata-policy">The <dfn id="ix-ch03-metadata-policy-term">metadata policy</dfn> says what a book's package metadata must contain (<code class="code-name">required</code>) and must not (<code class="code-name">prohibited</code>). Each rule names an element, the attributes it must carry and, if it matters, a pattern its text must match; every value is a regular expression matched in full, so <code>property: schema:accessMode</code> means exactly that. Every rule cites the public specification it comes from, and a rule without a citation is rejected when the profile loads. A finding is a failure unless the rule says otherwise, and the base follows its sources: a specification's MUST is a failure, its SHOULD a warning. That is why the bridges' accessibility summary in chapter 2 was there: the base asks for it with a warning, while the access mode, features and hazard are required outright.</p>
+    <p class="text">A house that follows a certifier's rules beyond the public specifications does not copy them into its own policy. It includes the certifier's <i>layer</i>, a dated fragment kept once in the standard, about which more shortly.</p>
+    <p class="text" id="ix-ch03-identity">The stylesheets and templates are named by path and by identity: the SHA-256 of the file and the version comment written inside it. This is how the audit knows the stylesheet in a package is the house's, unaltered. And here the standard makes a promise worth quoting in full: <i>no one types a hash</i>. A profile under development refers to everything by path, its parent, its layers, its stylesheets, its templates. At release the tooling works out the hashes and writes them beside the paths. A house editor edits paths; the hashes are the tool's record of what those paths meant on the day.</p>
+    <p class="text">Two short lists finish the file. <code class="code-name">targets</code> names the vendor rendering targets the house produces, each pointing at its rule file in the standard. <code class="code-name">conditions</code> is the house's conditions vocabulary, the tokens content can be made conditional on, such as <code>print</code> and <code>digital</code>, each of a kind (<code>medium</code>, <code>edition</code> or <code>target</code>) and matched as a whole word, never as part of one.</p>
+    <p class="text">Three things a reader might look for are deliberately elsewhere. Who may override a finding is in the audit section, beside the determination it changes. How a book is split into EPUB files, and every other rendering choice, is in the target's own file. And whether headings inside a box continue or restart their numbering is on the box's entry. The profile states what things are, what the package must say, what the house ships with and how it composes.</p>
+  </section>
+
+  <section id="ch03-extends" class="section" aria-labelledby="ch03-extends-t">
+    <h2 id="ch03-extends-t" class="head-a">Extending and resolving</h2>
+    <p class="text-first" id="ix-ch03-extends">A house profile begins with <code class="code-name">extends</code>, which names its parent in one of three ways. During development, by path, relative to the house's own file. At release, by path <i>and</i> hash: the path says where, the hash says what, and a parent whose content does not match the hash is refused rather than used. Or by hash alone, for a profile read from the archive with no checkout to hand. Layers are named the same three ways. The chain may be as deep as an organisation is: base, group core, imprint. A cycle is an error, though it would take a determined organisation to build one.</p>
+    <p class="text" id="ix-ch03-resolution"><dfn id="ix-ch03-resolution-term">Resolution</dfn> merges the child over its resolved parent, section by section. The rule for the vocabulary is the one to know: entries are matched by <code class="code-name">name</code>; a child entry with a parent's name replaces that entry <i>whole</i>; entries the child does not mention are kept; a new name is added. Metadata rules, checks, targets, conditions and profile-level assertions merge the same way, by id or by name. A few things are simply the child's when it sets them, else the parent's: the stylesheets, the templates, the description. The lists of must-review rules and override reasons are unions. The guidance is appended.</p>
+
+    <section id="ch03-patch" class="section" aria-labelledby="ch03-patch-t">
+      <h3 id="ch03-patch-t" class="head-b">Replacing, and patching</h3>
+      <p class="text-first" id="ix-ch03-patch">Replacing an entry whole is the right tool when a house means something different by it. It is the wrong tool for changing one field, because a replacement must restate every required field and loses whatever it does not restate, assertions included. So the standard keeps replacement and patching apart, as some deployment tools keep a resource apart from a patch to it. A field-level change is asked for explicitly, in <code class="code-name">vocabulary_patches</code>, where every field is optional and <code class="code-name">name</code> is the key. A <dfn id="ix-ch03-patch-term">patch</dfn> changes only the fields it gives; <code class="code-name">structure</code>, if given, replaces the whole block, and <code class="code-name">asserts</code> merge by id. The standard's own examples:</p>
+      <ul class="list-bullet">
+        <li><code>{ name: chapter, weight: 3.0 }</code>: one field changed, the element, kind, style and assertions kept;</li>
+        <li><code>{ name: pagebreak, disabled: true }</code>: the smallest patch there is.</li>
+      </ul>
+      <p class="text">Metadata rules have <code class="code-name">metadata_patches</code>, by id, and the audit's checks have <code class="code-name">check_patches</code>, which chapter 4 uses.</p>
+      <p class="text">Three consequences follow, and they are the point of the design. A child never deletes a parent's entry: it disables it, and the entry stays in the resolved profile, marked. A patch that names an entry the parent does not have is an error, so <code>{ name: pagebrake, disabled: true }</code> stops the profile loading instead of disabling nothing in silence. And a profile with no <code class="code-name">extends</code> may carry no patches, since there is nothing for them to patch.</p>
+    </section>
+
+    <section id="ch03-layers" class="section" aria-labelledby="ch03-layers-t">
+      <h3 id="ch03-layers-t" class="head-b">Layers</h3>
+      <p class="text-first" id="ix-ch03-layer">A <dfn id="ix-ch03-layer-term">layer</dfn> is a fragment applied between a profile's parent and its own sections: a certifier's metadata rules, assertions and guidance, kept once in the standard under <code class="code-path">certifiers/</code>, dated. It has the shape of a child profile but no <code class="code-name">extends</code> and no layers of its own, because its parent is whichever profile includes it, and nothing a house alone decides, such as stylesheets. Layers apply in order, each merged over the result so far, and the house's own sections apply last, so a house can still patch what a layer added. Dropping a certifier is deleting one line. A change in a certifier's requirements is a new dated layer file, and every house pinned to the old one is unaffected until it chooses to move.</p>
+      <p class="text"><a href="#ch03-f1">Figure 3.1</a> shows the whole stack.</p>
+      <figure id="ch03-f1" class="figure" aria-details="ch03-f1-desc">
+        <p class="media"><img src="../images/ch03-f1.svg" alt="Profiles layer from the base up: the base, then any layers, then the house, then any imprint; resolution merges them into one resolved profile, whose canonical JSON is hashed to give its content address."/></p>
+        <figcaption><p class="caption"><span class="label" epub:type="label">Figure</span> <span class="ordinal" epub:type="ordinal">3.1</span> How profiles layer</p></figcaption>
+      </figure>
+      <details id="ch03-f1-desc">
+        <summary>Description of figure 3.1</summary>
+        <p>On the left, four boxes are stacked from the bottom up. At the bottom is the base, <code class="code-name">bps-base</code>. Above it, drawn dashed because it is optional, is a layer, a certifier's rules. Above that is the house, which <code class="code-name">extends</code> the base and holds its own entries and patches. At the top, also dashed, is an imprint, which extends the house. An arrow labelled "resolve" runs from the stack to a single box on the right, the resolved profile, noted as having no <code class="code-name">extends</code>, no patches and a lineage from the base to the top. A second arrow runs from the resolved profile through "RFC 8785 canonical JSON" and "SHA-256" to "the content address".</p>
+      </details>
+      <p class="text" id="ix-ch03-resolved-profile">What comes out is the <dfn id="ix-ch03-resolved-profile-term">resolved profile</dfn>: one profile with every ancestor merged in. It has no <code class="code-name">extends</code> and no patches, which have been used up, and it records its <dfn id="ix-ch03-lineage">lineage</dfn>, the chain of names from the base to the house, and the layers applied, by name and version.</p>
+      <aside id="ch03-adv" class="advanced" aria-labelledby="ch03-adv-t">
+        <h4 id="ch03-adv-t" class="title">On a second reading: content addressing</h4>
+        <p class="text" id="ix-ch03-content-address">A profile's identity is not its name or its version. It is its <dfn id="ix-ch03-content-address-term">content address</dfn>: the SHA-256 of the RFC 8785 canonical JSON of the <i>resolved</i> profile. Canonical JSON is one agreed way of writing data, with the keys in a fixed order and no choice about spaces, so the same content always gives the same bytes and therefore the same hash.</p>
+        <p class="text">Three things follow. A profile written in YAML and the same profile in JSON have one address, whatever order the keys were typed in. A house's address changes when its parent changes, even if the house's own file has not, because the hash is over what the house resolves to; that is what pinning by hash is for, since a house released against one base keeps producing identical results until it chooses to move. And removing a certifier's layer changes the address of every house that used it, which is exactly what should happen when a certifier's rules are dropped. Two people holding the same address hold the same rules, to the character, and a record that names an address says precisely what a book was checked against.</p>
+      </aside>
+      <aside id="ch03-conformance" class="conformance" aria-labelledby="ch03-conformance-t">
+        <h4 id="ch03-conformance-t" class="title">Conformance: the profile</h4>
+        <bps:unit ref="3.1" scheme="bps-conformance"><p class="text"><b>3.1</b> A profile is one YAML or JSON data file; an unknown field, at any level, is an error.</p></bps:unit>
+        <bps:unit ref="3.2" scheme="bps-conformance"><p class="text"><b>3.2</b> A vocabulary entry has a <code class="code-name">name</code>, an <code class="code-name">element</code> and a <code class="code-name">kind</code>; a rule has an <code class="code-name">id</code>, which every finding it produces carries.</p></bps:unit>
+        <bps:unit ref="3.3" scheme="bps-conformance"><p class="text"><b>3.3</b> A metadata rule carries a public citation; a rule without one is rejected at load.</p></bps:unit>
+        <bps:unit ref="3.4" scheme="bps-conformance"><p class="text"><b>3.4</b> Under <code class="code-name">extends</code>, a child entry replaces the parent's entry of the same name whole; a field-level change is a patch, and a patch naming an entry the parent lacks is an error.</p></bps:unit>
+        <bps:unit ref="3.5" scheme="bps-conformance"><p class="text"><b>3.5</b> A child never deletes a parent's entry; it disables it, and the entry is kept in the resolved profile.</p></bps:unit>
+        <bps:unit ref="3.6" scheme="bps-conformance"><p class="text"><b>3.6</b> A profile's identity is the SHA-256 of the RFC 8785 canonical JSON of the resolved profile; a parent named by path and hash is refused if its content address is not the hash.</p></bps:unit>
+      </aside>
+    </section>
+  </section>
+
+  <section id="ch03-example" class="section" aria-labelledby="ch03-example-t">
+    <h2 id="ch03-example-t" class="head-a">A house for the bridges</h2>
+    <p class="text-first" id="ix-ch03-worked-example">Ada Example's publisher is Example House, which publishes short books. None of them has parts; its editors say so firmly, and would rather the tools knew it too. The standard has a sentence for exactly this house: <i>a house with no parts disables <code class="code-name">part</code> with a patch</i>. <a href="#ch03-l2">Listing 3.2</a> is the whole of Example House's profile, saved beside the base as <code class="code-path">profiles/example-house/example-house.yaml</code>.</p>
+    <figure id="ch03-l2" class="listing">
+      <pre class="code-listing" data-language="yaml"># Example House: the house profile of Ada Example's publisher.
+# It extends the base by path while in development; `pubstandard release` pins it by hash.
+name: example-house
+version: 0.1.0
+extends: { path: ../base/base.yaml }
+description: The house profile of Example House, whose short books have no parts.
+
+vocabulary_patches:
+  - name: part
+    disabled: true             # the house's books have chapters and no parts</pre>
+      <figcaption><p class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">3.2</span> <code class="code-path">example-house.yaml</code></p></figcaption>
+    </figure>
+    <p class="text">That is all. The house inherits every other entry of the base, its metadata policy, its stylesheet and its audit section, and gets every improvement to them without rewriting a line. The patch is a patch, not a replacement, so <code class="code-name">part</code> keeps its element, kind, style and meaning in the resolved profile, marked disabled. Because the path is relative to the house's file, <code class="code-path">../base/base.yaml</code> finds the base one directory up.</p>
+    <p class="text">The bridges' control file now names its new profile (<a href="#ch03-l3">listing 3.3</a>, replacing the <code class="code-name">profile</code> line of listing 2.2). The stylesheet stays <code class="code-path">css/base.css</code>, since the house sets none of its own and so inherits the base's.</p>
+    <figure id="ch03-l3" class="listing">
+      <pre class="code-listing" data-language="xml">  &lt;profile name="example-house" version="0.1.0"/&gt;</pre>
+      <figcaption><p class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">3.3</span> The bridges under Example House</p></figcaption>
+    </figure>
+    <p class="text">To see what the house resolves to, run the command of <a href="#ch03-l4">listing 3.4</a>. It loads, validates and resolves the profile, and prints its lineage, its layers, its hash and its counts, or, if something is wrong, every problem with its file, line and column.</p>
+    <figure id="ch03-l4" class="listing">
+      <pre class="code-listing" data-language="shell">$ pubstandard profile-check profiles/example-house/example-house.yaml</pre>
+      <figcaption><p class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">3.4</span> Checking Example House</p></figcaption>
+    </figure>
+    <p class="text">The lineage should be the base and then Example House, with no layers. Keep the hash it prints; it will not be the base's, though the house changed one field, and chapter 4's audit will name it.</p>
+  </section>
+
+  <aside id="ch03-practice" class="practice" epub:type="practice" aria-labelledby="ch03-practice-t">
+    <h2 id="ch03-practice-t" class="title">Practice: write a patch</h2>
+    <p class="text-first">Example House has two more rules in its eleven-page style sheet, and wants them in its profile. Copy listing 3.2 to a new file, <code class="code-path">profiles/example-house/practice.yaml</code>, so the bridges go on under the profile they have, and add to the copy:</p>
+    <ol class="list-number">
+      <li>a metadata patch saying that every book's language is British English, <code>en-GB</code> (the base's rule for <code class="code-name">dc:language</code> has the id <code class="code-name">language</code>);</li>
+      <li>a vocabulary patch giving <code class="code-name">chapter</code> a weight of <code>3.0</code>, because a broken chapter costs the house more than most things.</li>
+    </ol>
+    <p class="text">Run <code>pubstandard profile-check</code> on your file. When it resolves, its hash differs from the one you kept. Now misspell the entry's name in your second patch, <code>chaptre</code>, and run it again: what does it say, and why is that better than nothing? Finally, ask yourself what the bridges' <code class="code-path">book.xml</code> would need to change if they moved to your profile. (The metadata policy is applied to the control file, and <code>en</code> is not <code>en-GB</code>.)</p>
+  </aside>
+
+  <section id="ch03-summary" class="summary" aria-labelledby="ch03-summary-t">
+    <h2 id="ch03-summary-t" class="title">Summary</h2>
+    <p class="text">A profile is one data file: a house's vocabulary and its meaning, its metadata policy, its stylesheets and templates by identity, its targets and conditions, and its audit section. Each vocabulary entry has a name, an element and a kind; its style name is three parts from which every tool's spelling is generated; its structure, meaning and assertions are what the audit checks. A house profile extends the base. Resolution merges it over the parent by name and id: an entry in <code class="code-name">vocabulary</code> replaces the parent's whole, a patch changes only the fields it gives, and nothing is ever deleted, only disabled. Layers carry a certifier's rules between the parent and the house. The resolved profile is identified by the hash of its canonical JSON, so the same rules have the same address wherever they are held.</p>
+  </section>
+
+  <section id="ch03-questions" class="questions" epub:type="assessments" aria-labelledby="ch03-questions-t">
+    <h2 id="ch03-questions-t" class="title">Questions</h2>
+    <ol class="list-number">
+      <li id="ch03-q1">A style has the parts <code>{ feature: Sidebar, role: Text, modifier: Continued }</code>. How is it spelt in Word, and how in XHTML? <a href="answers.xhtml#ch03-a1">Answer</a></li>
+      <li id="ch03-q2">A house wants the base's <code class="code-name">figure</code> entry with a different weight. It writes a <code class="code-name">vocabulary</code> entry with <code>name: figure</code> and <code>weight: 2</code>, and nothing else. What goes wrong, and what should it have written? <a href="answers.xhtml#ch03-a2">Answer</a></li>
+      <li id="ch03-q3">Why does the standard disable entries rather than let a house delete them? <a href="answers.xhtml#ch03-a3">Answer</a></li>
+      <li id="ch03-q4">Example House's file has not changed since last year, but its content address has. How can that be, and is it a problem? <a href="answers.xhtml#ch03-a4">Answer</a></li>
+      <li id="ch03-q5">Where in a profile would you look to find out who may override a finding, and where would you <i>not</i> find how a book is split into EPUB files? <a href="answers.xhtml#ch03-a5">Answer</a></li>
+    </ol>
+  </section>
+
+  <section id="ch03-further" class="further-reading" aria-labelledby="ch03-further-t">
+    <h2 id="ch03-further-t" class="title">Further reading</h2>
+    <p class="text">The standard's <code class="code-path">docs/profile-format.md</code> is the narrative reference this chapter retells, with every field and every merge rule; <code class="code-path">docs/profile-fields.md</code> is the field-by-field reference generated from the types, and chapter 10 of this book summarises it. The base profile, <code class="code-path">profiles/base/base.yaml</code>, is the longest worked example there is; this book's own house profile is Appendix A.</p>
+  </section>
+
+  <section id="ch03-references" class="chapter-references" epub:type="bibliography" role="doc-bibliography" aria-labelledby="ch03-references-t">
+    <h2 id="ch03-references-t" class="title">References</h2>
+    <p class="text"><cite>YAML Ain't Markup Language (YAML) version 1.2</cite>, revision 1.2.2. <a href="https://yaml.org/spec/1.2.2/"><span class="url">https://yaml.org/spec/1.2.2/</span></a></p>
+    <p class="text"><cite>RFC 8785: JSON Canonicalization Scheme (JCS)</cite>, IETF. <a href="https://www.rfc-editor.org/rfc/rfc8785"><span class="url">https://www.rfc-editor.org/rfc/rfc8785</span></a></p>
+    <p class="text"><cite>EPUB 3 Structural Semantics Vocabulary 1.1</cite>, W3C Working Group Note. <a href="https://www.w3.org/TR/epub-ssv-11/"><span class="url">https://www.w3.org/TR/epub-ssv-11/</span></a></p>
+    <p class="text"><cite>Digital Publishing WAI-ARIA Module 1.1</cite>, W3C Recommendation. <a href="https://www.w3.org/TR/dpub-aria-1.1/"><span class="url">https://www.w3.org/TR/dpub-aria-1.1/</span></a></p>
+    <p class="text"><cite>XML Path Language (XPath) 3.1</cite>, W3C Recommendation. <a href="https://www.w3.org/TR/xpath-31/"><span class="url">https://www.w3.org/TR/xpath-31/</span></a></p>
+  </section>
+</section>
+  </body>
+</html>

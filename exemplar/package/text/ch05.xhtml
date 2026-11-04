@@ -1,0 +1,385 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The exemplar, chapter 5: the grammar. Its head names its sources:
+     grammar/README.md, grammar/base.rnc, grammar/bps.rnc, grammar/house.rnc, grammar/package.rnc
+     (with grammar/classes.rnc and grammar/schematron/base.sch, shown as generated specimens), and
+     kruxia-production/docs/knowledge/extensions.md; the reference scheme from
+     profiles/book-production-press/README.md. The poem is the book's own. -->
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" xmlns:bps="https://bookproductionschema.org/ns" xmlns:m="http://www.w3.org/1998/Math/MathML" lang="en" xml:lang="en">
+  <head>
+    <meta charset="UTF-8"/>
+    <title>Chapter 5 The grammar</title>
+    <link rel="stylesheet" type="text/css" href="../css/fonts.css"/>
+    <link rel="stylesheet" type="text/css" href="../css/house.css"/>
+    <meta name="bps:source" content="ch05 grammar/README.md sha256:d2eeef06f5e91e4142a1bff18069aab055315caa2570e50a3aa7094e329c5800"/>
+    <meta name="bps:source" content="ch05 grammar/base.rnc sha256:ccede1a337e6c0a56302458c6a81ada8b674cacd3ea4db3c33747ef09b2e6be9"/>
+    <meta name="bps:source" content="ch05 grammar/bps.rnc sha256:7792023af08c437210795f97a56e6a44182a6ecabbcbe201cfe739df6b947c50"/>
+    <meta name="bps:source" content="ch05 grammar/house.rnc sha256:af4a4d33d75f5f4d75b72fd3180c21390885e755e4e82c6feb2188e058e9e80a"/>
+    <meta name="bps:source" content="ch05 grammar/package.rnc sha256:51a72fa021975b1b123d015973a2a28ca368b5c7cf0a428cb06547749fba85c4"/>
+    <meta name="bps:source" content="ch05 grammar/classes.rnc sha256:7c73b4791b1939417224e71dee071808d834e87abfdf4b6f46cec69b3e3af6d5"/>
+    <meta name="bps:source" content="ch05 grammar/schematron/base.sch sha256:457ee5b93347a7bbf70891997181023abfdd79fceb6c07eba90bd0324fd5c731"/>
+    <meta name="bps:source" content="ch05 kruxia-production/docs/knowledge/extensions.md sha256:b2b4e66c5e028e6fb182d721e96d9e39f41c0918d077e474b87eca152117e840"/>
+    <meta name="bps:source" content="ch05 profiles/book-production-press/README.md sha256:c85b53bd639e05dcea2a5da5164500413a55cf009f0eeaec3174b5b8ef778caf"/>
+  </head>
+  <body>
+<section id="ch05" class="chapter" epub:type="chapter" role="doc-chapter" aria-labelledby="ch05-t">
+  <header>
+    <p class="number">Chapter 5</p>
+    <h1 id="ch05-t" class="title"><span class="number"><span class="label" epub:type="label">Chapter</span> <span class="ordinal" epub:type="ordinal">5</span></span> <span class="title" epub:type="title">The grammar</span></h1>
+  </header>
+    <span id="ch05-p43" class="pagebreak" epub:type="pagebreak" role="doc-pagebreak" aria-label="43"/>
+
+  <aside id="ch05-objectives" class="learning-objectives" epub:type="learning-objectives" aria-labelledby="ch05-objectives-t">
+    <h2 id="ch05-objectives-t" class="title">In this chapter</h2>
+    <p class="text">When you have read it, you will be able to:</p>
+    <ul class="list-bullet">
+      <li>read a pattern of the grammar in RELAX NG's compact syntax, and say what it allows;</li>
+      <li>say which rules the grammar states and which it leaves to Schematron, and why;</li>
+      <li>tell where a house adds its own elements, and where the <code class="code-name">bps:</code> extensions come in;</li>
+      <li>validate a package and read the refusal when it comes.</li>
+    </ul>
+  </aside>
+
+  <p class="text-first" id="ix-grammar">A copy-editor who finds a footnote inside a chapter title does not need to look anything up. Footnotes do not go there. Neither do tables inside paragraphs, or chapters inside index entries. Every production department carries a set of these rules in its head, and almost nobody has ever written them down, because almost nobody has ever needed to: a person can see that a table in a footnote in a heading is wrong.</p>
+  <p class="text">A program cannot see anything. It has to be told. The standard tells it in a <dfn id="ix-grammar-term">grammar</dfn>: a written statement of what may contain what in a content document, exact enough that a program can check every element of a book against it and say, for each one, yes or no.</p>
+  <p class="text">This chapter is about that grammar: how it is written, what it says, what it deliberately leaves to something else, and what happens to a book that breaks it. The answer to the last is undramatic. The book is refused, with a reason, and you fix it. But the reason has to be one you can read, so we will spend some time learning to read it.</p>
+
+  <section id="ch05-files" class="section" aria-labelledby="ch05-files-t">
+    <h2 id="ch05-files-t" class="head-a">Five files and a schema</h2>
+    <p class="text-first">The grammar lives in the standard's <code class="code-path">grammar/</code> folder, in a handful of files that each do one job. <a href="#ch05-f1">Figure 5.1</a> shows how they fit together.</p>
+    <ul class="list-bullet">
+      <li><code class="code-path">base.rnc</code>, written by hand, says what may contain what: the frame of a document, its sections, its blocks, tables and inline content.</li>
+      <li><code class="code-path">classes.rnc</code>, generated from the profile, says which classes each element may carry.</li>
+      <li><code class="code-path">house.rnc</code>, written by hand, is where a house adds elements of its own. In the base it is empty.</li>
+      <li><code class="code-path">bps.rnc</code>, written by hand, admits the Book Production Schema's own extensions, the <code class="code-name">bps:</code> attributes and elements.</li>
+      <li><code class="code-path">package.rnc</code> is the grammar of a different file, the package's control file <code class="code-path">book.xml</code>, which chapter 2 built.</li>
+      <li><code class="code-path">schematron/base.sch</code>, generated from the profile, states everything a grammar cannot.</li>
+    </ul>
+    <p class="text">The Schematron schema lives in a folder of its own because it is a different kind of thing, as we will see: the five files describe shapes, and the schema states rules.</p>
+    <figure id="ch05-f1" class="figure" aria-details="ch05-f1-desc">
+      <p class="media"><img src="../images/ch05-f1.svg" alt="The profile generates classes.rnc and the Schematron schema; base.rnc includes classes.rnc, house.rnc and bps.rnc; Jing checks a document against base.rnc and Saxon against the Schematron."/></p>
+      <figcaption><p class="caption"><span class="label" epub:type="label">Figure</span> <span class="ordinal" epub:type="ordinal">5.1</span> The grammar's files, and what reads them</p></figcaption>
+    </figure>
+    <details id="ch05-f1-desc">
+      <summary>Description of figure 5.1</summary>
+      <p>At the top is the profile. Two arrows labelled "generates" lead from it to two boxes: <code class="code-path">classes.rnc</code> and <code class="code-path">schematron/base.sch</code>. In the middle is <code class="code-path">base.rnc</code>, with three arrows labelled "includes" leading to <code class="code-path">classes.rnc</code>, <code class="code-path">house.rnc</code> and <code class="code-path">bps.rnc</code>. At the bottom is a content document. An arrow labelled "Jing" leads to it from <code class="code-path">base.rnc</code>, and one labelled "Saxon" from <code class="code-path">schematron/base.sch</code>: Jing checks the document against the grammar, and Saxon, running the compiled Schematron, checks the same document against the rules.</p>
+    </details>
+    <p class="text" id="ix-relax-ng">The grammar files ending <code class="code-path">.rnc</code> are written in <dfn id="ix-relax-ng-term">RELAX NG</dfn>, a language for describing the shape of XML documents, in its compact syntax, which is the one meant to be read by people. RELAX NG has a longer XML syntax as well, and you will be relieved to hear the standard does not use it.</p>
+    <p class="text">The split between written and generated files is the point of the design. Containment hardly ever changes: a paragraph has held inline content since before any of us were born. The list of classes changes whenever a profile does, so it is generated from the profile, and a house that adds an entry gets a grammar that admits it without anyone editing <code class="code-path">base.rnc</code>. The file's own opening comment says it "changes only when the base adds an element or gives one a new attribute".</p>
+  </section>
+
+  <section id="ch05-containment" class="section" aria-labelledby="ch05-containment-t">
+    <h2 id="ch05-containment-t" class="head-a">What may contain what</h2>
+    <p class="text-first" id="ix-pattern">Here is how the grammar describes a paragraph. It is three lines of <code class="code-path">base.rnc</code>, and once you can read them you can read most of the file.</p>
+    <figure id="ch05-l1" class="listing">
+      <figcaption><p class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">5.1</span> A paragraph, in <code class="code-path">base.rnc</code></p></figcaption>
+      <pre class="code-listing" data-language="rnc">p.attrs = attr.common, attr.semantic, attribute aria-level { xsd:positiveInteger }?
+p.content = inline*
+p = element p { p.attrs, attribute class { bps.class.p }?, p.content }</pre>
+    </figure>
+    <p class="text">Each line gives a name to a <dfn id="ix-pattern-term">pattern</dfn>, a rule that some part of a document either matches or does not. Read the last line first. A <code class="code-name">p</code> is an element named <code class="code-name">p</code>, holding its attributes, perhaps a class from the list called <code class="code-name">bps.class.p</code>, and its content. The content, on the second line, is <code class="code-name">inline*</code>: any amount of inline content, text and the elements that live in a line, in any order, or none. The attributes, on the first line, are the common ones every element shares, the semantic pair of <code class="code-name">epub:type</code> and <code class="code-name">role</code>, and an <code class="code-name">aria-level</code>, which we will come back to.</p>
+    <p class="text">The punctuation does most of the work, and there is not much of it:</p>
+    <ul class="list-bullet">
+      <li>a comma means "and then", so <code>a, b</code> is <code>a</code> followed by <code>b</code>;</li>
+      <li>a vertical bar means "or", so <code>a | b</code> is one or the other;</li>
+      <li>a question mark means "optional", a star "any number, including none", and a plus "one or more";</li>
+      <li>braces hold what is inside an element or an attribute.</li>
+    </ul>
+    <p class="text">So <code>attribute class { bps.class.p }?</code> says: there may be a <code class="code-name">class</code> attribute, and if there is, its value is one of the names in <code class="code-name">bps.class.p</code>. Nothing in the line says what those names are. That is someone else's job, and we will get to it in a moment.</p>
+    <p class="text">The rest of <code class="code-path">base.rnc</code> is the same idea, applied patiently to every element the base allows. A <code class="code-name">body</code> holds one or more sections. A section holds an optional heading or header and then any amount of flow, the block-level things: paragraphs, block quotations, lists, figures, tables in their wrappers, audio and video, more sections. A figure has at most one caption, and it is either the first child or the last, "as HTML's content model for figure requires", in the file's own words. A table has its header rows, then one or more bodies, then perhaps a footer. And so on, for a little over three hundred lines.<span class="note-reference"><a id="ch05-r1" href="#ch05-n1" epub:type="noteref" role="doc-noteref">1</a></span></p>
+    <aside id="ch05-n1" class="footnote" epub:type="footnote" role="doc-footnote">
+      <p class="text"><a href="#ch05-r1" role="doc-backlink">1</a> One small curiosity: the pattern for a <code class="code-name">div</code> is named <code class="code-name">division</code>, because <code class="code-name">div</code> is a keyword of RELAX NG's compact syntax. The file explains this in a comment, which is more than most software does.</p>
+    </aside>
+    <p class="text">It is a <i>strict subset</i> of XHTML. Everything it admits is valid XHTML, but a great deal of XHTML is not admitted: no <code class="code-name">em</code> or <code class="code-name">strong</code> (emphasis is <code class="code-name">i</code>, strong is <code class="code-name">b</code>), no <code class="code-name">style</code> element and no <code class="code-name">style</code> attribute, no <code class="code-name">title</code> attribute, no scripts. A content document says what each part <i>is</i>; how it looks belongs to the stylesheet, which is chapter 6's business, and the grammar enforces the division simply by not having a place to put anything else.</p>
+
+    <aside id="ch05-conf1" class="conformance" aria-labelledby="ch05-conf1-t">
+      <h3 id="ch05-conf1-t" class="title">Conformance: the document</h3>
+      <bps:unit id="ch05-c1" ref="5.1" scheme="bps-conformance" aria-label="Statement 5.1">
+        <p class="text"><b>5.1</b> A content document of the canonical XML uses only the strict subset of XHTML that <code class="code-path">grammar/base.rnc</code> allows, with the classes its generated class patterns list and the extensions <code class="code-path">grammar/bps.rnc</code> admits.</p>
+      </bps:unit>
+      <bps:unit id="ch05-c2" ref="5.2" scheme="bps-conformance" aria-label="Statement 5.2">
+        <p class="text"><b>5.2</b> Content documents are validated after XInclude resolution.</p>
+      </bps:unit>
+    </aside>
+  </section>
+
+  <section id="ch05-classes" class="section" aria-labelledby="ch05-classes-t">
+    <h2 id="ch05-classes-t" class="head-a">Classes from the profile</h2>
+    <p class="text-first" id="ix-classes-rnc">The list that <code class="code-name">bps.class.p</code> names is in <code class="code-path">classes.rnc</code>. Nobody writes it. A tool reads the profile, collects every entry whose element is a <code class="code-name">p</code>, and writes their classes down in alphabetical order, one per line. <a href="#ch05-l2">Listing 5.2</a> shows the start of it.</p>
+    <figure id="ch05-l2" class="listing">
+      <figcaption><p class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">5.2</span> The first lines of the paragraph classes, in the generated <code class="code-path">classes.rnc</code></p></figcaption>
+      <pre class="code-listing" data-language="rnc">bps.class.p =
+  "alt"
+  | "alt-long"
+  | "authors"
+  | "block"
+  | "block-equation"
+  | "block-quote"
+  | "break"
+  | "caption"</pre>
+    </figure>
+    <p class="text">The list goes on for forty-eight classes in the base, from <code>alt</code> to <code>title</code>. Notice what it is: every class any paragraph may carry, anywhere. The grammar knows that <code>text-first</code> is a paragraph's class. It does not know that a <code>text-first</code> inside a box is the entry <code class="code-name">box-text-first</code>, styled <code class="code-name">Box Text First</code> in Word. That is meaning, and meaning is the profile's, as we will see when we come to Schematron.</p>
+    <p class="text">A few entries are stricter. An entry may say, with <code class="code-name">allowed_children</code> in the profile, that only certain entries may sit directly inside it. The copyright page is one: it holds its own paragraphs, its notice, its cataloguing data, its colophon, columns and page markers, and nothing else. For such an entry the generator writes a content model of its own, <code class="code-name">bps.entry.copyright</code>, which the grammar offers as an alternative wherever a <code class="code-name">section</code> may go. A section with the class <code>copyright</code> must match that model; any other section matches the general one.</p>
+    <p class="text" id="ix-closed">The important property of all this is that the grammar is <i>closed</i>. A class that is not in its element's list is refused, not ignored. If a paragraph arrives with the class <code>keystone</code>, or <code>Heading2</code>, or <code>normal-but-bigger</code>, validation stops it at the door with the list of classes it would have accepted. There is no "other". This is not fussiness. A class the profile does not name is a part of the book nobody has said the meaning of, and every tool downstream would have to guess.</p>
+    <p class="text">The standard's house thought this worth a poem, and since this book uses every entry its house has, poetry included, here it is.</p>
+
+    <p class="poetry-title" id="ix-poem">The Schema's Question</p>
+    <p class="poetry-1-break">It came, the way they always do,</p>
+    <p class="poetry-2">in Word, in fourteen fonts and grey,</p>
+    <p class="poetry-1">its chapters bold, its headings too,</p>
+    <p class="poetry-2">and Heading 2 in every way.</p>
+    <p class="poetry-1-break">"But what is this?" the schema asked.</p>
+    <p class="poetry-2">"Not how it looks. What is it for?"</p>
+    <p class="poetry-1">A chapter, or a box, or masked</p>
+    <p class="poetry-2">as both: a note, a list, a door?</p>
+    <p class="poetry-1-break">Give every part a single name,</p>
+    <p class="poetry-2">and let the name go where it goes:</p>
+    <p class="poetry-1">the Word style and the class the same,</p>
+    <p class="poetry-2">the same the role a reader knows.</p>
+    <p class="poetry-1-break">The grammar's closed. It won't admit</p>
+    <p class="poetry-2">a class it has not met before,</p>
+    <p class="poetry-1">as no good editor will permit</p>
+    <p class="poetry-2">a seventh comma, or one more.</p>
+    <p class="poetry-1-break">And Eve, who reads through every page,</p>
+    <p class="poetry-2">will say what's wrong, and where, and why,</p>
+    <p class="poetry-1">till Charlie, at the closing stage,</p>
+    <p class="poetry-2">gets one plain word for a reply.</p>
+    <p class="poetry-1-break">So say it once, and say it plain,</p>
+    <p class="poetry-2">and let the look be what it may:</p>
+    <p class="poetry-1">a book's a structure, then a grain</p>
+    <p class="poetry-2">of type, a page, a font, a grey.</p>
+    <p class="poetry-credits" epub:type="credits" role="doc-credits">Book Production Press, written for this book</p>
+
+    <p class="text-first">For those who would rather hear it, the poem is read aloud in audio 5.1. Its transcript, which is the poem again, follows the recording; the Schematron, as we will see shortly, insists on it.</p>
+    <audio id="ch05-audio1" src="../media/poem.m4a" controls="controls" aria-label="Audio 5.1, a reading of The Schema's Question" aria-details="ch05-audio1-text">
+      <p>A reading of the poem The Schema's Question; its transcript follows.</p>
+    </audio>
+    <details id="ch05-audio1-text" class="transcript">
+      <summary>Transcript of audio 5.1, a reading of The Schema's Question</summary>
+      <p>The Schema's Question.</p>
+      <p>It came, the way they always do, in Word, in fourteen fonts and grey, its chapters bold, its headings too, and Heading 2 in every way.</p>
+      <p>"But what is this?" the schema asked. "Not how it looks. What is it for?" A chapter, or a box, or masked as both: a note, a list, a door?</p>
+      <p>Give every part a single name, and let the name go where it goes: the Word style and the class the same, the same the role a reader knows.</p>
+      <p>The grammar's closed. It won't admit a class it has not met before, as no good editor will permit a seventh comma, or one more.</p>
+      <p>And Eve, who reads through every page, will say what's wrong, and where, and why, till Charlie, at the closing stage, gets one plain word for a reply.</p>
+      <p>So say it once, and say it plain, and let the look be what it may: a book's a structure, then a grain of type, a page, a font, a grey.</p>
+    </details>
+  </section>
+
+  <section id="ch05-schematron" class="section" aria-labelledby="ch05-schematron-t">
+    <h2 id="ch05-schematron-t" class="head-a">What a grammar cannot say</h2>
+    <p class="text-first" id="ix-schematron">A grammar is good at shapes. It is bad at context. RELAX NG can say that a section may hold an aside, and that an aside may hold a paragraph with the class <code>text</code>. It has no comfortable way to say "a section with the class <code>chapter</code> must carry the role <code>doc-chapter</code>", or "a transcript must come immediately after the recording that names it", or "every <code class="code-name">aria-labelledby</code> must point at something inside the section". Those are rules about meaning, labelling, sequence and context, and for them the standard uses <dfn id="ix-schematron-term">Schematron</dfn>, a language for writing rules as tests: in this place, this must be true.</p>
+    <p class="text">The base's Schematron is generated from the profile into <code class="code-path">grammar/schematron/base.sch</code>, one pattern per rule. Each field of an entry that states a meaning or a structure becomes a rule with an id of the form <code class="code-name">vocab.&lt;entry&gt;.&lt;aspect&gt;</code>, and each assertion the profile states becomes a rule with the assertion's own id. Every rule carries its severity, its citation, and the check of the catalogue it belongs to. <a href="#ch05-l3">Listing 5.3</a> is the one for a chapter's meaning.</p>
+    <figure id="ch05-l3" class="listing">
+      <figcaption><p class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">5.3</span> One generated rule, from <code class="code-path">schematron/base.sch</code></p></figcaption>
+      <pre class="code-listing" data-language="xml">&lt;pattern id="pattern.vocab.chapter.meaning"&gt;
+  &lt;rule context="h:section[contains-token(@class, 'chapter')]"&gt;
+    &lt;assert id="vocab.chapter.meaning" role="failure"
+            properties="citation.vocab.chapter.meaning check.vocab.chapter.meaning"
+            test="contains-token(@epub:type, 'chapter') and contains-token(@role, 'doc-chapter')"
+    &gt;`chapter` (section.chapter) carries epub:type `chapter` and role `doc-chapter`.&lt;/assert&gt;
+  &lt;/rule&gt;
+&lt;/pattern&gt;</pre>
+    </figure>
+    <p class="text">The <code class="code-name">context</code> says where the rule applies: to any XHTML <code class="code-name">section</code> whose class list contains the word <code>chapter</code>. (The <code>h:</code> is the XHTML namespace; the profile's tests always bind it that way.) The <code class="code-name">test</code> says what must be true there. The <code class="code-name">role</code> says how bad it is when it is not, and the text in the middle is what the report will say. You do not need to write these; you need only to be able to read one when a report quotes it at you, which it will.</p>
+    <p class="text">The pairing of a recording with its transcript, which the poem above relies on, is one of these rules too, <code class="code-name">av.audio.transcript</code>: an <code class="code-name">audio</code> has controls, and the <code class="code-name">details</code> that follows it is the transcript its <code class="code-name">aria-details</code> names. Take the transcript away and the grammar is perfectly content, because an audio element with nothing after it is a fine shape. The Schematron is not, because the book has stopped being accessible to anyone who cannot hear it.</p>
+
+    <aside id="ch05-conf2" class="conformance" aria-labelledby="ch05-conf2-t">
+      <h3 id="ch05-conf2-t" class="title">Conformance: what the grammar leaves</h3>
+      <bps:unit id="ch05-c3" ref="5.3" scheme="bps-conformance" aria-label="Statement 5.3">
+        <p class="text"><b>5.3</b> What the grammar cannot state, context, meaning, labelling and sequence, is stated in Schematron generated from the same profile, one pattern per rule. A rule for a field of an entry has the id <code class="code-name">vocab.&lt;entry&gt;.&lt;aspect&gt;</code>; a rule for an assertion has the assertion's id. Each rule carries its severity as its <code class="code-name">role</code>, and its citation and catalogue check as properties.</p>
+      </bps:unit>
+    </aside>
+  </section>
+
+  <section id="ch05-attributes" class="section" aria-labelledby="ch05-attributes-t">
+    <h2 id="ch05-attributes-t" class="head-a">The few attributes there are</h2>
+    <p class="text-first" id="ix-attributes">If you have looked at the XHTML that comes out of a word processor, you will have seen elements wearing a dozen attributes each, most of them about fonts. The grammar allows very few, and each only on the elements that need it. The statement is short enough to give in full.</p>
+
+    <aside id="ch05-conf3" class="conformance" aria-labelledby="ch05-conf3-t">
+      <h3 id="ch05-conf3-t" class="title">Conformance: attributes</h3>
+      <bps:milestone id="ch05-c4-start" ref="5.4" role="start" scheme="bps-conformance"/>
+      <p class="text"><b>5.4</b> A content document's elements carry only the attributes the vocabulary needs, each on the elements that carry them:</p>
+      <ul class="list-bullet">
+        <li><code class="code-name">id</code>, <code class="code-name">lang</code>, <code class="code-name">dir</code> and the <code class="code-name">bps:</code> attributes, on every element;</li>
+        <li><code class="code-name">epub:type</code> and <code class="code-name">role</code>, on the elements the vocabulary gives a meaning;</li>
+        <li><code class="code-name">aria-label</code> and <code class="code-name">aria-labelledby</code>, on sections, asides and navs;</li>
+        <li><code class="code-name">aria-details</code>, on a figure, and on an audio or video to name its transcript;</li>
+        <li><code class="code-name">aria-level</code>, on a paragraph standing as a heading deeper than six.</li>
+      </ul>
+      <bps:milestone id="ch05-c4-end" ref="5.4" role="end" scheme="bps-conformance"/>
+    </aside>
+
+    <p class="text-first">Besides these, a few elements have the attributes their own job needs: a link its <code class="code-name">href</code>, an image its <code class="code-name">src</code> and <code class="code-name">alt</code>, a table cell its <code class="code-name">scope</code> and spans. That is all. There is no <code class="code-name">style</code> attribute, so no paragraph can be quietly made fourteen point; there is no <code class="code-name">title</code> attribute, whose tooltip a reader on a phone never sees.</p>
+    <p class="text">The odd one out is <code class="code-name">aria-level</code>. XHTML's headings stop at <code class="code-name">h6</code>, and a few books, mostly legal and technical ones, go deeper. The grammar lets a paragraph stand as a heading at level seven or beyond by saying so, rather than pretending an <code class="code-name">h6</code> is enough.</p>
+  </section>
+
+  <section id="ch05-house" class="section" aria-labelledby="ch05-house-t">
+    <h2 id="ch05-house-t" class="head-a">Where a house adds elements</h2>
+    <p class="text-first" id="ix-include-point">A house can add entries freely: a new class on an existing element is just another line in the generated <code class="code-path">classes.rnc</code>. Adding an element is a bigger thing, and the base offers exactly two places to do it. They are its <dfn id="ix-include-point-term">include points</dfn>, named patterns that the base mentions in its content models and leaves empty, so that a house can fill them.</p>
+    <figure id="ch05-l4" class="listing">
+      <figcaption><p class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">5.4</span> The include point, as the base leaves it in <code class="code-path">house.rnc</code></p></figcaption>
+      <pre class="code-listing" data-language="rnc">bps.house.flow = notAllowed
+bps.house.inline = notAllowed</pre>
+    </figure>
+    <p class="text"><code class="code-name">notAllowed</code> is RELAX NG for "nothing matches this". The base's list of flow content ends with <code class="code-name">bps.house.flow</code>, and its list of inline elements with <code class="code-name">bps.house.inline</code>; in the base both are empty, so they add nothing. A house's grammar directory replaces <code class="code-path">house.rnc</code> with its own, which defines its elements there.</p>
+    <p class="text">Book Production Press is such a house. Its README says that its own elements, <code class="code-name">pre</code> for a code listing, <code class="code-name">code</code> for names and values in the text and <code class="code-name">dfn</code> for a defined term, "are defined in its grammar, <code class="code-path">grammar/house.rnc</code>, which the base's grammar includes in place of its own empty include point". Every listing in this chapter is a <code class="code-name">pre</code>, and every term it defines is a <code class="code-name">dfn</code>. The base has never heard of either.</p>
+    <p class="text">The base's comment closes with a rule worth knowing: "new elements for every house enter through the base, not here". The include point is for what one house needs. If every house needs it, it belongs in the base, so that nobody has to invent it twice.</p>
+
+    <aside id="ch05-conf4" class="conformance" aria-labelledby="ch05-conf4-t">
+      <h3 id="ch05-conf4-t" class="title">Conformance: a house's elements</h3>
+      <bps:unit id="ch05-c5" ref="5.5" scheme="bps-conformance" aria-label="Statement 5.5">
+        <p class="text"><b>5.5</b> A house adds elements of its own only at the base grammar's include points, <code class="code-name">bps.house.flow</code> and <code class="code-name">bps.house.inline</code>, in a <code class="code-path">house.rnc</code> that replaces the base's. Elements every house needs enter through the base.</p>
+      </bps:unit>
+    </aside>
+  </section>
+
+  <section id="ch05-extensions" class="section" aria-labelledby="ch05-extensions-t">
+    <h2 id="ch05-extensions-t" class="head-a">The <code class="code-name">bps:</code> extensions</h2>
+    <p class="text-first" id="ix-extensions">XHTML and EPUB were not designed by people who typeset books for a living, and it shows in small ways. There is no XHTML for "this paragraph appears only in print", or "this is the key that identifies this section through every output and back", or "this chapter is number 5, as the numbering pass worked it out". The standard adds these as <dfn id="ix-extensions-term">production extensions</dfn>, in their own namespace, <code class="code-name">https://bookproductionschema.org/ns</code>, with the prefix <code class="code-name">bps</code> and no version in the address. <code class="code-path">bps.rnc</code> says which of them a content document may carry.</p>
+    <figure id="ch05-l5" class="listing">
+      <figcaption><p class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">5.5</span> The attributes any element in the body may carry, in <code class="code-path">bps.rnc</code></p></figcaption>
+      <pre class="code-listing" data-language="rnc">bps.attributes =
+  attribute bps:cond { list { xsd:NCName+ } }?,
+  attribute bps:condlink { list { xsd:NCName+ } }?,
+  attribute bps:unit { xsd:NCName }?,
+  attribute bps:number { text }?,
+  attribute bps:ordinal { text }?,
+  attribute bps:scope { text }?</pre>
+    </figure>
+    <p class="text">Each has a job. <code class="code-name">bps:cond</code> names the conditions under which an element appears: <code>print</code>, <code>digital</code>, a rendering target such as <code>kindle</code>, or one of a house's editions. The tokens are matched whole, never by substring, so that an edition called <code>uk</code> is never mistaken for part of one called <code>ukraine</code>. <code class="code-name">bps:condlink</code> does the same for a link, keeping its text always and its link only under the condition. <code class="code-name">bps:unit</code> is the unit key, the stable identity a section or figure keeps through every output and back again.<span class="note-reference"><a id="ch05-r2" href="#ch05-n2" epub:type="noteref" role="doc-noteref">2</a></span> <code class="code-name">bps:number</code>, <code class="code-name">bps:ordinal</code> and <code class="code-name">bps:scope</code> hold the numbers the numbering pass works out for chapters, figures, tables and notes.</p>
+    <aside id="ch05-n2" class="footnote" epub:type="footnote" role="doc-footnote">
+      <p class="text"><a href="#ch05-r2" role="doc-backlink">2</a> The name <code class="code-name">bps:unit</code> does two jobs: as an attribute it is this key, and as an element, in the next section, it is a numbered unit of a reference scheme. They are told apart by being an attribute and an element, which XML, at least, never confuses.</p>
+    </aside>
+    <p class="text">On the root element, <code class="code-name">bps:version</code> says which version of the extensions a document uses, and <code class="code-name">bps:src</code> which manuscript it came from.</p>
+    <p class="text">Two rules govern all of them, and they matter more than any one extension. First, <code class="code-name">bps:</code> markup is written by tools, never typed by an editor. The converter writes it from a manuscript's native features; the normaliser's passes write the numbers and keys. An editor works in Word's styles and Word's footnotes, and never sees a namespace. Second, nothing is silently dropped: every extension has a rendering in EPUB and in InDesign, or an explicit "ignored" in one, and what an output cannot carry travels in a carrier, an InDesign Note or a Condition, so that the return trip restores it.</p>
+
+    <aside id="ch05-conf5" class="conformance" aria-labelledby="ch05-conf5-t">
+      <h3 id="ch05-conf5-t" class="title">Conformance: the extensions</h3>
+      <bps:unit id="ch05-c6" ref="5.6" scheme="bps-conformance" aria-label="Statement 5.6">
+        <p class="text"><b>5.6</b> <code class="code-name">bps:</code> markup is written by tooling, never typed by an editor. Every <code class="code-name">bps:</code> attribute and element has a rendering in both outputs or an explicit "ignored" in one, and any that an output cannot carry is folded into a carrier rather than lost.</p>
+      </bps:unit>
+      <bps:unit id="ch05-c7" ref="5.7" scheme="bps-conformance" aria-label="Statement 5.7">
+        <p class="text"><b>5.7</b> A condition token is matched whole, never by substring.</p>
+      </bps:unit>
+    </aside>
+
+    <section id="ch05-refscheme" class="section" aria-labelledby="ch05-refscheme-t">
+      <h3 id="ch05-refscheme-t" class="head-b">The reference scheme</h3>
+      <p class="text-first" id="ix-reference-scheme">The last three extensions are elements, and they serve a <dfn id="ix-reference-scheme-term">reference scheme</dfn>: a way of addressing parts of a text by number rather than by where they happen to fall, as a statute is cited by section and a Bible by book, chapter and verse. The addresses are the text's own, and they stay the same in print, in an EPUB and in a different edition.</p>
+      <ul class="list-bullet">
+        <li><code class="code-name">bps:unit</code> is a container for a numbered unit that never crosses structure: it wraps whole blocks, and its <code class="code-name">ref</code> is its address.</li>
+        <li id="ix-milestone"><code class="code-name">bps:milestone</code> is an empty marker where a numbered unit starts or ends, with its address as <code class="code-name">ref</code> and its <code class="code-name">role</code> <code>start</code>, <code>end</code> or <code>number-only</code>. A start and end pair is equivalent to a unit, and can mark one that does not fit neatly inside the structure.</li>
+        <li><code class="code-name">bps:ref</code> is a reference to addresses in one scheme, a range or a list, resolved for each text and edition when the book is built.</li>
+      </ul>
+      <p class="text">You have been reading them all chapter. This book's house names one scheme, <code>bps-conformance</code>, for the standard's conformance statements, and its README declares it: an address is a chapter and a statement, <code>3.4</code>, its levels separated by a full stop. Each statement in the boxes above is a <code class="code-name">bps:unit</code> with its address as <code class="code-name">ref</code>, except statement 5.4, which runs from a paragraph into its list and so, as the house's rule has it, is marked by a start milestone before the paragraph and an end milestone after the list. <a href="#ch05-l6">Listing 5.6</a> shows its bones.</p>
+      <figure id="ch05-l6" class="listing">
+        <figcaption><p class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">5.6</span> Statement 5.4, marked by milestones (its list shortened)</p></figcaption>
+        <pre class="code-listing" data-language="xml">&lt;bps:milestone id="ch05-c4-start" ref="5.4" role="start" scheme="bps-conformance"/&gt;
+&lt;p class="text"&gt;&lt;b&gt;5.4&lt;/b&gt; A content document's elements carry only …&lt;/p&gt;
+&lt;ul class="list-bullet"&gt;
+  &lt;li&gt;…&lt;/li&gt;
+&lt;/ul&gt;
+&lt;bps:milestone id="ch05-c4-end" ref="5.4" role="end" scheme="bps-conformance"/&gt;</pre>
+      </figure>
+      <p class="text">Other parts of the book cite statements with <code class="code-name">bps:ref</code>, by a range or a list. Statements <bps:ref ref="5.1-5.3" scheme="bps-conformance">5.1 to 5.3</bps:ref>, for instance, together say what validation checks, and that sentence has just cited them as a range.</p>
+
+      <aside id="ch05-adv" class="advanced" aria-labelledby="ch05-adv-t">
+        <h4 id="ch05-adv-t" class="title">On a second reading: why the scheme is not in the profile</h4>
+        <p class="text">You might expect a reference scheme to be a field of the profile, like everything else this book has praised for being stated once. The house declares it in its README instead, and says why: a profile field earns its place only when something reads it, such as a check that every address parses and resolves, or a pass that recognises references in running prose. Those are the needs of the Bible vertical, where a reference scheme is the whole game, so the field waits for that. Until then a sentence in a style guide is the honest place for a rule nothing yet enforces.</p>
+      </aside>
+    </section>
+  </section>
+
+  <section id="ch05-package" class="section" aria-labelledby="ch05-package-t">
+    <h2 id="ch05-package-t" class="head-a">The control file's grammar</h2>
+    <p class="text-first" id="ix-package-rnc">The package's control file, <code class="code-path">book.xml</code>, has a grammar of its own, <code class="code-path">package.rnc</code>, written "in the manner of the EPUB package document, so that the build derives the OPF from it". It is short, and you met its shape in chapter 2: a <code class="code-name">package</code> of version <code>0.2</code>, holding metadata, the profile it was authored under, a manifest of every file and a spine in reading order. Its one subtle pattern is the hash, which it insists is exactly sixty-four lowercase hexadecimal digits:</p>
+    <figure id="ch05-l7" class="listing">
+      <figcaption><p class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">5.7</span> A hash, and a manifest item, in <code class="code-path">package.rnc</code></p></figcaption>
+      <pre class="code-listing" data-language="rnc">hash = xsd:string { pattern = "[0-9a-f]{64}" }
+
+item =
+  element item {
+    attribute id { xsd:NCName },
+    attribute href { xsd:anyURI },
+    attribute media-type { text },
+    attribute sha256 { hash }?,
+    attribute properties { list { xsd:NCName+ } }?,
+    empty
+  }</pre>
+    </figure>
+    <p class="text">The <code class="code-name">sha256</code> is optional to the grammar because a package being written has not been hashed yet; the package check of chapter 2 is the one that minds when it is missing.</p>
+  </section>
+
+  <section id="ch05-running" class="section" aria-labelledby="ch05-running-t">
+    <h2 id="ch05-running-t" class="head-a">Running the grammar</h2>
+    <p class="text-first" id="ix-validation">To validate a package, you run <code class="code-name">pubcli validate</code> with the package's folder, the profile it is authored under and a folder for the results. It runs Jing, a RELAX NG validator, over <code class="code-path">base.rnc</code>, and the compiled Schematron, on Saxon, over every content document in the spine, with its includes resolved. All of these tools run in a container image, <code class="code-name">kruxia/xmltools</code>, so nothing has to be installed on your own machine but the container runtime.</p>
+    <p class="text">Every finding goes into a file called <code class="code-path">stage.json</code> in the results folder, each with its rule's id, the file, the line and, for a Schematron finding, an XPath to the element. A grammar violation is always <code class="code-name">struct.grammar</code>, because RELAX NG has only one way of saying no. A Schematron finding carries the id of the rule that made it, such as <code class="code-name">vocab.chapter.meaning</code>: the finding says which rule, and the rule says which entry and why.</p>
+    <p class="text">The same tools can be run by hand, which is useful when you want to see a refusal without the ceremony. The grammar's README gives the commands:</p>
+    <figure id="ch05-l8" class="listing">
+      <figcaption><p class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">5.8</span> The grammar and the Schematron, run by hand</p></figcaption>
+      <pre class="code-listing" data-language="shell">jing -c grammar/base.rnc chapter.xhtml
+saxon -xsl:schxslt2/transpile.xsl -s:grammar/schematron/base.sch -o:base.xsl
+saxon -xsl:base.xsl -s:chapter.xhtml -o:chapter.svrl</pre>
+    </figure>
+    <p class="text">The first line checks a chapter against the grammar. The second compiles the Schematron into an XSLT stylesheet, which is how Schematron is usually run; the third runs that stylesheet over the chapter and writes a report in SVRL, Schematron's report format. If your chapter has includes, resolve them first: the standard validates what a reader would see, not the pieces it is assembled from.</p>
+  </section>
+
+  <section id="ch05-example" class="section" aria-labelledby="ch05-example-t">
+    <h2 id="ch05-example-t" class="head-a">Validating the bridges</h2>
+    <p class="text-first" id="ix-ch05-worked-example">Back to <cite>A Small Book of Bridges</cite>. Chapter 2 ran <code class="code-name">pubcli validate</code> over it, and it passed, which is the least informative thing a validator can do. To see the grammar at work we need a book that breaks it. So suppose that Ada Example, tidying chapter 2 after the audit of chapter 4, decided the paragraph about the keystone deserved a class of its own.</p>
+    <figure id="ch05-l9" class="listing">
+      <figcaption><p class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">5.9</span> The keystone section of <code class="code-path">text/ch02.xhtml</code>, with a class of Ada's own (shortened)</p></figcaption>
+      <pre class="code-listing" data-language="xml">&lt;section id="ch02-keystone" class="section" aria-labelledby="ch02-keystone-t"&gt;
+  &lt;h2 id="ch02-keystone-t" class="head-a"&gt;The keystone&lt;/h2&gt;
+  &lt;p class="keystone"&gt;The stone at the crown, set last, is the keystone. …&lt;/p&gt;
+  …
+&lt;/section&gt;</pre>
+    </figure>
+    <p class="text">Run the validator over the package from the standard's directory, as chapter 2 did, but now under the profile chapter 3 gave Example House. The house disables one entry and has no grammar of its own, so the validator uses the standard's grammar and Schematron, which sit beside the profiles.</p>
+    <figure id="ch05-l10" class="listing">
+      <figcaption><p class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">5.10</span> Validating the package, and the refusal (its list of classes shortened)</p></figcaption>
+      <pre class="code-listing" data-language="shell">$ pubcli validate bridges --profile profiles/example-house/example-house.yaml -o out/validate
+text/ch02.xhtml:17: Failure struct.grammar: value of attribute "class" is invalid; must be equal to "alt", "alt-long", "authors", "block", "block-equation", … "text-first" or "title"
+2 documents: 1 failures, 0 warnings, 0 notices</pre>
+    </figure>
+    <p class="text">Read it from the left. The file and line say where; the summary counts both chapters, though only one has anything wrong. <code>Failure</code> is the severity, and <code class="code-name">struct.grammar</code> says the grammar, not a Schematron rule, made the finding. The message is Jing's, and it is as plain as a refusal gets: the attribute's value is not one it accepts, and here is every one it does. The command also exits with the status 1, which is what a build script reads to know that something failed; it would be 2 if the tools had not run at all.</p>
+    <p class="text">The fix is not to add <code>keystone</code> to the list. The sentence is a paragraph, the first after a heading, and the profile already has a name for that: <code>text-first</code>. If Ada really did need a keystone paragraph that looked different from every other, the place to say so would be a profile, as an entry with a meaning, and the grammar would follow. That is the poem's fourth stanza, in prose.</p>
+    <p class="text">Now suppose, as one does while tidying, that the same edit also lost the chapter's <code class="code-name">role</code>. The class is fixed, so the grammar is satisfied. The Schematron is not:</p>
+    <figure id="ch05-l11" class="listing">
+      <figcaption><p class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">5.11</span> A refusal from the Schematron</p></figcaption>
+      <pre class="code-listing" data-language="text">text/ch02.xhtml:9: Failure vocab.chapter.meaning: `chapter` (section.chapter) carries epub:type `chapter` and role `doc-chapter`.
+2 documents: 1 failures, 0 warnings, 0 notices</pre>
+    </figure>
+    <p class="text">This time the id is the rule's own, and the message is the rule's text from <a href="#ch05-l3">listing 5.3</a>, word for word. In <code class="code-path">stage.json</code> the same finding has an XPath that points at the first <code class="code-name">section</code> in the body. Put back <code>role="doc-chapter"</code>, run it again, and the summary reads no failures, no warnings and no notices. The bridges are grammatical. Chapter 6 gives them a stylesheet.</p>
+  </section>
+
+  <section id="ch05-summary" class="summary" aria-labelledby="ch05-summary-t">
+    <h2 id="ch05-summary-t" class="title">Summary</h2>
+    <p class="text">The grammar states what may contain what in a content document, in RELAX NG's compact syntax. <code class="code-path">base.rnc</code> is written by hand and changes rarely; the classes each element may carry are generated from the profile into <code class="code-path">classes.rnc</code>, and the grammar is closed, so an unknown class is refused. What a grammar cannot state, meaning, labelling, sequence and context, is Schematron generated from the same profile, one rule per pattern, each with an id, a severity and a citation. Attributes are few, and none is about the look. A house adds elements only at the include points in <code class="code-path">house.rnc</code>. The <code class="code-name">bps:</code> extensions, admitted by <code class="code-path">bps.rnc</code>, carry what XHTML lacks, are written by tools and never dropped; three of them form the reference scheme this book uses for its conformance statements. <code class="code-name">pubcli validate</code> runs it all and reports each finding with its rule.</p>
+  </section>
+
+  <section id="ch05-questions" class="questions" epub:type="assessments" aria-labelledby="ch05-questions-t">
+    <h2 id="ch05-questions-t" class="title">Questions</h2>
+    <ol class="list-number">
+      <li id="ch05-q1">Read <code>attribute class { bps.class.p }?</code> aloud in plain words. Where do the names in <code class="code-name">bps.class.p</code> come from? <a href="answers.xhtml#ch05-a1">Answer</a></li>
+      <li id="ch05-q2">A section with the class <code>chapter</code> has no <code class="code-name">role</code>. Will Jing refuse it? What will, and what id will the finding carry? <a href="answers.xhtml#ch05-a2">Answer</a></li>
+      <li id="ch05-q3">A house wants a <code class="code-name">kbd</code> element for keys a reader presses. Where does it define it, and what should it do if it thinks every house needs one? <a href="answers.xhtml#ch05-a3">Answer</a></li>
+      <li id="ch05-q4">Why is statement 5.4 marked with two <code class="code-name">bps:milestone</code> elements rather than wrapped in a <code class="code-name">bps:unit</code>? <a href="answers.xhtml#ch05-a4">Answer</a></li>
+    </ol>
+  </section>
+
+  <section id="ch05-further" class="further-reading" aria-labelledby="ch05-further-t">
+    <h2 id="ch05-further-t" class="title">Further reading</h2>
+    <p class="text">The grammar's <code class="code-path">README.md</code> is a page long. <code class="code-path">base.rnc</code> rewards an hour with a cup of tea: its comments say why each choice was made. For the extensions in full, with their renderings in EPUB and InDesign, see <code class="code-path">docs/knowledge/extensions.md</code> in Kruxia Production. The RELAX NG compact syntax specification is short and clear, and reads better than most specifications.</p>
+  </section>
+
+  <section id="ch05-references" class="chapter-references" epub:type="bibliography" role="doc-bibliography" aria-labelledby="ch05-references-t">
+    <h2 id="ch05-references-t" class="title">References</h2>
+    <p class="text"><cite>RELAX NG Compact Syntax</cite>, OASIS Committee Specification, 21 November 2002. <a href="https://relaxng.org/compact-20021121.html"><span class="url">https://relaxng.org/compact-20021121.html</span></a></p>
+    <p class="text"><cite>ISO/IEC 19757-3, Information technology: Document Schema Definition Languages (DSDL), Part 3: Rule-based validation, Schematron</cite>. <a href="https://schematron.com/"><span class="url">https://schematron.com/</span></a></p>
+    <p class="text"><cite>XML Inclusions (XInclude) Version 1.0 (Second Edition)</cite>, W3C Recommendation, 15 November 2006. <a href="https://www.w3.org/TR/xinclude/"><span class="url">https://www.w3.org/TR/xinclude/</span></a></p>
+    <p class="text"><cite>EPUB 3.3</cite>, W3C Recommendation. <a href="https://www.w3.org/TR/epub-33/"><span class="url">https://www.w3.org/TR/epub-33/</span></a></p>
+  </section>
+</section>
+  </body>
+</html>

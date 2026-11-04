@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The exemplar, front matter: the introduction, how to read the book. Its account of the book's devices and
+     conventions comes from exemplar/STYLE.md, and of the advanced asides and the reference scheme from the
+     house's README. -->
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="en" xml:lang="en">
+  <head>
+    <meta charset="UTF-8"/>
+    <title>Introduction</title>
+    <link rel="stylesheet" type="text/css" href="../css/fonts.css"/>
+    <link rel="stylesheet" type="text/css" href="../css/house.css"/>
+    <meta name="bps:source" content="introduction exemplar/STYLE.md sha256:8e5a571f741d1ce38047e5cd1347593312bcb70240133090c0c22fbaf231558b"/>
+    <meta name="bps:source" content="introduction profiles/book-production-press/README.md sha256:c85b53bd639e05dcea2a5da5164500413a55cf009f0eeaec3174b5b8ef778caf"/>
+  </head>
+  <body>
+    <section id="introduction" class="introduction" epub:type="introduction" role="doc-introduction" aria-labelledby="introduction-t">
+      <h1 id="introduction-t" class="title">Introduction</h1>
+      <p class="text-first">There are two ways to read this book, and most readers will use both. Part I is meant to be read in order, from the front, with the standard's files open beside you. Part II is meant to be consulted, in whatever order your questions arrive. This introduction says what you will find in each, and the few conventions the book keeps.</p>
+
+      <section id="introduction-part-1" class="section" aria-labelledby="introduction-part-1-t">
+        <h2 id="introduction-part-1-t" class="head-a">Part I, in order</h2>
+        <p class="text-first" id="ix-intro-worked-example">Part I explains the standard in eight chapters, each building on the one before. Through them we build one small book to the standard: <cite>A Small Book of Bridges</cite>, by Ada Example, two chapters long. Chapter 2 packs it, chapter 3 writes its profile patch, chapter 4 audits it, chapter 5 validates it, chapter 6 styles it, chapter 7 writes its manuscript and chapter 8 converts it. Each chapter adds what it has just explained, and leaves the package in a state you can validate yourself, which we recommend: a standard is learnt faster by being refused by it.</p>
+        <p class="text">The worked example's files appear as listings, numbered by chapter ("Listing 2.1"), and the figures and tables are numbered the same way. Each chapter opens with what you will be able to do when you have read it, and closes with a summary, questions for review, further reading and its references.</p>
+      </section>
+
+      <section id="introduction-part-2" class="section" aria-labelledby="introduction-part-2-t">
+        <h2 id="introduction-part-2-t" class="head-a">Part II, for reference</h2>
+        <p class="text-first">Part II is the standard set out for looking things up. Chapter 9 is the vocabulary, one section for each entry, with its meaning, how it is carried, and a specimen of it in use where an entry can stand in one. Chapter 10 summarises the fields of a profile. Chapter 11 gives each check of the audit, with its purpose and its citation, and keeps its notes at its own end. The index will usually be the quickest way in.</p>
+      </section>
+
+      <section id="introduction-exercises" class="section" aria-labelledby="introduction-exercises-t">
+        <h2 id="introduction-exercises-t" class="head-a">Questions and answers</h2>
+        <p class="text-first" id="ix-intro-questions">Each chapter of Part I ends with three to five questions. The answers are at the back of the book, and each question and its answer link to each other, so you can go there and back without losing your place. Try a question before you look; the answer is more use to you then. Chapters 2 and 3 also have a practice box, a longer exercise on the worked example that is worth doing with the files in front of you.</p>
+      </section>
+
+      <section id="introduction-skip" class="section" aria-labelledby="introduction-skip-t">
+        <h2 id="introduction-skip-t" class="head-a">What a first reading may skip</h2>
+        <p class="text-first" id="ix-intro-advanced">Some passages say more than a first reading needs: why something is so, what happens at the edges, how the parts depend on each other underneath. They are set apart as boxes whose label begins "On a second reading", with the house's mark beside them in the margin of the printed book. Skip them the first time through, and come back when the rest is familiar.</p>
+        <aside id="introduction-adv" class="advanced" aria-labelledby="introduction-adv-t">
+          <h3 id="introduction-adv-t" class="title">On a second reading: this box</h3>
+          <p class="text">This is one. It tells you nothing you need yet, which is precisely what qualifies it.</p>
+        </aside>
+      </section>
+
+      <section id="introduction-conventions" class="section" aria-labelledby="introduction-conventions-t">
+        <h2 id="introduction-conventions-t" class="head-a">Conventions</h2>
+        <p class="text-first">Names in the running text are set as names. The name of an element, an attribute, a class, a profile field, a check or a Word style is set like <code class="code-name">section</code>, <code class="code-name">extends</code>, <code class="code-name">cover.alt</code> or <code class="code-name">Chapter Title</code>. A file or a directory is set like <code class="code-path">profiles/base/base.yaml</code>, and a path is from the root of the standard's repository unless the text says otherwise. A value, an expression or a command is set like <code>clean</code>.</p>
+        <p class="text">A term is marked as a term where it is defined, the first time it is used, and it is in the glossary. Words quoted from a public specification are quoted exactly, never paraphrased, and end with a line naming the specification, its version and its section; where the book paraphrases, the paraphrase is its own, with the specification cited. What conformance to the standard requires is stated in numbered boxes, each statement addressed by its chapter and its number, as in "statement 3.4", and cited by that address elsewhere in the book.</p>
+        <p class="text">Notes are footnotes in Part I; chapter 11 keeps its own, and the notes to the conclusion and the afterword are collected at the back of the book. Spelling is British, as the standard's documents are, and dates are written as 3 November 2026.</p>
+      </section>
+
+      <section id="introduction-cast" class="section" aria-labelledby="introduction-cast-t">
+        <h2 id="introduction-cast-t" class="head-a">The cast</h2>
+        <p class="text-first" id="ix-cast">Four characters appear in the book, borrowed from the examples of cryptography, where Alice and Bob have been passing each other messages since 1978. Here they are the parties to a book:</p>
+        <ul class="list-bullet">
+          <li><b>Alice</b>, an editor at Book Production Press: careful, quick, and impatient with any tool that makes her say a thing twice;</li>
+          <li><b>Bob</b>, a conversion vendor, who has seen every way a Word file can go wrong and enjoys telling you about it;</li>
+          <li><b>Charlie</b>, the press's production manager, who wants one answer to "is this book ready?" and a record of why;</li>
+          <li><b>Eve</b>, who reads every file: the audit. Not malicious, merely thorough.</li>
+        </ul>
+        <p class="text">They speak in the prologue, in chapter 4's case study and its dialogue, and in the epilogue; Charlie signs the foreword, and all four have been allowed an endorsement. They are characters, and the notes on the contributors say where they come from. No real person is quoted in this book, endorses it or speaks in it.</p>
+      </section>
+    </section>
+  </body>
+</html>

@@ -1,0 +1,315 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The exemplar, chapter 11: the checks. Its head names its sources:
+     profiles/base/base.yaml (audit: every check, the tool severity map, the determination and overrides),
+     profiles/book-production-press/book-production-press.yaml (check_patches, audit.determination), checks/README.md, and the
+     check.md of cover.pixels.min, css.per-title, css.units and pkg.metadata.required (the reasons in the notes and the stylesheet section).
+     The tables are generated from audit.checks; regenerate the chapter whenever the checks change. -->
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" xmlns:bps="https://bookproductionschema.org/ns" xmlns:m="http://www.w3.org/1998/Math/MathML" lang="en" xml:lang="en">
+  <head>
+    <meta charset="UTF-8"/>
+    <title>Chapter 11 The checks</title>
+    <link rel="stylesheet" type="text/css" href="../css/fonts.css"/>
+    <link rel="stylesheet" type="text/css" href="../css/house.css"/>
+    <meta name="bps:source" content="ch11 profiles/base/base.yaml sha256:8cbc1cef40a40d8b3c085b7460a9adb570bf3f608e4c4dc262baf303d04fefce"/>
+    <meta name="bps:source" content="ch11 profiles/book-production-press/book-production-press.yaml sha256:917e057da9b51a9e86caf0a0e349336d79e884d39d87b38de040b877277c2b0d"/>
+    <meta name="bps:source" content="ch11 checks/README.md sha256:3ddea6923116bf0a224b370d48dc3cac7ea284bfc8eb90b2968e06de56472ab8"/>
+    <meta name="bps:source" content="ch11 checks/cover.pixels.min/check.md sha256:522b446f2330c898d1db9ff99e1d4605f9e6cf2c13e1b1b136a97e2ba4fe4e09"/>
+    <meta name="bps:source" content="ch11 checks/css.per-title/check.md sha256:9580ab7f8f092f357312f060e862b1245639d7c8819b25c4bc6105c4180aa3ef"/>
+    <meta name="bps:source" content="ch11 checks/css.units/check.md sha256:30826c284fdfb829151bd2aca95c2b80625224e93b4d9445c1e87e4374da8e82"/>
+    <meta name="bps:source" content="ch11 checks/pkg.metadata.required/check.md sha256:0c749608eccf9878cf0e2b682440b2866079fd263193f8b0a489116b9a01a387"/>
+  </head>
+  <body>
+<section id="ch11" class="chapter" epub:type="chapter" role="doc-chapter" aria-labelledby="ch11-t">
+  <header>
+    <p class="number">Chapter 11</p>
+    <h1 id="ch11-t" class="title"><span class="number"><span class="label" epub:type="label">Chapter</span> <span class="ordinal" epub:type="ordinal">11</span></span> <span class="title" epub:type="title">The checks</span></h1>
+  </header>
+    <span id="ch11-p125" class="pagebreak" epub:type="pagebreak" role="doc-pagebreak" aria-label="125"/>
+
+  <p class="text-first" id="ix-ch11-checks">The audit holds a book to two kinds of rule. The first kind is data: the grammar, the Schematron generated from the profile, and the metadata policy, which run with open tools. The second is the checks implemented in code, which read what a pattern cannot: whether a cover image is large enough, whether every document can be reached from the contents, whether a stylesheet is the one the house hashed. This chapter lists the second kind, every check in the base profile's audit section, 49 of them.</p>
+  <p class="text">Each check is specified in the standard's check catalogue, a folder under <code class="code-path">checks/</code> named by the check's id. Its <code class="code-path">check.md</code> says what is examined, how each parameter applies, what counts as the finding, the public citation, why the severity is what it is and how a finding is repaired, and beside it are a failing and a passing package, generated from the base and never written by hand. Conformance is defined by the catalogue and its fixtures, not by any one implementation, as <bps:ref ref="4.1-4.2" scheme="bps-conformance">statements 4.1 and 4.2</bps:ref> have it. Kruxia Production implements it, and so may anyone else.</p>
+  <p class="text">A check's id says where it belongs: its first part is its section of the catalogue, <code>pkg</code> for the package, <code>cover</code> for the cover, <code>nav</code> for navigation, <code>fig</code> for figures and images, <code>css</code> for stylesheets, <code>struct</code> for struct, <code>note</code> for note, <code>link</code> for link, <code>index</code> for index and <code>table</code> for table. This chapter takes the 10 sections in the order the profile lists them. Each row gives the check's purpose as the profile states it, its parameters where it takes any, its severity and its weight,<span class="note-reference"><a id="ch11-r1" href="#ch11-n1" epub:type="noteref" role="doc-noteref">1</a></span> and the public specification or guidance it cites. A severity is one of <code>notice</code>, <code>warning</code> and <code>failure</code>, as chapter 10 sets out; a house may change any of them with a check patch, and this book's house changes two, which the notes say.</p>
+  <p class="text">For what a check examines in full and how a finding is repaired, read its <code class="code-path">check.md</code>. The catalogue entry is the specification; this chapter is its index.</p>
+
+  <section id="ch11-pkg" class="section" aria-labelledby="ch11-pkg-t">
+    <h2 id="ch11-pkg-t" class="head-a">The package</h2>
+    <p class="text-first">The package checks read the package document: its metadata, its manifest and its spine. The first, <code class="code-name">pkg.metadata.required</code>, is the metadata policy itself, evaluated by the schema stage; the rest examine what a pattern cannot, such as whether a date names a real day, whether a prefix is declared, or whether the accessibility features a book claims are really in it.</p>
+    <p class="text"><a href="#ch11-t1">Table 11.1</a> gives the 13 checks whose ids begin <code>pkg.</code>.</p>
+    <p class="table-skip"><a href="#ch11-t1-end">Skip the table</a></p>
+    <figure id="ch11-t1" class="table">
+      <figcaption><p class="caption"><span class="label" epub:type="label">Table</span> <span class="ordinal" epub:type="ordinal">11.1</span> The checks: the package</p></figcaption>
+      <div class="table" tabindex="0">
+        <table role="table">
+          <thead><tr><th scope="col"><p class="head">Check</p></th><th scope="col"><p class="head">Purpose</p></th><th scope="col"><p class="head">Severity</p></th><th scope="col"><p class="head">Weight</p></th><th scope="col"><p class="head">Citation</p></th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code class="code-name">pkg.metadata.required</code></th><td><p class="text">Every rule of the metadata policy's required list is met (evaluated by the schema stage).<span class="note-reference"><a id="ch11-r2" href="#ch11-n2" epub:type="noteref" role="doc-noteref">2</a></span></p></td><td><p class="text"><code>failure</code></p></td><td><p class="text">3</p></td><td><p class="text">EPUB 3.3 §5.5; EPUB Accessibility 1.1 §2.2 (discovery metadata); schema.org accessibility properties</p></td></tr>
+            <tr><th scope="row"><code class="code-name">pkg.metadata.identifier</code></th><td><p class="text">package/@unique-identifier names a dc:identifier; an ISBN identifier is a urn:isbn: value or refined by identifier-type.</p></td><td><p class="text"><code>failure</code></p></td><td><p class="text">3</p></td><td><p class="text">EPUB 3.3 §5.4 (the package element), §5.5.3.1.1 (the dc:identifier element)</p></td></tr>
+            <tr><th scope="row"><code class="code-name">pkg.metadata.modified</code></th><td><p class="text">One dcterms:modified, naming a real date and time (its presence and form are the metadata policy's).</p></td><td><p class="text"><code>failure</code></p></td><td><p class="text">2</p></td><td><p class="text">EPUB 3.3 §5.5.5 (last modified date)</p></td></tr>
+            <tr><th scope="row"><code class="code-name">pkg.metadata.language</code></th><td><p class="text">The package carries a well-formed xml:lang; every dc:language is a well-formed BCP 47 tag, and one the profile allows when it lists them.</p></td><td><p class="text"><code>failure</code></p></td><td><p class="text">2</p></td><td><p class="text">EPUB 3.3 §5.5.3.1.3 (the dc:language element); BCP 47</p></td></tr>
+            <tr><th scope="row"><code class="code-name">pkg.metadata.date</code></th><td><p class="text">One dc:date, a W3C-DTF date.</p></td><td><p class="text"><code>warning</code></p></td><td><p class="text">1</p></td><td><p class="text">EPUB 3.3 §5.5.3.2 (the dc:date element)</p></td></tr>
+            <tr><th scope="row"><code class="code-name">pkg.metadata.meta-property</code></th><td><p class="text">An unprefixed meta property is reserved by EPUB 3.3; a prefixed one uses a reserved or declared prefix.</p></td><td><p class="text"><code>failure</code></p></td><td><p class="text">2</p></td><td><p class="text">EPUB 3.3 §5.5.1 (vocabulary association), Appendix D.1 (reserved prefixes), D.3 (meta properties)</p></td></tr>
+            <tr><th scope="row"><code class="code-name">pkg.metadata.claims-vs-findings</code></th><td><p class="text">The accessibility features claimed are borne out by the content: page break markers, MathML, an index, text alternatives.</p></td><td><p class="text"><code>failure</code></p></td><td><p class="text">2</p></td><td><p class="text">EPUB Accessibility 1.1 §2.2 (discovery metadata); DAISY Knowledge Base, metadata/schema.org/accessibilityFeature</p></td></tr>
+            <tr><th scope="row"><code class="code-name">pkg.pagelist-source</code></th><td><p class="text">A page list exactly when the package declares the source of its pagination.</p></td><td><p class="text"><code>failure</code></p></td><td><p class="text">2</p></td><td><p class="text">EPUB 3.3 §5.5.6 (source-of pagination); EPUB Accessibility 1.1 §3.4.1 (page navigation); DAISY Knowledge Base, navigation/pagesrc</p></td></tr>
+            <tr><th scope="row"><code class="code-name">pkg.spine.cover-first</code></th><td><p class="text">The cover's document is the first spine item, outside the linear order when it holds only the cover.</p></td><td><p class="text"><code>warning</code></p></td><td><p class="text">1</p></td><td><p class="text">EPUB 3.3 §5.6.2 (the itemref element, linear); DAISY Knowledge Base, html/cover</p></td></tr>
+            <tr><th scope="row"><code class="code-name">pkg.metadata.conformsTo</code></th><td><p class="text">Each EPUB Accessibility conformance claim is a string the specification defines; a certifier's credential or report refines the a11y:certifiedBy it names.</p><p class="text">Parameters: <code class="code-name">versions</code>: <code>1.1</code>; <code class="code-name">wcag</code>: <code>2.0</code>, <code>2.1</code>, <code>2.2</code>; <code class="code-name">allowed</code>: none; <code class="code-name">require_certifier</code>: <code>false</code>.</p></td><td><p class="text"><code>failure</code></p></td><td><p class="text">2</p></td><td><p class="text">EPUB Accessibility 1.1 §3.5.2 (publication conformance), §3.5.3 (evaluator information)</p></td></tr>
+            <tr><th scope="row"><code class="code-name">pkg.metadata.summary</code></th><td><p class="text">The accessibility summary is plain text, within the length limit, in the form the profile gives.</p><p class="text">Parameters: <code class="code-name">max_length</code>: <code>500</code>.</p></td><td><p class="text"><code>warning</code></p></td><td><p class="text">1</p></td><td><p class="text">EPUB Accessibility 1.1 §2.2 (package metadata); DAISY Knowledge Base, metadata/schema.org/accessibilitySummary and ONIX code list 196 code 00 (often limited to 500 characters; read 2026-11-03)</p></td></tr>
+            <tr><th scope="row"><code class="code-name">pkg.guide.consistent</code></th><td><p class="text">A legacy guide or NCX, when a rendering carries one, agrees with the navigation document.</p></td><td><p class="text"><code>notice</code></p></td><td><p class="text">1</p></td><td><p class="text">EPUB 3.3 §5.9.4 (the guide element), §5.9.5 (NCX); D14 (a rendering may carry them)</p></td></tr>
+            <tr><th scope="row"><code class="code-name">pkg.manifest.fonts</code></th><td><p class="text">Every font has a core font media type its bytes agree with, and a stylesheet refers to it.</p></td><td><p class="text"><code>warning</code></p></td><td><p class="text">1</p></td><td><p class="text">EPUB 3.3 §3.2 (core media types: fonts)</p></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="credits" epub:type="credits" role="doc-credits">From <code class="code-path">profiles/base/base.yaml</code>, <code class="code-name">audit.checks</code></p>
+    </figure>
+    <span id="ch11-t1-end" class="anchor"/>
+  </section>
+
+  <section id="ch11-cover" class="section" aria-labelledby="ch11-cover-t">
+    <h2 id="ch11-cover-t" class="head-a">The cover</h2>
+    <p class="text-first">A cover is found by a manifest item, shown by a spine document, described by its text alternative, and judged by its format and its size. Several of these checks take parameters, which a house may change with a check patch; the base's values are given with the purpose.</p>
+    <p class="text"><a href="#ch11-t2">Table 11.2</a> gives the seven checks whose ids begin <code>cover.</code>.</p>
+    <p class="table-skip"><a href="#ch11-t2-end">Skip the table</a></p>
+    <figure id="ch11-t2" class="table">
+      <figcaption><p class="caption"><span class="label" epub:type="label">Table</span> <span class="ordinal" epub:type="ordinal">11.2</span> The checks: the cover</p></figcaption>
+      <div class="table" tabindex="0">
+        <table role="table">
+          <thead><tr><th scope="col"><p class="head">Check</p></th><th scope="col"><p class="head">Purpose</p></th><th scope="col"><p class="head">Severity</p></th><th scope="col"><p class="head">Weight</p></th><th scope="col"><p class="head">Citation</p></th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code class="code-name">cover.manifest</code></th><td><p class="text">One manifest item carries cover-image; it is an image the container holds.</p></td><td><p class="text"><code>failure</code></p></td><td><p class="text">3</p></td><td><p class="text">EPUB 3.3 Appendix D.6.1 (the cover-image property)</p></td></tr>
+            <tr><th scope="row"><code class="code-name">cover.document</code></th><td><p class="text">A spine document shows the cover image with epub:type cover and role doc-cover, alone in its section.</p></td><td><p class="text"><code>failure</code></p></td><td><p class="text">2</p></td><td><p class="text">EPUB Structural Semantics Vocabulary (cover); DPUB-ARIA 1.1 (doc-cover); DAISY Knowledge Base, html/cover</p></td></tr>
+            <tr><th scope="row"><code class="code-name">cover.alt</code></th><td><p class="text">The cover image's text alternative names the title and the creators.<span class="note-reference"><a id="ch11-r3" href="#ch11-n3" epub:type="noteref" role="doc-noteref">3</a></span></p></td><td><p class="text"><code>warning</code></p></td><td><p class="text">2</p></td><td><p class="text">WCAG 2.2 SC 1.1.1 (non-text content); DAISY Knowledge Base, html/images (cover images)</p></td></tr>
+            <tr><th scope="row"><code class="code-name">cover.format</code></th><td><p class="text">The cover image is JPEG or PNG, in RGB or greyscale.</p><p class="text">Parameters: <code class="code-name">formats</code>: <code>jpeg</code>, <code>png</code>.</p></td><td><p class="text"><code>warning</code></p></td><td><p class="text">1</p></td><td><p class="text">Kindle Publishing Guidelines (cover image); Apple Books Asset Guide (cover art)</p></td></tr>
+            <tr><th scope="row"><code class="code-name">cover.pixels.min</code></th><td><p class="text">Each side of the cover image is at least the minimum.<span class="note-reference"><a id="ch11-r4" href="#ch11-n4" epub:type="noteref" role="doc-noteref">4</a></span></p><p class="text">Parameters: <code class="code-name">min_width</code>: <code>625</code>; <code class="code-name">min_height</code>: <code>1000</code>.</p></td><td><p class="text"><code>warning</code></p></td><td><p class="text">1</p></td><td><p class="text">Kindle Direct Publishing help, What criteria does my eBook's cover image need to meet? (minimum dimensions of 1000 pixels in height and 625 pixels in width; read 2026-11-03)</p></td></tr>
+            <tr><th scope="row"><code class="code-name">cover.pixels.max</code></th><td><p class="text">No side of the cover image exceeds the maximum, nor its pixel count the most a retailer takes inside the book.</p><p class="text">Parameters: <code class="code-name">max_side</code>: <code>10000</code>; <code class="code-name">max_pixels</code>: <code>5600000</code>.</p></td><td><p class="text"><code>warning</code></p></td><td><p class="text">1</p></td><td><p class="text">Kindle Direct Publishing help, cover image guidelines (no side over 10,000 pixels); Apple Books Asset Guide, Interior Image Requirements (no image within the EPUB, the interior cover included, over 5.6 million pixels); read 2026-11-03</p></td></tr>
+            <tr><th scope="row"><code class="code-name">cover.dpi</code></th><td><p class="text">The cover image states its density, at least 300 pixels per inch.</p><p class="text">Parameters: <code class="code-name">min_dpi</code>: <code>300</code>.</p></td><td><p class="text"><code>notice</code></p></td><td><p class="text">1</p></td><td><p class="text">Kindle Direct Publishing help, What criteria does my eBook's cover image need to meet? (a minimum resolution of 300 PPI); Amazon Kindle Publishing Guidelines 2026.3 §4.1 (300 DPI/PPI minimum); read 2026-11-03</p></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="credits" epub:type="credits" role="doc-credits">From <code class="code-path">profiles/base/base.yaml</code>, <code class="code-name">audit.checks</code></p>
+    </figure>
+    <span id="ch11-t2-end" class="anchor"/>
+  </section>
+
+  <section id="ch11-nav" class="section" aria-labelledby="ch11-nav-t">
+    <h2 id="ch11-nav-t" class="head-a">Navigation</h2>
+    <p class="text-first">The navigation checks read the navigation document: the contents, the landmarks, the page list and the lists of illustrations and tables. Between them they ask whether every part of the book can be reached by a reader who cannot see the page, and whether the links that do the reaching go where they say.</p>
+    <p class="text"><a href="#ch11-t3">Table 11.3</a> gives the 12 checks whose ids begin <code>nav.</code>.</p>
+    <p class="table-skip"><a href="#ch11-t3-end">Skip the table</a></p>
+    <figure id="ch11-t3" class="table">
+      <figcaption><p class="caption"><span class="label" epub:type="label">Table</span> <span class="ordinal" epub:type="ordinal">11.3</span> The checks: navigation</p></figcaption>
+      <div class="table" tabindex="0">
+        <table role="table">
+          <thead><tr><th scope="col"><p class="head">Check</p></th><th scope="col"><p class="head">Purpose</p></th><th scope="col"><p class="head">Severity</p></th><th scope="col"><p class="head">Weight</p></th><th scope="col"><p class="head">Citation</p></th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code class="code-name">nav.toc.present</code></th><td><p class="text">A nav document with a toc nav exists and is in the manifest with properties="nav".</p></td><td><p class="text"><code>failure</code></p></td><td><p class="text">3</p></td><td><p class="text">EPUB 3.3 §D.6.3 (the nav property), §7.4.2 (the toc nav)</p></td></tr>
+            <tr><th scope="row"><code class="code-name">nav.toc.complete</code></th><td><p class="text">Every spine document is reached from the contents, by its first section.</p></td><td><p class="text"><code>failure</code></p></td><td><p class="text">2</p></td><td><p class="text">EPUB Accessibility 1.1 §2.4 (WCAG 2.4.5 multiple ways); DAISY Knowledge Base, navigation/toc</p></td></tr>
+            <tr><th scope="row"><code class="code-name">nav.toc.mirrors-interior</code></th><td><p class="text">Where the content has its own contents section, the navigation document's contents holds every entry of it.</p></td><td><p class="text"><code>warning</code></p></td><td><p class="text">2</p></td><td><p class="text">DAISY Knowledge Base, navigation/toc</p></td></tr>
+            <tr><th scope="row"><code class="code-name">nav.toc.targets</code></th><td><p class="text">Every navigation link names a file and fragment the publication has; a contents link names a section, nav or aside.</p></td><td><p class="text"><code>failure</code></p></td><td><p class="text">2</p></td><td><p class="text">EPUB 3.3 §7.3 (navigation document content model); DAISY Knowledge Base, navigation/toc</p></td></tr>
+            <tr><th scope="row"><code class="code-name">nav.toc.hierarchy</code></th><td><p class="text">A chapter that follows a part in the content is nested under it in the contents.</p></td><td><p class="text"><code>warning</code></p></td><td><p class="text">1</p></td><td><p class="text">DAISY Knowledge Base, navigation/toc; EPUB 3.3 §7.3 (nested lists)</p></td></tr>
+            <tr><th scope="row"><code class="code-name">nav.toc.hidden</code></th><td><p class="text">The contents nav is not hidden.</p></td><td><p class="text"><code>failure</code></p></td><td><p class="text">1</p></td><td><p class="text">EPUB 3.3 §7.4.2 (the toc nav); DAISY Knowledge Base, navigation/toc</p></td></tr>
+            <tr><th scope="row"><code class="code-name">nav.landmarks.present</code></th><td><p class="text">A landmarks nav names each required landmark.<span class="note-reference"><a id="ch11-r5" href="#ch11-n5" epub:type="noteref" role="doc-noteref">5</a></span></p><p class="text">Parameters: <code class="code-name">required</code>: <code>bodymatter</code>.</p></td><td><p class="text"><code>failure</code></p></td><td><p class="text">2</p></td><td><p class="text">EPUB 3.3 §7.4.4 (the landmarks nav); DAISY Knowledge Base, navigation/landmarks</p></td></tr>
+            <tr><th scope="row"><code class="code-name">nav.pagelist.present</code></th><td><p class="text">Where interior page breaks exist, a page-list nav exists and is complete.</p></td><td><p class="text"><code>failure</code></p></td><td><p class="text">2</p></td><td><p class="text">EPUB Accessibility 1.1 §3.4.1 (page navigation); EPUB 3.3 §7.4.3 (the page-list nav)</p></td></tr>
+            <tr><th scope="row"><code class="code-name">nav.pagelist.labels</code></th><td><p class="text">Each page-list entry is labelled with its page break's bare page value.</p></td><td><p class="text"><code>failure</code></p></td><td><p class="text">1</p></td><td><p class="text">DAISY Knowledge Base, navigation/pagebreaks; EPUB Structural Semantics Vocabulary (pagebreak)</p></td></tr>
+            <tr><th scope="row"><code class="code-name">nav.pagelist.order</code></th><td><p class="text">Page-list entries are in reading order, with page values rising.</p></td><td><p class="text"><code>warning</code></p></td><td><p class="text">1</p></td><td><p class="text">DAISY Knowledge Base, navigation/pagelist</p></td></tr>
+            <tr><th scope="row"><code class="code-name">nav.loi-lot.required</code></th><td><p class="text">Captioned figures and tables each have an entry in a loi or lot nav.</p></td><td><p class="text"><code>failure</code></p></td><td><p class="text">2</p></td><td><p class="text">EPUB Structural Semantics Vocabulary (loi, lot); DAISY Knowledge Base, navigation/toc (lists of figures and tables)</p></td></tr>
+            <tr><th scope="row"><code class="code-name">nav.backlinks</code></th><td><p class="text">No navigation link carries role doc-backlink.</p></td><td><p class="text"><code>warning</code></p></td><td><p class="text">1</p></td><td><p class="text">DPUB-ARIA 1.1 (doc-backlink)</p></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="credits" epub:type="credits" role="doc-credits">From <code class="code-path">profiles/base/base.yaml</code>, <code class="code-name">audit.checks</code></p>
+    </figure>
+    <span id="ch11-t3-end" class="anchor"/>
+  </section>
+
+  <section id="ch11-fig" class="section" aria-labelledby="ch11-fig-t">
+    <h2 id="ch11-fig-t" class="head-a">Figures and images</h2>
+    <p class="text-first">The image checks read every image in the package but the cover, which has checks of its own: its format and the media type its bytes are, its colour mode, its size and its header, and, for an SVG, the fonts its text needs.</p>
+    <p class="text"><a href="#ch11-t4">Table 11.4</a> gives the five checks whose ids begin <code>fig.</code>.</p>
+    <p class="table-skip"><a href="#ch11-t4-end">Skip the table</a></p>
+    <figure id="ch11-t4" class="table">
+      <figcaption><p class="caption"><span class="label" epub:type="label">Table</span> <span class="ordinal" epub:type="ordinal">11.4</span> The checks: figures and images</p></figcaption>
+      <div class="table" tabindex="0">
+        <table role="table">
+          <thead><tr><th scope="col"><p class="head">Check</p></th><th scope="col"><p class="head">Purpose</p></th><th scope="col"><p class="head">Severity</p></th><th scope="col"><p class="head">Weight</p></th><th scope="col"><p class="head">Citation</p></th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code class="code-name">fig.image.format</code></th><td><p class="text">Every image but the cover is JPEG, PNG, SVG or GIF, with the media type its bytes are.</p><p class="text">Parameters: <code class="code-name">formats</code>: <code>jpeg</code>, <code>png</code>, <code>svg</code>, <code>gif</code>.</p></td><td><p class="text"><code>failure</code></p></td><td><p class="text">2</p></td><td><p class="text">EPUB 3.3 §3.2 (core media types: images)</p></td></tr>
+            <tr><th scope="row"><code class="code-name">fig.image.mode</code></th><td><p class="text">Every raster image but the cover is RGB or greyscale; transparency is a notice.</p><p class="text">Parameters: <code class="code-name">alpha</code>: <code>notice</code>.</p></td><td><p class="text"><code>failure</code></p></td><td><p class="text">2</p></td><td><p class="text">Amazon Kindle Publishing Guidelines 2026.3 §11.4.1 (no image with a transparency; RGB, not CMYK); Apple Books Asset Guide, Interior Image Requirements (RGB); read 2026-11-03</p></td></tr>
+            <tr><th scope="row"><code class="code-name">fig.image.pixels</code></th><td><p class="text">No raster image but the cover (cover.pixels.max's) has more than 5.6 million pixels.<span class="note-reference"><a id="ch11-r6" href="#ch11-n6" epub:type="noteref" role="doc-noteref">6</a></span></p><p class="text">Parameters: <code class="code-name">max_pixels</code>: <code>5600000</code>.</p></td><td><p class="text"><code>warning</code></p></td><td><p class="text">1</p></td><td><p class="text">Apple Books Asset Guide, Interior Image Requirements (images within the EPUB cannot exceed 5.6 million pixels; read 2026-11-03)</p></td></tr>
+            <tr><th scope="row"><code class="code-name">fig.image.dpi</code></th><td><p class="text">Every raster image's header can be read; one that cannot is a corrupt file.</p></td><td><p class="text"><code>failure</code></p></td><td><p class="text">2</p></td><td><p class="text">PNG (Third Edition) §11.2.1 (IHDR); ITU-T T.81 §B.2.2 (frame header); GIF89a §18 (logical screen descriptor)</p></td></tr>
+            <tr><th scope="row"><code class="code-name">fig.image.svg-fonts</code></th><td><p class="text">An SVG image's text is outlined or names a font the package embeds.</p></td><td><p class="text"><code>warning</code></p></td><td><p class="text">1</p></td><td><p class="text">EPUB 3.3 §6.2 (SVG content documents), §3.2 (core media types: fonts); DAISY Knowledge Base, html/svg</p></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="credits" epub:type="credits" role="doc-credits">From <code class="code-path">profiles/base/base.yaml</code>, <code class="code-name">audit.checks</code></p>
+    </figure>
+    <span id="ch11-t4-end" class="anchor"/>
+  </section>
+
+  <section id="ch11-css" class="section" aria-labelledby="ch11-css-t">
+    <h2 id="ch11-css-t" class="head-a">Stylesheets</h2>
+    <p class="text-first">The stylesheet checks hold a book to its house's look: the stylesheet a document links is the one the profile hashes, with the version the profile names; at most one other sheet comes with it; no style is written inline; and sizes are relative, so the reader's choice of type size is kept. A title's own stylesheet is allowed, and reported.</p>
+    <p class="text"><a href="#ch11-t5">Table 11.5</a> gives the six checks whose ids begin <code>css.</code>.</p>
+    <p class="table-skip"><a href="#ch11-t5-end">Skip the table</a></p>
+    <figure id="ch11-t5" class="table">
+      <figcaption><p class="caption"><span class="label" epub:type="label">Table</span> <span class="ordinal" epub:type="ordinal">11.5</span> The checks: stylesheets</p></figcaption>
+      <div class="table" tabindex="0">
+        <table role="table">
+          <thead><tr><th scope="col"><p class="head">Check</p></th><th scope="col"><p class="head">Purpose</p></th><th scope="col"><p class="head">Severity</p></th><th scope="col"><p class="head">Weight</p></th><th scope="col"><p class="head">Citation</p></th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code class="code-name">css.identity</code></th><td><p class="text">The linked house stylesheet is the one the profile hashes, after line-ending normalisation.</p></td><td><p class="text"><code>failure</code></p></td><td><p class="text">2</p></td><td><p class="text">The profile's stylesheets.house (the house stylesheet's identity, D37)</p></td></tr>
+            <tr><th scope="row"><code class="code-name">css.version-comment</code></th><td><p class="text">The house stylesheet's version comment is the profile's.</p></td><td><p class="text"><code>warning</code></p></td><td><p class="text">1</p></td><td><p class="text">The profile's stylesheets.house (version, D37)</p></td></tr>
+            <tr><th scope="row"><code class="code-name">css.vendor-extra</code></th><td><p class="text">A document links at most one stylesheet besides the house and fonts stylesheets.</p></td><td><p class="text"><code>failure</code></p></td><td><p class="text">1</p></td><td><p class="text">The profile's stylesheets.vendor (one additional stylesheet, D37)</p></td></tr>
+            <tr><th scope="row"><code class="code-name">css.per-title</code></th><td><p class="text">A title's own stylesheet is reported with its hash and the selectors the vocabulary does not reach.<span class="note-reference"><a id="ch11-r7" href="#ch11-n7" epub:type="noteref" role="doc-noteref">7</a></span></p></td><td><p class="text"><code>notice</code></p></td><td><p class="text">1</p></td><td><p class="text">The profile's vocabulary (class lists)</p></td></tr>
+            <tr><th scope="row"><code class="code-name">css.inline</code></th><td><p class="text">No style attribute and no style element in a content document.</p></td><td><p class="text"><code>failure</code></p></td><td><p class="text">1</p></td><td><p class="text">DAISY Knowledge Base, css; WCAG 2.2 SC 1.4.4 (resize text)</p></td></tr>
+            <tr><th scope="row"><code class="code-name">css.units</code></th><td><p class="text">Font sizes are relative, rem only where the profile allows it, and media queries only for a medium a target allows.</p><p class="text">Parameters: <code class="code-name">absolute</code>: <code>px</code>, <code>pt</code>, <code>pc</code>, <code>cm</code>, <code>mm</code>, <code>in</code>, <code>q</code>; <code class="code-name">forbid_rem</code>: <code>false</code>; <code class="code-name">media_queries</code>: <code class="code-name">kindle</code>: <code>amzn-kf8</code>, <code>amzn-mobi</code>.</p></td><td><p class="text"><code>warning</code></p></td><td><p class="text">1</p></td><td><p class="text">Amazon Kindle Publishing Guidelines 2026.3 §11.3.4 (avoid fixed values such as points and pixels for font-size), Appendix D (the amzn-kf8 and amzn-mobi media types); WCAG 2.2 SC 1.4.4 (resize text); read 2026-11-03</p></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="credits" epub:type="credits" role="doc-credits">From <code class="code-path">profiles/base/base.yaml</code>, <code class="code-name">audit.checks</code></p>
+    </figure>
+    <span id="ch11-t5-end" class="anchor"/>
+  </section>
+
+  <section id="ch11-struct" class="section" aria-labelledby="ch11-struct-t">
+    <h2 id="ch11-struct-t" class="head-a">struct</h2>
+    <p class="text-first">The checks whose ids begin <code>struct.</code>.</p>
+    <p class="text"><a href="#ch11-t6">Table 11.6</a> gives the two checks whose ids begin <code>struct.</code>.</p>
+    <p class="table-skip"><a href="#ch11-t6-end">Skip the table</a></p>
+    <figure id="ch11-t6" class="table">
+      <figcaption><p class="caption"><span class="label" epub:type="label">Table</span> <span class="ordinal" epub:type="ordinal">11.6</span> The checks: struct</p></figcaption>
+      <div class="table" tabindex="0">
+        <table role="table">
+          <thead><tr><th scope="col"><p class="head">Check</p></th><th scope="col"><p class="head">Purpose</p></th><th scope="col"><p class="head">Severity</p></th><th scope="col"><p class="head">Weight</p></th><th scope="col"><p class="head">Citation</p></th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code class="code-name">struct.entities</code></th><td><p class="text">No named character reference but XML's five, and no ligature code point, in a content document's bytes.</p></td><td><p class="text"><code>failure</code></p></td><td><p class="text">1</p></td><td><p class="text">XML 1.0 §4.6 (predefined entities); EPUB 3.3 §6.1 (XHTML content documents, in the XML syntax); DAISY Knowledge Base, html/text</p></td></tr>
+            <tr><th scope="row"><code class="code-name">struct.ids.unique</code></th><td><p class="text">Every id is used once across the reading order, and every ARIA reference names an id of its document.</p></td><td><p class="text"><code>failure</code></p></td><td><p class="text">2</p></td><td><p class="text">XML 1.0 §3.3.1 (validity constraint: ID); WAI-ARIA 1.2 (the ID reference list value type of aria-describedby, aria-details and aria-labelledby)</p></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="credits" epub:type="credits" role="doc-credits">From <code class="code-path">profiles/base/base.yaml</code>, <code class="code-name">audit.checks</code></p>
+    </figure>
+    <span id="ch11-t6-end" class="anchor"/>
+  </section>
+
+  <section id="ch11-note" class="section" aria-labelledby="ch11-note-t">
+    <h2 id="ch11-note-t" class="head-a">note</h2>
+    <p class="text-first">The checks whose ids begin <code>note.</code>.</p>
+    <p class="text"><a href="#ch11-t7">Table 11.7</a> gives the one check whose ids begin <code>note.</code>.</p>
+    <p class="table-skip"><a href="#ch11-t7-end">Skip the table</a></p>
+    <figure id="ch11-t7" class="table">
+      <figcaption><p class="caption"><span class="label" epub:type="label">Table</span> <span class="ordinal" epub:type="ordinal">11.7</span> The checks: note</p></figcaption>
+      <div class="table" tabindex="0">
+        <table role="table">
+          <thead><tr><th scope="col"><p class="head">Check</p></th><th scope="col"><p class="head">Purpose</p></th><th scope="col"><p class="head">Severity</p></th><th scope="col"><p class="head">Weight</p></th><th scope="col"><p class="head">Citation</p></th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code class="code-name">note.orphans</code></th><td><p class="text">Every note has a note reference to it, and every note reference that resolves resolves to a note.</p></td><td><p class="text"><code>warning</code></p></td><td><p class="text">1</p></td><td><p class="text">DPUB-ARIA 1.1 (doc-noteref, doc-footnote); EPUB 3 Structural Semantics Vocabulary 1.1 (noteref, footnote, endnote); DAISY Knowledge Base, html/notes</p></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="credits" epub:type="credits" role="doc-credits">From <code class="code-path">profiles/base/base.yaml</code>, <code class="code-name">audit.checks</code></p>
+    </figure>
+    <span id="ch11-t7-end" class="anchor"/>
+  </section>
+
+  <section id="ch11-link" class="section" aria-labelledby="ch11-link-t">
+    <h2 id="ch11-link-t" class="head-a">link</h2>
+    <p class="text-first">The checks whose ids begin <code>link.</code>.</p>
+    <p class="text"><a href="#ch11-t8">Table 11.8</a> gives the one check whose ids begin <code>link.</code>.</p>
+    <p class="table-skip"><a href="#ch11-t8-end">Skip the table</a></p>
+    <figure id="ch11-t8" class="table">
+      <figcaption><p class="caption"><span class="label" epub:type="label">Table</span> <span class="ordinal" epub:type="ordinal">11.8</span> The checks: link</p></figcaption>
+      <div class="table" tabindex="0">
+        <table role="table">
+          <thead><tr><th scope="col"><p class="head">Check</p></th><th scope="col"><p class="head">Purpose</p></th><th scope="col"><p class="head">Severity</p></th><th scope="col"><p class="head">Weight</p></th><th scope="col"><p class="head">Citation</p></th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code class="code-name">link.internal.resolve</code></th><td><p class="text">Every link within the publication names a file it holds and an id of it; a link within its own file is the fragment alone.</p></td><td><p class="text"><code>failure</code></p></td><td><p class="text">2</p></td><td><p class="text">EPUB 3.3 §6.1 (XHTML content documents); WCAG 2.2 SC 2.4.4 (link purpose)</p></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="credits" epub:type="credits" role="doc-credits">From <code class="code-path">profiles/base/base.yaml</code>, <code class="code-name">audit.checks</code></p>
+    </figure>
+    <span id="ch11-t8-end" class="anchor"/>
+  </section>
+
+  <section id="ch11-index" class="section" aria-labelledby="ch11-index-t">
+    <h2 id="ch11-index-t" class="head-a">index</h2>
+    <p class="text-first">The checks whose ids begin <code>index.</code>.</p>
+    <p class="text"><a href="#ch11-t9">Table 11.9</a> gives the one check whose ids begin <code>index.</code>.</p>
+    <p class="table-skip"><a href="#ch11-t9-end">Skip the table</a></p>
+    <figure id="ch11-t9" class="table">
+      <figcaption><p class="caption"><span class="label" epub:type="label">Table</span> <span class="ordinal" epub:type="ordinal">11.9</span> The checks: index</p></figcaption>
+      <div class="table" tabindex="0">
+        <table role="table">
+          <thead><tr><th scope="col"><p class="head">Check</p></th><th scope="col"><p class="head">Purpose</p></th><th scope="col"><p class="head">Severity</p></th><th scope="col"><p class="head">Weight</p></th><th scope="col"><p class="head">Citation</p></th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code class="code-name">index.generated</code></th><td><p class="text">Every index carries its generator's marker, and its text and locators are what the generator wrote.</p></td><td><p class="text"><code>warning</code></p></td><td><p class="text">1</p></td><td><p class="text">Book Production Schema indexing (an index is generated from its entries, never edited by hand); DPUB-ARIA 1.1 (doc-index)</p></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="credits" epub:type="credits" role="doc-credits">From <code class="code-path">profiles/base/base.yaml</code>, <code class="code-name">audit.checks</code></p>
+    </figure>
+    <span id="ch11-t9-end" class="anchor"/>
+  </section>
+
+  <section id="ch11-table" class="section" aria-labelledby="ch11-table-t">
+    <h2 id="ch11-table-t" class="head-a">table</h2>
+    <p class="text-first">The checks whose ids begin <code>table.</code>.</p>
+    <p class="text"><a href="#ch11-t10">Table 11.10</a> gives the one check whose ids begin <code>table.</code>.</p>
+    <p class="table-skip"><a href="#ch11-t10-end">Skip the table</a></p>
+    <figure id="ch11-t10" class="table">
+      <figcaption><p class="caption"><span class="label" epub:type="label">Table</span> <span class="ordinal" epub:type="ordinal">11.10</span> The checks: table</p></figcaption>
+      <div class="table" tabindex="0">
+        <table role="table">
+          <thead><tr><th scope="col"><p class="head">Check</p></th><th scope="col"><p class="head">Purpose</p></th><th scope="col"><p class="head">Severity</p></th><th scope="col"><p class="head">Weight</p></th><th scope="col"><p class="head">Citation</p></th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code class="code-name">table.as-text</code></th><td><p class="text">Each table is measured; one over the profile's rows, columns, cells or characters is reported with its measure.</p><p class="text">Parameters: <code class="code-name">max_rows</code>: <code>99</code>; <code class="code-name">max_columns</code>: <code>9</code>; <code class="code-name">max_cells</code>: <code>1800</code>; <code class="code-name">max_characters</code>: <code>20000</code>.</p></td><td><p class="text"><code>notice</code></p></td><td><p class="text">1</p></td><td><p class="text">Kindle Direct Publishing help, Table Guidelines - Reflowable (tables of fewer than 100 rows and 10 columns recommended; more than 1,800 cells and 20,000 characters not supported; read 2026-11-03); DAISY Knowledge Base, html/tables</p></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="credits" epub:type="credits" role="doc-credits">From <code class="code-path">profiles/base/base.yaml</code>, <code class="code-name">audit.checks</code></p>
+    </figure>
+    <span id="ch11-t10-end" class="anchor"/>
+  </section>
+
+  <section id="ch11-tools" class="section" aria-labelledby="ch11-tools-t">
+    <h2 id="ch11-tools-t" class="head-a">The tools' own findings</h2>
+    <p class="text-first">EPUBCheck and Ace report in their own words, and the profile maps each word onto the one severity vocabulary, once, so that every finding in a report speaks the same language whichever tool made it. <a href="#ch11-t11">Table 11.11</a> gives the base's map.</p>
+    <p class="table-skip"><a href="#ch11-t11-end">Skip the table</a></p>
+    <figure id="ch11-t11" class="table">
+      <figcaption><p class="caption"><span class="label" epub:type="label">Table</span> <span class="ordinal" epub:type="ordinal">11.11</span> The tools' words, mapped</p></figcaption>
+      <div class="table" tabindex="0">
+        <table role="table">
+          <thead><tr><th scope="col"><p class="head">Tool</p></th><th scope="col"><p class="head">Its word</p></th><th scope="col"><p class="head">Severity</p></th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code>epubcheck</code></th><td><p class="text"><code>FATAL</code></p></td><td><p class="text"><code>failure</code></p></td></tr>
+            <tr><th scope="row"><code>epubcheck</code></th><td><p class="text"><code>ERROR</code></p></td><td><p class="text"><code>failure</code></p></td></tr>
+            <tr><th scope="row"><code>epubcheck</code></th><td><p class="text"><code>WARNING</code></p></td><td><p class="text"><code>warning</code></p></td></tr>
+            <tr><th scope="row"><code>epubcheck</code></th><td><p class="text"><code>USAGE</code></p></td><td><p class="text"><code>notice</code></p></td></tr>
+            <tr><th scope="row"><code>epubcheck</code></th><td><p class="text"><code>INFO</code></p></td><td><p class="text"><code>notice</code></p></td></tr>
+            <tr><th scope="row"><code>ace</code></th><td><p class="text"><code>critical</code></p></td><td><p class="text"><code>failure</code></p></td></tr>
+            <tr><th scope="row"><code>ace</code></th><td><p class="text"><code>serious</code></p></td><td><p class="text"><code>failure</code></p></td></tr>
+            <tr><th scope="row"><code>ace</code></th><td><p class="text"><code>moderate</code></p></td><td><p class="text"><code>warning</code></p></td></tr>
+            <tr><th scope="row"><code>ace</code></th><td><p class="text"><code>minor</code></p></td><td><p class="text"><code>notice</code></p></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="credits" epub:type="credits" role="doc-credits">From <code class="code-path">profiles/base/base.yaml</code>, <code class="code-name">audit.tool_severity_map</code></p>
+    </figure>
+    <span id="ch11-t11-end" class="anchor"/>
+    <p class="text">Two more settings complete the base's audit section. A warning from a rule in <code class="code-name">must_review</code> makes a title <code>conditional</code> rather than <code>clean</code>, and the base lists <code class="code-name">cover.pixels.min</code>. And an override, which removes the findings it matches before the determination is made (<bps:ref ref="4.5" scheme="bps-conformance">statement 4.5</bps:ref>), gives one of the reasons <code>false-positive</code>, <code>accepted-risk</code>, <code>house-exception</code> or <code>vendor-limitation</code>; the base lets the <code>production</code> role record one, and what a vendor sees of it is <code>exists</code>, a value chapter 10 explains.</p>
+  </section>
+
+  <section id="ch11-endnotes" class="chapter-endnotes" epub:type="endnotes" role="doc-endnotes" aria-labelledby="ch11-endnotes-t">
+    <h2 id="ch11-endnotes-t" class="title">Notes</h2>
+    <ol class="list">
+      <li id="ch11-n1" class="endnote" epub:type="endnote"><p class="text"><a href="#ch11-r1" role="doc-backlink">1</a> The profile calls a check's weight its "weight in measurement" and says no more. Weights play no part in the determination, whose rules speak only of severities, as <bps:ref ref="4.3" scheme="bps-conformance">statement 4.3</bps:ref> states them.</p></li>
+      <li id="ch11-n2" class="endnote" epub:type="endnote"><p class="text"><a href="#ch11-r2" role="doc-backlink">2</a> Its catalogue entry gives its severity as a failure for the policy's MUSTs, and each rule of the policy may state its own. The base's accessibility summary and sufficient access modes are warnings, because EPUB Accessibility 1.1 makes them a SHOULD, and so is its conformance claim, since a claim is the publisher's to make.</p></li>
+      <li id="ch11-n3" class="endnote" epub:type="endnote"><p class="text"><a href="#ch11-r3" role="doc-backlink">3</a> Under this book's house, <code class="code-name">cover.alt</code> is a failure, not a warning: the house's check patch raises it, because its books are the standard's own showcase for accessibility. Appendix A shows the patch.</p></li>
+      <li id="ch11-n4" class="endnote" epub:type="endnote"><p class="text"><a href="#ch11-r4" role="doc-backlink">4</a> This is the one check the base lists in <code class="code-name">must_review</code>, so a warning from it makes a title conditional rather than clean. Its catalogue entry gives the reason: a small cover is accepted by some retailers and refused by others, so a person decides, and a house that sells only where it is refused raises it to a failure.</p></li>
+      <li id="ch11-n5" class="endnote" epub:type="endnote"><p class="text"><a href="#ch11-r5" role="doc-backlink">5</a> This book's house replaces the parameter with <code>toc</code>, <code>bodymatter</code> and <code>index</code>, because a technical book is consulted, not read straight through. Appendix A shows the patch.</p></li>
+      <li id="ch11-n6" class="endnote" epub:type="endnote"><p class="text"><a href="#ch11-r6" role="doc-backlink">6</a> This book's house lists <code class="code-name">fig.image.pixels</code> in its <code class="code-name">must_review</code>: it sells both where Apple Books' limit applies and where it does not, so an image over it makes a title conditional and a person decides. Appendix A shows the line.</p></li>
+      <li id="ch11-n7" class="endnote" epub:type="endnote"><p class="text"><a href="#ch11-r7" role="doc-backlink">7</a> The only notice among the base's own stylesheet checks. Its catalogue entry gives the reason: a title may need its own styles, and the record says which.</p></li>
+    </ol>
+  </section>
+</section>
+  </body>
+</html>

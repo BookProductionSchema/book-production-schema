@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The exemplar, front matter: a note on the text (front-matter): which documents each chapter presents, and how
+     the book is checked against them. From exemplar/STYLE.md (sources in the head, release-check) and
+     exemplar/README.md (re-validated at every release); the chapters' sources as M3-S08's outline and the
+     chapters' own heads name them. -->
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="en" xml:lang="en">
+  <head>
+    <meta charset="UTF-8"/>
+    <title>A note on the text</title>
+    <link rel="stylesheet" type="text/css" href="../css/fonts.css"/>
+    <link rel="stylesheet" type="text/css" href="../css/house.css"/>
+    <meta name="bps:source" content="note-on-text exemplar/STYLE.md sha256:8e5a571f741d1ce38047e5cd1347593312bcb70240133090c0c22fbaf231558b"/>
+    <meta name="bps:source" content="note-on-text exemplar/README.md sha256:8a9362dffeeda0ac06611fb7fd69d5b7022d0aa638923eced6476704c3301402"/>
+  </head>
+  <body>
+    <section id="note-on-text" class="front-matter" epub:type="frontmatter" aria-labelledby="note-on-text-t">
+      <h1 id="note-on-text-t" class="title">A note on the text</h1>
+      <p class="text-first">Every claim this book makes about the standard comes from the standard's own documents. The explanations, the examples, the asides, the poem, the dialogues and the jokes are the book's; the rules are the standard's, and nothing in the book's voice claims a rule the documents do not state.</p>
+      <p class="text" id="ix-source-hash">So that this stays true, each content document names in its head the documents of the standard it presents, each with its SHA-256 hash: a fingerprint of the file's exact contents, which changes if a single character of it does. A chapter has no head of its own, since its part includes it, so a chapter's sources are named in the head of its part. They are these:</p>
+      <ul class="list-bullet">
+        <li>chapter 1, the standard's <code class="code-path">README.md</code> and <code class="code-path">docs/README.md</code>;</li>
+        <li>chapter 2, <code class="code-path">docs/package.md</code>;</li>
+        <li>chapter 3, <code class="code-path">docs/profile-format.md</code>, sections 1 to 8, with <code class="code-path">docs/profile-fields.md</code>;</li>
+        <li>chapter 4, <code class="code-path">docs/profile-format.md</code>, section 9, <code class="code-path">checks/README.md</code> and the specifications of the checks it shows;</li>
+        <li>chapter 5, <code class="code-path">grammar/README.md</code> and the grammar's own files;</li>
+        <li>chapter 6, <code class="code-path">css/README.md</code> and the stylesheets;</li>
+        <li>chapter 7, <code class="code-path">templates/word/README.md</code> and the editorial guide, <code class="code-path">docs/editorial-guide.md</code>;</li>
+        <li>chapter 8, the narrative parts of the conversion specification, <code class="code-path">docs/conversion-spec.md</code>;</li>
+        <li>chapters 9 to 11, the vocabulary of the profiles, <code class="code-path">docs/profile-fields.md</code> and the check catalogue, <code class="code-path">checks/</code>;</li>
+        <li>Appendix A, this book's own profile, <code class="code-path">profiles/book-production-press/book-production-press.yaml</code>.</li>
+      </ul>
+      <p class="text">The front and back matter name theirs in the same way. When the standard is released, its release check reads every one of these names and hashes, compares each with the document as it now stands, and reports any part of the book whose sources have changed since it was written. A part so reported is read against the new text and revised before the release goes out.</p>
+      <p class="text">With every release, too, the book is made again from its package and audited: validated under the house profile, packed, and checked as any book of the press would be. A book that documents a standard is only as good as its last agreement with it, and this one is asked to agree every time.</p>
+    </section>
+  </body>
+</html>

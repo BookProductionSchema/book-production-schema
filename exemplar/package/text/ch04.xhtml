@@ -1,0 +1,322 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The exemplar, chapter 4: the audit and the check catalogue. Included by part-1.xhtml, whose head names
+     its sources: ch04 docs/profile-format.md (§9), ch04 checks/README.md, and the three specimens,
+     ch04 checks/nav.toc.present/check.md, ch04 checks/cover.alt/check.md and
+     ch04 checks/cover.pixels.min/check.md; and, for the worked example and the questions, ch04
+     checks/cover.manifest/check.md, ch04 checks/cover.format/check.md, ch04 checks/pkg.spine.cover-first/check.md
+     and ch04 checks/nav.backlinks/check.md. The stages of verify follow kruxia-production's
+     docs/architecture.md §3 and deploy/compose/kruxiaflow/verify.yaml (the reference implementation's,
+     not the standard's). The worked example's step: auditing A Small Book of Bridges. -->
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" xmlns:bps="https://bookproductionschema.org/ns" xmlns:m="http://www.w3.org/1998/Math/MathML" lang="en" xml:lang="en">
+  <head>
+    <meta charset="UTF-8"/>
+    <title>Chapter 4 The audit and the check catalogue</title>
+    <link rel="stylesheet" type="text/css" href="../css/fonts.css"/>
+    <link rel="stylesheet" type="text/css" href="../css/house.css"/>
+    <meta name="bps:source" content="ch04 docs/profile-format.md sha256:a5ca0689dcbc592fb2a4778e5f64670d629692cfcf294b5f734f35c31ae4a1bb"/>
+    <meta name="bps:source" content="ch04 checks/README.md sha256:3ddea6923116bf0a224b370d48dc3cac7ea284bfc8eb90b2968e06de56472ab8"/>
+    <meta name="bps:source" content="ch04 checks/nav.toc.present/check.md sha256:307b7637d7ac867e926b89c841414428221c5cc81a919d3016d2d5b0f90ebd1d"/>
+    <meta name="bps:source" content="ch04 checks/cover.alt/check.md sha256:e20d230ba44bc32882f1b1ff297bb4321d6ecf6ea78d39d7f59929381ef8515b"/>
+    <meta name="bps:source" content="ch04 checks/cover.pixels.min/check.md sha256:522b446f2330c898d1db9ff99e1d4605f9e6cf2c13e1b1b136a97e2ba4fe4e09"/>
+    <meta name="bps:source" content="ch04 checks/cover.manifest/check.md sha256:8af4c29262f1fb25d0a2f53c3ad2b55985b1f9a6110e2fc08b2376d370ad082f"/>
+    <meta name="bps:source" content="ch04 checks/cover.format/check.md sha256:bd83118ece5d7e1976e8f0e45aad595c7b9450accc3fbfa715c6b4c0d210926e"/>
+    <meta name="bps:source" content="ch04 checks/pkg.spine.cover-first/check.md sha256:65f174fef66cc0f6133ca8a929c14ef307ec78c3764e6768344a5211eb62d443"/>
+    <meta name="bps:source" content="ch04 checks/nav.backlinks/check.md sha256:0d9e862f7da2be94251e0bce5003cf03fb3498c523293c66f87e03bf0986eb24"/>
+    <meta name="bps:source" content="ch04 kruxia-production/docs/architecture.md sha256:c377a07019ae81aa3381772c595a9c13245b6a477954cdb2f6aecb555700e855"/>
+    <meta name="bps:source" content="ch04 kruxia-production/deploy/compose/kruxiaflow/verify.yaml sha256:b14b728fdf00e3657f6650ce8ed63ef7282c9216f7eaff6629ce7d5e4220d8ea"/>
+  </head>
+  <body>
+<section id="ch04" class="chapter" epub:type="chapter" role="doc-chapter" aria-labelledby="ch04-t">
+  <header>
+    <p class="number">Chapter 4</p>
+    <h1 id="ch04-t" class="title"><span class="number"><span class="label" epub:type="label">Chapter</span> <span class="ordinal" epub:type="ordinal">4</span></span> <span class="title" epub:type="title">The audit and the check catalogue</span></h1>
+  </header>
+    <span id="ch04-p31" class="pagebreak" epub:type="pagebreak" role="doc-pagebreak" aria-label="31"/>
+
+  <aside id="ch04-objectives" class="learning-objectives" epub:type="learning-objectives" aria-labelledby="ch04-objectives-t">
+    <h2 id="ch04-objectives-t" class="title">In this chapter</h2>
+    <p class="text">When you have read it, you will be able to:</p>
+    <ul class="list-bullet">
+      <li>say what the profile's audit section holds, and how a house tunes a check;</li>
+      <li>work out a title's determination from its findings;</li>
+      <li>read a check in the catalogue and find its citation, its severity and its repair;</li>
+      <li>name the stages a submission passes through, and which of them run side by side;</li>
+      <li>audit the bridges, and fix what the audit finds.</li>
+    </ul>
+  </aside>
+
+  <p class="text-first">Charlie, the press's production manager, has one question about every book, and he asks it every week: <i>is this book ready?</i> He does not want an opinion. He wants an answer, the same answer whoever asks, and a record of why.</p>
+  <p class="text" id="ix-ch04-audit">The <dfn id="ix-ch04-audit-term">audit</dfn> is how the standard gives him one. It reads every file of a submitted book, runs every check the profile names, sorts what it finds by severity and makes a <dfn id="ix-ch04-determination">determination</dfn>: one word for the whole book. In this book's cast the audit is Eve, who reads every file. She is not malicious. She is merely thorough, which, the week a book is due, can feel much the same.</p>
+
+  <section id="ch04-section" class="section" aria-labelledby="ch04-section-t">
+    <h2 id="ch04-section-t" class="head-a">The audit section</h2>
+    <p class="text-first">Chapter 3's profile was data the validator runs: metadata rules, assertions, structure. The rest of the audit is checks implemented in code, EPUBCheck, Ace and the checks an application makes of its own on covers, navigation, images and tables, and the rules for judging every finding from either source. That is the profile's <code class="code-name">audit</code> section. It is part of the profile, so one content address covers everything a title was checked against; it merges under <code class="code-name">extends</code> by id like everything else; it is patched with <code class="code-name">check_patches</code>; and a certifier's layer may carry it, to raise a check's severity. <a href="#ch04-l1">Listing 4.1</a> is the standard's example.</p>
+    <figure id="ch04-l1" class="listing">
+      <pre class="code-listing" data-language="yaml">audit:
+  checks:                               # the checks implemented in code, tuned here
+    - id: nav.toc.present
+      purpose: A nav document with a toc nav exists and is in the manifest.
+      citation: EPUB 3.3 Packages §5.7.1
+      parameters: { }                   # what the check takes; replaced whole by a patch
+      severity: failure
+      weight: 3
+      fixtures: { failing: …, passing: … }   # the pair that proves the check, when proven
+  tool_severity_map:                    # each tool's own words to the one vocabulary
+    - { tool: epubcheck, from: ERROR, to: failure }
+    - { tool: ace, from: serious, to: failure }
+  determination:
+    must_review: [cover.pixels.min]     # warnings on these make a title conditional rather than clean
+    isbn: required                      # required (the default) | optional: whether a submission names its ISBN
+  override_vocabulary: [false-positive, accepted-risk, house-exception, vendor-limitation]
+  overrides:                            # D36
+    roles: [production]                 # who may record an override
+    expires_after_days: null            # none means no expiry
+    vendor_visibility: exists           # exists | none | full
+check_patches:                          # a house changes one field of a base check
+  - id: cover.pixels.min
+    severity: failure</pre>
+      <figcaption><p class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">4.1</span> An audit section and a check patch, from the standard's <code class="code-path">docs/profile-format.md</code> §9</p></figcaption>
+    </figure>
+    <p class="text" id="ix-ch04-check">Each <dfn id="ix-ch04-check-term">check</dfn> has a stable id, present on every <dfn id="ix-ch04-finding">finding</dfn> it produces; a purpose, in a sentence; a public citation, the specification or guidance it comes from (a house's own check cites the house's style guide); its parameters, its severity and its weight; and the pair of fixtures that prove it, which we come to shortly. Check ids and assertion ids share one space, since both appear on findings, so <code class="code-name">nav.toc.present</code> means one thing wherever you meet it.</p>
+    <p class="text" id="ix-ch04-tool-severity-map">EPUBCheck and Ace, the two public tools the audit runs, have their own words for how bad a thing is: EPUBCheck says <code>ERROR</code>, Ace says <code>serious</code>. The <code class="code-name">tool_severity_map</code> translates each tool's words into the one vocabulary of notice, warning and failure, so that every finding, whoever made it, is judged on the same scale.</p>
+    <p class="text">The base's audit section works with no house profile at all. That matters more than it sounds: a publisher's first contact with the audit is with the files it already has, before anyone has written a house profile, and the audit has to be useful on the first day.</p>
+  </section>
+
+  <section id="ch04-determination" class="section" aria-labelledby="ch04-determination-t">
+    <h2 id="ch04-determination-t" class="head-a">One word for the book</h2>
+    <p class="text-first">The determination is a function of every stage's findings and the profile's audit section. Nothing else goes in, which is why it comes out the same however often you ask. <a href="#ch04-t1">Table 4.1</a> gives the four possible answers.</p>
+    <p class="table-skip"><a href="#ch04-t1-end">Skip the table</a></p>
+    <figure id="ch04-t1" class="table">
+      <figcaption><p class="caption"><span class="label" epub:type="label">Table</span> <span class="ordinal" epub:type="ordinal">4.1</span> The determinations</p></figcaption>
+      <div class="table" tabindex="0">
+        <table role="table">
+          <thead><tr><th scope="col"><p class="head">Determination</p></th><th scope="col"><p class="head">When</p></th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code>failed</code></th><td><p class="text">any finding is a failure</p></td></tr>
+            <tr><th scope="row"><code>conditional</code></th><td><p class="text">no finding is a failure, but a warning comes from a rule in <code class="code-name">must_review</code></p></td></tr>
+            <tr><th scope="row"><code>clean</code></th><td><p class="text">otherwise</p></td></tr>
+            <tr><th scope="row"><code>error</code></th><td><p class="text">a stage did not run, since then nothing is known</p></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="credits" epub:type="credits" role="doc-credits">From the standard's <code class="code-path">docs/profile-format.md</code> §9</p>
+    </figure>
+    <span id="ch04-t1-end" class="anchor"/>
+    <p class="text" id="ix-ch04-must-review">Notice what <code>clean</code> does not mean. A book with warnings can be clean, if none of them comes from a rule the house has listed as <dfn id="ix-ch04-must-review-term">must-review</dfn>. The list is the house's statement of which warnings a person has to look at before the book goes out. The base lists one, <code class="code-name">cover.pixels.min</code>, for reasons the specimen below explains.</p>
+    <p class="text" id="ix-ch04-isbn-policy">The determination also checks the book's ISBN. With <code>isbn: required</code>, the default, a submission that names no ISBN is <code>failed</code> (<code class="code-name">det.isbn.missing</code>); with <code>optional</code> it may name none. Either way, an ISBN the submission names must have a valid check digit (<code class="code-name">det.isbn.invalid</code>), and must be one the package states, when it states any (<code class="code-name">det.isbn.mismatch</code>). A package that states none is a warning (<code class="code-name">det.isbn.absent</code>). This is the check that catches the right file sent under the wrong book, which happens more often than anyone admits.</p>
+    <p class="text" id="ix-ch04-override">Last, overrides. An <dfn id="ix-ch04-override-term">override</dfn> is a person's recorded decision that a particular finding does not stand: a false positive, an accepted risk, a house exception, a vendor's limitation, in the base's vocabulary of reasons. The audit section says who may record one (in the base, the production role), whether overrides expire, and what a vendor sees of them. An override in force removes the findings it matches before the determination is made, and the record says which overrides it applied.<span class="note-reference"><a id="ch04-r1" href="#ch04-n1" epub:type="noteref" role="doc-noteref">1</a></span></p>
+    <aside id="ch04-n1" class="footnote" epub:type="footnote" role="doc-footnote">
+      <p class="text"><a href="#ch04-r1" role="doc-backlink">1</a> An override is a decision, not an eraser. In the reference implementation overrides and records are both append-only: nothing is changed after it is written, and a correction is a new record. Charlie gets his record of why, including the parts of it somebody would rather forget.</p>
+    </aside>
+  </section>
+
+  <section id="ch04-catalogue" class="section" aria-labelledby="ch04-catalogue-t">
+    <h2 id="ch04-catalogue-t" class="head-a">The check catalogue</h2>
+    <p class="text-first" id="ix-ch04-check-catalogue">A check implemented in code is only as good as the description of what it does. If the description is the code, then the standard is whatever one program happens to do this year. So for every check the base names, the standard keeps a folder in its <dfn id="ix-ch04-check-catalogue-term">check catalogue</dfn>, <code class="code-path">checks/&lt;id&gt;/</code>, holding three things:</p>
+    <ul class="list-bullet">
+      <li><code class="code-path">check.md</code>, written by hand: what is examined, how each parameter applies, what counts as the finding, the public citation, why the severity, and how a finding is repaired;</li>
+      <li><code class="code-path">failing/</code>, a package that must produce the finding;</li>
+      <li><code class="code-path">passing/</code>, a package that must not.</li>
+    </ul>
+    <p class="text">Conformance to the Book Production Schema is defined by this catalogue and its fixtures, not by any one implementation. Kruxia Production implements it; so may anyone else. A check that cannot be specified and proven this way does not belong in the base. The grammar, the Schematron generated from the profile and the metadata policy are the rest of conformance, and they run with open tools.</p>
+    <p class="text" id="ix-ch04-fixtures">The <dfn id="ix-ch04-fixtures-term">fixtures</dfn> are generated, never written by hand. The passing one is the catalogue's minimal EPUB, which passes every check of the base; the failing one is that same EPUB with the check's own damage done to it. So each pair differs in exactly what the check examines, and nothing else: if the check fires on one and not the other, it is firing for the right reason.</p>
+    <p class="text">The "Repair" section of each <code class="code-path">check.md</code> is addressed to whoever has to fix the finding, a person or an agent, and says what the finding means to them. Here are three checks, as the catalogue gives them.</p>
+
+    <aside id="ch04-s1" class="specimen" aria-labelledby="ch04-s1-t">
+      <h3 id="ch04-s1-t" class="title">Specimen: <code class="code-name">nav.toc.present</code></h3>
+      <p class="text-first">A nav document with a table of contents exists and is declared as the navigation document.</p>
+      <p class="text"><b>What is examined.</b> The package document and the navigation document of an EPUB publication: the manifest item whose <code class="code-name">properties</code> contains the token <code>nav</code>, and in that item's content document the <code class="code-name">nav</code> elements.</p>
+      <p class="text"><b>Parameters.</b> None.</p>
+      <p class="text"><b>The finding.</b> One finding, at the package document, when any of these holds:</p>
+      <ol class="list-number">
+        <li>No manifest item has <code>nav</code> among its <code class="code-name">properties</code>.</li>
+        <li>More than one manifest item has <code>nav</code> among its <code class="code-name">properties</code>.</li>
+        <li>The item named by <code>nav</code> does not exist in the container, or is not an XHTML content document.</li>
+        <li>The navigation document has no <code class="code-name">nav</code> element whose <code class="code-name">epub:type</code> contains the token <code>toc</code>.</li>
+      </ol>
+      <p class="text">Tokens are matched whole: <code>epub:type="toc-brief"</code> is not <code>toc</code>. The finding names which condition held. When none holds, there is no finding.</p>
+      <p class="text"><b>Citation.</b> EPUB 3.3 §5.6.2.1 (resource properties) and §D.6.3 (the <code>nav</code> property: exactly one item); EPUB 3.3 §7.2 (navigation document requirements) and §7.4.2 (the <code>toc</code> nav element, required).</p>
+      <p class="text"><b>Severity.</b> <code>failure</code>, weight 3: without a table of contents a reading system cannot offer navigation, and a retailer's ingestion refuses the file.</p>
+      <p class="text"><b>Repair.</b> Declare exactly one manifest item with <code>properties="nav"</code>, an XHTML document in the container, and give that document a <code class="code-name">nav</code> with <code>epub:type="toc"</code> holding the contents as an <code class="code-name">ol</code> of links.</p>
+      <p class="source" epub:type="credits" role="doc-credits">From the standard's <code class="code-path">checks/nav.toc.present/check.md</code></p>
+    </aside>
+
+    <aside id="ch04-s2" class="specimen" aria-labelledby="ch04-s2-t">
+      <h3 id="ch04-s2-t" class="title">Specimen: <code class="code-name">cover.alt</code></h3>
+      <p class="text-first">The cover's text alternative names the book.</p>
+      <p class="text"><b>What is examined.</b> The <code class="code-name">alt</code> of the cover image's <code class="code-name">img</code>, against <code class="code-name">dc:title</code> and each <code class="code-name">dc:creator</code>, compared without regard to case.</p>
+      <p class="text"><b>Parameters.</b> <code class="code-name">names</code>, by default in the base <code>[title, creators]</code>: what the text alternative must name.</p>
+      <p class="text"><b>The finding.</b> One finding at the <code class="code-name">img</code> when its <code class="code-name">alt</code> is empty, or does not contain what <code class="code-name">names</code> requires.</p>
+      <p class="text"><b>Citation.</b> WCAG 2.2 SC 1.1.1 (non-text content); DAISY Knowledge Base, html/images (cover images).</p>
+      <p class="text"><b>Severity.</b> <code>warning</code>, weight 2: a cover described as "cover" tells a blind reader nothing.</p>
+      <p class="text"><b>Repair.</b> Give the cover image an <code class="code-name">alt</code> that names the book: its title, and what the profile's <code class="code-name">names</code> asks for (the author, most often), in the reader's words, not a file name. "Cover of <i>A Small Book of Bridges</i> by Ada Example" is enough; describe the artwork only where it carries meaning the title does not.</p>
+      <p class="source" epub:type="credits" role="doc-credits">From the standard's <code class="code-path">checks/cover.alt/check.md</code></p>
+    </aside>
+
+    <aside id="ch04-s3" class="specimen" aria-labelledby="ch04-s3-t">
+      <h3 id="ch04-s3-t" class="title">Specimen: <code class="code-name">cover.pixels.min</code></h3>
+      <p class="text-first">Each side of the cover image is at least the minimum the house's retailers accept.</p>
+      <p class="text"><b>What is examined.</b> The manifest item whose <code class="code-name">properties</code> contains the token <code>cover-image</code> (EPUB 3.3 §D.6.1), and the image it names: its width and height in pixels, read from the image data (PNG <code>IHDR</code>, JPEG start-of-frame), never from attributes in the markup.</p>
+      <p class="text"><b>Parameters.</b> <code class="code-name">min_width</code>, by default in the base <code>1000</code>: the least width in pixels; <code class="code-name">min_height</code>, by default <code>625</code>: the least height in pixels. A house changes either with a check patch.</p>
+      <p class="text"><b>The finding.</b> One finding, at the cover image, when its width is less than <code class="code-name">min_width</code> or its height is less than <code class="code-name">min_height</code>, naming both measured sides and both minimums. No cover image is not this check's finding (it is <code class="code-name">cover.manifest</code>'s).</p>
+      <p class="text"><b>Citation.</b> Kindle Publishing Guidelines (cover images: a minimum of 1,000 by 625 pixels); Apple Books Asset Guide (cover art). The base takes the larger published minimum of the two retailers as its default; both are re-verified against their current text at each base release.</p>
+      <p class="text"><b>Severity.</b> <code>warning</code>, weight 1, and listed in <code class="code-name">audit.determination.must_review</code>: a small cover is accepted by some retailers and refused by others, so a person decides; a house that sells only where it is refused raises it to <code>failure</code>.</p>
+      <p class="text"><b>Repair.</b> Supply a larger cover, from the source artwork, so that it is at least <code class="code-name">min_width</code> wide and <code class="code-name">min_height</code> high. Never enlarge a small image to pass: the retailer judges the result, and so does the reader.</p>
+      <p class="source" epub:type="credits" role="doc-credits">From the standard's <code class="code-path">checks/cover.pixels.min/check.md</code></p>
+    </aside>
+
+    <p class="text">Read together, the three show the range. The first is a failure because a book without a contents is broken for everyone. The second is a warning in the base and a failure at Book Production Press, whose profile patches it, because this press's books are the standard's showcase for accessibility; one field, one line of the house's profile. The third is a warning a person must review, because whether a small cover matters depends on where the book is sold, and only the house knows that.</p>
+  </section>
+
+  <section id="ch04-verify" class="section" aria-labelledby="ch04-verify-t">
+    <h2 id="ch04-verify-t" class="head-a">The verify workflow</h2>
+    <p class="text-first" id="ix-ch04-verify">The standard says what the checks are and how findings are judged. How a submission is carried through them is the implementation's business, and in Kruxia Production it is a workflow called <code class="code-name">verify</code>. We follow it here because it is the one this book went through; another implementation may arrange its stages differently, so long as it makes the same checks and reaches the same determination.</p>
+    <p class="text" id="ix-ch04-stage">The workflow is a row of <dfn id="ix-ch04-stage-term">stages</dfn>, one activity each (<a href="#ch04-f1">figure 4.1</a>). Two fetches come first, the submitted EPUB and the resolved profile, and every stage refuses a profile that does not hash to the address it was given. Then:</p>
+    <ol class="list-number">
+      <li><b>scan</b> streams the archive to a virus scanner, ClamAV, and gates the rest: if the scan is not clean, nothing later reads the archive;</li>
+      <li><b>unpack</b> opens the archive, under limits, so that a malicious zip cannot fill the disk;</li>
+      <li><b>epubcheck</b>, <b>ace</b> and <b>schema</b> run side by side, each its tool once over the whole publication: EPUBCheck for the EPUB specification, Ace for accessibility, and the grammar with the profile's Schematron and metadata policy;</li>
+      <li><b>audit</b> runs the profile's checks over the package, read once;</li>
+      <li><b>determine</b> clusters the findings and decides.</li>
+    </ol>
+    <p class="text">The three tool stages depend only on <b>unpack</b>, so they do not wait for one another. And a stage iterates the book's documents itself, so a Bible of thousands of documents is still nine activities, not nine thousand.</p>
+    <figure id="ch04-f1" class="figure" aria-details="ch04-f1-desc">
+      <p class="media"><img src="../images/ch04-f1.svg" alt="The verify workflow: scan, then unpack, then EPUBCheck, Ace and the schema in parallel, then the audit, then the determination."/></p>
+      <figcaption><p class="caption"><span class="label" epub:type="label">Figure</span> <span class="ordinal" epub:type="ordinal">4.1</span> The stages of <code class="code-name">verify</code></p></figcaption>
+    </figure>
+    <details id="ch04-f1-desc">
+      <summary>Description of figure 4.1</summary>
+      <p>A row of boxes joined by arrows, left to right. A dashed box, "intake and profile: fetch the EPUB and the resolved profile", leads to "scan", then to "unpack". From "unpack" three arrows fan out to three boxes stacked one above another, "EPUBCheck", "Ace" and "schema", which run in parallel; three arrows from them join at "audit". From "audit" an arrow leads to "determine", and from "determine" to the four possible answers: clean, conditional, failed, error. A note under "scan" says that it gates the rest; a note under the three tool stages says that each runs its tool once over the whole publication.</p>
+    </details>
+    <p class="text">Every stage writes the same shape of output: what tools it ran, with their versions, how many documents it evaluated, its outcome (<code>pass</code>, <code>warning</code>, <code>failure</code> or <code>error</code>), and its findings, each with its rule id, severity, location, message and a suggestion. A stage that cannot run says so, with the outcome <code>error</code> and the reason; it does not stop the workflow. So <b>determine</b> always runs, and always says why. Eve never leaves without a report, even when the report is "I could not open the file".</p>
+    <p class="text"><a href="#ch04-v1">Video 4.1</a> shows one submission going through, from the command to the determination.</p>
+    <video id="ch04-v1" src="../media/verify.mp4" poster="../media/verify-poster.png" controls="controls" width="640" height="360" aria-details="ch04-v1-text" aria-label="Video 4.1: one submission through verify">
+      <track kind="captions" src="../media/verify.vtt" srclang="en" label="English captions" default="default"/>
+      <p>A screen recording of one submission going through the verify workflow; its transcript follows.</p>
+    </video>
+    <details id="ch04-v1-text" class="transcript">
+      <summary>Transcript of video 4.1</summary>
+      <p>A terminal window, light text on a dark background, in the directory of Kruxia Production. The narrator speaks over the recording.</p>
+      <p>Narrator: "This is <i>A Small Book of Bridges</i>, packed as an EPUB. We send it through the verify workflow, under its house's profile, naming its ISBN."</p>
+      <p>The command <code>pubcli verify-local bridges.epub --profile</code>, the path of Example House's profile, and <code>--isbn 9780000000026</code> is typed and run.</p>
+      <p>Narrator: "The workflow fetches the book and the profile, and scans the archive. Then it unpacks it, and three tools run side by side: EPUBCheck, Ace and the schema."</p>
+      <p>The terminal prints the workflow's id and that it has completed, then one line per stage, each with its name, its outcome and a short summary: ace, audit, determine, epubcheck, intake, profile, scan, schema, unpack.</p>
+      <p>Narrator: "The audit runs the profile's checks, and the last stage decides. One word for the book."</p>
+      <p>The last line, the determination, is highlighted: clean.</p>
+      <p>Narrator: "Clean. And a record of why."</p>
+    </details>
+  </section>
+
+  <section id="ch04-case" class="section" aria-labelledby="ch04-case-t">
+    <h2 id="ch04-case-t" class="head-a">Three rounds</h2>
+    <p class="text-first">A book seldom passes on the first try, and the audit is built for that: each submission is a <i>round</i>, each round a determination and a record. The case study follows one book through three.</p>
+    <aside id="ch04-case-study" class="case-study" epub:type="case-study" aria-labelledby="ch04-case-study-t">
+      <h3 id="ch04-case-study-t" class="title">Case study: <i>A Field Guide to Estuaries</i></h3>
+      <p class="text-first">Book Production Press publishes one book, and you are reading it. For the length of this case study, suppose it had a second: <i>A Field Guide to Estuaries</i>, edited by Alice and converted from its author's Word file by Bob, under the press's profile.</p>
+      <p class="text"><b>Round one.</b> Bob's converter produced an EPUB whose contents was marked <code>epub:type="toc-brief"</code>, a leftover from a template that once had a short contents and a long one. Eve read the navigation document, found no <code class="code-name">nav</code> whose type was the whole token <code>toc</code>, and reported <code class="code-name">nav.toc.present</code>, condition 4. She also read the cover image's text alternative, which said "cover". Under the base that is a warning. Under Book Production Press's profile, which patches <code class="code-name">cover.alt</code> to a failure, it is a failure. Determination: <code>failed</code>.</p>
+      <p class="text"><b>Round two.</b> Bob fixed the type on the contents. Alice, fixing the cover's text alternative, took the opportunity to replace the cover with the latest artwork from the catalogue system, which turned out to be a thumbnail of 600 by 900 pixels. Eve reported <code class="code-name">cover.pixels.min</code>, a warning, and the base lists it as must-review. Determination: <code>conditional</code>.</p>
+      <p class="dialogue-title">After the second round</p>
+      <p class="dialogue-1">CHARLIE: Conditional. Is it ready or isn't it?</p>
+      <p class="dialogue-2">EVE: Nothing in it is broken. The cover is 600 pixels wide, and your profile says a person decides about covers under a thousand.</p>
+      <p class="dialogue-2">BOB: Some retailers take a cover that size. I have seen them take worse. I have seen them take a photograph of a cover, held up to a window.</p>
+      <p class="dialogue-2">CHARLIE: And the others?</p>
+      <p class="dialogue-2">EVE: Refuse it. That is why it is a warning and not a failure: I cannot know where you sell.</p>
+      <p class="dialogue-2">ALICE: We could record an override. Accepted risk.</p>
+      <p class="dialogue-2">CHARLIE: I could; overrides are production's. Then the record says we knew and shipped it anyway, which would be true, and is not something I want to read next year.</p>
+      <p class="dialogue-break">ALICE: The designer has the full artwork. I'll ask for it.</p>
+      <p class="dialogue-2">BOB: Don't let anyone enlarge the thumbnail.</p>
+      <p class="dialogue-2">EVE: The check's repair says the same. The retailer judges the result, and so does the reader.</p>
+      <p class="text"><b>Round three.</b> The cover came from the source artwork at 1,600 by 2,560 pixels. Eve read every file again, from the first, because each round is a new submission and she trusts nothing she read last time. No failures; no must-review warnings. Determination: <code>clean</code>.</p>
+      <p class="text">Charlie had his answer, and three records: what was wrong each time, by rule id, with its citation, and what changed. Rounds to first clean: three. He would like that number to be one, and the epilogue of this book tells how that goes.</p>
+    </aside>
+  </section>
+
+  <section id="ch04-example" class="section" aria-labelledby="ch04-example-t">
+    <h2 id="ch04-example-t" class="head-a">Auditing the bridges</h2>
+    <p class="text-first" id="ix-ch04-worked-example">The bridges have a package (chapter 2) and a house (chapter 3). The audit reads an EPUB, so first we check the package, pack it, and submit the result, naming the ISBN the control file states (<a href="#ch04-l2">listing 4.2</a>).<span class="note-reference"><a id="ch04-r2" href="#ch04-n2" epub:type="noteref" role="doc-noteref">2</a></span></p>
+    <aside id="ch04-n2" class="footnote" epub:type="footnote" role="doc-footnote">
+      <p class="text"><a href="#ch04-r2" role="doc-backlink">2</a> <code>pubcli verify-local</code> runs the <code class="code-name">verify</code> workflow against a local cluster, without the rest of the application, and prints each stage's outcome and the determination. Leave out <code>--isbn</code> and the base's <code>isbn: required</code> fails the book on <code class="code-name">det.isbn.missing</code>, which is the audit's way of asking which book you meant.</p>
+    </aside>
+    <figure id="ch04-l2" class="listing">
+      <pre class="code-listing" data-language="shell">$ pubcli package bridges --profile profiles/example-house/example-house.yaml -o out/package
+$ pubcli pack bridges -o bridges.epub
+$ pubcli verify-local bridges.epub --profile profiles/example-house/example-house.yaml --isbn 9780000000026</pre>
+      <figcaption><p class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">4.2</span> Packing and auditing the bridges</p></figcaption>
+    </figure>
+    <p class="text">The first round is <code>failed</code>, and the failure is one we walked into with our eyes open in chapter 1, when we listed what the book contains and left out the cover. Eve reports <code class="code-name">cover.manifest</code>, at the package document's manifest: no item declares the <code>cover-image</code> property. Its <code class="code-path">check.md</code> gives the severity as <code>failure</code>, weight 3, because every retailer and reading system finds the cover by that property; and its repair is to declare exactly one manifest item with <code>properties="cover-image"</code>, pointing at an image in the container with an image media type.</p>
+    <p class="text">In a package we do not write that property ourselves. The packer finds the cover image by its meaning, an <code class="code-name">img</code> marked as the cover in a document of the spine, and writes the property into the EPUB it builds. So the fix is a cover document (<a href="#ch04-l3">listing 4.3</a>) and a cover image, <code class="code-path">images/cover.png</code>, at 1,600 by 2,560 pixels, comfortably over the minimum of the third specimen, and a PNG, which the base accepts. The image's text alternative is the one the second specimen's repair suggests, word for word, because it names exactly what the check compares it with: the title and the author.</p>
+    <figure id="ch04-l3" class="listing">
+      <pre class="code-listing" data-language="xml">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="en" xml:lang="en"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"/&gt;
+    &lt;title&gt;Cover&lt;/title&gt;
+    &lt;link rel="stylesheet" type="text/css" href="../css/base.css"/&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;section id="cover" class="cover" aria-label="Cover"&gt;
+      &lt;p&gt;&lt;img id="cover-image" class="cover" epub:type="cover" role="doc-cover" src="../images/cover.png" alt="Cover of A Small Book of Bridges by Ada Example"/&gt;&lt;/p&gt;
+    &lt;/section&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</pre>
+      <figcaption><p class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">4.3</span> <code class="code-path">text/cover.xhtml</code></p></figcaption>
+    </figure>
+    <p class="text">The control file gains two manifest items and a first place in the spine (<a href="#ch04-l4">listing 4.4</a>, replacing the manifest and spine of listing 2.2). The cover comes first in the spine because the catalogue's <code class="code-name">pkg.spine.cover-first</code> asks for it there; a document holding the cover and nothing else is taken out of the linear reading order by the packer, so a reader who turns the page from the cover lands on chapter 1.</p>
+    <figure id="ch04-l4" class="listing">
+      <pre class="code-listing" data-language="xml">  &lt;manifest&gt;
+    &lt;item id="cover" href="text/cover.xhtml" media-type="application/xhtml+xml"/&gt;
+    &lt;item id="ch01" href="text/ch01.xhtml" media-type="application/xhtml+xml"/&gt;
+    &lt;item id="ch02" href="text/ch02.xhtml" media-type="application/xhtml+xml"/&gt;
+    &lt;item id="css" href="css/base.css" media-type="text/css"/&gt;
+    &lt;item id="cover-png" href="images/cover.png" media-type="image/png"/&gt;
+    &lt;item id="arch" href="images/arch.png" media-type="image/png"/&gt;
+  &lt;/manifest&gt;
+  &lt;spine&gt;
+    &lt;itemref idref="cover"/&gt;
+    &lt;itemref idref="ch01"/&gt;
+    &lt;itemref idref="ch02"/&gt;
+  &lt;/spine&gt;</pre>
+      <figcaption><p class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">4.4</span> The bridges' manifest and spine, with a cover</p></figcaption>
+    </figure>
+    <p class="text">Run listing 4.2 again. <code>pubcli package</code> will first complain, correctly, that the two new files have no hashes, until <code>--update-hashes</code> writes them. The second round should determine <code>clean</code>. The book has a new package hash, since two files were added and the control file changed, and a second record beside the first. Both stay. The bridges are now a book you could send to a retailer, if any retailer wanted a book about bridges two chapters long.</p>
+    <aside id="ch04-conformance" class="conformance" aria-labelledby="ch04-conformance-t">
+      <h3 id="ch04-conformance-t" class="title">Conformance: the audit</h3>
+      <bps:unit ref="4.1" scheme="bps-conformance"><p class="text"><b>4.1</b> Every check has a stable id, present on every finding it produces, a purpose, a public citation and a pair of fixtures that must and must not produce the finding.</p></bps:unit>
+      <bps:unit ref="4.2" scheme="bps-conformance"><p class="text"><b>4.2</b> Conformance is defined by the check catalogue and its fixtures, not by any one implementation.</p></bps:unit>
+      <bps:unit ref="4.3" scheme="bps-conformance"><p class="text"><b>4.3</b> The determination is <code>failed</code> when any finding is a failure; <code>conditional</code> when none is but a warning comes from a rule in <code class="code-name">must_review</code>; <code>clean</code> otherwise; and <code>error</code> when a stage did not run.</p></bps:unit>
+      <bps:unit ref="4.4" scheme="bps-conformance"><p class="text"><b>4.4</b> With <code>isbn: required</code>, a submission that names no ISBN is <code>failed</code>; an ISBN a submission names must have a valid check digit and must be one the package states, when it states any.</p></bps:unit>
+      <bps:unit ref="4.5" scheme="bps-conformance"><p class="text"><b>4.5</b> An override in force removes the findings it matches before the determination is made.</p></bps:unit>
+    </aside>
+  </section>
+
+  <section id="ch04-summary" class="summary" aria-labelledby="ch04-summary-t">
+    <h2 id="ch04-summary-t" class="title">Summary</h2>
+    <p class="text">The profile's audit section names the checks implemented in code, maps each tool's words onto notice, warning and failure, lists the warnings a person must review, sets the ISBN policy and says who may override a finding. A house tunes a check with a check patch. The determination is <code>failed</code>, <code>conditional</code>, <code>clean</code> or <code>error</code>, a function of the findings and the audit section alone. Each base check has a folder in the check catalogue, with its description, its citation, its severity and its repair, and a generated failing and passing fixture; conformance is defined by the catalogue, not by any program. In Kruxia Production a submission goes through the <code class="code-name">verify</code> workflow: scan, unpack, EPUBCheck, Ace and the schema in parallel, the audit, and the determination.</p>
+  </section>
+
+  <section id="ch04-questions" class="questions" epub:type="assessments" aria-labelledby="ch04-questions-t">
+    <h2 id="ch04-questions-t" class="title">Questions</h2>
+    <ol class="list-number">
+      <li id="ch04-q1">A book's findings are two warnings, from <code class="code-name">cover.alt</code> and <code class="code-name">nav.backlinks</code>, under the base profile. What is its determination? What would it be under Book Production Press's profile? <a href="answers.xhtml#ch04-a1">Answer</a></li>
+      <li id="ch04-q2">EPUBCheck could not run because its container image was missing. Every other stage passed. What is the determination, and why is that the right answer? <a href="answers.xhtml#ch04-a2">Answer</a></li>
+      <li id="ch04-q3">Why are a check's fixtures generated from one minimal EPUB rather than written by hand, one pair per check? <a href="answers.xhtml#ch04-a3">Answer</a></li>
+      <li id="ch04-q4">Example House sells only through a retailer that refuses covers under 1,000 pixels wide. Write the line of its profile that makes the audit say so. <a href="answers.xhtml#ch04-a4">Answer</a></li>
+    </ol>
+  </section>
+
+  <section id="ch04-further" class="further-reading" aria-labelledby="ch04-further-t">
+    <h2 id="ch04-further-t" class="title">Further reading</h2>
+    <p class="text">The standard's <code class="code-path">docs/profile-format.md</code> §9 is the audit section's reference, and <code class="code-path">checks/README.md</code> the catalogue's. Every <code class="code-path">check.md</code> is short; reading a dozen of them is the quickest way to learn what the audit cares about. Chapter 11 of this book gives every check with its purpose and citation. For the tools, see EPUBCheck's and Ace's own documentation.</p>
+  </section>
+
+  <section id="ch04-references" class="chapter-references" epub:type="bibliography" role="doc-bibliography" aria-labelledby="ch04-references-t">
+    <h2 id="ch04-references-t" class="title">References</h2>
+    <p class="text"><cite>EPUB 3.3</cite>, W3C Recommendation, revised 13 January 2026. <a href="https://www.w3.org/TR/epub-33/"><span class="url">https://www.w3.org/TR/epub-33/</span></a></p>
+    <p class="text"><cite>Web Content Accessibility Guidelines (WCAG) 2.2</cite>, W3C Recommendation. <a href="https://www.w3.org/TR/WCAG22/"><span class="url">https://www.w3.org/TR/WCAG22/</span></a></p>
+    <p class="text"><cite>EPUBCheck</cite>, W3C. <a href="https://www.w3.org/publishing/epubcheck/"><span class="url">https://www.w3.org/publishing/epubcheck/</span></a></p>
+    <p class="text"><cite>Ace by DAISY</cite>, the DAISY Consortium. <a href="https://daisy.github.io/ace/"><span class="url">https://daisy.github.io/ace/</span></a></p>
+    <p class="text"><cite>DAISY Accessible Publishing Knowledge Base</cite>, the DAISY Consortium. <a href="https://kb.daisy.org/publishing/docs/"><span class="url">https://kb.daisy.org/publishing/docs/</span></a></p>
+  </section>
+</section>
+  </body>
+</html>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" width="900" height="300" role="img" aria-labelledby="t d" font-family="Source Sans 3, sans-serif" font-size="13">
+  <title id="t">The stages of verify</title>
+  <desc id="d">The verify workflow, left to right: intake and profile fetch the EPUB and the resolved profile; scan, which gates the rest; unpack; then EPUBCheck, Ace and the schema in parallel, each running its tool once over the whole publication; then the audit; then determine, which gives clean, conditional, failed or error.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>
+  </defs>
+  <rect x="0" y="0" width="900" height="300" fill="#fff"/>
+  <rect x="10" y="118" width="110" height="54" fill="none" stroke="#000" stroke-dasharray="5 3"/>
+  <text x="65" y="140" text-anchor="middle">intake and</text><text x="65" y="156" text-anchor="middle">profile: fetch</text>
+  <line x1="120" y1="145" x2="148" y2="145" stroke="#000" marker-end="url(#a)"/>
+  <rect x="150" y="125" width="90" height="40" fill="none" stroke="#000" stroke-width="1.5"/><text x="195" y="150" text-anchor="middle" font-weight="bold">scan</text>
+  <text x="195" y="186" text-anchor="middle" font-size="11">gates the rest</text>
+  <line x1="240" y1="145" x2="268" y2="145" stroke="#000" marker-end="url(#a)"/>
+  <rect x="270" y="125" width="90" height="40" fill="none" stroke="#000" stroke-width="1.5"/><text x="315" y="150" text-anchor="middle" font-weight="bold">unpack</text>
+  <!-- fan out -->
+  <line x1="360" y1="145" x2="408" y2="70" stroke="#000" marker-end="url(#a)"/>
+  <line x1="360" y1="145" x2="408" y2="145" stroke="#000" marker-end="url(#a)"/>
+  <line x1="360" y1="145" x2="408" y2="220" stroke="#000" marker-end="url(#a)"/>
+  <rect x="410" y="50" width="110" height="40" fill="none" stroke="#000" stroke-width="1.5"/><text x="465" y="75" text-anchor="middle" font-weight="bold">EPUBCheck</text>
+  <rect x="410" y="125" width="110" height="40" fill="none" stroke="#000" stroke-width="1.5"/><text x="465" y="150" text-anchor="middle" font-weight="bold">Ace</text>
+  <rect x="410" y="200" width="110" height="40" fill="none" stroke="#000" stroke-width="1.5"/><text x="465" y="225" text-anchor="middle" font-weight="bold">schema</text>
+  <text x="465" y="30" text-anchor="middle" font-size="11">in parallel</text>
+  <text x="465" y="262" text-anchor="middle" font-size="11">each its tool once over</text><text x="465" y="276" text-anchor="middle" font-size="11">the whole publication</text>
+  <!-- join -->
+  <line x1="520" y1="70" x2="568" y2="140" stroke="#000" marker-end="url(#a)"/>
+  <line x1="520" y1="145" x2="568" y2="145" stroke="#000" marker-end="url(#a)"/>
+  <line x1="520" y1="220" x2="568" y2="150" stroke="#000" marker-end="url(#a)"/>
+  <rect x="570" y="125" width="90" height="40" fill="none" stroke="#000" stroke-width="1.5"/><text x="615" y="150" text-anchor="middle" font-weight="bold">audit</text>
+  <text x="615" y="186" text-anchor="middle" font-size="11">the profile's checks</text>
+  <line x1="660" y1="145" x2="688" y2="145" stroke="#000" marker-end="url(#a)"/>
+  <rect x="690" y="125" width="90" height="40" fill="none" stroke="#000" stroke-width="1.5"/><text x="735" y="150" text-anchor="middle" font-weight="bold">determine</text>
+  <line x1="780" y1="145" x2="798" y2="145" stroke="#000" marker-end="url(#a)"/>
+  <rect x="800" y="85" width="92" height="120" fill="none" stroke="#000" stroke-width="2.5"/>
+  <text x="846" y="113" text-anchor="middle">clean</text>
+  <text x="846" y="137" text-anchor="middle">conditional</text>
+  <text x="846" y="161" text-anchor="middle">failed</text>
+  <text x="846" y="185" text-anchor="middle">error</text>
+</svg>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80" width="120" height="80" role="img" aria-labelledby="t d">
+  <title id="t">An open book</title>
+  <desc id="d">An open book drawn in outline, its two pages meeting at the spine, with three lines of text on each page.</desc>
+  <rect x="0" y="0" width="120" height="80" fill="#fff"/>
+  <path d="M60,18 C45,10 25,10 8,14 L8,70 C25,66 45,66 60,74 C75,66 95,66 112,70 L112,14 C95,10 75,10 60,18 Z" fill="none" stroke="#000" stroke-width="2"/>
+  <line x1="60" y1="18" x2="60" y2="74" stroke="#000" stroke-width="1.5"/>
+  <line x1="18" y1="28" x2="50" y2="28" stroke="#000"/><line x1="18" y1="38" x2="50" y2="38" stroke="#000"/><line x1="18" y1="48" x2="44" y2="48" stroke="#000"/>
+  <line x1="70" y1="28" x2="102" y2="28" stroke="#000"/><line x1="70" y1="38" x2="102" y2="38" stroke="#000"/><line x1="70" y1="48" x2="96" y2="48" stroke="#000"/>
+</svg>

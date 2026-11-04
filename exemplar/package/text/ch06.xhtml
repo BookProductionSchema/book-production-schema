@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The exemplar, chapter 6: stylesheets and fonts. Its head names its sources:
+     css/README.md, css/base.scss and its partials css/base/_settings.scss, _box.scss, _headings.scss,
+     _mixins.scss, the compiled css/base.css, css/fonts.css, and the stylesheets block of profiles/base/base.yaml; the checks css.inline, css.identity, css.version-comment, css.per-title,
+     cover.pixels.min and cover.pixels.max (checks/<id>/check.md); grammar/schematron/base.sch
+     (struct.attributes.prohibited); kruxia-production/docs/knowledge/extensions.md §6 (bps:image).
+     The house stylesheet (profiles/book-production-press/css/) does not exist yet, so the chapter
+     speaks of the base stylesheet. -->
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" xmlns:bps="https://bookproductionschema.org/ns" xmlns:m="http://www.w3.org/1998/Math/MathML" lang="en" xml:lang="en">
+  <head>
+    <meta charset="UTF-8"/>
+    <title>Chapter 6 Stylesheets and fonts</title>
+    <link rel="stylesheet" type="text/css" href="../css/fonts.css"/>
+    <link rel="stylesheet" type="text/css" href="../css/house.css"/>
+    <meta name="bps:source" content="ch06 css/README.md sha256:c53b69b26527beab3df48fcfb885d5d6e70245b115fb5e81802da15bc7f5a38c"/>
+    <meta name="bps:source" content="ch06 css/base.scss sha256:205bcf7c765bfe945719a53d569110489fa8a37238a003759f8fb265a075426d"/>
+    <meta name="bps:source" content="ch06 css/base/_settings.scss sha256:ef0d688008b72906432bd932ce610f5aa31284fa2351c5209f99ca448827b1e4"/>
+    <meta name="bps:source" content="ch06 css/base/_box.scss sha256:6163710a4ce775d4da42a4500aeb4d11c00394f50b2bd6aba3f624bdb8e9795c"/>
+    <meta name="bps:source" content="ch06 css/base/_headings.scss sha256:530bda7648e9c7d2adc08fd1842d5087e32f7a751735f0c108907c7f0487002b"/>
+    <meta name="bps:source" content="ch06 css/base/_mixins.scss sha256:3b568e57fdcd3dcbf5742d61ef518eaf7fd35cdd5422657384548bb37baf6adf"/>
+    <meta name="bps:source" content="ch06 css/base.css sha256:7ed8665c70617c6bcc334dc441c8180d29e5b2cbfb3d63481d1d7f689a539d44"/>
+    <meta name="bps:source" content="ch06 css/fonts.css sha256:c19f51078b2c5d95b4dc5592b8eb2a72a4b78a0d3f7dca7a3b98bc3fb7bd6164"/>
+    <meta name="bps:source" content="ch06 profiles/base/base.yaml sha256:8cbc1cef40a40d8b3c085b7460a9adb570bf3f608e4c4dc262baf303d04fefce"/>
+    <meta name="bps:source" content="ch06 checks/css.inline/check.md sha256:bf0f6662e17970a2b8b891f14c6cf2f006264ddf4b267784eb56994d24de9b99"/>
+    <meta name="bps:source" content="ch06 checks/css.identity/check.md sha256:6a8ddd5200c2ea9c09a4e52ed78f5f7e37053df853d12ace1bd51adb792d0496"/>
+    <meta name="bps:source" content="ch06 checks/css.version-comment/check.md sha256:f59ec4996692176cce928080569da32acb236e4432bb1ce70b1936c631a4f635"/>
+    <meta name="bps:source" content="ch06 checks/css.per-title/check.md sha256:9580ab7f8f092f357312f060e862b1245639d7c8819b25c4bc6105c4180aa3ef"/>
+    <meta name="bps:source" content="ch06 checks/cover.pixels.min/check.md sha256:522b446f2330c898d1db9ff99e1d4605f9e6cf2c13e1b1b136a97e2ba4fe4e09"/>
+    <meta name="bps:source" content="ch06 checks/cover.pixels.max/check.md sha256:64b9de941e2c37647ee8ea91d307e031ce67fa6456fa39478d5231b7b5434e93"/>
+    <meta name="bps:source" content="ch06 grammar/schematron/base.sch sha256:457ee5b93347a7bbf70891997181023abfdd79fceb6c07eba90bd0324fd5c731"/>
+    <meta name="bps:source" content="ch06 kruxia-production/docs/knowledge/extensions.md sha256:b2b4e66c5e028e6fb182d721e96d9e39f41c0918d077e474b87eca152117e840"/>
+  </head>
+  <body>
+<section id="ch06" class="chapter" epub:type="chapter" role="doc-chapter" aria-labelledby="ch06-t">
+  <header>
+    <p class="number">Chapter 6</p>
+    <h1 id="ch06-t" class="title"><span class="number"><span class="label" epub:type="label">Chapter</span> <span class="ordinal" epub:type="ordinal">6</span></span> <span class="title" epub:type="title">Stylesheets and fonts</span></h1>
+  </header>
+    <span id="ch06-p59" class="pagebreak" epub:type="pagebreak" role="doc-pagebreak" aria-label="59"/>
+
+  <aside id="ch06-objectives" class="learning-objectives" epub:type="learning-objectives" aria-labelledby="ch06-objectives-t">
+    <h2 id="ch06-objectives-t" class="title">In this chapter</h2>
+    <p class="text">When you have read it, you will be able to:</p>
+    <ul class="list-bullet">
+      <li>read a rule of the base stylesheet and say which vocabulary entry it styles;</li>
+      <li>give the four rules every rule of the stylesheet keeps, and the reason for each;</li>
+      <li>say how a stylesheet is identified, and why nobody types its hash;</li>
+      <li>work out how many pixels an image needs, and why a cover is not a page;</li>
+      <li>link a stylesheet to a content document, and say where a book's own look belongs instead of a <code class="code-name">style</code> attribute.</li>
+    </ul>
+  </aside>
+
+  <p class="text-first" id="ix-stylesheet">Open a typical manuscript and click on a chapter title. Word will tell you, if you ask, that it is <code class="code-name">Heading 1</code>, plus Calibri, plus sixteen point, plus bold, plus a colour somebody chose in 2019, plus "keep with next". Some of that is what the paragraph is. Most of it is how the author wanted it to look on the afternoon they typed it. The two are tangled together, and every conversion spends part of its life untangling them.</p>
+  <p class="text">The standard keeps them apart from the start. The content document says what each part is, with its class, and the grammar of chapter 5 gives it nowhere to say anything else. How each part looks is said once, somewhere else, in a <dfn id="ix-stylesheet-term">stylesheet</dfn>: a file of rules that give each kind of part its typeface, size, spacing and indent, read by the reading system or the typesetting tool and applied to every part of that kind at once.</p>
+  <p class="text">This chapter is about the standard's stylesheet, the fonts it uses, how it is built and identified, and a short excursion into pixels, because sooner or later every book has a cover.</p>
+
+  <section id="ch06-one-look" class="section" aria-labelledby="ch06-one-look-t">
+    <h2 id="ch06-one-look-t" class="head-a">One look, overridden</h2>
+    <p class="text-first" id="ix-base-stylesheet">The standard ships one stylesheet, the <dfn id="ix-base-stylesheet-term">base stylesheet</dfn>, which its README calls "the one look every house overrides". It is plain and sensible, a serif for the text and a sans for the headings, and it styles every entry of the base vocabulary, so that a package with no other stylesheet is still a readable book.</p>
+    <p class="text">A house replaces it. The house of this book will write its own, <code class="code-path">css/house.scss</code>, compiled to <code class="code-path">house.css</code>, with its hash recorded in its profile like the base's. Below the house, a single title may carry a stylesheet of its own for what only that book needs, and a profile allows one additional vendor stylesheet; both are plain CSS. The layers run from general to particular, as the profiles do: the base, the house, the title.</p>
+    <p class="text">Everything in this chapter is about the base stylesheet, because that is the one the standard itself keeps. A house that writes its own keeps the same rules, because the reading systems that enforce them do not care whose stylesheet it is.</p>
+  </section>
+
+  <section id="ch06-selectors" class="section" aria-labelledby="ch06-selectors-t">
+    <h2 id="ch06-selectors-t" class="head-a">Rules that follow the class rule</h2>
+    <p class="text-first" id="ix-selector">A rule of a stylesheet has two halves: which parts it applies to, and what it does to them. The first half is its <dfn id="ix-selector-term">selector</dfn>, the address of the rule, written in CSS, the language of stylesheets on the web and in every EPUB. A selector such as <code>p.text-first</code> means "every <code class="code-name">p</code> whose class is <code>text-first</code>"; <code>aside.box &gt; p.text-first</code> means "every such paragraph that sits directly inside an <code class="code-name">aside</code> whose class is <code>box</code>".</p>
+    <p class="text">If that second selector looks familiar, it should. In chapter 1 we saw that a paragraph styled <code class="code-name">Box Text First</code> in Word becomes a <code>text-first</code> paragraph inside a <code>box</code>. The base stylesheet's selectors nest in exactly that way, so the rule that styles a style is spelt the way the style's name is built: the feature is the enclosing element's class, the role and modifier are the paragraph's. <a href="#ch06-l1">Listing 6.1</a> is the base's boxed matter, as it is written.</p>
+    <figure id="ch06-l1" class="listing">
+      <figcaption><p class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">6.1</span> Boxed matter, from <code class="code-path">css/base/_box.scss</code> (the list of boxes shortened)</p></figcaption>
+      <pre class="code-listing" data-language="css">aside.box,
+aside.tip,
+aside.notice,
+aside.warning {
+  @include set-apart;
+
+  &gt; p.text {
+    text-indent: $indent;
+  }
+
+  &gt; p.text-first {
+    @include full-out;
+  }
+}</pre>
+    </figure>
+    <p class="text">This is not quite CSS. It is SCSS, a language that adds a few conveniences to CSS and is compiled down to it: rules nested inside rules, named values such as <code class="code-name">$indent</code>, and named bundles of declarations, called mixins, such as <code class="code-name">set-apart</code>, which rules a box above and below. The standard writes its stylesheet in SCSS because people maintain it, and compiles it to plain CSS because reading systems read it. The compiled rule for the first paragraph in a box comes out like this:</p>
+    <figure id="ch06-l2" class="listing">
+      <figcaption><p class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">6.2</span> The same rule, compiled, in <code class="code-path">css/base.css</code> (the list of boxes shortened)</p></figcaption>
+      <pre class="code-listing" data-language="css">aside.box &gt; p.text-first,
+aside.tip &gt; p.text-first,
+aside.notice &gt; p.text-first,
+aside.warning &gt; p.text-first {
+  text-indent: 0;
+}</pre>
+    </figure>
+    <p class="text" id="ix-heading-selector">Headings are styled by their class, not their element. A heading's element is its depth, <code class="code-name">h2</code> two sections down and <code class="code-name">h4</code> four, as the grammar requires, so a rule written for <code>h2</code> would style the wrong things whenever a book nested differently. The base's rules for headings name the class instead, <code>.head-a</code>, <code>.head-b</code>, <code>.title</code>, and the mixin that styles every heading says why in a comment: the element is the depth, the size is the class's, "so a heading three sections deep can still look like a chapter title".</p>
+    <p class="text">The standard's tooling checks the fit both ways. <code class="code-name">pubstandard css-selectors</code> lists any selector that no vocabulary entry reaches, and the entries that no rule styles. For the base the first list is empty, which is what you want: a rule that styles nothing is either dead or styling something the profile does not know about, and both are worth hearing about.</p>
+  </section>
+
+  <section id="ch06-rules" class="section" aria-labelledby="ch06-rules-t">
+    <h2 id="ch06-rules-t" class="head-a">Four rules for a reading system</h2>
+    <p class="text-first" id="ix-reading-system">A stylesheet for print has one reader, the typesetter's tool, and you can test it by printing. A stylesheet for an EPUB has dozens: every reading system on every phone, tablet, desktop and e-ink device, each with its own opinions, and each with a reader who has set their own type size and, quite often, a dark or sepia theme. The base stylesheet keeps four rules so that it survives all of them.</p>
+
+    <aside id="ch06-conf1" class="conformance" aria-labelledby="ch06-conf1-t">
+      <h3 id="ch06-conf1-t" class="title">Conformance: the base stylesheet</h3>
+      <bps:unit id="ch06-c1" ref="6.1" scheme="bps-conformance" aria-label="Statement 6.1">
+        <p class="text"><b>6.1</b> Sizes are in <code>em</code>, from the reading system's own root size.</p>
+      </bps:unit>
+      <bps:unit id="ch06-c2" ref="6.2" scheme="bps-conformance" aria-label="Statement 6.2">
+        <p class="text"><b>6.2</b> The stylesheet has no media queries, which reading systems ignore or misapply.</p>
+      </bps:unit>
+      <bps:unit id="ch06-c3" ref="6.3" scheme="bps-conformance" aria-label="Statement 6.3">
+        <p class="text"><b>6.3</b> The stylesheet sets no backgrounds or fixed colours, so that a reader's dark or sepia theme stays readable; rules and borders use <code>currentColor</code>.</p>
+      </bps:unit>
+      <bps:unit id="ch06-c4" ref="6.4" scheme="bps-conformance" aria-label="Statement 6.4">
+        <p class="text"><b>6.4</b> The stylesheet uses nothing beyond what the DAISY Knowledge Base lists as safe for reading systems.</p>
+      </bps:unit>
+    </aside>
+
+    <p class="text-first">Each is a refusal to fight the reader. Sizing in <code>em</code> means every size is a proportion of whatever size the reader chose, so a reader who wants larger type gets larger headings too, in proportion. Media queries, the CSS that says "on a narrow screen, do this instead", are the web's way of adapting a page to a device; reading systems already adapt the page themselves, and many of them handle media queries badly or not at all. A fixed colour is the worst offender: a stylesheet that sets its text black looks fine until the reader switches to a dark theme and gets black text on a black page. The base's rules take <code>currentColor</code>, the colour of the text around them, so a rule under a heading inverts along with everything else.</p>
+    <p class="text">The fourth rule is the modest one. Reading systems support CSS unevenly, and the DAISY Knowledge Base, a public guide to accessible publishing, keeps a list of what is safe. The base stays inside it. This is less exciting than it sounds, which is the point.<span class="note-reference"><a id="ch06-r1" href="#ch06-n1" epub:type="noteref" role="doc-noteref">1</a></span></p>
+    <aside id="ch06-n1" class="footnote" epub:type="footnote" role="doc-footnote">
+      <p class="text"><a href="#ch06-r1" role="doc-backlink">1</a> The compiled <code class="code-path">base.css</code> is also plain CSS with no native nesting, so a reading system that has never heard of nesting reads every rule. SCSS nesting is undone at compile time; CSS's own, newer nesting would not be.</p>
+    </aside>
+  </section>
+
+  <section id="ch06-scale" class="section" aria-labelledby="ch06-scale-t">
+    <h2 id="ch06-scale-t" class="head-a">The type scale and the measure</h2>
+    <p class="text-first" id="ix-type-scale">The values the base's rules share live in one partial, <code class="code-path">_settings.scss</code>. A house changes its look mostly by writing its own settings; the selectors stay the base's. <a href="#ch06-l3">Listing 6.3</a> is the heart of it.</p>
+    <figure id="ch06-l3" class="listing">
+      <figcaption><p class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">6.3</span> The type scale, from <code class="code-path">css/base/_settings.scss</code></p></figcaption>
+      <pre class="code-listing" data-language="css">// The body text: the root size is the reading system's (1em); the line is 1.4 of it.
+$line: 1.4;
+$indent: 1.5em;
+$space: 1.4em;
+
+// A modular scale of 1.2 from the body size.
+$scale-1: 1.2em;
+$scale-2: 1.44em;
+$scale-3: 1.728em;
+$small: 0.833em;
+
+// The measure, for blocks that are set narrower than the page.
+$measure: 30em;</pre>
+    </figure>
+    <p class="text">The body text is the reader's own size, whatever that is, and each line is 1.4 times as tall. A paragraph indents by one and a half <code>em</code>; space between blocks is the height of one line.</p>
+    <p class="text" id="ix-modular-scale">The headings use a <dfn id="ix-modular-scale-term">modular scale</dfn>: each step is the one below it multiplied by the same number, here 1.2. A <code>head-b</code> is 1.2 times the text, a <code>head-a</code> 1.44 times, and a chapter title <span class="equation-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" alttext="1.2 cubed equals 1.728"><mrow><msup><mn>1.2</mn><mn>3</mn></msup><mo>=</mo><mn>1.728</mn></mrow></math></span> times. Small text, for captions and notes, is one step down, 0.833. A scale like this is why the sizes look related rather than chosen one at a time; it is also why nobody has to remember them, since the settings file does.</p>
+    <p class="text">The settings also name a measure, the width of a line of text: thirty <code>em</code>, for blocks set narrower than the page. No rule of the base uses it yet. The page's own measure is left to the reading system, which knows how wide the screen is, and is the one thing in this chapter we trust it to decide.</p>
+  </section>
+
+  <section id="ch06-fonts" class="section" aria-labelledby="ch06-fonts-t">
+    <h2 id="ch06-fonts-t" class="head-a">Fonts</h2>
+    <p class="text-first" id="ix-fonts">The base uses two families from Adobe, Source Serif 4 for the text and Source Sans 3 for headings, captions and notes, each in regular, italic, bold and bold italic. They are published under the SIL Open Font License 1.1, which allows them to be embedded in a book and redistributed with it, and the standard keeps them in <code class="code-path">css/fonts/</code> as WOFF2 files, with their licence files beside them.</p>
+    <p class="text">The <code class="code-name">@font-face</code> declarations that tell a reading system where to find each file are in a stylesheet of their own, <code class="code-path">fonts.css</code>, "separate so a house may drop them and use its own". One of the eight is enough to see the pattern:</p>
+    <figure id="ch06-l4" class="listing">
+      <figcaption><p class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">6.4</span> One face, from <code class="code-path">css/fonts.css</code></p></figcaption>
+      <pre class="code-listing" data-language="css">@font-face {
+  font-family: "Source Serif 4";
+  font-style: italic;
+  font-weight: normal;
+  src: url("fonts/SourceSerif4-It.woff2") format("woff2");
+}</pre>
+    </figure>
+    <p class="text">The stylesheet never asks for a font without a fallback. Its stacks name the embedded font first, then what reading systems commonly have: Georgia and Times New Roman for the serif, Helvetica Neue and Arial for the sans, and finally the generic <code>serif</code> or <code>sans-serif</code>. A reader who has told their device to use a font of their own will get it, and should. The fonts are a suggestion the reader may decline, which is more than most typography allows.</p>
+  </section>
+
+  <section id="ch06-identity" class="section" aria-labelledby="ch06-identity-t">
+    <h2 id="ch06-identity-t" class="head-a">Building a stylesheet, and knowing it again</h2>
+    <p class="text-first" id="ix-css-build">The standard's tooling compiles <code class="code-path">base.scss</code> to <code class="code-path">base.css</code> with <code class="code-name">pubstandard css-build</code>, which uses a Rust implementation of Sass called grass, and keeps the source's version comment as the compiled file's first line: <code>/* bps-base.css 0.4.0 2026-11-04 */</code>, the name, the version and the date. The compiled file is committed to the standard and is complete as it stands; compiling it is how it is maintained, and a fork could maintain the CSS by hand.</p>
+    <p class="text" id="ix-css-hash">Then <code class="code-name">pubstandard css-hash --write</code> records the compiled file's SHA-256 and its version comment in the profile, in its <code class="code-name">stylesheets</code> block. A SHA-256 is a sixty-four-character fingerprint of a file's exact bytes: change one character and the fingerprint is entirely different. <a href="#ch06-l5">Listing 6.5</a> is the base profile's block as the tool wrote it.</p>
+    <figure id="ch06-l5" class="listing">
+      <figcaption><p class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">6.5</span> The stylesheets block of <code class="code-path">profiles/base/base.yaml</code></p></figcaption>
+      <pre class="code-listing" data-language="yaml">stylesheets:
+  # Hashes and version comments are written by `pubstandard css-hash --write` (`just standard`).
+  house: { path: css/base.css, sha256: 7ed8665c70617c6bcc334dc441c8180d29e5b2cbfb3d63481d1d7f689a539d44, version: "bps-base.css 0.4.0 2026-11-04" }
+  fonts: { path: css/fonts.css, sha256: c19f51078b2c5d95b4dc5592b8eb2a72a4b78a0d3f7dca7a3b98bc3fb7bd6164, version: "bps-fonts.css 0.2.0 2026-11-02" }
+  vendor: null</pre>
+    </figure>
+    <p class="text">No one types a hash, and the standard says so in as many words. The hash is the tool's record of what the stylesheet was on the day, and it is what the audit checks a book against. The audit's <code class="code-name">css.identity</code> check hashes the house stylesheet a book links and compares it with the profile's; if they differ, that is a failure, because "the house stylesheet is the house's typography; an edited one is a different book". <code class="code-name">css.version-comment</code> checks the first line against the profile's version. And a title's own stylesheet is not an offence at all: <code class="code-name">css.per-title</code> simply reports it, with its hash and how many of its selectors no entry reaches, so that the record says which book had its own styles.</p>
+    <aside id="ch06-adv" class="advanced" aria-labelledby="ch06-adv-t">
+      <h3 id="ch06-adv-t" class="title">On a second reading: why hash the compiled file</h3>
+      <p class="text">The hash is taken over <code class="code-path">base.css</code>, not the SCSS it came from. That can look backwards, since the SCSS is what people edit. But a package carries the CSS, a reading system reads the CSS, and the audit sees only the CSS; two different SCSS sources that compile to the same bytes produce the same book, and one SCSS source compiled by two different compilers might not. The identity that matters is the one the reader gets.</p>
+    </aside>
+  </section>
+
+  <section id="ch06-pixels" class="section" aria-labelledby="ch06-pixels-t">
+    <h2 id="ch06-pixels-t" class="head-a">Pixels, density and the cover</h2>
+    <p class="text-first" id="ix-pixels">The stylesheet sizes text in <code>em</code> and lets it flow. Images do not flow. An image is a grid of <dfn id="ix-pixel-term">pixels</dfn>, coloured dots, and it has a width and height in pixels and no other size at all until something says how closely to pack them. That something is the <dfn id="ix-density-term">density</dfn>, the number of pixels to the inch. Length times density is pixels:</p>
+    <p class="block-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" alttext="p equals l times d: pixels equal the length in inches times the density in pixels per inch"><mrow><mi>p</mi><mo>=</mo><mi>l</mi><mo>×</mo><mi>d</mi></mrow></math></p>
+    <p class="text">So a picture that fills a six by nine inch page, printed at 300 pixels to the inch, needs <span class="equation-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" alttext="6 times 300 equals 1800"><mrow><mn>6</mn><mo>×</mo><mn>300</mn><mo>=</mo><mn>1800</mn></mrow></math></span> pixels across and <span class="equation-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" alttext="9 times 300 equals 2700"><mrow><mn>9</mn><mo>×</mo><mn>300</mn><mo>=</mo><mn>2700</mn></mrow></math></span> down. The same file shown four inches wide on a screen at 160 pixels to the inch needs only 640 across, and the reading system will scale the rest away. The pixels are fixed; the inches depend on where you look.</p>
+    <p class="text" id="ix-width-physical">That is why the production extensions treat the <i>physical</i> width as the thing that stays the same. Among the attributes they define for an image is <code class="code-name">width-physical</code>, in millimetres or inches, "the invariant from which pixels are derived per output": print gets the pixels its density needs, and each digital target gets what it needs, from one statement of how wide the picture should be. It is one of the extensions the grammar's <code class="code-path">bps.rnc</code> does not yet admit in a content document. In the base stylesheet, meanwhile, every image is at most the width of the page and keeps its proportions, which is all a reading system needs to be told.</p>
+    <p class="text" id="ix-cover-proportions">The cover is different again, because it is not a page. This book's cover is drawn at 1,600 pixels wide and 2,560 high, a ratio of <span class="equation-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" alttext="2560 over 1600 equals 1.6"><mrow><mfrac><mn>2560</mn><mn>1600</mn></mfrac><mo>=</mo><mn>1.6</mn></mrow></math></span>. A six by nine page is a ratio of 1.5. The cover is taller and narrower than the printed book, because it is made for screens and storefronts, where a cover is a tall thumbnail beside a price, and not to be wrapped round a book. A print cover has its own artwork, with a spine and a back.</p>
+    <p class="text">Two checks of the catalogue look at the cover's pixels, and both read them from the image's own bytes, never from the markup, because markup can say anything. <code class="code-name">cover.pixels.min</code> warns when the cover is smaller than the house's retailers accept, and puts a person in the loop, since some retailers take a small cover and some refuse it. <code class="code-name">cover.pixels.max</code> warns when its longer side is over 10,000 pixels. Our cover sits comfortably between the two. Its repair advice is worth copying out and pinning up: "Never enlarge a small image to pass: the retailer judges the result, and so does the reader."</p>
+  </section>
+
+  <section id="ch06-example" class="section" aria-labelledby="ch06-example-t">
+    <h2 id="ch06-example-t" class="head-a">Styling the bridges</h2>
+    <p class="text-first" id="ix-ch06-worked-example">Chapter 2 copied the base stylesheet into <cite>A Small Book of Bridges</cite> as <code class="code-path">css/base.css</code>, listed it in the manifest and linked it from each chapter, without a word of explanation. Here is the explanation. <a href="#ch06-l6">Listing 6.6</a> is the head of the second chapter, as chapter 2 wrote it.</p>
+    <figure id="ch06-l6" class="listing">
+      <figcaption><p class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">6.6</span> The head of <code class="code-path">text/ch02.xhtml</code>, linking the stylesheet</p></figcaption>
+      <pre class="code-listing" data-language="xml">&lt;head&gt;
+  &lt;meta charset="UTF-8"/&gt;
+  &lt;title&gt;Arches&lt;/title&gt;
+  &lt;link rel="stylesheet" type="text/css" href="../css/base.css"/&gt;
+&lt;/head&gt;</pre>
+    </figure>
+    <p class="text">The <code class="code-name">link</code> is the only way the grammar lets a document reach a stylesheet: <code class="code-name">rel</code> is always <code>stylesheet</code> and <code class="code-name">href</code> is the path from the document. The stylesheet is the base's, unedited, so its hash is the one the base profile records for it, which is what the <code class="code-name">css.identity</code> check we met above wants to see. Open the chapter in a reading system now and the keystone has a bold sans heading and a first paragraph set full out. The sans is whichever of the stack the device has; for the base's own fonts, copy <code class="code-path">fonts.css</code> and its <code class="code-path">fonts/</code> folder into <code class="code-path">css/</code> as well, list them, and link <code class="code-path">fonts.css</code> beside <code class="code-path">base.css</code>.</p>
+    <p class="text">Ada Example looks at it and decides that the paragraph about the keystone, being the moral of the chapter, ought to be in italics. She knows a little HTML, so she does the obvious thing.</p>
+    <figure id="ch06-l7" class="listing">
+      <figcaption><p class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">6.7</span> The obvious thing (the paragraph shortened)</p></figcaption>
+      <pre class="code-listing" data-language="xml">&lt;p class="text-first" style="font-style: italic"&gt;The stone at the crown, set last, is the keystone. …&lt;/p&gt;</pre>
+    </figure>
+    <p class="text">Validation refuses it twice, once from each side of chapter 5:</p>
+    <figure id="ch06-l8" class="listing">
+      <figcaption><p class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">6.8</span> Two refusals of one attribute (the grammar's list of attributes shortened)</p></figcaption>
+      <pre class="code-listing" data-language="text">text/ch02.xhtml:17: Failure struct.grammar: attribute "style" not allowed here; expected attribute "aria-level", "dir", "epub:type", "id", "lang", … "role" or "xml:lang" (with xmlns:ns="https://bookproductionschema.org/ns")
+text/ch02.xhtml:17: Failure struct.attributes.prohibited: No style element or attribute and no title attribute in the body.
+2 documents: 2 failures, 0 warnings, 0 notices</pre>
+    </figure>
+    <p class="text">The grammar has no <code class="code-name">style</code> attribute to offer, and says so with the list of attributes it would accept. The Schematron's rule <code class="code-name">struct.attributes.prohibited</code> says it as a rule of the profile, citing the DAISY Knowledge Base and WCAG. If the package somehow got past validation, the audit's <code class="code-name">css.inline</code> check would stop it as well, with the plainest reason of the three: "an inline style overrides the house stylesheet and the reader both". A reader who has asked for no italics, or a different font, is overruled by a <code class="code-name">style</code> attribute, and the house's stylesheet is overruled too. Nobody asked Ada to overrule either.</p>
+    <p class="text">So where does her italic go? It depends on what it is, which is the question this book keeps asking:</p>
+    <ul class="list-bullet">
+      <li>If it is emphasis, a word or a sentence stressed in the reading, it is an <code class="code-name">i</code> around the words, which is an entry, <code class="code-name">emphasis</code>, and carries its meaning to every output.</li>
+      <li>If it is a different kind of paragraph, a moral or a summary line that this book has several of, it is a new entry in a profile, with its own class, and the stylesheet styles that class.</li>
+      <li>If it is purely this book's taste, a title may carry its own stylesheet, in plain CSS, which the audit puts on the record with a notice and does not refuse.</li>
+    </ul>
+    <p class="text">Ada decides it is emphasis, takes out the attribute and puts the paragraph's text in an <code class="code-name">i</code>. The package validates again, with no findings, and now it looks like a book. Chapter 7 goes back to where books actually start, which is Word.</p>
+  </section>
+
+  <section id="ch06-summary" class="summary" aria-labelledby="ch06-summary-t">
+    <h2 id="ch06-summary-t" class="title">Summary</h2>
+    <p class="text">The look of a book is in its stylesheet, never in its content. The standard's base stylesheet is the one look every house overrides; a house writes its own, and a title may add one of its own. The base's selectors follow the class rule, and its headings are styled by class because the element is the depth. Its rules size in <code>em</code>, use no media queries, set no backgrounds or fixed colours, and stay inside what the DAISY Knowledge Base lists as safe. Its sizes come from a modular scale of 1.2, and its fonts, Source Serif 4 and Source Sans 3, are declared in a separate <code class="code-path">fonts.css</code>. It is written in SCSS, compiled to plain CSS, and identified by the compiled file's SHA-256, which the tooling writes into the profile and the audit checks. An image's pixels become inches only with a density, which is why the standard treats physical width as the invariant; the cover is an image for screens and has its own proportions.</p>
+  </section>
+
+  <section id="ch06-questions" class="questions" epub:type="assessments" aria-labelledby="ch06-questions-t">
+    <h2 id="ch06-questions-t" class="title">Questions</h2>
+    <ol class="list-number">
+      <li id="ch06-q1">Write the selector for the Word style <code class="code-name">Box Text First</code>, and say why the base's rule for a <code>head-a</code> heading does not name <code class="code-name">h2</code>. <a href="answers.xhtml#ch06-a1">Answer</a></li>
+      <li id="ch06-q2">A house wants its rules under headings to be dark grey. Which rule of the base stylesheet does that break, and what goes wrong for a reader? <a href="answers.xhtml#ch06-a2">Answer</a></li>
+      <li id="ch06-q3">Someone fixes a typo in a comment of the house's compiled stylesheet and ships it. What does the audit report, and why is that right? <a href="answers.xhtml#ch06-a3">Answer</a></li>
+      <li id="ch06-q4">How many pixels wide must an image be to fill a page four inches wide at 300 pixels to the inch? And why is this book's cover not 1,800 by 2,700? <a href="answers.xhtml#ch06-a4">Answer</a></li>
+    </ol>
+  </section>
+
+  <section id="ch06-further" class="further-reading" aria-labelledby="ch06-further-t">
+    <h2 id="ch06-further-t" class="title">Further reading</h2>
+    <p class="text">The stylesheet's <code class="code-path">README.md</code> and the comment at the top of <code class="code-path">base.scss</code> say in a page what this chapter says in several. The partials are short enough to read in one sitting; start with <code class="code-path">_settings.scss</code> and <code class="code-path">_mixins.scss</code>. The DAISY Knowledge Base's pages on CSS explain what reading systems do with each property, and why the base is so restrained.</p>
+  </section>
+
+  <section id="ch06-references" class="chapter-references" epub:type="bibliography" role="doc-bibliography" aria-labelledby="ch06-references-t">
+    <h2 id="ch06-references-t" class="title">References</h2>
+    <p class="text"><cite>DAISY Accessible Publishing Knowledge Base</cite>, DAISY Consortium. <a href="https://kb.daisy.org/publishing/docs/"><span class="url">https://kb.daisy.org/publishing/docs/</span></a></p>
+    <p class="text"><cite>Web Content Accessibility Guidelines (WCAG) 2.2</cite>, W3C Recommendation. <a href="https://www.w3.org/TR/WCAG22/"><span class="url">https://www.w3.org/TR/WCAG22/</span></a></p>
+    <p class="text"><cite>SIL Open Font License, Version 1.1</cite>, SIL International. <a href="https://openfontlicense.org/"><span class="url">https://openfontlicense.org/</span></a></p>
+    <p class="text"><cite>Mathematical Markup Language (MathML) Version 4.0</cite>, W3C. <a href="https://www.w3.org/TR/mathml4/"><span class="url">https://www.w3.org/TR/mathml4/</span></a></p>
+  </section>
+</section>
+  </body>
+</html>

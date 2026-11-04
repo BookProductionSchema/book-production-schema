@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 400" width="860" height="400" role="img" aria-labelledby="t d" font-family="Source Sans 3, sans-serif" font-size="13">
+  <title id="t">How profiles layer</title>
+  <desc id="d">From the bottom up: the base, an optional layer of a certifier's rules, the house, which extends the base, and an optional imprint, which extends the house. Resolution merges them into one resolved profile, with no extends and no patches and a lineage; its RFC 8785 canonical JSON, hashed with SHA-256, is its content address.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>
+  </defs>
+  <rect x="0" y="0" width="860" height="400" fill="#fff"/>
+  <!-- the stack, bottom up -->
+  <rect x="20" y="300" width="300" height="56" fill="none" stroke="#000" stroke-width="1.5"/>
+  <text x="170" y="324" text-anchor="middle" font-weight="bold">base: bps-base</text><text x="170" y="342" text-anchor="middle" font-size="12">the standard's own profile</text>
+  <rect x="20" y="226" width="300" height="56" fill="none" stroke="#000" stroke-dasharray="6 4"/>
+  <text x="170" y="250" text-anchor="middle" font-weight="bold">layer (optional)</text><text x="170" y="268" text-anchor="middle" font-size="12">a certifier's rules, dated</text>
+  <rect x="20" y="152" width="300" height="56" fill="none" stroke="#000" stroke-width="1.5"/>
+  <text x="170" y="176" text-anchor="middle" font-weight="bold">house: extends the base</text><text x="170" y="194" text-anchor="middle" font-size="12">its own entries and patches</text>
+  <rect x="20" y="78" width="300" height="56" fill="none" stroke="#000" stroke-dasharray="6 4"/>
+  <text x="170" y="102" text-anchor="middle" font-weight="bold">imprint (optional)</text><text x="170" y="120" text-anchor="middle" font-size="12">extends the house</text>
+  <text x="20" y="40" font-weight="bold">applied from the bottom up</text>
+  <line x1="340" y1="350" x2="340" y2="84" stroke="#000" marker-end="url(#a)"/>
+  <!-- resolve -->
+  <line x1="350" y1="217" x2="448" y2="217" stroke="#000" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="399" y="207" text-anchor="middle">resolve</text>
+  <rect x="450" y="160" width="190" height="114" fill="none" stroke="#000" stroke-width="2"/>
+  <text x="545" y="184" text-anchor="middle" font-weight="bold">resolved profile</text>
+  <text x="545" y="208" text-anchor="middle" font-size="12">no extends</text>
+  <text x="545" y="226" text-anchor="middle" font-size="12">no patches</text>
+  <text x="545" y="244" text-anchor="middle" font-size="12">lineage: base to top</text>
+  <text x="545" y="262" text-anchor="middle" font-size="12">layers: name version</text>
+  <!-- hash -->
+  <line x1="640" y1="217" x2="668" y2="217" stroke="#000" marker-end="url(#a)"/>
+  <rect x="670" y="197" width="176" height="40" fill="none" stroke="#000"/><text x="758" y="222" text-anchor="middle">RFC 8785 JSON</text>
+  <line x1="758" y1="237" x2="758" y2="268" stroke="#000" marker-end="url(#a)"/>
+  <rect x="670" y="270" width="176" height="40" fill="none" stroke="#000"/><text x="758" y="295" text-anchor="middle">SHA-256</text>
+  <line x1="758" y1="310" x2="758" y2="338" stroke="#000" marker-end="url(#a)"/>
+  <rect x="670" y="340" width="176" height="44" fill="none" stroke="#000" stroke-width="2.5"/><text x="758" y="367" text-anchor="middle" font-weight="bold">content address</text>
+</svg>
