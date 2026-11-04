@@ -287,6 +287,10 @@ inline.element =
   | m.math
   | bps.milestone
   | bps.ref
+  | bps.comment
+  | bps.comment-ref
+  | element ins { attr.common, bps.revision.attributes, inline* }
+  | element del { attr.common, bps.revision.attributes, inline* }
   | bps.house.inline
 
 # The page marker's label is its folio.
