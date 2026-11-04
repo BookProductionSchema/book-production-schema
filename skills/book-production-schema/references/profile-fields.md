@@ -303,13 +303,13 @@ The one severity vocabulary for every finding (D36). `error` is not a severity: 
 
 ## Shortcut
 
-A keyboard shortcut for a style, in a Word template.
+A keyboard shortcut for a style, in a Word template. Keys are modifiers then one key, joined by `+`: the modifiers `Ctrl`, `Alt` and `Shift`, and on a Mac `Opt` (or `Option`) and `Cmd` (or `Command`); the key a letter, a digit or `F1` to `F24`. Each needs `Ctrl`, `Alt` or `Cmd`.
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `mac` | string |  | The keys on a Mac, such as `Cmd+Shift+1`. |
-| `style` | string | yes | The style the shortcut applies, by its generated name (`Text First`). |
-| `windows` | string |  | The keys on Windows, such as `Ctrl+Shift+1`. |
+| `mac` | string |  | The keys on a Mac, such as `Cmd+Option+Shift+1`. |
+| `style` | string | yes | The style the shortcut applies, by its generated name (`Text First`): a paragraph or character style of the template's manifest. |
+| `windows` | string |  | The keys on Windows, such as `Ctrl+Alt+Shift+1`. |
 
 ## Structure
 

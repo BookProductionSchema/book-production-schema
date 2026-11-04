@@ -81,6 +81,22 @@ stylesheets:
   house: { path: profiles/book-production-press/css/house.css, sha256: 33d8e2e110a12aa6d070e250b737764f7015e5cf6be243e47bcc76132f480818, version: "book-production-press.css 0.2.0 2026-11-03" }
   fonts: { path: profiles/book-production-press/css/fonts.css, sha256: 090640e3b1065688aca605aa6a90bf05dd97008e8f8d9514c51ff857a8cef509, version: "book-production-press-fonts.css 0.2.0 2026-11-03" }
 
+templates:
+  # The house's Word template (M3-S04), generated from the standard's saved skeleton with every
+  # style of the resolved profile, the base's and the house's (`just standard`). Its shortcuts
+  # (D43) are written into one template per platform beside it, book-production-press-windows.dotx
+  # and book-production-press-mac.dotx; this one carries none (templates/word/README.md). The
+  # keys are Ctrl+Alt+Shift on Windows and Command+Option+Shift on a Mac with one letter, which
+  # Word's own shortcuts leave free for these letters.
+  word:
+    path: profiles/book-production-press/templates/word/book-production-press.dotx
+    shortcuts:
+      - { style: Code Listing, windows: Ctrl+Alt+Shift+P, mac: Cmd+Option+Shift+P }
+      - { style: Code, windows: Ctrl+Alt+Shift+C, mac: Cmd+Option+Shift+C }
+      - { style: Code Name, windows: Ctrl+Alt+Shift+N, mac: Cmd+Option+Shift+N }
+      - { style: Term, windows: Ctrl+Alt+Shift+T, mac: Cmd+Option+Shift+T }
+      - { style: Specification Excerpt, windows: Ctrl+Alt+Shift+X, mac: Cmd+Option+Shift+X }
+
 metadata_policy:
   required:
     - id: publisher

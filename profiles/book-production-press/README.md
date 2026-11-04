@@ -93,6 +93,6 @@ The profile is written by hand. Everything else is generated from it, by `just s
 
 - `grammar/house.rnc` by hand, its hash recorded in the profile (`grammar.house`); `grammar/classes.rnc` and `grammar/schematron/house.sch` generated for the resolved profile, base included. `pubcli validate --profile book-production-press.yaml` composes them with the base's grammar.
 - `css/house.scss` and its partials under `css/house/` by hand, compiled to `css/house.css` by `pubstandard css-build`; `css/fonts.css` by hand. The hashes and version comments of both are recorded in the profile's `stylesheets` by `pubstandard css-hash --write`, and `pubstandard css-selectors` reports that every selector of `house.css` reaches an entry.
-- `templates/word/`: the Word templates and their manifest, generated from the profile over the base's saved skeleton.
+- `templates/word/`: the Word templates and their manifest, generated from the profile over the base's saved skeleton by `pubstandard word-manifest` and `word-template`: `book-production-press.dotx`, which the profile names, and one per platform with the house's keyboard shortcuts, `book-production-press-windows.dotx` and `book-production-press-mac.dotx`. Its `README.md` says which to use and lists the shortcuts.
 - `docs/`: the house's schema pages, conversion specification, vocabulary reference and editorial guide, generated.
 - `skills/book-production-press/` in the standard's root: the house skill for agents, generated (D49).

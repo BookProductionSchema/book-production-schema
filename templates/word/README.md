@@ -17,4 +17,4 @@ From `kruxia-production` beside this repository, `just standard` regenerates bot
 - **Word's own features.** Footnotes and endnotes, bookmarks for cross-reference targets, hyperlinks, comments and tracked changes are Word's, used as Word users already use them; the converter carries each one (comments and revisions are counted and reported, never refused).
 - **What not to type.** Chapter, figure and table numbers are generated, as are the words "Part", "Chapter", "Figure"; page numbers and the page markers come back from the typeset book; a list is a list style, not a typed number and a tab.
 
-The base template has no macros (open question E3: none unless a working editor asks in M3).
+The base template has no macros and no keyboard shortcuts (D43). A house that states shortcuts in `templates.word.shortcuts` gets, beside its platform-neutral template, one per platform with Word's key map customisations written in (`<house>-windows.dotx`, `<house>-mac.dotx`), all from this skeleton; Book Production Press's are in `profiles/book-production-press/templates/word/`.

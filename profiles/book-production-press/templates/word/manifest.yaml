@@ -1,0 +1,915 @@
+# Generated from book-production-press 0.2.0 by `pubstandard word-manifest`; the profile is the source, and the next release regenerates this file.
+profile: book-production-press 0.2.0
+section_code_style: Section
+styles:
+- name: Section
+  type: paragraph
+  based_on: Normal
+- name: Subtitle
+  type: paragraph
+  based_on: Normal
+  entry: subtitle
+- name: Authors
+  type: paragraph
+  based_on: Normal
+  entry: authors
+- name: Half Title
+  type: paragraph
+  based_on: Normal
+  outline_level: 1
+  entry: half-title
+  code: half-title
+- name: Series Page Title
+  type: paragraph
+  based_on: Normal
+  outline_level: 1
+  entry: series-page
+  code: series-page
+- name: Title Page Title
+  type: paragraph
+  based_on: Normal
+  outline_level: 1
+  entry: title-page
+  code: title-page
+- name: Title Page Edition
+  type: paragraph
+  based_on: Normal
+  entry: title-page-edition
+- name: Title Page Publisher
+  type: paragraph
+  based_on: Normal
+  entry: title-page-publisher
+- name: Copyright Title
+  type: paragraph
+  based_on: Normal
+  outline_level: 1
+  entry: copyright
+  code: copyright
+- name: Copyright Text
+  type: paragraph
+  based_on: Normal
+  entry: copyright-text
+- name: Copyright Head
+  type: paragraph
+  based_on: Normal
+  entry: copyright-head
+- name: Copyright Break
+  type: paragraph
+  based_on: Normal
+  entry: copyright-break
+- name: Copyright Notice
+  type: paragraph
+  based_on: Normal
+  outline_level: 2
+  entry: notice
+  code: notice
+- name: Copyright CIP
+  type: paragraph
+  based_on: Normal
+  outline_level: 2
+  entry: cip
+  code: cip
+- name: Copyright Colophon
+  type: paragraph
+  based_on: Normal
+  outline_level: 2
+  entry: colophon
+  code: colophon
+- name: Dedication Text
+  type: paragraph
+  based_on: Normal
+  outline_level: 1
+  entry: dedication
+  code: dedication
+- name: Epigraph Text
+  type: paragraph
+  based_on: Normal
+  outline_level: 1
+  entry: epigraph
+  code: epigraph
+- name: Epigraph Credits
+  type: paragraph
+  based_on: Normal
+  entry: epigraph-credits
+- name: Endorsements Title
+  type: paragraph
+  based_on: Normal
+  outline_level: 1
+  entry: endorsements
+  code: endorsements
+- name: Endorsements Text
+  type: paragraph
+  based_on: Normal
+  entry: endorsement-text
+- name: Endorsements Credits
+  type: paragraph
+  based_on: Normal
+  entry: endorsement-credits
+- name: Foreword Title
+  type: paragraph
+  based_on: Normal
+  outline_level: 1
+  entry: foreword
+  code: foreword
+- name: Preface Title
+  type: paragraph
+  based_on: Normal
+  outline_level: 1
+  entry: preface
+  code: preface
+- name: Acknowledgements Title
+  type: paragraph
+  based_on: Normal
+  outline_level: 1
+  entry: acknowledgements
+  code: acknowledgements
+- name: Introduction Title
+  type: paragraph
+  based_on: Normal
+  outline_level: 1
+  entry: introduction
+  code: introduction
+- name: Prologue Title
+  type: paragraph
+  based_on: Normal
+  outline_level: 1
+  entry: prologue
+  code: prologue
+- name: Contributors Title
+  type: paragraph
+  based_on: Normal
+  outline_level: 1
+  entry: contributors
+  code: contributors
+- name: About the Author Title
+  type: paragraph
+  based_on: Normal
+  outline_level: 1
+  entry: about-the-author
+  code: about-the-author
+- name: Abbreviations Title
+  type: paragraph
+  based_on: Normal
+  outline_level: 1
+  entry: abbreviations
+  code: abbreviations
+- name: Chronology Title
+  type: paragraph
+  based_on: Normal
+  outline_level: 1
+  entry: chronology
+  code: chronology
+- name: Front Matter Title
+  type: paragraph
+  based_on: Normal
+  outline_level: 1
+  entry: front-matter
+  code: front-matter
+- name: TOC Title
+  type: paragraph
+  based_on: Normal
+  outline_level: 1
+  entry: toc
+  code: toc
+- name: TOC List
+  type: paragraph
+  based_on: Normal
+  entry: toc-list
+- name: TOC Level 1
+  type: paragraph
+  based_on: Normal
+  entry: toc-level-1
+- name: TOC Level 2
+  type: paragraph
+  based_on: Normal
+  entry: toc-level-2
+- name: TOC Part
+  type: paragraph
+  based_on: Normal
+  entry: toc-part
+- name: TOC Front
+  type: paragraph
+  based_on: Normal
+  entry: toc-front
+- name: TOC Back
+  type: paragraph
+  based_on: Normal
+  entry: toc-back
+- name: TOC Authors
+  type: character
+  based_on: DefaultParagraphFont
+  entry: toc-authors
+- name: LOI Title
+  type: paragraph
+  based_on: Normal
+  outline_level: 1
+  entry: loi
+  code: loi
+- name: LOT Title
+  type: paragraph
+  based_on: Normal
+  outline_level: 1
+  entry: lot
+  code: lot
+- name: LOA Title
+  type: paragraph
+  based_on: Normal
+  outline_level: 1
+  entry: loa
+  code: loa
+- name: LOV Title
+  type: paragraph
+  based_on: Normal
+  outline_level: 1
+  entry: lov
+  code: lov
+- name: Part Title
+  type: paragraph
+  based_on: Normal
+  outline_level: 1
+  entry: part
+  code: part
+- name: Part Number
+  type: paragraph
+  based_on: Normal
+  entry: part-number
+- name: Part TOC Title
+  type: paragraph
+  based_on: Normal
+  outline_level: 2
+  entry: part-toc
+  code: part-toc
+- name: Chapter Title
+  type: paragraph
+  based_on: Normal
+  outline_level: 1
+  entry: chapter
+  code: chapter
+- name: Chapter Number
+  type: paragraph
+  based_on: Normal
+  entry: chapter-number
+- name: Conclusion Title
+  type: paragraph
+  based_on: Normal
+  outline_level: 1
+  entry: conclusion
+  code: conclusion
+- name: Epilogue Title
+  type: paragraph
+  based_on: Normal
+  outline_level: 1
+  entry: epilogue
+  code: epilogue
+- name: Afterword Title
+  type: paragraph
+  based_on: Normal
+  outline_level: 1
+  entry: afterword
+  code: afterword
+- name: Head A
+  type: paragraph
+  based_on: Normal
+  outline_level: 2
+  entry: section-a
+  code: section-a
+- name: Head B
+  type: paragraph
+  based_on: Normal
+  outline_level: 3
+  entry: section-b
+  code: section-b
+- name: Head C
+  type: paragraph
+  based_on: Normal
+  outline_level: 4
+  entry: section-c
+  code: section-c
+- name: Head D
+  type: paragraph
+  based_on: Normal
+  outline_level: 5
+  entry: section-d
+  code: section-d
+- name: Chapter Endnotes Title
+  type: paragraph
+  based_on: Normal
+  outline_level: 2
+  entry: chapter-endnotes
+  code: chapter-endnotes
+- name: Chapter References Title
+  type: paragraph
+  based_on: Normal
+  outline_level: 2
+  entry: chapter-references
+  code: chapter-references
+- name: Questions Title
+  type: paragraph
+  based_on: Normal
+  outline_level: 2
+  entry: questions
+  code: questions
+- name: Review Title
+  type: paragraph
+  based_on: Normal
+  outline_level: 2
+  entry: review
+  code: review
+- name: Summary Title
+  type: paragraph
+  based_on: Normal
+  outline_level: 2
+  entry: summary
+  code: summary
+- name: Further Reading Title
+  type: paragraph
+  based_on: Normal
+  outline_level: 2
+  entry: further-reading
+  code: further-reading
+- name: Appendix Title
+  type: paragraph
+  based_on: Normal
+  outline_level: 1
+  entry: appendix
+  code: appendix
+- name: Appendix Number
+  type: paragraph
+  based_on: Normal
+  entry: appendix-number
+- name: Endnotes Title
+  type: paragraph
+  based_on: Normal
+  outline_level: 1
+  entry: endnotes
+  code: endnotes
+- name: Endnotes List
+  type: paragraph
+  based_on: Normal
+  entry: endnote-list
+- name: Endnote Text
+  type: paragraph
+  based_on: Normal
+  entry: endnote-text
+- name: Glossary Title
+  type: paragraph
+  based_on: Normal
+  outline_level: 1
+  entry: glossary
+  code: glossary
+- name: Glossary Term
+  type: paragraph
+  based_on: Normal
+  entry: glossary-term
+- name: Glossary Definition
+  type: paragraph
+  based_on: Normal
+  entry: glossary-definition
+- name: Bibliography Title
+  type: paragraph
+  based_on: Normal
+  outline_level: 1
+  entry: bibliography
+  code: bibliography
+- name: Bibliography Entry
+  type: paragraph
+  based_on: Normal
+  entry: bibliography-entry
+- name: Answers Title
+  type: paragraph
+  based_on: Normal
+  outline_level: 1
+  entry: answers
+  code: answers
+- name: Answers Text
+  type: paragraph
+  based_on: Normal
+  entry: answer-text
+- name: Index Title
+  type: paragraph
+  based_on: Normal
+  outline_level: 1
+  entry: index
+  code: index
+- name: Index Letter
+  type: paragraph
+  based_on: Normal
+  outline_level: 2
+  entry: index-group
+  code: index-group
+- name: Index List
+  type: paragraph
+  based_on: Normal
+  entry: index-list
+- name: Index Entry 1
+  type: paragraph
+  based_on: Normal
+  entry: index-entry-1
+- name: Index Entry 2
+  type: paragraph
+  based_on: Normal
+  entry: index-entry-2
+- name: Index Entry 3
+  type: paragraph
+  based_on: Normal
+  entry: index-entry-3
+- name: Index Entry 4
+  type: paragraph
+  based_on: Normal
+  entry: index-entry-4
+- name: Back Matter Title
+  type: paragraph
+  based_on: Normal
+  outline_level: 1
+  entry: back-matter
+  code: back-matter
+- name: Box Title
+  type: paragraph
+  based_on: Normal
+  outline_level: 1
+  entry: box
+  code: box
+- name: Box Text
+  type: paragraph
+  based_on: Normal
+  entry: box-text
+- name: Box Text First
+  type: paragraph
+  based_on: Normal
+  entry: box-text-first
+- name: Box List
+  type: paragraph
+  based_on: Normal
+  entry: box-list
+- name: Tip Title
+  type: paragraph
+  based_on: Normal
+  outline_level: 1
+  entry: tip
+  code: tip
+- name: Tip Text
+  type: paragraph
+  based_on: Normal
+  entry: tip-text
+- name: Notice Title
+  type: paragraph
+  based_on: Normal
+  outline_level: 1
+  entry: notice-box
+  code: notice-box
+- name: Notice Text
+  type: paragraph
+  based_on: Normal
+  entry: notice-text
+- name: Warning Title
+  type: paragraph
+  based_on: Normal
+  outline_level: 1
+  entry: warning
+  code: warning
+- name: Warning Text
+  type: paragraph
+  based_on: Normal
+  entry: warning-text
+- name: Learning Objectives Title
+  type: paragraph
+  based_on: Normal
+  outline_level: 1
+  entry: learning-objectives
+  code: learning-objectives
+- name: Learning Outcomes Title
+  type: paragraph
+  based_on: Normal
+  outline_level: 1
+  entry: learning-outcomes
+  code: learning-outcomes
+- name: Practice Title
+  type: paragraph
+  based_on: Normal
+  outline_level: 1
+  entry: practice
+  code: practice
+- name: Case Study Title
+  type: paragraph
+  based_on: Normal
+  outline_level: 1
+  entry: case-study
+  code: case-study
+- name: Footnote Text
+  type: paragraph
+  based_on: Normal
+  outline_level: 1
+  entry: footnote
+  code: footnote
+- name: Pull Quote
+  type: paragraph
+  based_on: Normal
+  outline_level: 1
+  entry: pullquote
+  code: pullquote
+- name: Text
+  type: paragraph
+  based_on: Normal
+  entry: text
+- name: Text First
+  type: paragraph
+  based_on: Normal
+  entry: text-first
+- name: Text Break
+  type: paragraph
+  based_on: Normal
+  entry: text-break
+- name: Block
+  type: paragraph
+  based_on: Normal
+  entry: block
+- name: Quote
+  type: paragraph
+  based_on: Normal
+  outline_level: 1
+  entry: quote
+  code: quote
+- name: Block Quote
+  type: paragraph
+  based_on: Normal
+  entry: block-quote
+- name: Block Equation
+  type: paragraph
+  based_on: Normal
+  entry: block-equation
+- name: Poetry Title
+  type: paragraph
+  based_on: Normal
+  entry: poetry-title
+- name: Poetry 1
+  type: paragraph
+  based_on: Normal
+  entry: poetry-1
+- name: Poetry 1 Break
+  type: paragraph
+  based_on: Normal
+  entry: poetry-1-break
+- name: Poetry 2
+  type: paragraph
+  based_on: Normal
+  entry: poetry-2
+- name: Poetry 2 Break
+  type: paragraph
+  based_on: Normal
+  entry: poetry-2-break
+- name: Poetry Credits
+  type: paragraph
+  based_on: Normal
+  entry: poetry-credits
+- name: Dialogue Title
+  type: paragraph
+  based_on: Normal
+  entry: dialogue-title
+- name: Dialogue 1
+  type: paragraph
+  based_on: Normal
+  entry: dialogue-1
+- name: Dialogue 2
+  type: paragraph
+  based_on: Normal
+  entry: dialogue-2
+- name: Dialogue Break
+  type: paragraph
+  based_on: Normal
+  entry: dialogue-break
+- name: Signature
+  type: paragraph
+  based_on: Normal
+  entry: signature
+- name: Source
+  type: paragraph
+  based_on: Normal
+  entry: source
+- name: Columns
+  type: paragraph
+  based_on: Normal
+  outline_level: 1
+  entry: columns
+  code: columns
+- name: Column
+  type: paragraph
+  based_on: Normal
+  outline_level: 2
+  entry: column
+  code: column
+- name: List Number
+  type: paragraph
+  based_on: Normal
+  entry: list-number
+- name: List Number Sub
+  type: paragraph
+  based_on: Normal
+  entry: list-number-sub
+- name: List Number Sub Sub
+  type: paragraph
+  based_on: Normal
+  entry: list-number-sub-sub
+- name: List Alpha Upper
+  type: paragraph
+  based_on: Normal
+  entry: list-alpha-upper
+- name: List Alpha Upper Sub
+  type: paragraph
+  based_on: Normal
+  entry: list-alpha-upper-sub
+- name: List Alpha Upper Sub Sub
+  type: paragraph
+  based_on: Normal
+  entry: list-alpha-upper-sub-sub
+- name: List Alpha Lower
+  type: paragraph
+  based_on: Normal
+  entry: list-alpha-lower
+- name: List Alpha Lower Sub
+  type: paragraph
+  based_on: Normal
+  entry: list-alpha-lower-sub
+- name: List Alpha Lower Sub Sub
+  type: paragraph
+  based_on: Normal
+  entry: list-alpha-lower-sub-sub
+- name: List Roman Upper
+  type: paragraph
+  based_on: Normal
+  entry: list-roman-upper
+- name: List Roman Upper Sub
+  type: paragraph
+  based_on: Normal
+  entry: list-roman-upper-sub
+- name: List Roman Upper Sub Sub
+  type: paragraph
+  based_on: Normal
+  entry: list-roman-upper-sub-sub
+- name: List Roman Lower
+  type: paragraph
+  based_on: Normal
+  entry: list-roman-lower
+- name: List Roman Lower Sub
+  type: paragraph
+  based_on: Normal
+  entry: list-roman-lower-sub
+- name: List Roman Lower Sub Sub
+  type: paragraph
+  based_on: Normal
+  entry: list-roman-lower-sub-sub
+- name: List Legal
+  type: paragraph
+  based_on: Normal
+  entry: list-legal
+- name: List Legal Sub
+  type: paragraph
+  based_on: Normal
+  entry: list-legal-sub
+- name: List Legal Sub Sub
+  type: paragraph
+  based_on: Normal
+  entry: list-legal-sub-sub
+- name: List Unnumbered
+  type: paragraph
+  based_on: Normal
+  entry: list-unnumbered
+- name: List Unnumbered Sub
+  type: paragraph
+  based_on: Normal
+  entry: list-unnumbered-sub
+- name: List Unnumbered Sub Sub
+  type: paragraph
+  based_on: Normal
+  entry: list-unnumbered-sub-sub
+- name: List
+  type: paragraph
+  based_on: Normal
+  entry: list
+- name: List Sub
+  type: paragraph
+  based_on: Normal
+  entry: list-sub
+- name: List Sub Sub
+  type: paragraph
+  based_on: Normal
+  entry: list-sub-sub
+- name: List Bullet
+  type: paragraph
+  based_on: Normal
+  entry: list-bullet
+- name: List Bullet Sub
+  type: paragraph
+  based_on: Normal
+  entry: list-bullet-sub
+- name: List Bullet Sub Sub
+  type: paragraph
+  based_on: Normal
+  entry: list-bullet-sub-sub
+- name: List Dash
+  type: paragraph
+  based_on: Normal
+  entry: list-dash
+- name: List Dash Sub
+  type: paragraph
+  based_on: Normal
+  entry: list-dash-sub
+- name: List Dash Sub Sub
+  type: paragraph
+  based_on: Normal
+  entry: list-dash-sub-sub
+- name: List Tick
+  type: paragraph
+  based_on: Normal
+  entry: list-tick
+- name: List Tick Sub
+  type: paragraph
+  based_on: Normal
+  entry: list-tick-sub
+- name: List Tick Sub Sub
+  type: paragraph
+  based_on: Normal
+  entry: list-tick-sub-sub
+- name: List Definition
+  type: paragraph
+  based_on: Normal
+  entry: list-definition
+- name: List Term
+  type: paragraph
+  based_on: Normal
+  entry: list-term
+- name: Figure Caption
+  type: paragraph
+  based_on: Normal
+  entry: figure
+- name: Figure Media
+  type: paragraph
+  based_on: Normal
+  entry: figure-media
+- name: Figure Credits
+  type: paragraph
+  based_on: Normal
+  entry: figure-credits
+- name: Figure Note
+  type: paragraph
+  based_on: Normal
+  entry: figure-note
+- name: Figure Alt
+  type: paragraph
+  based_on: Normal
+  entry: figure-alt
+- name: Figure Alt Long
+  type: paragraph
+  based_on: Normal
+  entry: long-description
+- name: Table Caption
+  type: paragraph
+  based_on: Normal
+  entry: table-figure
+- name: Table Credits
+  type: paragraph
+  based_on: Normal
+  entry: table-credits
+- name: Table Note
+  type: paragraph
+  based_on: Normal
+  entry: table-note
+- name: Table Head
+  type: paragraph
+  based_on: Normal
+  entry: table-head
+- name: Table Subhead
+  type: paragraph
+  based_on: Normal
+  entry: table-subhead
+- name: Table Text
+  type: paragraph
+  based_on: Normal
+  entry: table-text
+- name: Table
+  type: table
+  based_on: TableNormal
+  entry: table
+- name: Emphasis
+  type: character
+  based_on: DefaultParagraphFont
+  entry: emphasis
+- name: Strong
+  type: character
+  based_on: DefaultParagraphFont
+  entry: strong
+- name: Superscript
+  type: character
+  based_on: DefaultParagraphFont
+  entry: superscript
+- name: Subscript
+  type: character
+  based_on: DefaultParagraphFont
+  entry: subscript
+- name: Citation
+  type: character
+  based_on: DefaultParagraphFont
+  entry: citation
+- name: Small Caps
+  type: character
+  based_on: DefaultParagraphFont
+  entry: small-caps
+- name: URL
+  type: character
+  based_on: DefaultParagraphFont
+  entry: url
+- name: URL No Link
+  type: character
+  based_on: DefaultParagraphFont
+  entry: url-no-link
+- name: Note Reference
+  type: character
+  based_on: DefaultParagraphFont
+  entry: note-ref
+- name: Equation Inline
+  type: character
+  based_on: DefaultParagraphFont
+  entry: equation-inline
+- name: Lang
+  type: character
+  based_on: DefaultParagraphFont
+  entry: language
+- name: RTL
+  type: character
+  based_on: DefaultParagraphFont
+  entry: right-to-left
+- name: Code Listing
+  type: paragraph
+  based_on: Normal
+  entry: code-listing
+- name: Listing Caption
+  type: paragraph
+  based_on: Normal
+  entry: listing
+- name: Code
+  type: character
+  based_on: DefaultParagraphFont
+  entry: code-inline
+- name: Code Name
+  type: character
+  based_on: DefaultParagraphFont
+  entry: code-name
+- name: Code Path
+  type: character
+  based_on: DefaultParagraphFont
+  entry: code-path
+- name: Term
+  type: character
+  based_on: DefaultParagraphFont
+  entry: term
+- name: Specification Excerpt
+  type: paragraph
+  based_on: Normal
+  outline_level: 1
+  entry: specification-excerpt
+  code: specification-excerpt
+- name: Specification Text
+  type: paragraph
+  based_on: Normal
+  entry: specification-text
+- name: Conformance Title
+  type: paragraph
+  based_on: Normal
+  outline_level: 1
+  entry: conformance
+  code: conformance
+- name: Conformance Text
+  type: paragraph
+  based_on: Normal
+  entry: conformance-text
+- name: Advanced Title
+  type: paragraph
+  based_on: Normal
+  outline_level: 1
+  entry: advanced
+  code: advanced
+- name: Advanced Text
+  type: paragraph
+  based_on: Normal
+  entry: advanced-text
+- name: Specimen Title
+  type: paragraph
+  based_on: Normal
+  outline_level: 1
+  entry: specimen
+  code: specimen
+shortcuts:
+- style: Code Listing
+  windows: Ctrl+Alt+Shift+P
+  mac: Cmd+Option+Shift+P
+- style: Code
+  windows: Ctrl+Alt+Shift+C
+  mac: Cmd+Option+Shift+C
+- style: Code Name
+  windows: Ctrl+Alt+Shift+N
+  mac: Cmd+Option+Shift+N
+- style: Term
+  windows: Ctrl+Alt+Shift+T
+  mac: Cmd+Option+Shift+T
+- style: Specification Excerpt
+  windows: Ctrl+Alt+Shift+X
+  mac: Cmd+Option+Shift+X
