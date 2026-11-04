@@ -18,6 +18,10 @@ This skill was generated from the profile `bps-base 0.3.0` (hash `b4f046180d6239
 3. **Validate.** `scripts/validate.sh <package-directory>` runs the grammar (Jing) and the Schematron (Saxon) over every content document and the control file, and prints every finding. It needs Java and the public tools named at its head.
 4. **Read each finding, fix the cause, validate again**, until it prints none. A Schematron finding names its rule (`fig.img.alt`), its severity and the element; a grammar finding names the line. One cause often makes several findings.
 
+## Auditing an EPUB
+
+A built EPUB is audited by the public tools and by the profile's checks. `scripts/epubcheck.sh <book.epub>` runs EPUBCheck and `scripts/ace.sh <book.epub>` runs DAISY Ace. The profile's own checks are specified in [the checks](references/checks.md), and [fixing](references/fixing.md) says how each finding is repaired. To repair an EPUB, unzip it, fix the files, and repack it with `scripts/pack.sh <directory> <book.epub>`, which writes the `mimetype` entry first and uncompressed as EPUB requires.
+
 ## When the source is a Word manuscript
 
 Each Word paragraph and character style maps to exactly one entry, and each section is opened by a section code (`<chapter 1>`), a composed section style, or Word's own structure, in that order. See [Word styles and codes](references/word-styles.md).
@@ -33,6 +37,8 @@ Each Word paragraph and character style maps to exactly one entry, and each sect
 | [profile-format](references/profile-format.md) | how a profile is written, layered and identified |
 | [profile-fields](references/profile-fields.md) | every field of a profile |
 | [metadata](references/metadata.md) | the package metadata the profile requires and prohibits |
+| [checks](references/checks.md) | the audit's checks: purpose, severity, citation, fixtures |
+| [fixing](references/fixing.md) | how each check's finding is repaired |
 
 ## Rules that save a round
 
