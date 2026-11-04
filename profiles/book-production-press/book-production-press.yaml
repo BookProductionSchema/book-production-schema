@@ -136,3 +136,10 @@ check_patches:
   # A technical book is consulted, not read straight through: its landmarks name the contents
   # and the index as well as where the body begins.
   - { id: nav.landmarks.present, parameters: { required: [toc, bodymatter, index] } }
+
+audit:
+  determination:
+    # A house sells where Apple Books' 5.6-million-pixel limit applies and where it does not:
+    # an image over it makes a title conditional, so a person decides (M3-S06). table.as-text
+    # joins with its check (M3-S07).
+    must_review: [fig.image.pixels]

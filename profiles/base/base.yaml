@@ -632,6 +632,32 @@ audit:
       severity: warning
       weight: 1
       fixtures: { failing: checks/pkg.spine.cover-first/failing, passing: checks/pkg.spine.cover-first/passing }
+    - id: pkg.metadata.conformsTo
+      purpose: "Each EPUB Accessibility conformance claim is a string the specification defines; a certifier's credential or report refines the a11y:certifiedBy it names."
+      citation: "EPUB Accessibility 1.1 \u00a73.5.2 (publication conformance), \u00a73.5.3 (evaluator information)"
+      parameters: { versions: ["1.1"], wcag: ["2.0", "2.1", "2.2"], allowed: [], require_certifier: false }
+      severity: failure
+      weight: 2
+      fixtures: { failing: checks/pkg.metadata.conformsTo/failing, passing: checks/pkg.metadata.conformsTo/passing }
+    - id: pkg.metadata.summary
+      purpose: "The accessibility summary is plain text, within the length limit, in the form the profile gives."
+      citation: "EPUB Accessibility 1.1 \u00a72.2 (package metadata); DAISY Knowledge Base, metadata/schema.org/accessibilitySummary and ONIX code list 196 code 00 (often limited to 500 characters; read 2026-11-03)"
+      parameters: { max_length: 500 }
+      severity: warning
+      weight: 1
+      fixtures: { failing: checks/pkg.metadata.summary/failing, passing: checks/pkg.metadata.summary/passing }
+    - id: pkg.guide.consistent
+      purpose: "A legacy guide or NCX, when a rendering carries one, agrees with the navigation document."
+      citation: "EPUB 3.3 \u00a75.9.4 (the guide element), \u00a75.9.5 (NCX); D14 (a rendering may carry them)"
+      severity: notice
+      weight: 1
+      fixtures: { failing: checks/pkg.guide.consistent/failing, passing: checks/pkg.guide.consistent/passing }
+    - id: pkg.manifest.fonts
+      purpose: "Every font has a core font media type its bytes agree with, and a stylesheet refers to it."
+      citation: "EPUB 3.3 \u00a73.2 (core media types: fonts)"
+      severity: warning
+      weight: 1
+      fixtures: { failing: checks/pkg.manifest.fonts/failing, passing: checks/pkg.manifest.fonts/passing }
     - id: cover.manifest
       purpose: One manifest item carries cover-image; it is an image the container holds.
       citation: EPUB 3.3 Appendix D.6.1 (the cover-image property)
@@ -659,18 +685,25 @@ audit:
       fixtures: { failing: checks/cover.format/failing, passing: checks/cover.format/passing }
     - id: cover.pixels.min
       purpose: Each side of the cover image is at least the minimum.
-      citation: Kindle Publishing Guidelines (cover); Apple Books Asset Guide
-      parameters: { min_width: 1000, min_height: 625 }
+      citation: "Kindle Direct Publishing help, What criteria does my eBook's cover image need to meet? (minimum dimensions of 1000 pixels in height and 625 pixels in width; read 2026-11-03)"
+      parameters: { min_width: 625, min_height: 1000 }
       severity: warning
       weight: 1
       fixtures: { failing: checks/cover.pixels.min/failing, passing: checks/cover.pixels.min/passing }
     - id: cover.pixels.max
-      purpose: No side of the cover image exceeds the maximum.
-      citation: "Kindle Direct Publishing help, cover image guidelines (no side over 10,000 pixels; read 2026-11-03)"
-      parameters: { max_side: 10000 }
+      purpose: No side of the cover image exceeds the maximum, nor its pixel count the most a retailer takes inside the book.
+      citation: "Kindle Direct Publishing help, cover image guidelines (no side over 10,000 pixels); Apple Books Asset Guide, Interior Image Requirements (no image within the EPUB, the interior cover included, over 5.6 million pixels); read 2026-11-03"
+      parameters: { max_side: 10000, max_pixels: 5600000 }
       severity: warning
       weight: 1
       fixtures: { failing: checks/cover.pixels.max/failing, passing: checks/cover.pixels.max/passing }
+    - id: cover.dpi
+      purpose: "The cover image states its density, at least 300 pixels per inch."
+      citation: "Kindle Direct Publishing help, What criteria does my eBook's cover image need to meet? (a minimum resolution of 300 PPI); Amazon Kindle Publishing Guidelines 2026.3 \u00a74.1 (300 DPI/PPI minimum); read 2026-11-03"
+      parameters: { min_dpi: 300 }
+      severity: notice
+      weight: 1
+      fixtures: { failing: checks/cover.dpi/failing, passing: checks/cover.dpi/passing }
     - id: nav.toc.present
       purpose: "A nav document with a toc nav exists and is in the manifest with properties=\"nav\"."
       citation: "EPUB 3.3 \u00a7D.6.3 (the nav property), \u00a77.4.2 (the toc nav)"
@@ -683,6 +716,12 @@ audit:
       severity: failure
       weight: 2
       fixtures: { failing: checks/nav.toc.complete/failing, passing: checks/nav.toc.complete/passing }
+    - id: nav.toc.mirrors-interior
+      purpose: "Where the content has its own contents section, the navigation document's contents holds every entry of it."
+      citation: "DAISY Knowledge Base, navigation/toc"
+      severity: warning
+      weight: 2
+      fixtures: { failing: checks/nav.toc.mirrors-interior/failing, passing: checks/nav.toc.mirrors-interior/passing }
     - id: nav.toc.targets
       purpose: "Every navigation link names a file and fragment the publication has; a contents link names a section, nav or aside."
       citation: "EPUB 3.3 \u00a77.3 (navigation document content model); DAISY Knowledge Base, navigation/toc"
@@ -738,6 +777,39 @@ audit:
       severity: warning
       weight: 1
       fixtures: { failing: checks/nav.backlinks/failing, passing: checks/nav.backlinks/passing }
+    - id: fig.image.format
+      purpose: "Every image but the cover is JPEG, PNG, SVG or GIF, with the media type its bytes are."
+      citation: "EPUB 3.3 \u00a73.2 (core media types: images)"
+      parameters: { formats: [jpeg, png, svg, gif] }
+      severity: failure
+      weight: 2
+      fixtures: { failing: checks/fig.image.format/failing, passing: checks/fig.image.format/passing }
+    - id: fig.image.mode
+      purpose: "Every raster image but the cover is RGB or greyscale; transparency is a notice."
+      citation: "Amazon Kindle Publishing Guidelines 2026.3 \u00a711.4.1 (no image with a transparency; RGB, not CMYK); Apple Books Asset Guide, Interior Image Requirements (RGB); read 2026-11-03"
+      parameters: { alpha: notice }
+      severity: failure
+      weight: 2
+      fixtures: { failing: checks/fig.image.mode/failing, passing: checks/fig.image.mode/passing }
+    - id: fig.image.pixels
+      purpose: "No raster image but the cover (cover.pixels.max's) has more than 5.6 million pixels."
+      citation: "Apple Books Asset Guide, Interior Image Requirements (images within the EPUB cannot exceed 5.6 million pixels; read 2026-11-03)"
+      parameters: { max_pixels: 5600000 }
+      severity: warning
+      weight: 1
+      fixtures: { failing: checks/fig.image.pixels/failing, passing: checks/fig.image.pixels/passing }
+    - id: fig.image.dpi
+      purpose: "Every raster image's header can be read; one that cannot is a corrupt file."
+      citation: "PNG (Third Edition) \u00a711.2.1 (IHDR); ITU-T T.81 \u00a7B.2.2 (frame header); GIF89a \u00a718 (logical screen descriptor)"
+      severity: failure
+      weight: 2
+      fixtures: { failing: checks/fig.image.dpi/failing, passing: checks/fig.image.dpi/passing }
+    - id: fig.image.svg-fonts
+      purpose: "An SVG image's text is outlined or names a font the package embeds."
+      citation: "EPUB 3.3 \u00a76.2 (SVG content documents), \u00a73.2 (core media types: fonts); DAISY Knowledge Base, html/svg"
+      severity: warning
+      weight: 1
+      fixtures: { failing: checks/fig.image.svg-fonts/failing, passing: checks/fig.image.svg-fonts/passing }
     - id: css.identity
       purpose: "The linked house stylesheet is the one the profile hashes, after line-ending normalisation."
       citation: "The profile's stylesheets.house (the house stylesheet's identity, D37)"
@@ -768,6 +840,13 @@ audit:
       severity: failure
       weight: 1
       fixtures: { failing: checks/css.inline/failing, passing: checks/css.inline/passing }
+    - id: css.units
+      purpose: "Font sizes are relative, rem only where the profile allows it, and media queries only for a medium a target allows."
+      citation: "Amazon Kindle Publishing Guidelines 2026.3 \u00a711.3.4 (avoid fixed values such as points and pixels for font-size), Appendix D (the amzn-kf8 and amzn-mobi media types); WCAG 2.2 SC 1.4.4 (resize text); read 2026-11-03"
+      parameters: { absolute: [px, pt, pc, cm, mm, in, q], forbid_rem: false, media_queries: { kindle: [amzn-kf8, amzn-mobi] } }
+      severity: warning
+      weight: 1
+      fixtures: { failing: checks/css.units/failing, passing: checks/css.units/passing }
   tool_severity_map:
     - { tool: epubcheck, from: FATAL, to: failure }
     - { tool: epubcheck, from: ERROR, to: failure }

@@ -58,6 +58,30 @@ The cover's document is the first spine item, outside the linear order when it h
 
 Make the cover's document the first `itemref` of the spine, and mark it `linear="no"` when it holds the cover and nothing else.
 
+## `pkg.metadata.conformsTo`
+
+Each EPUB Accessibility conformance claim is a string the specification defines; a certifier's credential or report refines the a11y:certifiedBy it names (failure).
+
+Write the claim exactly as the specification gives it, for example `EPUB Accessibility 1.1 - WCAG 2.2 Level AA`, naming the WCAG version and level the publication was evaluated against; replace a 1.0 URL with the 1.1 string for the same level. A credential or report refines the `a11y:certifiedBy` it belongs to (`refines="#certifier"`).
+
+## `pkg.metadata.summary`
+
+The accessibility summary is plain text, within the length limit, in the form the profile gives (warning).
+
+Write the summary as one or two plain sentences, under `max_length` characters, that say what the other accessibility metadata cannot: the features beyond the conformance claim and any known shortcoming. Do not repeat the conformance claim. Under a house that gives its summary sentence, use exactly that sentence.
+
+## `pkg.guide.consistent`
+
+A legacy guide or NCX, when a rendering carries one, agrees with the navigation document (notice).
+
+Regenerate the guide and the NCX from the navigation document, or remove them: an EPUB 3 publication does not need them.
+
+## `pkg.manifest.fonts`
+
+Every font has a core font media type its bytes agree with, and a stylesheet refers to it (warning).
+
+Give the font the core media type of its format (for a `.woff2` file, `font/woff2`). If its bytes are not that format, the file is misnamed or damaged: replace it with the font itself. Remove a font no stylesheet uses, or add the `@font-face` rule that uses it.
+
 ## `cover.manifest`
 
 One manifest item carries cover-image; it is an image the container holds (failure).
@@ -90,9 +114,15 @@ Supply a larger cover, from the source artwork, so that it is at least `min_widt
 
 ## `cover.pixels.max`
 
-No side of the cover image exceeds the maximum (warning).
+No side of the cover image exceeds the maximum, nor its pixel count the most a retailer takes inside the book (warning).
 
-Scale the cover down so its longer side is at most `max_side` pixels, keeping its proportions; re-export from the source artwork rather than recompressing a compressed file.
+Scale the cover down so its longer side is at most `max_side` pixels and its width times height at most `max_pixels`, keeping its proportions; re-export from the source artwork rather than recompressing a compressed file.
+
+## `cover.dpi`
+
+The cover image states its density, at least 300 pixels per inch (notice).
+
+Re-export the cover from its source artwork at 300 pixels per inch or more. Changing the stated density alone, without the pixels, satisfies the check and nothing else: `cover.pixels.min` is the size that matters.
 
 ## `nav.toc.present`
 
@@ -105,6 +135,12 @@ Declare exactly one manifest item with `properties="nav"`, an XHTML document in 
 Every spine document is reached from the contents, by its first section (failure).
 
 Add a contents link to each spine document the contents misses, to its first section by its file and id (or to the file when it has none).
+
+## `nav.toc.mirrors-interior`
+
+Where the content has its own contents section, the navigation document's contents holds every entry of it (warning).
+
+Add the missing entries to the navigation document's contents, or generate both from the same headings so they cannot drift.
 
 ## `nav.toc.targets`
 
@@ -160,6 +196,36 @@ No navigation link carries role doc-backlink (warning).
 
 Remove `role="doc-backlink"` from navigation links. A backlink is the link from a note back to its reference, and belongs in the note, not in the contents.
 
+## `fig.image.format`
+
+Every image but the cover is JPEG, PNG, SVG or GIF, with the media type its bytes are (failure).
+
+Convert the image to PNG (line art, text, screenshots) or JPEG (photographs), and give the manifest item the media type of the file it names.
+
+## `fig.image.mode`
+
+Every raster image but the cover is RGB or greyscale; transparency is a notice (failure).
+
+Convert a CMYK or Lab image to RGB (sRGB) from its source, and check the colours after converting. For a transparent image, flatten it onto the page colour, or keep it where the transparency is meant and the notice is accepted.
+
+## `fig.image.pixels`
+
+No raster image but the cover (cover.pixels.max's) has more than 5.6 million pixels (warning).
+
+Scale the image down so its width times height is at most `max_pixels`, from its source, keeping its proportions. Apple suggests 1.5 times the size it is shown at; for a full-page image that is well under the limit.
+
+## `fig.image.dpi`
+
+Every raster image's header can be read; one that cannot is a corrupt file (failure).
+
+Replace the file with a good export from the image's source; a file cut short in transfer is the usual cause, so copy it again before re-exporting.
+
+## `fig.image.svg-fonts`
+
+An SVG image's text is outlined or names a font the package embeds (warning).
+
+Outline the text in the drawing program (convert it to paths), keeping a text alternative on the image, or set it in a font the package embeds and name that family.
+
 ## `css.identity`
 
 The linked house stylesheet is the one the profile hashes, after line-ending normalisation (failure).
@@ -189,3 +255,9 @@ Nothing to repair: the notice records the title's own stylesheet. Keep it small;
 No style attribute and no style element in a content document (failure).
 
 Delete each `style` element and `style` attribute. If the look matters, it belongs to a vocabulary entry: use the entry's class, and let the house stylesheet style it.
+
+## `css.units`
+
+Font sizes are relative, rem only where the profile allows it, and media queries only for a medium a target allows (warning).
+
+Set font sizes in `em` or `%`, relative to the body text. Move what a media query does into the default rules, or into a query of a media type the house's targets read.

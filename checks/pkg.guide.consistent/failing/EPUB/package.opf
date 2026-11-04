@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="pub-id" xml:lang="en">
+  <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
+    <dc:identifier id="pub-id">urn:uuid:5f0c8a8e-2b1d-4e8a-9c3f-7d6e5b4a3c21</dc:identifier>
+    <dc:title>A Check Fixture</dc:title>
+    <dc:creator>Book Production Schema</dc:creator>
+    <dc:language>en</dc:language>
+    <dc:date>2026-11-03</dc:date>
+    <dc:source id="print-source">urn:uuid:5f0c8a8e-2b1d-4e8a-9c3f-7d6e5b4a3c22</dc:source>
+    <meta refines="#print-source" property="source-of">pagination</meta>
+    <meta property="dcterms:modified">2026-11-03T00:00:00Z</meta>
+    <meta property="schema:accessMode">textual</meta>
+    <meta property="schema:accessMode">visual</meta>
+    <meta property="schema:accessModeSufficient">textual</meta>
+    <meta property="schema:accessibilityFeature">structuralNavigation</meta>
+    <meta property="schema:accessibilityFeature">alternativeText</meta>
+    <meta property="schema:accessibilityFeature">pageBreakMarkers</meta>
+    <meta property="schema:accessibilityHazard">none</meta>
+    <meta property="schema:accessibilitySummary">A minimal publication: every image has a text alternative, and page breaks follow the print source.</meta>
+    <meta property="dcterms:conformsTo">EPUB Accessibility 1.1 - WCAG 2.2 Level AA</meta>
+  </metadata>
+  <manifest>
+    <item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/>
+    <item id="cover" href="cover.xhtml" media-type="application/xhtml+xml"/>
+    <item id="body" href="body.xhtml" media-type="application/xhtml+xml"/>
+    <item id="cover-image" href="images/cover.png" media-type="image/png" properties="cover-image"/>
+    <item id="figure" href="images/figure.png" media-type="image/png"/>
+    <item id="css" href="css/base.css" media-type="text/css"/>
+  </manifest>
+  <spine>
+    <itemref idref="cover" linear="no"/>
+    <itemref idref="body"/>
+  </spine><guide><reference type="toc" title="Contents" href="body.xhtml"/></guide>
+</package>
