@@ -1,0 +1,86 @@
+# The control file of a Book Production Schema package, book.xml (M1-S03, D28): book-level
+# metadata, the profile the package was authored under, a manifest of every file with its media
+# type and content hash, and a spine in reading order. In the manner of the EPUB package
+# document, so that the build derives the OPF from it; docs/package.md is the model.
+
+default namespace bps = "https://bookproductionschema.org/ns"
+namespace dc = "http://purl.org/dc/elements/1.1/"
+
+start = package
+
+hash = xsd:string { pattern = "[0-9a-f]{64}" }
+
+package =
+  element package {
+    attribute version { "0.2" },
+    attribute unique-identifier { xsd:NCName },
+    attribute xml:lang { xsd:language }?,
+    attribute dir { "ltr" | "rtl" }?,
+    metadata,
+    profile,
+    manifest,
+    spine
+  }
+
+# The same shape as the EPUB package document's metadata, governed by the profile's metadata
+# policy (docs/profile-format.md §4): Dublin Core elements, meta properties and links.
+metadata = element metadata { (dc.element | meta | link)+ }
+
+dc.element =
+  element dc:* {
+    attribute id { xsd:NCName }?,
+    attribute xml:lang { xsd:language }?,
+    attribute dir { "ltr" | "rtl" }?,
+    text
+  }
+
+meta =
+  element meta {
+    attribute property { text },
+    attribute refines { text }?,
+    attribute id { xsd:NCName }?,
+    attribute scheme { text }?,
+    attribute xml:lang { xsd:language }?,
+    text
+  }
+
+link =
+  element link {
+    attribute rel { text },
+    attribute href { xsd:anyURI },
+    attribute media-type { text }?,
+    attribute refines { text }?,
+    attribute properties { text }?,
+    empty
+  }
+
+# The profile the package was authored under: its name and version, and its content address
+# once the package is released (written by the tooling, never by hand).
+profile =
+  element profile {
+    attribute name { text },
+    attribute version { text },
+    attribute hash { hash }?,
+    empty
+  }
+
+manifest = element manifest { item+ }
+
+item =
+  element item {
+    attribute id { xsd:NCName },
+    attribute href { xsd:anyURI },
+    attribute media-type { text },
+    attribute sha256 { hash }?,
+    attribute properties { list { xsd:NCName+ } }?,
+    empty
+  }
+
+spine =
+  element spine {
+    element itemref {
+      attribute idref { xsd:NCName },
+      attribute linear { "yes" | "no" }?,
+      empty
+    }+
+  }

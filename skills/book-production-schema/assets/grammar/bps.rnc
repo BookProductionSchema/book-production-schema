@@ -1,0 +1,49 @@
+# The Book Production Schema extension namespace in content documents (M1-S02), prefix bps,
+# https://bookproductionschema.org/ns, no version in the URI (D7). The extensions are written
+# by Kruxia's tooling (D26), never typed by an editor; their renderings are in extensions.md.
+# What a content document may carry; extensions an output cannot carry travel in its carriers.
+
+namespace bps = "https://bookproductionschema.org/ns"
+
+# Attributes any element in the body may carry.
+bps.attributes =
+  attribute bps:cond { list { xsd:NCName+ } }?,
+  attribute bps:condlink { list { xsd:NCName+ } }?,
+  attribute bps:unit { xsd:NCName }?,
+  attribute bps:number { text }?,
+  attribute bps:ordinal { text }?,
+  attribute bps:scope { text }?
+
+# Attributes of the root element: the vocabulary version and the manuscript a document came from.
+bps.root.attributes =
+  attribute bps:version { text }?,
+  attribute bps:src { text }?
+
+# The reference scheme for numerically indexed content (vocabulary.md §11, D31).
+bps.milestone =
+  element bps:milestone {
+    attr.id?,
+    attribute ref { text },
+    attribute role { "start" | "end" | "number-only" }?,
+    attribute scheme { xsd:NCName }?
+  }
+
+bps.unit =
+  element bps:unit {
+    attr.common,
+    attr.labelled,
+    attribute ref { text },
+    attribute scheme { xsd:NCName }?,
+    section.head,
+    flow*
+  }
+
+bps.ref =
+  element bps:ref {
+    attr.common,
+    attribute target { xsd:NCName }?,
+    attribute ref { text }?,
+    attribute scheme { xsd:NCName }?,
+    attribute format { "text" | "number" | "page" }?,
+    inline*
+  }
