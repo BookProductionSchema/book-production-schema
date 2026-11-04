@@ -1,4 +1,4 @@
-<!-- Generated from bps-base 0.2.0 by `pubstandard docs fields`; the profile is the source, and the next release regenerates this file. -->
+<!-- Generated from bps-base 0.3.0 by `pubstandard docs fields`; the profile is the source, and the next release regenerates this file. -->
 
 # The profile format: field reference
 
@@ -124,6 +124,7 @@ How findings become a determination (D36).
 
 | Field | Type | Required | Description |
 |---|---|---|---|
+| `isbn` | [IsbnPolicy](#isbnpolicy) |  | Whether a submission must name an ISBN (M2-S05): `required` (the default) makes a submission without one `failed` (`det.isbn.missing`); `optional` does not. Either way a named ISBN must be one the package states, if it states any (`det.isbn.mismatch`). |
 | `must_review` | list of string |  | Rules whose warnings make a title `conditional` rather than `clean`. |
 
 ## Extends
@@ -154,6 +155,15 @@ Heading behaviour inside a container.
 |---|---|
 | `continue` | Heading levels continue from the surrounding section. |
 | `restart` | Heading levels restart inside the container. |
+
+## IsbnPolicy
+
+Whether a submission must name an ISBN.
+
+| Value | Meaning |
+|---|---|
+| `required` | Every submission names an ISBN-13 (or ISBN-10) with a valid check digit. |
+| `optional` | A submission may name none. |
 
 ## Kind
 

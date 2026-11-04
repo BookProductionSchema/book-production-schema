@@ -179,13 +179,13 @@ dl = element dl { dl.attrs, attribute class { bps.class.dl }?, dl.content }
 dt = element dt { attr.common, attr.semantic, attribute class { bps.class.dt }?, inline* }
 dd = element dd { attr.common, attr.semantic, attribute class { bps.class.dd }?, li.content }
 
-# One caption, anywhere among the figure's blocks: the media first and credits and notes after
-# it, or the caption first as a table figure has it.
+# At most one caption, and it is the figure's first or its last child, as HTML's content model
+# for figure requires: the caption first as a table figure has it, or the media, credits and
+# notes first and the caption last.
 figure.attrs = attr.common, attribute aria-details { xsd:NCName }?
 figure.content =
-  (flow | table)*,
-  figcaption?,
-  (flow | table)*
+  (figcaption, (flow | table)*)
+  | ((flow | table)*, figcaption?)
 figure =
   element figure { figure.attrs, attribute class { bps.class.figure }?, figure.content }
   | bps.specific.figure
