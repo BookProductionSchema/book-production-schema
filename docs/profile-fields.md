@@ -1,4 +1,4 @@
-<!-- Generated from bps-base 0.3.0 by `pubstandard docs fields`; the profile is the source, and the next release regenerates this file. -->
+<!-- Generated from bps-base 0.4.0 by `pubstandard docs fields`; the profile is the source, and the next release regenerates this file. -->
 
 # The profile format: field reference
 

@@ -1,0 +1,24 @@
+// Audio and video (M3-S01): a recording takes the measure and keeps its proportions; its
+// transcript follows it, set like a figure's long description.
+@use "settings" as *;
+
+audio,
+video {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin: $space 0;
+}
+
+video {
+  height: auto;
+}
+
+details.transcript {
+  margin: 0 0 $space 0;
+
+  > summary {
+    font-family: $sans;
+    font-size: $small;
+  }
+}

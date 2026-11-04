@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Generated from bps-base 0.3.0 by `pubstandard grammar-schematron`; the profile is the source, and the next release regenerates this file. -->
+<!-- Generated from bps-base 0.4.0 by `pubstandard grammar-schematron`; the profile is the source, and the next release regenerates this file. -->
 <schema xmlns="http://purl.oclc.org/dsdl/schematron" queryBinding="xslt3">
-  <title>bps-base 0.3.0</title>
+  <title>bps-base 0.4.0</title>
   <ns prefix="h" uri="http://www.w3.org/1999/xhtml"/>
   <ns prefix="epub" uri="http://www.idpf.org/2007/ops"/>
   <ns prefix="bps" uri="https://bookproductionschema.org/ns"/>
@@ -774,7 +774,7 @@
   </pattern>
   <pattern id="pattern.fig.details.pairing">
     <rule context="h:details">
-      <assert id="fig.details.pairing" role="failure" properties="citation.fig.details.pairing" test="let $id := @id return exists(preceding-sibling::*[1][self::h:figure][@aria-details = $id]) and exists(h:summary)">A long description immediately follows the figure that points at it with aria-details, and has a summary.</assert>
+      <assert id="fig.details.pairing" role="failure" properties="citation.fig.details.pairing" test="contains-token(@class, 'transcript') or (let $id := @id return exists(preceding-sibling::*[1][self::h:figure][@aria-details = $id]) and exists(h:summary))">A long description immediately follows the figure that points at it with aria-details, and has a summary.</assert>
     </rule>
   </pattern>
   <pattern id="pattern.vocab.table-figure.list-membership">
@@ -810,6 +810,21 @@
   <pattern id="pattern.vocab.table.parents">
     <rule context="h:table">
       <assert id="vocab.table.parents" role="failure" properties="citation.vocab.table.parents check.vocab.table.parents" test="exists(parent::*[self::h:div[contains-token(@class, 'table')]])">`table` (table) sits directly inside `table-wrapper`.</assert>
+    </rule>
+  </pattern>
+  <pattern id="pattern.av.audio.transcript">
+    <rule context="h:audio">
+      <assert id="av.audio.transcript" role="failure" properties="citation.av.audio.transcript" test="exists(@controls) and (let $d := @aria-details return exists(following-sibling::*[1][self::h:details][contains-token(@class, 'transcript')][@id = $d]))">An audio element has controls, and its transcript follows it, named by aria-details.</assert>
+    </rule>
+  </pattern>
+  <pattern id="pattern.av.video.captions">
+    <rule context="h:video">
+      <assert id="av.video.captions" role="failure" properties="citation.av.video.captions" test="exists(@controls) and exists(h:track[@kind = 'captions'][@srclang][@label]) and (let $d := @aria-details return exists(following-sibling::*[1][self::h:details][contains-token(@class, 'transcript')][@id = $d]))">A video has controls and a captions track with its language and label, and its transcript follows it, named by aria-details.</assert>
+    </rule>
+  </pattern>
+  <pattern id="pattern.av.transcript.pairing">
+    <rule context="h:details[contains-token(@class, 'transcript')]">
+      <assert id="av.transcript.pairing" role="failure" properties="citation.av.transcript.pairing" test="let $id := @id return exists(preceding-sibling::*[1][self::h:audio or self::h:video][@aria-details = $id]) and exists(h:summary)">A transcript immediately follows the audio or video that names it with aria-details, and has a summary.</assert>
     </rule>
   </pattern>
   <pattern id="pattern.note.ref.role">
@@ -1195,6 +1210,9 @@
     <property id="check.vocab.table.meaning" role="check">struct.semantics.required</property>
     <property id="citation.vocab.table.parents" role="citation">Book Production Schema base profile (structure)</property>
     <property id="check.vocab.table.parents" role="check">struct.grammar</property>
+    <property id="citation.av.audio.transcript" role="citation">WCAG 2.2 SC 1.2.1 (audio-only, prerecorded); EPUB 3.3 §3.2 (core media types)</property>
+    <property id="citation.av.video.captions" role="citation">WCAG 2.2 SC 1.2.2 (captions, prerecorded), SC 1.2.3 (audio description or media alternative)</property>
+    <property id="citation.av.transcript.pairing" role="citation">WCAG 2.2 SC 1.2.1, SC 1.2.3 (media alternative); WAI-ARIA 1.2 aria-details</property>
     <property id="citation.note.ref.role" role="citation">DPUB-ARIA 1.1 doc-noteref; DAISY Knowledge Base html/notes</property>
     <property id="citation.struct.lang.spans" role="citation">WCAG 2.2 3.1.2; DAISY Knowledge Base html/lang</property>
     <property id="citation.struct.dir" role="citation">WCAG 2.2 1.3.2; DAISY Knowledge Base html/dir</property>

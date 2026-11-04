@@ -1,8 +1,8 @@
-<!-- Generated from bps-base 0.3.0 by `pubstandard docs editorial`; the profile is the source, and the next release regenerates this file. -->
+<!-- Generated from bps-base 0.4.0 by `pubstandard docs editorial`; the profile is the source, and the next release regenerates this file. -->
 
 # Editorial guide (skeleton)
 
-*Generated from `bps-base 0.3.0`; the sections marked for completion are written by a working editor in M3. Everything else regenerates with the profile.*
+*Generated from `bps-base 0.4.0`; the sections marked for completion are written by a working editor in M3. Everything else regenerates with the profile.*
 
 ## 1. How a manuscript is styled
 

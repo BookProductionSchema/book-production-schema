@@ -1,8 +1,8 @@
-<!-- Generated from bps-base 0.3.0 by `pubstandard docs schema`; the profile is the source, and the next release regenerates this file. -->
+<!-- Generated from bps-base 0.4.0 by `pubstandard docs schema`; the profile is the source, and the next release regenerates this file. -->
 
-# The schema of bps-base 0.3.0
+# The schema of bps-base 0.4.0
 
-One page per entry of the vocabulary: what it means, how each tool spells it, what it must contain, the rules that check it, its CSS and its content model. Generated from the profile whose content address is `b4f046180d62392fc5d16f0071f0d46fc17a45e07fb530350b9c9d634b7c7e88`.
+One page per entry of the vocabulary: what it means, how each tool spells it, what it must contain, the rules that check it, its CSS and its content model. Generated from the profile whose content address is `46df118c1c52d5b95a1de296d8029570fcd5c5865454caa3f0163c0a461c5200`.
 
 ## The frame
 
@@ -212,6 +212,15 @@ One page per entry of the vocabulary: what it means, how each tool spells it, wh
 | [table](table.md) | `table` | table | `Table` |
 | [header-cell](header-cell.md) | `th` | cell |  |
 | [data-cell](data-cell.md) | `td` | cell |  |
+
+## Audio and video
+
+| Entry | Element and class | Kind | Style |
+|---|---|---|---|
+| [audio](audio.md) | `audio` | object |  |
+| [video](video.md) | `video` | object |  |
+| [media-track](media-track.md) | `track` | object |  |
+| [transcript](transcript.md) | `details.transcript` | object |  |
 
 ## Inline content
 

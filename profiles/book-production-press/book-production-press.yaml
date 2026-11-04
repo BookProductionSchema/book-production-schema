@@ -1,41 +1,109 @@
-# Book Production Press, the standard's own demonstration imprint: the house profile, first draft (M0).
-# Extends the base by path during development; pinned by hash at release. M3 completes it from the
-# exemplar title, the documentation of the Book Production Schema itself (D40).
+# Book Production Press: the standard's own demonstration imprint, and the house of its exemplar,
+# the documentation of the Book Production Schema as a book (D40, M3-S01).
+#
+# It extends the base by path during development and pins it by hash at release. It adds what a
+# technical book needs: code listings, code and names in the text, defined terms, excerpts from
+# public specifications, conformance statements, specimens of the vocabulary in use, and
+# passages a first reading may skip. It keeps every base entry (M3 settled point 5). Its rules
+# are stated in plain sentences in README.md, its style guide, which its assertions cite.
+#
+# Style names follow the base's class rule (docs/profile-format.md §3.1).
 name: book-production-press
-version: 0.1.0
+version: 0.2.0
 extends: { path: ../base/base.yaml }
-description: The house profile of Book Production Press, adding what a technical book needs.
+description: The house profile of Book Production Press, the Book Production Schema's own imprint, adding what a technical book needs and keeping everything the base names.
+
 vocabulary:
+  # ------------------------------------------------------------------ code (house)
   - name: code-listing
     element: pre
     class: code-listing
     kind: paragraph
-    description: "A code listing, preformatted, with the language in a data attribute."
+    description: "Program text or markup, set as it is written, line for line; its language in data-language."
     style: { role: Code Listing }
-  - name: code-inline
-    element: code
-    kind: character
-    description: Inline code.
-    style: { role: Code }
+    asserts:
+      - id: bpp.listing.language
+        test: "exists(@data-language) and normalize-space(@data-language) != ''"
+        message: Every code listing names its language in data-language.
+        severity: warning
+        citation: Book Production Press style guide (README.md, Code)
+  - name: listing
+    element: figure
+    class: listing
+    kind: object
+    description: "A numbered, captioned code listing: one code listing and its caption, listed with the figures."
+    style: { feature: Listing, role: Caption }
+    structure: { list_membership: loi }
+    asserts:
+      - id: bpp.listing.structure
+        test: "count(h:pre[contains-token(@class, 'code-listing')]) = 1 and exists(h:figcaption) and empty(.//h:img)"
+        message: A listing holds one code listing and a caption, and no image.
+        severity: failure
+        citation: Book Production Press style guide (README.md, Code); HTML figure element
+  - { name: code-inline, element: code, kind: character, description: "Code in the running text: a value, an expression, a command.", style: { role: Code } }
+  - { name: code-name, element: code, class: code-name, kind: character, description: "The name of an element, attribute, class, field, check or style, in the running text.", style: { role: Code Name } }
+  - { name: code-path, element: code, class: code-path, kind: character, description: "A file or directory path, in the running text.", style: { role: Code Path } }
+
+  # ------------------------------------------------------------------ terms and excerpts (house)
+  - { name: term, element: dfn, kind: character, description: "The defining instance of a term, linked to its glossary entry where the glossary has one.", style: { role: Term } }
   - name: specification-excerpt
     element: blockquote
     class: specification
     kind: section
-    description: "An excerpt from a public specification, with its citation."
+    description: "Words quoted from a public specification, with its address in cite and a closing source paragraph naming it."
     style: { feature: Specification, role: Excerpt }
     structure: { labelled: true }
-  - name: term
-    element: dfn
-    kind: character
-    description: A defining instance of a term.
-    style: { role: Term }
+    asserts:
+      - id: bpp.specification.cited
+        test: "exists(@cite) and exists(h:p[contains-token(@class, 'source')][last()])"
+        message: A specification excerpt gives its address in cite and ends with a source paragraph naming it.
+        severity: failure
+        citation: Book Production Press style guide (README.md, Quotation)
+  - { name: specification-text, element: p, class: text, kind: paragraph, description: A paragraph of a specification excerpt., style: { feature: Specification, role: Text } }
+
+  # ------------------------------------------------------------------ boxed matter (house)
+  - { name: conformance, element: aside, class: conformance, kind: section, description: "What conformance to the standard requires, as numbered statements, each a unit of the house's reference scheme.", style: { feature: Conformance, role: Title }, structure: { labelled: true } }
+  - { name: conformance-text, element: p, class: text, kind: paragraph, description: A paragraph of a conformance statement., style: { feature: Conformance, role: Text } }
+  - { name: advanced, element: aside, class: advanced, kind: section, description: "A passage a first reading may skip, marked in the margin in print and by its label in the EPUB.", style: { feature: Advanced, role: Title }, structure: { labelled: true } }
+  - { name: advanced-text, element: p, class: text, kind: paragraph, description: A paragraph of a passage a first reading may skip., style: { feature: Advanced, role: Text } }
+  - { name: specimen, element: aside, class: specimen, kind: section, description: "A vocabulary entry shown in use, in the reference part; it holds whatever flow the entry it shows may sit in.", style: { feature: Specimen, role: Title }, structure: { labelled: true } }
+
 metadata_policy:
   required:
     - id: publisher
       element: dc:publisher
       text: Book Production Press
-      citation: EPUB 3.3 §3.4.3
-stylesheets:
-  house: { path: profiles/book-production-press/house.css }
-templates:
-  word: { path: profiles/book-production-press/book-production-press.dotx }
+      citation: EPUB 3.3 §5.5.3.2 (the dc:publisher element); Book Production Press style guide (README.md, Metadata)
+      reason: Every book the house publishes names the house as its publisher, exactly.
+    - id: rights
+      element: dc:rights
+      text: "(?s).*Apache License, Version 2\\.0.*"
+      citation: EPUB 3.3 §5.5.3.2 (the dc:rights element); D8
+      reason: The house's books are the standard's own documentation, under the Apache License 2.0 with the rest of it.
+  guidance:
+    - { source: Book Production Press style guide, version: "0.2.0", date: "2026-11-04" }
+
+metadata_patches:
+  # The house's exact accessibility summary, which the pkg.metadata.summary check reads.
+  - id: accessibility-summary
+    text: "This publication meets EPUB Accessibility 1\\.1 and WCAG 2\\.2 Level AA\\. It has a table of contents, a page list, structured headings and landmarks; every image has alternative text, and the complex ones a long description; every recording has a transcript and every video captions\\. It contains no hazards\\."
+    citation: EPUB Accessibility 1.1 §2.2; schema.org accessibilitySummary; Book Production Press style guide (README.md, Metadata)
+  - id: accessibility-hazard
+    text: "none"
+    citation: EPUB Accessibility 1.1 §2.2; schema.org accessibilityHazard; Book Production Press style guide (README.md, Metadata)
+
+conditions:
+  # The edition facet, which the base leaves to a house: the first edition's statement on the
+  # copyright page is conditional on it, so the exemplar uses conditional content by edition as
+  # well as by medium.
+  - { name: edition-1, kind: edition, description: "Content that appears only in the first edition." }
+
+asserts: []
+
+check_patches:
+  # The house judges a cover with a poor text alternative a failure, not a warning: its books
+  # are the standard's own showcase for accessibility.
+  - { id: cover.alt, severity: failure }
+  # A technical book is consulted, not read straight through: its landmarks name the contents
+  # and the index as well as where the body begins.
+  - { id: nav.landmarks.present, parameters: { required: [toc, bodymatter, index] } }

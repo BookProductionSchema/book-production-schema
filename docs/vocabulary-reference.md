@@ -1,8 +1,8 @@
-<!-- Generated from bps-base 0.3.0 by `pubstandard docs vocabulary`; the profile is the source, and the next release regenerates this file. -->
+<!-- Generated from bps-base 0.4.0 by `pubstandard docs vocabulary`; the profile is the source, and the next release regenerates this file. -->
 
 # Vocabulary reference
 
-The parts of a book that `bps-base 0.3.0` names: what each means, how it is carried in XHTML, and the style an editor or typesetter uses for it. For vendors, editors and the course; the schema pages (`schema/`) have the detail.
+The parts of a book that `bps-base 0.4.0` names: what each means, how it is carried in XHTML, and the style an editor or typesetter uses for it. For vendors, editors and the course; the schema pages (`schema/`) have the detail.
 
 ## The frame
 
@@ -212,6 +212,15 @@ The parts of a book that `bps-base 0.3.0` names: what each means, how it is carr
 | table | A data table, in its wrapper; thead and tbody as row groups; header cells scoped. | `table` | `Table` |
 | header-cell | A header cell, scoped by the algorithm: colgroup, rowgroup, row or col. | `th` | generated |
 | data-cell | A data cell. | `td` | generated |
+
+## Audio and video
+
+| Name | What it is | XHTML | Style |
+|---|---|---|---|
+| audio | A sound recording with the reading system's controls; its transcript follows it, named by aria-details, and the list of audio links it. | `audio` | generated |
+| video | A video with the reading system's controls, a poster and captions; its transcript follows it, named by aria-details, and the list of video links it. | `video` | generated |
+| media-track | A video's timed text track: WebVTT, kind captions, with srclang and label. | `track` | generated |
+| transcript | The transcript of an audio or video item, immediately after it, which names it with aria-details; its summary says what it transcribes. | `details.transcript` | generated |
 
 ## Inline content
 

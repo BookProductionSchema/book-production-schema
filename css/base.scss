@@ -1,4 +1,4 @@
-/*! bps-base.css 0.2.0 2026-11-02 */
+/*! bps-base.css 0.4.0 2026-11-04 */
 // The Book Production Schema base stylesheet (M1-S04, D37): the one look every house overrides.
 //
 // Authored in SCSS and compiled to plain CSS by `pubstandard css-build` (grass); the compiled
@@ -15,6 +15,7 @@
 @use "base/headings";
 @use "base/box";
 @use "base/figure";
+@use "base/media";
 @use "base/table";
 @use "base/notes";
 @use "base/lists";

@@ -136,6 +136,8 @@ flow =
   | dl
   | figure
   | details
+  | audio
+  | video
   | sectioning
   | pagebreak.block
   | bps.milestone
@@ -202,6 +204,38 @@ details.content =
   element summary { attr.common, inline* },
   (flow | table)*
 details = element details { details.attrs, attribute class { bps.class.details }?, details.content }
+
+# ------------------------------------------------------------------ audio and video (M3-S01)
+# A recording in the flow, with the reading system's controls, and its transcript (a `details`)
+# following it, named by aria-details; the Schematron states the pairing. The fallback content
+# is a paragraph, shown by a reading system that plays no media.
+
+media.attrs =
+  attr.common,
+  attr.semantic,
+  attribute src { xsd:anyURI },
+  attribute controls { "controls" },
+  attribute aria-details { xsd:NCName }?,
+  attribute aria-label { text }?
+audio = element audio { media.attrs, p* }
+video =
+  element video {
+    media.attrs,
+    attribute poster { xsd:anyURI }?,
+    attribute width { xsd:positiveInteger }?,
+    attribute height { xsd:positiveInteger }?,
+    track+,
+    p*
+  }
+track =
+  element track {
+    attr.common,
+    attribute kind { "captions" | "subtitles" | "descriptions" | "chapters" },
+    attribute src { xsd:anyURI },
+    attribute srclang { xsd:language },
+    attribute label { text },
+    attribute default { "default" }?
+  }
 
 # ------------------------------------------------------------------ tables
 

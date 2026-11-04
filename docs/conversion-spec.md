@@ -1,8 +1,8 @@
-<!-- Generated from bps-base 0.3.0 by `pubstandard docs conversion`; the profile is the source, and the next release regenerates this file. -->
+<!-- Generated from bps-base 0.4.0 by `pubstandard docs conversion`; the profile is the source, and the next release regenerates this file. -->
 
 # Conversion specification: Word to the canonical XML
 
-What a converter must produce from a Word manuscript under `bps-base 0.3.0`, in a form a vendor's engineers can implement from. The output is XHTML in the base grammar (`grammar/base.rnc`) with the `bps:` extensions; every style and code below maps to exactly one element and class, and nothing in a manuscript is dropped without a finding.
+What a converter must produce from a Word manuscript under `bps-base 0.4.0`, in a form a vendor's engineers can implement from. The output is XHTML in the base grammar (`grammar/base.rnc`) with the `bps:` extensions; every style and code below maps to exactly one element and class, and nothing in a manuscript is dropped without a finding.
 
 ## 1. Sections
 

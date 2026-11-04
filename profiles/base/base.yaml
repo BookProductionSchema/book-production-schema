@@ -16,7 +16,7 @@
 #
 # Validated and resolved by `pubprofile`; schema: kruxia-production/contracts/profile.schema.json.
 name: bps-base
-version: 0.3.0
+version: 0.4.0
 description: The base vocabulary of a book, its semantics, the metadata policy, the style names and the assertions every house builds on.
 vocabulary:
   # ------------------------------------------------------------------ the frame (vocabulary.md §3)
@@ -262,7 +262,7 @@ vocabulary:
     style: { feature: Figure, role: Alt Long }
     asserts:
       - id: fig.details.pairing
-        test: "let $id := @id return exists(preceding-sibling::*[1][self::h:figure][@aria-details = $id]) and exists(h:summary)"
+        test: "contains-token(@class, 'transcript') or (let $id := @id return exists(preceding-sibling::*[1][self::h:figure][@aria-details = $id]) and exists(h:summary))"
         message: A long description immediately follows the figure that points at it with aria-details, and has a summary.
         severity: failure
         citation: WAI-ARIA 1.2 aria-details; DAISY Knowledge Base html/images
@@ -306,6 +306,44 @@ vocabulary:
     structure: { parents: [table-wrapper] }
   - { name: header-cell, element: th, kind: cell, description: "A header cell, scoped by the algorithm: colgroup, rowgroup, row or col." }
   - { name: data-cell, element: td, kind: cell, description: A data cell. }
+
+  # ------------------------------------------------------------- audio and video (M3-S01)
+  # What the lists of audio and video list (`loa`, `lov`). A recording is a block in the flow
+  # with the reading system's controls, and its transcript follows it, named by aria-details,
+  # as a figure's long description follows the figure. A video carries its captions as a WebVTT
+  # track. No Word style: a manuscript names a recording by a placeholder the converter maps.
+  - name: audio
+    element: audio
+    kind: object
+    description: "A sound recording with the reading system's controls; its transcript follows it, named by aria-details, and the list of audio links it."
+    asserts:
+      - id: av.audio.transcript
+        test: "exists(@controls) and (let $d := @aria-details return exists(following-sibling::*[1][self::h:details][contains-token(@class, 'transcript')][@id = $d]))"
+        message: An audio element has controls, and its transcript follows it, named by aria-details.
+        severity: failure
+        citation: WCAG 2.2 SC 1.2.1 (audio-only, prerecorded); EPUB 3.3 §3.2 (core media types)
+  - name: video
+    element: video
+    kind: object
+    description: "A video with the reading system's controls, a poster and captions; its transcript follows it, named by aria-details, and the list of video links it."
+    asserts:
+      - id: av.video.captions
+        test: "exists(@controls) and exists(h:track[@kind = 'captions'][@srclang][@label]) and (let $d := @aria-details return exists(following-sibling::*[1][self::h:details][contains-token(@class, 'transcript')][@id = $d]))"
+        message: A video has controls and a captions track with its language and label, and its transcript follows it, named by aria-details.
+        severity: failure
+        citation: WCAG 2.2 SC 1.2.2 (captions, prerecorded), SC 1.2.3 (audio description or media alternative)
+  - { name: media-track, element: track, kind: object, description: "A video's timed text track: WebVTT, kind captions, with srclang and label." }
+  - name: transcript
+    element: details
+    class: transcript
+    kind: object
+    description: "The transcript of an audio or video item, immediately after it, which names it with aria-details; its summary says what it transcribes."
+    asserts:
+      - id: av.transcript.pairing
+        test: "let $id := @id return exists(preceding-sibling::*[1][self::h:audio or self::h:video][@aria-details = $id]) and exists(h:summary)"
+        message: A transcript immediately follows the audio or video that names it with aria-details, and has a summary.
+        severity: failure
+        citation: WCAG 2.2 SC 1.2.1, SC 1.2.3 (media alternative); WAI-ARIA 1.2 aria-details
 
   # ------------------------------------------------------------- inline content (vocabulary.md §9)
   - { name: emphasis, element: i, kind: character, description: Emphasis (italic)., style: { role: Emphasis } }
@@ -448,7 +486,7 @@ metadata_policy:
     - { source: DAISY Knowledge Base, date: "2026-11-02", url: https://kb.daisy.org/publishing/docs/metadata/schema.org/ }
 stylesheets:
   # Hashes and version comments are written by `pubstandard css-hash --write` (`just standard`).
-  house: { path: css/base.css, sha256: 5efaf1ddc72edd414522d65b5c81a65a6f45fe5e95273a271714c5d297b48a23, version: "bps-base.css 0.2.0 2026-11-02" }
+  house: { path: css/base.css, sha256: 7ed8665c70617c6bcc334dc441c8180d29e5b2cbfb3d63481d1d7f689a539d44, version: "bps-base.css 0.4.0 2026-11-04" }
   fonts: { path: css/fonts.css, sha256: c19f51078b2c5d95b4dc5592b8eb2a72a4b78a0d3f7dca7a3b98bc3fb7bd6164, version: "bps-fonts.css 0.2.0 2026-11-02" }
   vendor: null
 templates:

@@ -474,6 +474,26 @@ details > summary {
   font-size: 0.833em;
 }
 
+audio,
+video {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin: 1.4em 0;
+}
+
+video {
+  height: auto;
+}
+
+details.transcript {
+  margin: 0 0 1.4em 0;
+}
+details.transcript > summary {
+  font-family: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.833em;
+}
+
 div.table {
   overflow-x: auto;
 }

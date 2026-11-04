@@ -1,5 +1,11 @@
 # Base profile changelog
 
+## 0.4.0 (unreleased, M3)
+
+What the lists of audio and video list, and the rest of the check catalogue that can be audited on an EPUB.
+
+- **Audio and video** (M3-S01): four entries, `audio`, `video`, `media-track` (a WebVTT `track`) and `transcript` (`details.transcript`), with `av.audio.transcript`, `av.video.captions` and `av.transcript.pairing` citing WCAG 2.2 SC 1.2.1 to 1.2.3. A recording is a block in the flow with controls, and its transcript follows it, named by `aria-details`, as a figure's long description follows the figure; `fig.details.pairing` leaves transcripts to their own rule. The grammar gains the three elements; the stylesheet gains `_media.scss`; the packer carries `audio/mpeg`, `audio/mp4`, `video/mp4` and `text/vtt`. The base exemplar gains a one-second tone and a one-second video with captions, so it still uses every entry; its package hash is `b69c92f27ff6ed18a89087846a24ae41f6ba391cf46a61075d026fc1aa041a13`.
+
 ## 0.3.0 (unreleased, M2)
 
 The first set of checks implemented in code (M2-S04), the determination's ISBN policy, and four corrections the first EPUBs made from the exemplar showed.
