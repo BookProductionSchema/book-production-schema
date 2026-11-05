@@ -1,4 +1,4 @@
-# Released by `pubstandard release` from ../book-production-schema/profiles/base/base.yaml: every reference pinned. Do not edit.
+# bps-base 0.2.0, released from profiles/base/base.yaml: every reference pinned. Do not edit.
 name: bps-base
 version: 0.2.0
 description: The base vocabulary of a book, its semantics, the metadata policy, the style names and the assertions every house builds on.

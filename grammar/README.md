@@ -1,18 +1,18 @@
 # grammar
 
-The base grammar of a content document: a RELAX NG compact schema for the strict XHTML subset the base allows, with Schematron for everything a grammar cannot state (D41).
+The base grammar of a content document: a RELAX NG compact schema for the strict XHTML subset the base allows, with Schematron for everything a grammar cannot state.
 
 | File | Written | What it says |
 |---|---|---|
 | `base.rnc` | by hand | what may contain what: the frame, sections, blocks, tables, inline content. Attributes are the few the vocabulary needs, each on the elements that carry them: `id`, `lang`, `dir` and the `bps:` attributes everywhere; `epub:type` and `role` on the elements the vocabulary gives a meaning; `aria-label` and `aria-labelledby` on sections, asides and navs; `aria-details` on a figure; `aria-level` on a paragraph standing as a deep heading |
 | `classes.rnc` | generated | one class-choice pattern per element (`bps.class.p = "text" \| "text-first" \| …`), from the profile's vocabulary; and for every entry with `structure.allowed_children` its own content model (`bps.entry.copyright`), offered per container element as `bps.specific.section` |
 | `house.rnc` | by hand | the include point for a house's own elements; empty in the base |
-| `bps.rnc` | by hand | the Book Production Schema extension namespace in content documents (`kruxia-production/docs/knowledge/extensions.md`) |
+| `bps.rnc` | by hand | the Book Production Schema extension namespace in content documents ([`docs/extensions.md`](../docs/extensions.md)) |
 | `schematron/base.sch` | generated | one pattern per rule: a rule for each `meaning` and `structure` field of each entry (`vocab.<entry>.<aspect>`) and one for each assertion in the profile, each with its id, its severity as `role`, its citation and catalogue check as properties |
 
-The generated files name the profile they come from in their first line. They are committed and complete as they stand: generating them from the profile is how Kruxia maintains them (D44), and `just regenerate` in this repository does it with `kruxia-production` beside it; a fork may maintain them by any means. `kruxia-production`'s tests fail when a committed file is out of date with the profile.
+The generated files name the profile they come from in their first line, and the next release regenerates them. They are committed and complete as they stand; a fork may maintain them by any means.
 
-**Validating a document.** `pubcli validate <package-dir> --profile profiles/base/base.yaml -o <out>` runs Jing over `base.rnc` and the compiled Schematron (SchXslt2 on Saxon-HE) in the `kruxia/xmltools` image and writes the findings, each with its rule id, file, line and XPath, to `stage.json` in `<out>`. A grammar violation is `struct.grammar`; a Schematron finding carries its rule's id. The same tools can be run by hand:
+**Validating a document.** A content document is valid when Jing finds nothing against `base.rnc` and the Schematron, compiled with SchXslt2 and run with Saxon-HE, reports no failed assertion. A grammar violation is `struct.grammar`; a Schematron finding carries its rule's id, its severity as `role`, and its citation. With the public tools:
 
 ```sh
 jing -c grammar/base.rnc chapter.xhtml
@@ -20,4 +20,4 @@ saxon -xsl:schxslt2/transpile.xsl -s:grammar/schematron/base.sch -o:base.xsl
 saxon -xsl:base.xsl -s:chapter.xhtml -o:chapter.svrl
 ```
 
-Content documents are validated after XInclude resolution. XPath in the profile's assertions binds `h` to XHTML (`docs/profile-format.md` §3.6).
+Content documents are validated after XInclude resolution. XPath in the profile's assertions binds `h` to XHTML (`docs/profile-format.md` §3.6). The open agent skill's `skills/book-production-schema/scripts/validate.sh` runs all of this over a package.

@@ -1,4 +1,4 @@
-<!-- Generated from bps-base 0.3.0 by `pubstandard docs vocabulary`; the profile is the source, and the next release regenerates this file. -->
+<!-- Generated from bps-base 0.3.0; the profile is the source, and the next release regenerates this file. -->
 
 # Vocabulary reference
 
@@ -235,7 +235,7 @@ The parts of a book that `bps-base 0.3.0` names: what each means, how it is carr
 | image-left | An image floated left. | `img.image-left` | generated |
 | image-right | An image floated right. | `img.image-right` | generated |
 | image | An image: alt always; empty alt only when presentational; no title. | `img` | generated |
-| equation | An equation in MathML, display block or inline, with alttext; the source of every rendering (D32). | `m:math` | generated |
+| equation | An equation in MathML, display block or inline, with alttext; the source of every rendering. | `m:math` | generated |
 
 ## The reference scheme
 

@@ -1,8 +1,8 @@
-<!-- Generated from bps-base 0.3.0 by `pubstandard docs schema`; the profile is the source, and the next release regenerates this file. -->
+<!-- Generated from bps-base 0.3.0; the profile is the source, and the next release regenerates this file. -->
 
 # The schema of bps-base 0.3.0
 
-One page per entry of the vocabulary: what it means, how each tool spells it, what it must contain, the rules that check it, its CSS and its content model. Generated from the profile whose content address is `b4f046180d62392fc5d16f0071f0d46fc17a45e07fb530350b9c9d634b7c7e88`.
+One page per entry of the vocabulary: what it means, how each tool spells it, what it must contain, the rules that check it, its CSS and its content model. Generated from the profile whose content address is `a1cbaa1f46844338db6227b097e55cc4e75366ac241bbf2e22286d711d9082b1`.
 
 ## The frame
 

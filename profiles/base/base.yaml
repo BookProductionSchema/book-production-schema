@@ -1,9 +1,11 @@
-# The Book Production Schema base profile (M1-S01).
+# yaml-language-server: $schema=../profile.schema.json
+# The Book Production Schema base profile.
 #
 # The vocabulary of a book, its semantics, the metadata policy, the style names every carrier
 # uses, and the assertions that state what the grammar cannot. Every entry is generic book
 # structure with its public semantics (EPUB 3 Structural Semantics Vocabulary, DPUB-ARIA 1.1,
-# WAI-ARIA 1.2); no house name or value appears (a test in kruxia-production greps for them).
+# WAI-ARIA 1.2); no house name or value appears. The principles it keeps are in
+# docs/vocabulary-principles.md.
 #
 # Spellings follow the class rule (docs/profile-format.md §3.1): a paragraph's class is its
 # style's role and modifier, hyphenated; the feature is the enclosing section's class, so
@@ -14,12 +16,12 @@
 # XPath in assertions binds `h` to XHTML, `epub` to the EPUB namespace, `bps` to the Book
 # Production Schema namespace and `m` to MathML.
 #
-# Validated and resolved by `pubprofile`; schema: kruxia-production/contracts/profile.schema.json.
+# The profile format is docs/profile-format.md; its JSON Schema is profiles/profile.schema.json.
 name: bps-base
 version: 0.3.0
 description: The base vocabulary of a book, its semantics, the metadata policy, the style names and the assertions every house builds on.
 vocabulary:
-  # ------------------------------------------------------------------ the frame (vocabulary.md §3)
+  # ------------------------------------------------------------------ the frame
   - { name: subtitle, element: p, class: subtitle, kind: paragraph, meaning: { epub_type: subtitle, role: doc-subtitle }, description: "A section subtitle, inside the section's header.", style: { role: Subtitle } }
   - { name: authors, element: p, class: authors, kind: paragraph, meaning: { epub_type: contributors }, description: "One author line of a section or the title page.", style: { role: Authors } }
   - { name: label, element: span, class: label, kind: character, meaning: { epub_type: label }, description: "The generated word of a title or caption: Chapter, Figure, Table. Generated, never typed." }
@@ -29,7 +31,7 @@ vocabulary:
   - { name: pagebreak, element: span, class: pagebreak, kind: character, meaning: { epub_type: pagebreak, role: doc-pagebreak }, description: "The print page marker, empty, labelled with the bare folio. Produced by the return path, never typed.", structure: { labelled: true }, severity: warning }
   - { name: anchor, element: span, class: anchor, kind: character, description: "A link target with no content: a Word bookmark, an InDesign hyperlink destination." }
 
-  # ------------------------------------------------------------ front matter (vocabulary.md §4)
+  # ------------------------------------------------------------ front matter
   - name: cover
     element: section
     class: cover
@@ -78,7 +80,7 @@ vocabulary:
   - { name: loa, element: nav, class: loa, kind: section, meaning: { epub_type: loa }, description: The list of audio., style: { feature: LOA, role: Title }, structure: { labelled: true } }
   - { name: lov, element: nav, class: lov, kind: section, meaning: { epub_type: lov }, description: The list of video., style: { feature: LOV, role: Title }, structure: { labelled: true } }
 
-  # ------------------------------------------------------------- body sections (vocabulary.md §5)
+  # ------------------------------------------------------------- body sections
   - name: part
     element: section
     class: part
@@ -115,7 +117,7 @@ vocabulary:
   - { name: summary, element: section, class: summary, kind: section, description: A chapter summary., style: { feature: Summary, role: Title }, structure: { labelled: true, parents: [chapter] } }
   - { name: further-reading, element: section, class: further-reading, kind: section, description: Further reading for a chapter., style: { feature: Further Reading, role: Title }, structure: { labelled: true, parents: [chapter] } }
 
-  # ------------------------------------------------------------- back matter (vocabulary.md §6)
+  # ------------------------------------------------------------- back matter
   - { name: appendix, element: section, class: appendix, kind: section, meaning: { epub_type: appendix, role: doc-appendix }, description: An appendix., style: { feature: Appendix, role: Title }, structure: { labelled: true } }
   - { name: appendix-number, element: p, class: number, kind: paragraph, description: The number line of an appendix., style: { feature: Appendix, role: Number } }
   - { name: endnotes, element: section, class: endnotes, kind: section, meaning: { epub_type: endnotes, role: doc-endnotes }, description: The collected notes., style: { feature: Endnotes, role: Title }, structure: { labelled: true, required_children: [endnote-list] } }
@@ -138,7 +140,7 @@ vocabulary:
   - { name: index-entry-4, element: li, class: entry-4, kind: paragraph, meaning: { epub_type: index-entry }, description: A fourth-level entry., style: { feature: Index, role: Entry 4 } }
   - { name: back-matter, element: section, class: back-matter, kind: section, meaning: { epub_type: backmatter }, description: Any other back matter., style: { feature: Back Matter, role: Title }, structure: { labelled: true } }
 
-  # ------------------------------------------------------------- boxed matter (vocabulary.md §7)
+  # ------------------------------------------------------------- boxed matter
   - name: box
     element: aside
     class: box
@@ -175,7 +177,7 @@ vocabulary:
         citation: DPUB-ARIA 1.1 doc-backlink; DAISY Knowledge Base html/notes
   - { name: pullquote, element: aside, class: pullquote, kind: section, meaning: { epub_type: pullquote, role: doc-pullquote }, description: "A pull quote, repeating text from the page.", style: { role: Pull Quote }, structure: { labelled: true } }
 
-  # ------------------------------------------------------------- block content (vocabulary.md §8)
+  # ------------------------------------------------------------- block content
   - { name: text, element: p, class: text, kind: paragraph, description: An indented body paragraph., style: { role: Text } }
   - { name: text-first, element: p, class: text-first, kind: paragraph, description: "The first paragraph after a heading or a block, set full out.", style: { role: Text, modifier: First } }
   - { name: text-break, element: p, class: text-break, kind: paragraph, description: A full-out paragraph after a space break., style: { role: Text, modifier: Break } }
@@ -307,7 +309,7 @@ vocabulary:
   - { name: header-cell, element: th, kind: cell, description: "A header cell, scoped by the algorithm: colgroup, rowgroup, row or col." }
   - { name: data-cell, element: td, kind: cell, description: A data cell. }
 
-  # ------------------------------------------------------------- inline content (vocabulary.md §9)
+  # ------------------------------------------------------------- inline content
   - { name: emphasis, element: i, kind: character, description: Emphasis (italic)., style: { role: Emphasis } }
   - { name: strong, element: b, kind: character, description: Strong (bold)., style: { role: Strong } }
   - { name: superscript, element: sup, kind: character, description: Superscript., style: { role: Superscript } }
@@ -359,9 +361,9 @@ vocabulary:
   - { name: image-left, element: img, class: image-left, kind: object, description: An image floated left. }
   - { name: image-right, element: img, class: image-right, kind: object, description: An image floated right. }
   - { name: image, element: img, kind: object, description: "An image: alt always; empty alt only when presentational; no title." }
-  - { name: equation, element: "m:math", kind: object, description: "An equation in MathML, display block or inline, with alttext; the source of every rendering (D32)." }
+  - { name: equation, element: "m:math", kind: object, description: "An equation in MathML, display block or inline, with alttext; the source of every rendering." }
 
-  # ------------------------------------------- the reference scheme (vocabulary.md §11; D31)
+  # ------------------------------------------- the reference scheme (docs/vocabulary-principles.md §5)
   # One generic mechanism for numerically indexed content: Bible verses, Stephanus pages, Bekker
   # numbers, book and line, legal sections. A vertical profile names its scheme, levels and
   # alias tables; the base names none.
@@ -370,7 +372,7 @@ vocabulary:
   - { name: reference, element: "bps:ref", kind: character, description: "A reference-addressed link: a range or list of addresses in one scheme, resolved per text and edition at build." }
 
 metadata_policy:
-  # Package metadata the base requires (design §6, D36; M1-S05). Every value is a regular
+  # Package metadata the base requires (docs/profile-format.md §4). Every value is a regular
   # expression matched in full. Citations are to the current texts: EPUB 3.3 (W3C Recommendation,
   # revised 13 January 2026) and EPUB Accessibility 1.1 (W3C Recommendation, 17 October 2024),
   # read on 2 November 2026. A specification's MUST is a failure; its SHOULD is a warning.
@@ -447,23 +449,23 @@ metadata_policy:
     - { source: schema.org accessibility properties, date: "2026-11-02", url: https://schema.org/accessibilitySummary }
     - { source: DAISY Knowledge Base, date: "2026-11-02", url: https://kb.daisy.org/publishing/docs/metadata/schema.org/ }
 stylesheets:
-  # Hashes and version comments are written by `pubstandard css-hash --write` (`just standard`).
+  # Each stylesheet's SHA-256 and version comment, recorded whenever the stylesheet is built.
   house: { path: css/base.css, sha256: 5efaf1ddc72edd414522d65b5c81a65a6f45fe5e95273a271714c5d297b48a23, version: "bps-base.css 0.2.0 2026-11-02" }
-  fonts: { path: css/fonts.css, sha256: c19f51078b2c5d95b4dc5592b8eb2a72a4b78a0d3f7dca7a3b98bc3fb7bd6164, version: "bps-fonts.css 0.2.0 2026-11-02" }
+  fonts: { path: css/fonts.css, sha256: 835c71336fe90495ab9d524929d1599e033c0df9928eed66a2ce71c5601aef84, version: "bps-fonts.css 0.2.0 2026-11-02" }
   vendor: null
 templates:
-  # Shortcuts and macros (D43) are stated here when the base has them; a house that wants them
-  # on a Mac and on Windows gets a template for each (M3, with a working editor).
+  # Shortcuts and macros are stated here when the base has them; a house that wants them on a
+  # Mac and on Windows gets a template for each.
   word: { path: templates/word/bps-base.dotx }
-  # The InDesign template joins in M4, with the ICML export.
+  # The InDesign template is not yet published.
 targets:
-  - { name: epub, path: targets/epub.yaml }       # the EPUB rendering's choices live in its target file (D29: the content-document unit)
+  - { name: epub, path: targets/epub.yaml }       # the EPUB rendering's choices live in its target file (the content-document unit among them)
   - { name: kindle, path: targets/kindle.yaml }
 conditions:
-  # The medium facet: the only facet every house uses (extensions.md §3.1).
+  # The medium facet: the only facet every house uses (docs/extensions.md §3.1).
   - { name: print, kind: medium, description: Content that appears only in print. }
   - { name: digital, kind: medium, description: Content that appears only in digital renderings. }
-  # The target facet (D14): a rendering declares the targets it is; a house adds its own.
+  # The target facet: a rendering declares the targets it is; a house adds its own.
   - { name: kindle, kind: target, description: Content only the Kindle rendering carries. }
   - { name: adobe, kind: target, description: Content only the Adobe Digital Editions rendering carries. }
   - { name: nook, kind: target, description: Content only the Nook rendering carries. }
@@ -471,7 +473,7 @@ conditions:
   - { name: app, kind: target, description: "Content only an app export carries." }
   # The edition facet is house-defined; the base declares none.
 asserts:
-  # What a document must keep that the grammar cannot state (check-catalogue.md §4 to §7). What
+  # What a document must keep that the grammar cannot state (docs/vocabulary-principles.md §1). What
   # an entry can state for itself is on the entry: labelling is `structure.labelled`, so one
   # missing label is one finding, from the entry's own rule.
   - id: struct.heading.sequence
@@ -535,10 +537,9 @@ asserts:
     severity: warning
     citation: DAISY Knowledge Base html/links
 audit:
-  # The checks implemented in code, tuned here (D38). Each is specified with its failing and
-  # passing fixtures in the standard's checks/<id>/ catalogue (D39), which any implementation
-  # implements; `pubstandard check-catalogue` verifies the catalogue is complete. M2 implements
-  # them in Kruxia Production.
+  # The checks implemented in code, tuned here (docs/profile-format.md §9). Each is specified
+  # with its failing and passing fixtures in the standard's checks/<id>/ catalogue, which any
+  # implementation implements; every check named here has its folder there.
   checks:
     - id: pkg.metadata.required
       purpose: "Every rule of the metadata policy's required list is met (evaluated by the schema stage)."
