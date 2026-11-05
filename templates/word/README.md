@@ -1,6 +1,6 @@
 # templates/word
 
-The base Word template and its style manifest (M1-S06). The template's styles come from the profile and are checked against it; a house template is generated the same way rather than edited by hand.
+The base Word template and its style manifest. The template's styles come from the profile and are checked against it; a house template is generated the same way rather than edited by hand.
 
 | File | Written | What it is |
 |---|---|---|
@@ -8,7 +8,7 @@ The base Word template and its style manifest (M1-S06). The template's styles co
 | `manifest.yaml` | generated | every Word style the profile implies: its name, type, the style it is based on, the outline level of a section's opening style, the entry it carries and the section code beside it |
 | `bps-base.dotx` | generated | the skeleton with every manifest style added |
 
-From `kruxia-production` beside this repository, `just standard` regenerates both; `pubstandard word-check profiles/base/base.yaml templates/word/bps-base.dotx` reports any style missing, different, or not named by the profile, and `kruxia-production`'s tests fail when either file drifts. `pubstandard word-template` keeps what it does not own: a designer's fonts, sizes and spacing on a style survive a patch, and only the name, type, base style and outline level are set from the profile.
+Both generated files name the profile they come from, and the next release regenerates them. A template conforms when it carries every style of the manifest with the manifest's name, type, base style and outline level; a check of a template against the profile reports any style missing, different, or not named by the profile. Generating a template from the skeleton keeps what it does not own: a designer's fonts, sizes and spacing on a style survive, and only the name, type, base style and outline level are set from the profile.
 
 ## How editorial uses it
 
@@ -17,4 +17,4 @@ From `kruxia-production` beside this repository, `just standard` regenerates bot
 - **Word's own features.** Footnotes and endnotes, bookmarks for cross-reference targets, hyperlinks, comments and tracked changes are Word's, used as Word users already use them; the converter carries each one (comments and revisions are counted and reported, never refused).
 - **What not to type.** Chapter, figure and table numbers are generated, as are the words "Part", "Chapter", "Figure"; page numbers and the page markers come back from the typeset book; a list is a list style, not a typed number and a tab.
 
-The base template has no macros (open question E3: none unless a working editor asks in M3).
+The base template has no macros, and has none until a working editor asks for one.

@@ -1,6 +1,7 @@
-# Book Production Press, the standard's own demonstration imprint: the house profile, first draft (M0).
-# Extends the base by path during development; pinned by hash at release. M3 completes it from the
-# exemplar title, the documentation of the Book Production Schema itself (D40).
+# yaml-language-server: $schema=../profile.schema.json
+# Book Production Press, the standard's own demonstration imprint: the house profile, first draft.
+# Extends the base by path during development; pinned by hash at release. It is completed from the
+# exemplar title, the documentation of the Book Production Schema itself.
 name: book-production-press
 version: 0.1.0
 extends: { path: ../base/base.yaml }

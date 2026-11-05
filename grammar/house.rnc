@@ -1,11 +1,11 @@
-# A house's additional elements (M1-S02): the include point base.rnc offers a house profile.
+# A house's additional elements: the include point base.rnc offers a house profile.
 # The base adds nothing. A house grammar directory replaces this file, defining its elements
 # with their class patterns from the house's generated classes.rnc, for example:
 #
 #   bps.house.flow = element pre { attr.common, attribute class { bps.class.pre }?, text }
 #   bps.house.inline = element code { attr.common, attribute class { bps.class.code }?, text }
 #
-# New elements for every house enter through the base, not here (extensions.md §10).
+# New elements for every house enter through the base, not here (docs/extensions.md §10).
 
 bps.house.flow = notAllowed
 bps.house.inline = notAllowed

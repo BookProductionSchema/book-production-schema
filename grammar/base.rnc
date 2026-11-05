@@ -1,13 +1,13 @@
-# The Book Production Schema base grammar (M1-S02): the strict XHTML subset a content document
+# The Book Production Schema base grammar: the strict XHTML subset a content document
 # of the canonical XML may use. RELAX NG, compact syntax.
 #
 # What may contain what is stated here; which classes an element may carry is generated from
-# the profile into classes.rnc (`pubstandard grammar-classes`), as is the content model of any
-# entry that states `allowed_children` (bps.entry.<name>, offered per container element as
+# the profile into classes.rnc, as is the content model of any entry that states
+# `allowed_children` (bps.entry.<name>, offered per container element as
 # bps.specific.<element>); everything the grammar cannot state (context, meaning, labelling,
-# sequence) is Schematron generated from the same profile into schematron/base.sch
-# (`pubstandard grammar-schematron`). This file is written by hand and changes only when the
-# base adds an element or gives one a new attribute.
+# sequence) is Schematron generated from the same profile into schematron/base.sch. This file
+# is written by hand and changes only when the base adds an element or gives one a new
+# attribute.
 #
 # Attributes are the few the vocabulary needs, each on the elements that carry them: the
 # semantic pair (epub:type, role) on the elements the vocabulary gives a meaning; the label
@@ -17,7 +17,7 @@
 # Include points:
 #   classes.rnc   generated: bps.class.* (class lists), bps.entry.* and bps.specific.* (content models)
 #   house.rnc     a house's additional elements (bps.house.flow, bps.house.inline); empty here
-#   bps.rnc       the Book Production Schema extension namespace (extensions.md)
+#   bps.rnc       the Book Production Schema extension namespace (docs/extensions.md)
 #
 # Each element the generator may name as an allowed child is factored into <pattern>.attrs
 # and <pattern>.content, so a generated model can say "this element with exactly this class".
@@ -281,7 +281,7 @@ img.attrs =
 img.content = empty
 img = element img { img.attrs, attribute class { bps.class.img }?, img.content }
 
-# MathML is validated by its own schema at build (D32); here any MathML element is allowed.
+# MathML is validated by its own schema at build; here any MathML element is allowed.
 m.math = element m:math { m.attributes, m.content* }
 m.any = element m:* { m.attributes, m.content* }
 m.attributes = attribute * - (bps:* | epub:*) { text }*

@@ -1,8 +1,8 @@
-<!-- Generated from bps-base 0.2.0 by `pubstandard docs schema`; the profile is the source, and the next release regenerates this file. -->
+<!-- Generated from bps-base 0.2.0; the profile is the source, and the next release regenerates this file. -->
 
 # equation
 
-An equation in MathML, display block or inline, with alttext; the source of every rendering (D32).
+An equation in MathML, display block or inline, with alttext; the source of every rendering.
 
 | | |
 |---|---|
