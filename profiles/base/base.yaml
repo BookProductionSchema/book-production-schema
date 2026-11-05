@@ -542,7 +542,7 @@ audit:
   # implementation implements; every check named here has its folder there.
   checks:
     - id: pkg.metadata.required
-      purpose: "Every rule of the metadata policy's required list is met (evaluated by the schema stage)."
+      purpose: "Every rule of the metadata policy's required list is met."
       citation: EPUB 3.3 §5.5; EPUB Accessibility 1.1 §2.2 (discovery metadata); schema.org accessibility properties
       severity: failure
       weight: 3
@@ -703,19 +703,19 @@ audit:
       fixtures: { failing: checks/nav.backlinks/failing, passing: checks/nav.backlinks/passing }
     - id: css.identity
       purpose: "The linked house stylesheet is the one the profile hashes, after line-ending normalisation."
-      citation: "The profile's stylesheets.house (the house stylesheet's identity, D37)"
+      citation: "The profile's stylesheets.house (the house stylesheet's identity)"
       severity: failure
       weight: 2
       fixtures: { failing: checks/css.identity/failing, passing: checks/css.identity/passing }
     - id: css.version-comment
       purpose: "The house stylesheet's version comment is the profile's."
-      citation: "The profile's stylesheets.house (version, D37)"
+      citation: "The profile's stylesheets.house (version)"
       severity: warning
       weight: 1
       fixtures: { failing: checks/css.version-comment/failing, passing: checks/css.version-comment/passing }
     - id: css.vendor-extra
       purpose: A document links at most one stylesheet besides the house and fonts stylesheets.
-      citation: "The profile's stylesheets.vendor (one additional stylesheet, D37)"
+      citation: "The profile's stylesheets.vendor (one additional stylesheet)"
       severity: failure
       weight: 1
       fixtures: { failing: checks/css.vendor-extra/failing, passing: checks/css.vendor-extra/passing }

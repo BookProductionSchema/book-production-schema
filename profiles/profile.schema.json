@@ -283,7 +283,7 @@
       "properties": {
         "isbn": {
           "$ref": "#/$defs/IsbnPolicy",
-          "description": "Whether a submission must name an ISBN (M2-S05): `required` (the default) makes a\nsubmission without one `failed` (`det.isbn.missing`); `optional` does not. Either way a\nnamed ISBN must be one the package states, if it states any (`det.isbn.mismatch`)."
+          "description": "Whether a submission must name an ISBN: `required` (the default) makes a submission\nwithout one `failed` (`det.isbn.missing`); `optional` does not. Either way a named ISBN\nmust be one the package states, if it states any (`det.isbn.mismatch`)."
         },
         "must_review": {
           "description": "Rules whose warnings make a title `conditional` rather than `clean`.",

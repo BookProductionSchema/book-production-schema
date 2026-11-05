@@ -6,7 +6,7 @@ For each check, what its finding means and how it is repaired, from the check ca
 
 ## `pkg.metadata.required`
 
-Every rule of the metadata policy's required list is met (evaluated by the schema stage) (failure).
+Every rule of the metadata policy's required list is met (failure).
 
 Add the metadata the rule names, in the form its text pattern asks for; the rule's citation says why. The profile's metadata policy lists every required item and its pattern.
 
@@ -80,7 +80,7 @@ Give the cover image an `alt` that names the book: its title, and what the profi
 
 The cover image is JPEG or PNG, in RGB or greyscale (warning).
 
-Re-export the cover as a JPEG or PNG (whatever the profile's `formats` names) in RGB or greyscale. A CMYK cover from a print file must be converted to RGB, not just re-saved; check the colours after converting.
+Re-export the cover as a JPEG or PNG (whatever the profile's `formats` names) in RGB or greyscale. A CMYK cover from a print file must be converted to RGB, not merely re-saved; check the colours after converting.
 
 ## `cover.pixels.min`
 
