@@ -1,6 +1,6 @@
 # css
 
-The base stylesheet and fonts: the one look every house overrides (D37).
+The base stylesheet and fonts: the one look every house overrides.
 
 | File | Written | What it is |
 |---|---|---|
@@ -14,13 +14,7 @@ The base stylesheet and fonts: the one look every house overrides (D37).
 
 **Rules for the stylesheet.** Sizes in `em` from the reading system's own root size; no media queries, which reading systems ignore or misapply; no backgrounds or fixed colours, so a reader's dark or sepia theme stays readable (rules use `currentColor`); nothing beyond what the DAISY Knowledge Base lists as safe for reading systems. A heading's selector names its class, not its element, because the element is the depth.
 
-**Building and identity.** From `kruxia-production` beside this repository:
-
-```sh
-just standard     # css-build base.scss -> base.css; css-hash --write; then the grammar
-```
-
-`pubstandard css-build` compiles with `grass` (a Rust implementation of Sass that tracks dart-sass) and keeps the source's version comment as the first line (`/* bps-base.css 0.2.0 2026-11-02 */`). `pubstandard css-hash --write` records each stylesheet's SHA-256 and version comment in the profile's `stylesheets` block; no one types a hash. `pubstandard css-selectors` lists any selector no vocabulary entry reaches (there are none) and the entries no rule styles. `kruxia-production`'s tests fail when `base.css`, the hashes or the selectors drift from their sources. The compiled `base.css` is committed and complete as it stands; compiling it from the SCSS is how Kruxia maintains it (D44).
+**Building and identity.** `base.css` is compiled from `base.scss` by a Sass compiler (dart-sass, or an implementation that tracks it) in the expanded style, with the source's version comment kept as its first line (`/* bps-base.css 0.2.0 2026-11-02 */`); with dart-sass, `sass --no-source-map --style=expanded base.scss base.css`. The profile's `stylesheets` block records each stylesheet's SHA-256 (`sha256sum base.css`, or `shasum -a 256`) and its version comment, and the audit compares them with the file a package carries; no one types a hash. Every selector of `base.css` reaches a vocabulary entry. The compiled `base.css` is committed and complete as it stands, and each base release recompiles it and re-records its hash.
 
 **A house's stylesheet.** A house writes its own entry, `profiles/<house>/css/house.scss`, whose settings partial configures `base/_settings.scss` (`@forward "…/css/base/settings" with (…)`) before it `@use`s the base's partials and then its own; the compiled `house.css` is complete, so a book links it alone. `just standard` compiles each house's sheet (`pubstandard css-build <profile>`, the paths from `pubstandard::house::Paths`) and records its hashes. Book Production Press's is the example (`profiles/book-production-press/README.md`, "The house's look").
 

@@ -1,6 +1,6 @@
 # The profile format
 
-*The grammar of a Book Production Schema profile document: what a profile is, every field it may carry, how a house profile layers on the base, and how a profile is validated and identified. This is the narrative reference, checked by hand against the generated field-by-field reference, [`profile-fields.md`](profile-fields.md), at each base release. The types are the source of truth: `crates/pubprofile/src/profile.rs` and `audit.rs` in `kruxia-production`, from which `contracts/profile.schema.json` is generated.*
+*The grammar of a Book Production Schema profile document: what a profile is, every field it may carry, how a house profile layers on the base, and how a profile is validated and identified. This is the narrative reference, checked by hand against the generated field-by-field reference, [`profile-fields.md`](profile-fields.md), at each base release. The profile's JSON Schema, [`profiles/profile.schema.json`](../profiles/profile.schema.json), states every field and its type exactly; where this document and the schema differ, the schema is right and this document is corrected.*
 
 ## 1. What a profile is
 
@@ -40,11 +40,11 @@ Every section other than `name` and `version` may be omitted; an omitted section
 
 ## 3. The vocabulary
 
-`vocabulary` is the vocabulary of the content documents: the canonical XML of a publication is XHTML with the `bps:` production namespace (D7), so `element` and `class` are the XHTML element and class that carry each entry. One entry is one meaning: the element and class that carry it, its semantic attributes, how each authoring tool spells it, and the structural constraints the audit checks.
+`vocabulary` is the vocabulary of the content documents: the canonical XML of a publication is XHTML with the `bps:` production namespace ([`extensions.md`](extensions.md)), so `element` and `class` are the XHTML element and class that carry each entry. One entry is one meaning: the element and class that carry it, its semantic attributes, how each authoring tool spells it, and the structural constraints the audit checks.
 
 ```yaml
 - name: figure                               # required: stable key; what a child overrides by; the section code for a section
-  element: figure                            # required: the element in the canonical XHTML (D7)
+  element: figure                            # required: the element in the canonical XHTML
   class: null                                # optional: the class, when the element alone is not enough
   kind: object                               # required: paragraph | character | section | list | table | cell | object (§3.2)
   description: A figure with its caption.    # plain language
@@ -95,7 +95,7 @@ In XHTML and CSS the feature is not repeated on every paragraph: it is the class
 
 **Sections.** The profile does not say how a house marks its sections, because that is a fact about a manuscript, not about a section type: the same house's freelancers will open a chapter with the `Chapter Title` style, with a `<chapter>` code and with a Word section break, and the converter recognises all three, a code taking precedence over a composed style and a composed style over a section break. The profile carries only what each approach consumes: the opening paragraph style (`style`) and the section code, which is the entry's `name`. The template carries what all three need: the composed styles, a `Section` style for code paragraphs, and the outline levels.
 
-The element does not decide whether an entry is a section; the kind does. The base's extract (`blockquote`, kind `paragraph`, style `Extract`) is one paragraph in Word, identified by its paragraph style alone and wrapped in the element by the converter; a house's multi-paragraph excerpt (`blockquote`, kind `section`) is opened and closed in the manuscript. An entry of kind `section` whose element cannot contain paragraphs is an error in the profile, which the grammar generator reports (M1-S02). An entry that needs two kinds, a box as a `section` whose text is `paragraph`, is two entries, which is how the base treats `box` and its `Box Text` paragraphs. The template generators (M1-S06) emit a style for each kind the carrier has and skip the rest: Word gets no style for `cell`, and InDesign attaches a `list` to the paragraph styles that use it rather than emitting a style.
+The element does not decide whether an entry is a section; the kind does. The base's extract (`blockquote`, kind `paragraph`, style `Extract`) is one paragraph in Word, identified by its paragraph style alone and wrapped in the element by the converter; a house's multi-paragraph excerpt (`blockquote`, kind `section`) is opened and closed in the manuscript. An entry of kind `section` whose element cannot contain paragraphs is an error in the profile, which generating the grammar reports. An entry that needs two kinds, a box as a `section` whose text is `paragraph`, is two entries, which is how the base treats `box` and its `Box Text` paragraphs. Generating a template emits a style for each kind the carrier has and skip the rest: Word gets no style for `cell`, and InDesign attaches a `list` to the paragraph styles that use it rather than emitting a style.
 
 ### 3.3 Structure
 
@@ -118,7 +118,7 @@ All of `structure` is optional. Names in `parents` and the children lists are en
 
 ### 3.4 Severity and weight
 
-`severity` is the one vocabulary the whole system uses (design §6, D36):
+`severity` is the one vocabulary every finding uses:
 
 | Severity | Effect |
 |---|---|
@@ -191,7 +191,7 @@ What this does not allow, deliberately: a house cannot ship a hand-written Schem
 
 ### 3.7 What the validator enforces
 
-The vocabulary has principles a profile must keep (`vocabulary.md` §1 in `kruxia-production/docs/knowledge/`). Those that are properties of the profile are checked by `pubprofile` every time a profile resolves, and every problem is reported, one per line; those that are properties of a document are assertions in the base (§3.6) and run on every document.
+The vocabulary has principles a profile must keep ([`vocabulary-principles.md`](vocabulary-principles.md) §1). Those that are properties of the profile are checked every time a profile is validated and resolved, and every problem is reported, one per line; those that are properties of a document are assertions in the base (§3.6) and run on every document.
 
 | Rule | Why |
 |---|---|
@@ -231,11 +231,11 @@ metadata_policy:
 
 A rule matches a package-document element by name, by its attributes and optionally by its text. Every value in a rule is a regular expression matched in full, attribute values and text alike; a literal with no metacharacters is its own regex, so `property: schema:accessMode` means exactly that and `refines: "#.*"` is a pattern. `required` rules must match at least one element; `prohibited` rules must match none. Every rule carries a public citation; a rule without one is rejected at load. A finding is a failure unless the rule sets `severity`: the base follows its sources, so a specification's MUST is a failure and its SHOULD a warning (EPUB Accessibility 1.1 §2.2 makes `accessMode`, `accessibilityFeature` and `accessibilityHazard` a MUST and the summary and `accessModeSufficient` a SHOULD). `since` records the guidance version the rule was taken from and `reason` why it exists; a prohibition always says why. `tool_conditions` lets a rule apply only under given tool versions (`epubcheck >=5.1` holds when the run names EPUBCheck 5.1 or later; a rule whose tool is not named is not applied), so a policy can follow EPUBCheck across releases without forking. A value that is not a valid regular expression is a finding against the profile (`profile.metadata.pattern`), and that rule is not applied.
 
-The same policy governs the package document of a built EPUB and the control file of a package (`docs/package.md`), whose metadata has the same shape, so a metadata finding is the same before and after the build. `pubstandard metadata-check <profile> <document>` evaluates it against either, with `--tool name=version` for the tool conditions.
+The same policy governs the package document of a built EPUB and the control file of a package (`docs/package.md`), whose metadata has the same shape, so a metadata finding is the same before and after the build. An evaluation of the policy against either document is given the name and version of each tool that ran, for the tool conditions.
 
 ### 4.2 Guidance
 
-`guidance` records which public documents the policy follows, with the date each was read, so a policy can be re-verified against current guidance (M2) and the date of every threshold is known.
+`guidance` records which public documents the policy follows, with the date each was read, so a policy can be re-verified against current guidance and the date of every threshold is known.
 
 ### 4.3 A certifier's rules
 
@@ -247,7 +247,7 @@ A house that follows a certifier beyond the public specifications does not write
 grammar:
   house: { path: profiles/book-production-press/grammar/house.rnc, sha256: … }   # sha256 written by grammar-hash
 stylesheets:
-  house:  { path: css/base.css, sha256: …, version: "bps-base.css 0.2.0 2026-11-02" }   # sha256 and version written by css-hash
+  house:  { path: css/base.css, sha256: …, version: "bps-base.css 0.2.0 2026-11-02" }   # sha256 and version written when it is built
   fonts:  { path: css/fonts.css }   # the @font-face declarations, separate so a house may drop them
   vendor: null                 # one additional vendor stylesheet the house allows
 templates:
@@ -262,13 +262,13 @@ templates:
   indesign: { path: templates/indesign/base.indt }
 ```
 
-**The house grammar.** The base grammar (`grammar/base.rnc`) includes `house.rnc`, the include point where a house adds the XHTML elements its vocabulary names that the base grammar lacks: `bps.house.flow` for block elements and `bps.house.inline` for inline ones, each `notAllowed` in the base. A house that adds such elements writes its own `house.rnc` by hand, under `profiles/<house>/grammar/`, defining them with their class patterns from the house's generated `classes.rnc` (Book Production Press's adds `pre`, `code` and `dfn`), and names it in `grammar.house`. It adds XHTML elements there and `bps:` tokens in its vocabulary, never `bps:` elements (`kruxia-production/docs/knowledge/extensions.md` §10). The house's `classes.rnc` and `schematron/house.sch` are generated beside it for the resolved profile, the base's entries and rules included, and a validation under the house composes the base's `base.rnc`, `bps.rnc` and `package.rnc` with the house's `classes.rnc` and `house.rnc` and runs the house's Schematron in place of the base's. Like a stylesheet, the file is named by path and identified by its SHA-256, which `pubstandard grammar-hash --write` writes beside the path in development and `pubstandard release` pins at release; a released profile names it by hash. Under `extends`, `grammar.house` is the child's when set, else the parent's, and a layer may not carry it. The base names none.
+**The house grammar.** The base grammar (`grammar/base.rnc`) includes `house.rnc`, the include point where a house adds the XHTML elements its vocabulary names that the base grammar lacks: `bps.house.flow` for block elements and `bps.house.inline` for inline ones, each `notAllowed` in the base. A house that adds such elements writes its own `house.rnc` by hand, under `profiles/<house>/grammar/`, defining them with their class patterns from the house's generated `classes.rnc` (Book Production Press's adds `pre`, `code` and `dfn`), and names it in `grammar.house`. It adds XHTML elements there and `bps:` tokens in its vocabulary, never `bps:` elements (`docs/extensions.md` §10). The house's `classes.rnc` and `schematron/house.sch` are generated beside it for the resolved profile, the base's entries and rules included, and a validation under the house composes the base's `base.rnc`, `bps.rnc` and `package.rnc` with the house's `classes.rnc` and `house.rnc` and runs the house's Schematron in place of the base's. Like a stylesheet, the file is named by path and identified by its SHA-256, which `pubstandard grammar-hash --write` writes beside the path in development and `pubstandard release` pins at release; a released profile names it by hash. Under `extends`, `grammar.house` is the child's when set, else the parent's, and a layer may not carry it. The base names none.
 
 **The profile bundle.** A stage that runs in a workflow has no checkout of the standard, so the files a profile names by hash travel with it: the profile bundle is one zip of `profile.json`, the resolved profile, and `files/<sha256>` for every file the profile names with a hash (the house grammar, and the house, fonts and vendor stylesheets). A file whose bytes do not hash to its name is refused when the bundle is read (`kruxia-production`'s `pubprofile::bundle`).
 
-A Word template may carry **keyboard shortcuts** and **macros** (D43). Shortcuts are stated per style in the profile; because Windows and Mac keys differ, a house that uses them gets two generated templates, one per platform, from the one manifest. A shortcut names a paragraph or character style of the manifest by its generated name, and its keys as modifiers then one key joined by `+`: `Ctrl`, `Alt` and `Shift` on either platform, `Opt` (or `Option`) and `Cmd` (or `Command`) on a Mac, and a letter, a digit or `F1` to `F24`; it needs `Ctrl`, `Alt` or `Cmd`, so that it never replaces typing, and no two shortcuts on a platform share their keys or their style. The manifest lists them; `pubstandard word-template` writes them as Word's key map customisations (the part `word/customizations.xml`, as Microsoft's MS-OI29500 and MS-OE376 specify it) into `<house>-windows.dotx` and `<house>-mac.dotx` beside the platform-neutral template `templates.word` names, which carries none; and `pubstandard word-check --platform` reports a shortcut a template lacks (`word.shortcut.missing`) or binds to other keys (`word.shortcut.different`). Macros are listed by name and purpose so the editorial guide can teach them; the VBA itself lives in the macro-enabled template (`.dotm`), maintained by hand, and `pubstandard word-check` reports a listed macro the template lacks. The base carries none until a working editor asks for one (M3).
+A Word template may carry **keyboard shortcuts** and **macros**. Shortcuts are stated per style in the profile; because Windows and Mac keys differ, a house that uses them gets two generated templates, one per platform, from the one manifest. A shortcut names a paragraph or character style of the manifest by its generated name, and its keys as modifiers then one key joined by `+`: `Ctrl`, `Alt` and `Shift` on either platform, `Opt` (or `Option`) and `Cmd` (or `Command`) on a Mac, and a letter, a digit or `F1` to `F24`; it needs `Ctrl`, `Alt` or `Cmd`, so that it never replaces typing, and no two shortcuts on a platform share their keys or their style. The manifest lists them; `pubstandard word-template` writes them as Word's key map customisations (the part `word/customizations.xml`, as Microsoft's MS-OI29500 and MS-OE376 specify it) into `<house>-windows.dotx` and `<house>-mac.dotx` beside the platform-neutral template `templates.word` names, which carries none; and `pubstandard word-check --platform` reports a shortcut a template lacks (`word.shortcut.missing`) or binds to other keys (`word.shortcut.different`). Macros are listed by name and purpose so the editorial guide can teach them; the VBA itself lives in the macro-enabled template (`.dotm`), maintained by hand, and a check of the template against the profile reports a listed macro the template lacks. The base carries none until a working editor asks for one.
 
-A stylesheet is identified by its SHA-256 and the version comment inside the file; the audit's stylesheet check compares the hash in the profile with the file in the package. **No one types a hash.** A profile in development references everything by path: the parent, the layers, the stylesheets, the templates. At release, tooling computes and writes the hashes (`pubstandard css-hash --write` for stylesheets and templates, `pubstandard grammar-hash --write` for the house grammar, `pubstandard release` to pin `extends` and `layers` by the content address of what the path resolved to), and the released profile is what the archive stores and the audit reads. A house editor edits paths; the hashes are the tool's record of what those paths meant on the day. A title may carry a stylesheet of its own that overrides the house's; that needs no permission in the profile, and the audit reports it and checks its selectors against the vocabulary like any other. The base and house stylesheets are authored in SCSS and compiled to plain CSS by the standard's tooling (D37); the hash is taken over the compiled file, which is what the package carries. A vendor stylesheet and a per-title stylesheet are plain CSS. A template manifest names the file, its hash when pinned, and any style names the template must define beyond those generated from the vocabulary (`extra_styles`). The Word styles a profile implies are generated from the vocabulary's style names (M1-S06), so the template is checked against the profile rather than maintained beside it.
+A stylesheet is identified by its SHA-256 and the version comment inside the file; the audit's stylesheet check compares the hash in the profile with the file in the package. **No one types a hash.** A profile in development references everything by path: the parent, the layers, the stylesheets, the templates. At release, tooling computes and writes the hashes (each stylesheet's, template's and house grammar's SHA-256, and `extends` and `layers` pinned by the content address of what the path resolved to), and the released profile is what the archive stores and the audit reads. A house editor edits paths; the hashes are the tool's record of what those paths meant on the day. A title may carry a stylesheet of its own that overrides the house's; that needs no permission in the profile, and the audit reports it and checks its selectors against the vocabulary like any other. The base and house stylesheets are authored in SCSS and compiled to plain CSS by a Sass compiler (`css/README.md`); the hash is taken over the compiled file, which is what the package carries. A vendor stylesheet and a per-title stylesheet are plain CSS. A template manifest names the file, its hash when pinned, and any style names the template must define beyond those generated from the vocabulary (`extra_styles`). The Word styles a profile implies are generated from the vocabulary's style names, so the template is checked against the profile rather than maintained beside it.
 
 ## 6. Targets and conditions
 
@@ -280,7 +280,7 @@ conditions:
   - { name: digital, kind: medium, description: Content that appears only in digital renderings. }
 ```
 
-A target is a vendor rendering target the house produces, pointing at the target's rule file in the standard repository. A condition is one token in the conditions vocabulary (design §5.2), matched whole and never as a substring; `kind` is `medium` (print against digital and the like), `edition` (an edition or translation) or `target` (a vendor rendering target). Both lists merge by name under `extends`.
+A target is a vendor rendering target the house produces, pointing at the target's rule file in the standard repository. A condition is one token in the conditions vocabulary ([`extensions.md`](extensions.md) §3.1), matched whole and never as a substring; `kind` is `medium` (print against digital and the like), `edition` (an edition or translation) or `target` (a vendor rendering target). Both lists merge by name under `extends`.
 
 ## 7. What is not in the profile
 
@@ -289,7 +289,7 @@ Three things a reader might look for here live elsewhere, each with the thing it
 | Question | Where |
 |---|---|
 | Who may override a finding, whether overrides expire, what a vendor sees of them | `audit.overrides` (§9), beside the determination policy and the override vocabulary |
-| The unit of an EPUB content document (one per top-level section, by split rules, as authored; D29), and every other rendering choice | the target's file: `targets` names `epub` and the vendor targets, and each target's choices are in its own file |
+| The unit of an EPUB content document (one per top-level section, by split rules, as authored), and every other rendering choice | the target's file: `targets` names `epub` and the vendor targets, and each target's choices are in its own file |
 | Whether heading levels inside boxed matter continue or restart | `structure.headings` on the entry (§3.3) |
 
 A house with no parts disables `part` with a patch; the nav generator reads `structure.parents` for nesting. The profile states what things are, what the package must say, what the house ships with and how it composes; judgement about findings is the profile's `audit` section and rendering choices are the targets'.
@@ -302,7 +302,7 @@ extends: { path: ../base/base.yaml, hash: 4bb65b…ebd0c }  # released: the path
 extends: { hash: 4bb65b…ebd0c }                           # released, no checkout: from the archive or a release directory
 ```
 
-A parent by path is loaded relative to the child file. A parent by path **and** hash is loaded by path and refused if its resolved content address is not the hash, so a pinned profile stays readable from a checkout and a changed parent is caught rather than used. A parent by hash alone is found in the registry the application fills from the archive or, failing that, in a release directory of `<hash>.yaml` files that `pubstandard release` writes under `profiles/releases/` in the standard repository, and the file's resolved content address is checked against the hash asked for. The same three forms apply to `layers`. No one types a hash: `pubstandard release` adds it beside the path. The chain may be any depth (base, group core, imprint); a cycle is an error.
+A parent by path is loaded relative to the child file. A parent by path **and** hash is loaded by path and refused if its resolved content address is not the hash, so a pinned profile stays readable from a checkout and a changed parent is caught rather than used. A parent by hash alone is found in a registry an implementation fills (from its archive, say) or, failing that, in a release directory of `<hash>.yaml` files, such as the standard's `profiles/releases/`, each a released profile named by its content address, and the file's resolved content address is checked against the hash asked for. The same three forms apply to `layers`. No one types a hash: releasing the profile adds it beside the path. The chain may be any depth (base, group core, imprint); a cycle is an error.
 
 Resolution merges the child over the resolved parent, section by section:
 
@@ -356,7 +356,7 @@ The content hash is taken over the resolved profile, so a house's hash changes w
 
 ## 9. The audit section
 
-The profile's rules so far are data the validator runs: metadata rules, assertions, structure. The rest of the audit is checks implemented in code, EPUBCheck, Ace and the application's own checks on covers, navigation, images and tables, and how every finding, from either source, is judged. That is the `audit` section (D38). It is part of the profile, so one content address covers everything a title was checked against, it merges under `extends` by id like everything else, it is patched with `check_patches`, and a layer may carry it, so a certifier's layer can raise a check's severity.
+The profile's rules so far are data the validator runs: metadata rules, assertions, structure. The rest of the audit is checks implemented in code, EPUBCheck, Ace and the audit's own checks on covers, navigation, images and tables, and how every finding, from either source, is judged. That is the `audit` section. It is part of the profile, so one content address covers everything a title was checked against, it merges under `extends` by id like everything else, it is patched with `check_patches`, and a layer may carry it, so a certifier's layer can raise a check's severity.
 
 ```yaml
 audit:
@@ -375,7 +375,7 @@ audit:
     must_review: [cover.pixels.min]     # warnings on these make a title conditional rather than clean
     isbn: required                      # required (the default) | optional: whether a submission names its ISBN
   override_vocabulary: [false-positive, accepted-risk, house-exception, vendor-limitation]
-  overrides:                            # D36
+  overrides:                            # who may override, and for how long
     roles: [production]                 # who may record an override
     expires_after_days: null            # none means no expiry
     vendor_visibility: exists           # exists | none | full
@@ -384,17 +384,17 @@ check_patches:                          # a house changes one field of a base ch
     severity: failure
 ```
 
-Every check has a stable id, present on every finding it produces, a purpose, a public citation (a house check cites the house's style guide) and the pair of fixtures that must and must not produce the finding. For the base, each check is specified in the standard's `checks/<id>/` catalogue, with its fixtures, precisely enough for any implementation to implement it (D39): conformance is defined by the catalogue, and the application that runs the checks is one implementation of it. Assertion ids (§3.6) and check ids share one space. The base's audit section works with no house profile at all, because a publisher's first contact with the audit is on their existing files.
+Every check has a stable id, present on every finding it produces, a purpose, a public citation (a house check cites the house's style guide) and the pair of fixtures that must and must not produce the finding. For the base, each check is specified in the standard's `checks/<id>/` catalogue, with its fixtures, precisely enough for any implementation to implement it: conformance is defined by the catalogue, and any audit that runs the checks is one implementation of it. Assertion ids (§3.6) and check ids share one space. The base's audit section works with no house profile at all, because a publisher's first contact with the audit is on their existing files.
 
-The determination is a function of every stage's findings and this section (the check catalogue's determination rules): `failed` when any finding is a failure; `conditional` when none is but a warning comes from a rule in `must_review`; `clean` otherwise; `error` when a stage did not run, since then nothing is known. `isbn: required` makes a submission that names no ISBN `failed` (`det.isbn.missing`); with `optional` it may name none. Either way an ISBN the submission names must have a valid check digit (`det.isbn.invalid`) and must be one the package states when it states any (`det.isbn.mismatch`); a package that states none is a warning (`det.isbn.absent`). An override in force removes the findings it matches before the determination is made.
+The determination is a function of every finding of the audit (the validator's, EPUBCheck's, Ace's and the checks') and this section: `failed` when any finding is a failure; `conditional` when none is but a warning comes from a rule in `must_review`; `clean` otherwise; `error` when any part of the audit did not run, since then nothing is known. `isbn: required` makes a submission that names no ISBN `failed` (`det.isbn.missing`); with `optional` it may name none. Either way an ISBN the submission names must have a valid check digit (`det.isbn.invalid`) and must be one the package states when it states any (`det.isbn.mismatch`); a package that states none is a warning (`det.isbn.absent`). An override in force removes the findings it matches before the determination is made.
 
 ## 10. Reading and validating a profile
 
-- **The schema.** `contracts/profile.schema.json` in `kruxia-production` is generated from the types and checked for drift in CI. An editor with JSON Schema support (VS Code with the YAML extension, for one) validates a profile as it is typed when the schema is associated with the file.
-- **The library.** `pubprofile` loads (`yaml::from_path`), resolves (`Resolver::resolve_path`), hashes (`ResolvedProfile::hash`) and queries (`semantics_of`, `expect`, `word_style_for`, `indesign_style_for`, `metadata_policy`) a profile; YAML errors carry file, line and column. The tests in `crates/pubprofile/tests/profiles.rs` are worked examples of each operation over the synthetic fixtures in `fixtures/profiles/`.
+- **The schema.** [`profiles/profile.schema.json`](../profiles/profile.schema.json) is the JSON Schema of a profile document. An editor with JSON Schema support (VS Code with the YAML extension, for one) validates a profile as it is typed when the schema is associated with the file; the profiles in this repository associate it with a first line, `# yaml-language-server: $schema=../profile.schema.json`, which as a comment changes nothing in the profile.
+- **Reading a profile.** A tool that reads a profile loads it (YAML or JSON), validates it against the schema and the rules of §3.7, and resolves it through its parents and layers (§8); it reports every problem with its file, line and column, one per line, rather than stopping at the first. Its identity is the content address of §1.
 - **The examples.** `profiles/base/base.yaml` is the base; `profiles/book-production-press/book-production-press.yaml` is a house profile that extends it by path, adds four entries and one metadata rule, and sets its own stylesheet and template.
-- **The semantics query.** `semantics_of(element, class)` returns the entry's `meaning`; `expect(element)` returns every entry an element may carry.
-- **The command line.** `pubstandard profile-check <profile>` loads, validates and resolves a profile and prints its lineage, layers, hash and counts, or every problem with its file, line and column; `--release-dir` supplies parents pinned by hash alone. The generators that read a profile (the grammar's class lists and Schematron, the stylesheet build, the Word manifest and template, the documentation) are `pubstandard` subcommands too (M1).
+- **The semantics query.** The profile answers, for an element and class, the entry's `meaning`, and for an element, every entry it may carry; the Word and InDesign style of an entry; and the metadata policy a package must meet.
+- **What is generated from a profile.** The grammar's class lists (`grammar/classes.rnc`) and Schematron (`grammar/schematron/base.sch`), the Word template's style manifest, and the documents marked generated in [`README.md`](README.md); each names in its first line the profile it is generated from.
 
 ## 11. Field index
 

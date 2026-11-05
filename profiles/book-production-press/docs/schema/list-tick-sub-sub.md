@@ -1,4 +1,4 @@
-<!-- Generated from book-production-press 0.2.0 by `pubstandard docs schema`; the profile is the source, and the next release regenerates this file. -->
+<!-- Generated from book-production-press 0.2.0; the profile is the source, and the next release regenerates this file. -->
 
 # list-tick-sub-sub
 

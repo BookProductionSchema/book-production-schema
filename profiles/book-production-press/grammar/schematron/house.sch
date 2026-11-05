@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Generated from book-production-press 0.2.0 by `pubstandard grammar-schematron`; the profile is the source, and the next release regenerates this file. -->
+<!-- Generated from book-production-press 0.2.0; the profile is the source, and the next release regenerates this file. -->
 <schema xmlns="http://purl.oclc.org/dsdl/schematron" queryBinding="xslt3">
   <title>book-production-press 0.2.0</title>
   <ns prefix="h" uri="http://www.w3.org/1999/xhtml"/>

@@ -1,0 +1,1523 @@
+{
+  "$defs": {
+    "Assertion": {
+      "additionalProperties": false,
+      "description": "One Schematron assertion, carried in the profile so that every rule has its id, severity and\ncitation beside the rest of the house's knowledge. The grammar generator emits one rule per\nassertion; a finding carries the id.",
+      "properties": {
+        "citation": {
+          "description": "The public specification or guidance this assertion enforces, or the house's own style\nguide for a house assertion.",
+          "type": "string"
+        },
+        "context": {
+          "description": "The rule context (XPath), required on a profile-level assertion and not allowed on an\nentry's, whose context is the entry's element and class.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "disabled": {
+          "description": "A child disables a base assertion with `disabled: true`.",
+          "type": "boolean"
+        },
+        "id": {
+          "description": "Stable id, unique across the resolved profile; the key for `extends` overrides.",
+          "type": "string"
+        },
+        "message": {
+          "description": "What a reader is told when it does not hold.",
+          "type": "string"
+        },
+        "parameters": {
+          "additionalProperties": true,
+          "description": "The values the test reads as variables (`$name`), so that what a house may tune is data\nbeside the test, never a constant in it: a string, number or boolean, a list of them (an\nXPath sequence), or a map of them by string key (an XPath map). The generator writes each\nas a Schematron `let` in the assertion's rule (M3-S07).",
+          "type": "object"
+        },
+        "severity": {
+          "$ref": "#/$defs/Severity",
+          "description": "The severity of a finding."
+        },
+        "test": {
+          "description": "The test (XPath 3.1) that must hold for every node in the context.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "test",
+        "message",
+        "severity",
+        "citation"
+      ],
+      "type": "object"
+    },
+    "Audit": {
+      "additionalProperties": false,
+      "description": "The audit section. Everything here is a delta over the parent's, like the rest of the profile;\na vendor target carries an audit delta the same way.",
+      "properties": {
+        "checks": {
+          "description": "The checks implemented in code (EPUBCheck, Ace and the audit's own), tuned here.",
+          "items": {
+            "$ref": "#/$defs/Check"
+          },
+          "type": "array"
+        },
+        "determination": {
+          "$ref": "#/$defs/DeterminationPolicy",
+          "description": "How findings become a determination."
+        },
+        "override_vocabulary": {
+          "description": "The reasons an override may give.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "overrides": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/OverridePolicy"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Who may override a finding, whether overrides expire, and what vendors see; the\nparent's when not set."
+        },
+        "tool_severity_map": {
+          "description": "How each tool's native severities map to the one vocabulary.",
+          "items": {
+            "$ref": "#/$defs/ToolSeverityMapping"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "Check": {
+      "additionalProperties": false,
+      "description": "One check in the catalogue.",
+      "properties": {
+        "citation": {
+          "description": "The public specification or guidance it enforces.",
+          "type": "string"
+        },
+        "disabled": {
+          "description": "Whether the check is disabled (set through a check patch); a disabled check is kept.",
+          "type": "boolean"
+        },
+        "fixtures": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CheckFixtures"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The degradation fixture that proves the check fires, and the passing fixture."
+        },
+        "id": {
+          "description": "Stable rule id, present on every finding the check produces.",
+          "type": "string"
+        },
+        "parameters": {
+          "additionalProperties": true,
+          "description": "Parameters the check takes.",
+          "type": "object"
+        },
+        "purpose": {
+          "description": "What the check is for.",
+          "type": "string"
+        },
+        "severity": {
+          "$ref": "#/$defs/Severity",
+          "description": "Default severity of a finding."
+        },
+        "weight": {
+          "default": 1.0,
+          "description": "Weight in measurement.",
+          "format": "double",
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "purpose",
+        "citation",
+        "severity"
+      ],
+      "type": "object"
+    },
+    "CheckFixtures": {
+      "additionalProperties": false,
+      "description": "The fixtures that prove a check.",
+      "properties": {
+        "failing": {
+          "description": "A fixture that must produce the finding.",
+          "type": "string"
+        },
+        "passing": {
+          "description": "A fixture that must not.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "failing",
+        "passing"
+      ],
+      "type": "object"
+    },
+    "CheckPatch": {
+      "additionalProperties": false,
+      "description": "A field-level change to a parent's check, by id (see `vocabulary_patches`).",
+      "properties": {
+        "disabled": {
+          "description": "Disable (`true`) or re-enable (`false`) the check.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "id": {
+          "description": "The parent check to change.",
+          "type": "string"
+        },
+        "parameters": {
+          "additionalProperties": true,
+          "description": "See [`Check::parameters`]; replaces the whole map.",
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "severity": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Severity"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "See [`Check::severity`]."
+        },
+        "weight": {
+          "description": "See [`Check::weight`].",
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "ConditionKind": {
+      "description": "Kinds of condition.",
+      "oneOf": [
+        {
+          "const": "medium",
+          "description": "Print versus digital, and the like.",
+          "type": "string"
+        },
+        {
+          "const": "edition",
+          "description": "An edition or translation.",
+          "type": "string"
+        },
+        {
+          "const": "target",
+          "description": "A vendor rendering target.",
+          "type": "string"
+        }
+      ]
+    },
+    "ConditionToken": {
+      "additionalProperties": false,
+      "description": "One token in the conditions vocabulary.",
+      "properties": {
+        "description": {
+          "description": "Plain-language description.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "kind": {
+          "$ref": "#/$defs/ConditionKind",
+          "description": "What kind of condition it is."
+        },
+        "name": {
+          "description": "The token, matched whole.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "kind"
+      ],
+      "type": "object"
+    },
+    "CssRef": {
+      "additionalProperties": false,
+      "description": "A CSS selector with its rule block, or a reference into the master stylesheet.",
+      "properties": {
+        "rule": {
+          "description": "The rule block, when held here rather than in the master stylesheet.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "selector": {
+          "description": "The selector.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "selector"
+      ],
+      "type": "object"
+    },
+    "DeterminationPolicy": {
+      "additionalProperties": false,
+      "description": "How findings become a determination.",
+      "properties": {
+        "isbn": {
+          "$ref": "#/$defs/IsbnPolicy",
+          "description": "Whether a submission must name an ISBN: `required` (the default) makes a submission\nwithout one `failed` (`det.isbn.missing`); `optional` does not. Either way a named ISBN\nmust be one the package states, if it states any (`det.isbn.mismatch`)."
+        },
+        "must_review": {
+          "description": "Rules whose warnings make a title `conditional` rather than `clean`.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "Extends": {
+      "additionalProperties": false,
+      "description": "The parent profile: by path (relative to this file) while developing, by content hash once\nreleased, or both, in which case the path says where and the hash says what: the resolver\nloads the path and refuses it if its content address is not the hash. Hashes are written when\nthe profile is released, never by hand.",
+      "properties": {
+        "hash": {
+          "description": "The parent's SHA-256 content address (hex), when pinned.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "path": {
+          "description": "The parent's path, relative to this file.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "FileRef": {
+      "additionalProperties": false,
+      "description": "A file the profile names by path and, when pinned, by hash.",
+      "properties": {
+        "path": {
+          "description": "Path in the standard repository.",
+          "type": "string"
+        },
+        "sha256": {
+          "description": "SHA-256 of the file, hex, when pinned.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "type": "object"
+    },
+    "Grammar": {
+      "additionalProperties": false,
+      "description": "A house's own grammar (M3-S02): the hand-written `house.rnc` that replaces the base\ngrammar's include point (`bps.house.flow`, `bps.house.inline`) with the XHTML elements the\nhouse adds. The base names none; its `grammar/house.rnc` is the empty include point.",
+      "properties": {
+        "house": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FileRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The house's `house.rnc`, by path in the standard repository and by hash when pinned\n(`pubstandard grammar-hash --write`, `pubstandard release`)."
+        }
+      },
+      "type": "object"
+    },
+    "Guidance": {
+      "additionalProperties": false,
+      "description": "A public guidance source the metadata policy follows.",
+      "properties": {
+        "date": {
+          "description": "The date the guidance was read (ISO 8601).",
+          "type": "string"
+        },
+        "source": {
+          "description": "The source, such as `EPUB Accessibility 1.1` or `DAISY Knowledge Base`.",
+          "type": "string"
+        },
+        "url": {
+          "description": "The public URL.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "version": {
+          "description": "The version or bulletin.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "source",
+        "date"
+      ],
+      "type": "object"
+    },
+    "Headings": {
+      "description": "Heading behaviour inside a container.",
+      "oneOf": [
+        {
+          "const": "continue",
+          "description": "Heading levels continue from the surrounding section.",
+          "type": "string"
+        },
+        {
+          "const": "restart",
+          "description": "Heading levels restart inside the container.",
+          "type": "string"
+        }
+      ]
+    },
+    "IsbnPolicy": {
+      "description": "Whether a submission must name an ISBN.",
+      "oneOf": [
+        {
+          "const": "required",
+          "description": "Every submission names an ISBN-13 (or ISBN-10) with a valid check digit.",
+          "type": "string"
+        },
+        {
+          "const": "optional",
+          "description": "A submission may name none.",
+          "type": "string"
+        }
+      ]
+    },
+    "Kind": {
+      "description": "What kind of thing a vocabulary entry is, named as editors and typesetters name it,\nindependent of the carrier. Each carrier's style type follows: Word has paragraph,\ncharacter, table and numbering styles; InDesign has paragraph, character, object, table and\ncell styles and named lists. A `section` is a container of paragraphs that Word has no\nelement for, so a manuscript marks it: by its opening paragraph's composed style, by a code\nin its own paragraph whose name is the entry's `name`, or by Word's own section breaks; the\nconverter recognises all three.",
+      "oneOf": [
+        {
+          "const": "paragraph",
+          "description": "A paragraph-level run of text, or a container of one paragraph: a paragraph style in Word\nand InDesign; a block element.",
+          "type": "string"
+        },
+        {
+          "const": "character",
+          "description": "A span within a paragraph: a character style in Word and InDesign; an inline element.",
+          "type": "string"
+        },
+        {
+          "const": "section",
+          "description": "A container of paragraphs: its `style` is the paragraph style that opens it, and its\n`name` is its section code.",
+          "type": "string"
+        },
+        {
+          "const": "list",
+          "description": "Numbering or bullets shared by paragraphs: a numbering style in Word; a named list that\nInDesign paragraph styles refer to; `ol` or `ul`.",
+          "type": "string"
+        },
+        {
+          "const": "table",
+          "description": "A whole table: a table style in Word and InDesign.",
+          "type": "string"
+        },
+        {
+          "const": "cell",
+          "description": "Cells within a table: the conditional parts of a Word table style; a cell style in\nInDesign; `th` or `td`.",
+          "type": "string"
+        },
+        {
+          "const": "object",
+          "description": "A frame, image or box as an object: no Word style; an object style in InDesign;\n`figure`, `aside` or `img`. Its `style` is the paragraph style of its caption.",
+          "type": "string"
+        }
+      ]
+    },
+    "LayerRef": {
+      "additionalProperties": false,
+      "description": "A layer to apply: a profile fragment by path (relative to this file), by content hash, or\nboth (the path says where, the hash says what), as [`Extends`].",
+      "properties": {
+        "hash": {
+          "description": "The layer's SHA-256 content address (hex), when pinned.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "description": "A short name for the layer in this profile, such as `gca`.",
+          "type": "string"
+        },
+        "path": {
+          "description": "The layer's path, relative to this file, when developing.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "type": "object"
+    },
+    "ListMembership": {
+      "description": "Generated lists an entry may belong to.",
+      "oneOf": [
+        {
+          "const": "loi",
+          "description": "List of illustrations.",
+          "type": "string"
+        },
+        {
+          "const": "lot",
+          "description": "List of tables.",
+          "type": "string"
+        },
+        {
+          "const": "none",
+          "description": "No generated list.",
+          "type": "string"
+        }
+      ]
+    },
+    "Macro": {
+      "additionalProperties": false,
+      "description": "A macro a Word template carries.",
+      "properties": {
+        "description": {
+          "description": "What it does, for the editorial guide.",
+          "type": "string"
+        },
+        "mac": {
+          "description": "The Mac keys.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "description": "The macro's name in the template.",
+          "type": "string"
+        },
+        "windows": {
+          "description": "Its shortcut, if any, as [`Shortcut`] has them.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "description"
+      ],
+      "type": "object"
+    },
+    "Meaning": {
+      "additionalProperties": false,
+      "description": "The semantic attributes an entry carries: the values processors write on the element and the\naudit expects to find there. Each is drawn from a published vocabulary.",
+      "properties": {
+        "epub_type": {
+          "description": "The `epub:type` value (EPUB 3 Structural Semantics Vocabulary), if any.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "role": {
+          "description": "The ARIA or DPUB-ARIA `role`, if any.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "MetadataPatch": {
+      "additionalProperties": false,
+      "description": "A field-level change to a parent's metadata rule, in `required` or `prohibited`, by id.",
+      "properties": {
+        "attributes": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "See [`MetadataRule::attributes`]; replaces the whole map.",
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "citation": {
+          "description": "See [`MetadataRule::citation`].",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "disabled": {
+          "description": "Disable (`true`) or re-enable (`false`) the rule.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "element": {
+          "description": "See [`MetadataRule::element`].",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "id": {
+          "description": "The parent rule to change.",
+          "type": "string"
+        },
+        "reason": {
+          "description": "See [`MetadataRule::reason`].",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "severity": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Severity"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "See [`MetadataRule::severity`]."
+        },
+        "since": {
+          "description": "See [`MetadataRule::since`].",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "text": {
+          "description": "See [`MetadataRule::text`].",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tool_conditions": {
+          "description": "See [`MetadataRule::tool_conditions`]; replaces the whole list.",
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "MetadataPolicy": {
+      "additionalProperties": false,
+      "description": "The package metadata policy: required and prohibited entries, each cited.",
+      "properties": {
+        "guidance": {
+          "description": "Which public guidance this policy follows, with versions and dates.",
+          "items": {
+            "$ref": "#/$defs/Guidance"
+          },
+          "type": "array"
+        },
+        "prohibited": {
+          "description": "Entries that must be absent.",
+          "items": {
+            "$ref": "#/$defs/MetadataRule"
+          },
+          "type": "array"
+        },
+        "required": {
+          "description": "Entries that must be present.",
+          "items": {
+            "$ref": "#/$defs/MetadataRule"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "MetadataRule": {
+      "additionalProperties": false,
+      "description": "One metadata rule: an element with attribute predicates and an optional text pattern.",
+      "properties": {
+        "attributes": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Attributes the element must carry, each value a regular expression matched in full\n(a literal such as `property: schema:accessMode` is its own regex).",
+          "type": "object"
+        },
+        "citation": {
+          "description": "The public specification or guidance this rule cites.",
+          "type": "string"
+        },
+        "disabled": {
+          "description": "Whether the rule is disabled (set through a metadata patch); a disabled rule is kept.",
+          "type": "boolean"
+        },
+        "element": {
+          "description": "The element, with prefix, such as `dc:language` or `meta`.",
+          "type": "string"
+        },
+        "id": {
+          "description": "Stable id, the key for `extends` overrides.",
+          "type": "string"
+        },
+        "reason": {
+          "description": "Why the rule exists, in a sentence: what it guards against, or why a prohibition or a\ntool condition is there.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "severity": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Severity"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The severity of a finding: `failure` when not set. A specification's SHOULD is a\n`warning`."
+        },
+        "since": {
+          "description": "The guidance version and date this rule was taken from.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "text": {
+          "description": "A regular expression the element's text must match in full.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tool_conditions": {
+          "description": "Tool versions this rule is conditional on, such as `epubcheck >=5.0`.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "element",
+        "citation"
+      ],
+      "type": "object"
+    },
+    "OverridePolicy": {
+      "additionalProperties": false,
+      "description": "Who may override a finding, whether overrides expire, and what vendors see.",
+      "properties": {
+        "expires_after_days": {
+          "description": "Days after which an override expires; none means no expiry.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "roles": {
+          "default": [
+            "production"
+          ],
+          "description": "Roles that may record an override.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "vendor_visibility": {
+          "$ref": "#/$defs/VendorVisibility",
+          "default": "none",
+          "description": "What a vendor sees of an override."
+        }
+      },
+      "type": "object"
+    },
+    "Severity": {
+      "description": "The one severity vocabulary for every finding. `error` is not a severity: it is the\noutcome of a tool that did not run.",
+      "oneOf": [
+        {
+          "const": "notice",
+          "description": "Informational; never affects the determination.",
+          "type": "string"
+        },
+        {
+          "const": "warning",
+          "description": "Must be reviewed where the house says so; makes a title `conditional`.",
+          "type": "string"
+        },
+        {
+          "const": "failure",
+          "description": "Blocking; makes a title `failed`.",
+          "type": "string"
+        }
+      ]
+    },
+    "Shortcut": {
+      "additionalProperties": false,
+      "description": "A keyboard shortcut for a style, in a Word template. Keys are modifiers then one key, joined\nby `+`: the modifiers `Ctrl`, `Alt` and `Shift`, and on a Mac `Opt` (or `Option`) and `Cmd`\n(or `Command`); the key a letter, a digit or `F1` to `F24`. Each needs `Ctrl`, `Alt` or `Cmd`.",
+      "properties": {
+        "mac": {
+          "description": "The keys on a Mac, such as `Cmd+Option+Shift+1`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "style": {
+          "description": "The style the shortcut applies, by its generated name (`Text First`): a paragraph or\ncharacter style of the template's manifest.",
+          "type": "string"
+        },
+        "windows": {
+          "description": "The keys on Windows, such as `Ctrl+Alt+Shift+1`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "style"
+      ],
+      "type": "object"
+    },
+    "Structure": {
+      "additionalProperties": false,
+      "description": "Structural constraints on an entry.",
+      "properties": {
+        "allowed_children": {
+          "description": "The only entries that may appear directly inside (the section head and a figure's\ncaption aside), stated in the grammar itself as the entry's own content model; not\nwith `forbidden_children`, and a superset of `required_children`.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "forbidden_children": {
+          "description": "Entries that must not appear inside.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "heading_level": {
+          "description": "Heading level, where the element is a heading: outline depth, not visual class.",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "headings": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Headings"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "For a container of paragraphs such as boxed matter: whether heading levels inside it\ncontinue from the surrounding section (the DAISY Knowledge Base's recommendation and the\ndefault) or restart."
+        },
+        "labelled": {
+          "description": "Whether the entry must carry a label (`aria-label` or `aria-labelledby`).",
+          "type": "boolean"
+        },
+        "list_membership": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ListMembership"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Membership of a generated list."
+        },
+        "outline_level": {
+          "description": "The outline level of a section's opening style in a manuscript (1 for a chapter title,\n2 for the first interior head): what Word's navigation pane shows, what a template sets\non the style, and what the converter reads back as depth when nothing else marks the\nsection. When not set: `heading_level`, else 1 for a section with no parents, else one\nmore than its first parent's.",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "parents": {
+          "description": "Allowed parent entries (by name); empty means unconstrained here.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "required_children": {
+          "description": "Entries that must appear inside.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "table_kind": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TableKind"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Table kind, where the element is a table."
+        }
+      },
+      "type": "object"
+    },
+    "StyleName": {
+      "additionalProperties": false,
+      "description": "A style name held as three parts: feature, role and modifier.",
+      "properties": {
+        "feature": {
+          "description": "The feature (apparatus) the style belongs to, such as `Case Study`; empty for body text.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "modifier": {
+          "description": "A modifier, such as `First` or `Continued`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "role": {
+          "description": "The role within the feature, such as `Title` or `Body`.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "role"
+      ],
+      "type": "object"
+    },
+    "StylesheetRef": {
+      "additionalProperties": false,
+      "description": "A stylesheet reference with its identity hash and the version comment inside the file.\nHashes are written by tooling when the stylesheet is built and when the profile is released,\nnever by hand; a profile in development references by path alone.",
+      "properties": {
+        "path": {
+          "description": "Path in the standard repository or the house's assets.",
+          "type": "string"
+        },
+        "sha256": {
+          "description": "SHA-256 of the file, hex, when pinned at release.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "version": {
+          "description": "The version comment inside the file.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "type": "object"
+    },
+    "Stylesheets": {
+      "additionalProperties": false,
+      "description": "The stylesheets a house uses, each identified by hash.",
+      "properties": {
+        "fonts": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/StylesheetRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The `@font-face` declarations, separate from the house stylesheet so a house may drop\nthe base's fonts and use its own."
+        },
+        "house": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/StylesheetRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The house stylesheet (the base, overridden by the house)."
+        },
+        "vendor": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/StylesheetRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "One additional vendor stylesheet the house allows."
+        }
+      },
+      "type": "object"
+    },
+    "TableKind": {
+      "description": "Table kinds.",
+      "oneOf": [
+        {
+          "const": "data",
+          "description": "A data table with headers.",
+          "type": "string"
+        },
+        {
+          "const": "layout",
+          "description": "A layout table, which the audit flags.",
+          "type": "string"
+        }
+      ]
+    },
+    "TargetRef": {
+      "additionalProperties": false,
+      "description": "A vendor rendering target the house produces.",
+      "properties": {
+        "name": {
+          "description": "Target name, such as `kindle`.",
+          "type": "string"
+        },
+        "path": {
+          "description": "Path of the target's rule file in the standard repository.",
+          "type": "string"
+        },
+        "version": {
+          "description": "The target rule file's version.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "path"
+      ],
+      "type": "object"
+    },
+    "TemplateManifest": {
+      "additionalProperties": false,
+      "description": "A template file and the style names it must define.",
+      "properties": {
+        "extra_styles": {
+          "description": "Style names the template must define beyond those generated from the vocabulary.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "macros": {
+          "description": "Macros the template carries (a macro-enabled template), each named with what it does;\nthe VBA itself is in the template file, maintained by hand.",
+          "items": {
+            "$ref": "#/$defs/Macro"
+          },
+          "type": "array"
+        },
+        "path": {
+          "description": "Path to the template file.",
+          "type": "string"
+        },
+        "sha256": {
+          "description": "SHA-256 of the file, hex, when pinned.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "shortcuts": {
+          "description": "Keyboard shortcuts for styles, each with its Windows and Mac keys, since the two differ\nand are written into separate templates.",
+          "items": {
+            "$ref": "#/$defs/Shortcut"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "type": "object"
+    },
+    "Templates": {
+      "additionalProperties": false,
+      "description": "The Word and InDesign template manifests.",
+      "properties": {
+        "indesign": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TemplateManifest"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The InDesign template."
+        },
+        "word": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TemplateManifest"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The Word template."
+        }
+      },
+      "type": "object"
+    },
+    "ToolSeverityMapping": {
+      "additionalProperties": false,
+      "description": "A tool's native severity mapped to the one vocabulary.",
+      "properties": {
+        "from": {
+          "description": "The tool's own severity or impact word, such as `ERROR` or `serious`.",
+          "type": "string"
+        },
+        "to": {
+          "$ref": "#/$defs/Severity",
+          "description": "The severity in the one vocabulary."
+        },
+        "tool": {
+          "description": "The tool, such as `epubcheck` or `ace`.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "tool",
+        "from",
+        "to"
+      ],
+      "type": "object"
+    },
+    "VendorVisibility": {
+      "description": "What a vendor sees of an override.",
+      "oneOf": [
+        {
+          "const": "exists",
+          "description": "The vendor sees that an override exists, not its rationale.",
+          "type": "string"
+        },
+        {
+          "const": "none",
+          "description": "The vendor sees nothing (the default).",
+          "type": "string"
+        },
+        {
+          "const": "full",
+          "description": "The vendor sees the override and its rationale.",
+          "type": "string"
+        }
+      ]
+    },
+    "VocabularyEntry": {
+      "additionalProperties": false,
+      "description": "One meaning in the vocabulary: the element and class that carry it, and how each tool spells it.",
+      "properties": {
+        "asserts": {
+          "description": "Assertions over this entry, each a Schematron rule with the entry's element and class as\nits context (no `context` of their own).",
+          "items": {
+            "$ref": "#/$defs/Assertion"
+          },
+          "type": "array"
+        },
+        "class": {
+          "description": "The class, if the meaning needs one beyond the element.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "css": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CssRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The CSS selector and rule block, or a reference into the master stylesheet."
+        },
+        "description": {
+          "description": "Plain-language description of the entry.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "disabled": {
+          "description": "Whether the entry is disabled (set by a parent's child through a patch); a disabled entry\nis kept, never deleted.",
+          "type": "boolean"
+        },
+        "element": {
+          "description": "The XHTML element.",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/Kind",
+          "description": "What kind of thing the entry is; each carrier's style type and the Word marking follow from it."
+        },
+        "meaning": {
+          "$ref": "#/$defs/Meaning",
+          "default": {},
+          "description": "The semantic attributes processors add to the element."
+        },
+        "name": {
+          "description": "Stable name, the key for `extends` overrides (such as `chapter`, `case-study`, `note-ref`).",
+          "type": "string"
+        },
+        "severity": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Severity"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "How the audit treats a violation of this entry."
+        },
+        "structure": {
+          "$ref": "#/$defs/Structure",
+          "default": {},
+          "description": "Structural constraints the audit checks and the grammar generator reads."
+        },
+        "style": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/StyleName"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The style name as three parts; each carrier's spelling is generated from them."
+        },
+        "weight": {
+          "description": "Weight in measurement.",
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "element",
+        "kind"
+      ],
+      "type": "object"
+    },
+    "VocabularyPatch": {
+      "additionalProperties": false,
+      "description": "A field-level change to a parent's vocabulary entry: every field optional, `name` the key.\nA field given replaces the parent's; `structure` replaces whole; `asserts` merge by id.",
+      "properties": {
+        "asserts": {
+          "description": "Assertions to add, override or disable, merged by id.",
+          "items": {
+            "$ref": "#/$defs/Assertion"
+          },
+          "type": "array"
+        },
+        "class": {
+          "description": "See [`VocabularyEntry::class`].",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "css": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CssRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "See [`VocabularyEntry::css`]."
+        },
+        "description": {
+          "description": "See [`VocabularyEntry::description`].",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "disabled": {
+          "description": "Disable (`true`) or re-enable (`false`) the entry.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "element": {
+          "description": "See [`VocabularyEntry::element`].",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "kind": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Kind"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "See [`VocabularyEntry::kind`]."
+        },
+        "meaning": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Meaning"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "See [`VocabularyEntry::meaning`]."
+        },
+        "name": {
+          "description": "The parent entry to change.",
+          "type": "string"
+        },
+        "severity": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Severity"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "See [`VocabularyEntry::severity`]."
+        },
+        "structure": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Structure"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "See [`VocabularyEntry::structure`]; replaces the whole block."
+        },
+        "style": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/StyleName"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "See [`VocabularyEntry::style`]."
+        },
+        "weight": {
+          "description": "See [`VocabularyEntry::weight`].",
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "A house profile as authored (before `extends` resolution).",
+  "properties": {
+    "asserts": {
+      "description": "Assertions that belong to no one entry, each with its own `context`.",
+      "items": {
+        "$ref": "#/$defs/Assertion"
+      },
+      "type": "array"
+    },
+    "audit": {
+      "$ref": "#/$defs/Audit",
+      "description": "The audit section: the checks implemented in code and how findings are judged."
+    },
+    "check_patches": {
+      "description": "Field-level changes to the parent's checks, by id. Empty after resolution.",
+      "items": {
+        "$ref": "#/$defs/CheckPatch"
+      },
+      "type": "array"
+    },
+    "conditions": {
+      "default": [],
+      "description": "The conditions vocabulary: whole tokens, never substrings.",
+      "items": {
+        "$ref": "#/$defs/ConditionToken"
+      },
+      "type": "array"
+    },
+    "description": {
+      "description": "Plain-language description.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "extends": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Extends"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The parent profile, if any."
+    },
+    "grammar": {
+      "$ref": "#/$defs/Grammar",
+      "description": "The house's own grammar: its `house.rnc`, which replaces the base's include point."
+    },
+    "layers": {
+      "description": "Layers applied in order between the parent and this profile's own sections: a certifier's\nrules, or any shared fragment, each a profile file with no `extends` of its own. Empty\nafter resolution.",
+      "items": {
+        "$ref": "#/$defs/LayerRef"
+      },
+      "type": "array"
+    },
+    "metadata_patches": {
+      "description": "Field-level changes to the parent's metadata rules, by id. Empty after resolution.",
+      "items": {
+        "$ref": "#/$defs/MetadataPatch"
+      },
+      "type": "array"
+    },
+    "metadata_policy": {
+      "$ref": "#/$defs/MetadataPolicy",
+      "default": {},
+      "description": "Required and prohibited package metadata, with citations and certifier guidance."
+    },
+    "name": {
+      "description": "The profile's name, such as `bps-base` or a house's slug.",
+      "type": "string"
+    },
+    "stylesheets": {
+      "$ref": "#/$defs/Stylesheets",
+      "default": {},
+      "description": "The stylesheets the house uses and their identity hashes."
+    },
+    "targets": {
+      "default": [],
+      "description": "Vendor rendering targets the house produces.",
+      "items": {
+        "$ref": "#/$defs/TargetRef"
+      },
+      "type": "array"
+    },
+    "templates": {
+      "$ref": "#/$defs/Templates",
+      "default": {},
+      "description": "The Word and InDesign template manifests."
+    },
+    "version": {
+      "description": "The profile's version string (semantic version for the base).",
+      "type": "string"
+    },
+    "vocabulary": {
+      "default": [],
+      "description": "The vocabulary: element and class carrying each meaning.",
+      "items": {
+        "$ref": "#/$defs/VocabularyEntry"
+      },
+      "type": "array"
+    },
+    "vocabulary_patches": {
+      "description": "Field-level changes to the parent's vocabulary entries, by name; explicit, so that a\npartial entry is never mistaken for a whole one. Empty after resolution.",
+      "items": {
+        "$ref": "#/$defs/VocabularyPatch"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "name",
+    "version"
+  ],
+  "title": "Profile",
+  "type": "object"
+}

@@ -1,8 +1,8 @@
-<!-- Generated from bps-base 0.4.0 by `pubstandard docs fields`; the profile is the source, and the next release regenerates this file. -->
+<!-- Generated from bps-base 0.4.0; the profile is the source, and the next release regenerates this file. -->
 
 # The profile format: field reference
 
-Every field of a profile document, generated from the types (`crates/pubprofile` in `kruxia-production`, through `contracts/profile.schema.json`). The narrative reference, with the reasons and the merge rules, is [`profile-format.md`](profile-format.md).
+Every field of a profile document, as the profile's JSON Schema, [`profiles/profile.schema.json`](../profiles/profile.schema.json), states it. The narrative reference, with the reasons and the merge rules, is [`profile-format.md`](profile-format.md).
 
 ## Profile
 
@@ -11,9 +11,9 @@ A house profile as authored (before `extends` resolution).
 | Field | Type | Required | Description |
 |---|---|---|---|
 | `asserts` | list of [Assertion](#assertion) |  | Assertions that belong to no one entry, each with its own `context`. |
-| `audit` | [Audit](#audit) |  | The audit section (D38): the checks implemented in code and how findings are judged. |
+| `audit` | [Audit](#audit) |  | The audit section: the checks implemented in code and how findings are judged. |
 | `check_patches` | list of [CheckPatch](#checkpatch) |  | Field-level changes to the parent's checks, by id. Empty after resolution. |
-| `conditions` | list of [ConditionToken](#conditiontoken) |  | The conditions vocabulary (design §5.2): whole tokens, never substrings. |
+| `conditions` | list of [ConditionToken](#conditiontoken) |  | The conditions vocabulary: whole tokens, never substrings. |
 | `description` | string |  | Plain-language description. |
 | `extends` | [Extends](#extends) |  | The parent profile, if any. |
 | `grammar` | [Grammar](#grammar) |  | The house's own grammar: its `house.rnc`, which replaces the base's include point. |
@@ -49,10 +49,10 @@ The audit section. Everything here is a delta over the parent's, like the rest o
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `checks` | list of [Check](#check) |  | The checks implemented in code (EPUBCheck, Ace and the application's own), tuned here. |
+| `checks` | list of [Check](#check) |  | The checks implemented in code (EPUBCheck, Ace and the audit's own), tuned here. |
 | `determination` | [DeterminationPolicy](#determinationpolicy) |  | How findings become a determination. |
 | `override_vocabulary` | list of string |  | The reasons an override may give. |
-| `overrides` | [OverridePolicy](#overridepolicy) |  | Who may override a finding, whether overrides expire, and what vendors see (D36); the parent's when not set. |
+| `overrides` | [OverridePolicy](#overridepolicy) |  | Who may override a finding, whether overrides expire, and what vendors see; the parent's when not set. |
 | `tool_severity_map` | list of [ToolSeverityMapping](#toolseveritymapping) |  | How each tool's native severities map to the one vocabulary. |
 
 ## Check
@@ -93,7 +93,7 @@ A field-level change to a parent's check, by id (see `vocabulary_patches`).
 
 ## ConditionKind
 
-Kinds of condition (design §5.2).
+Kinds of condition.
 
 | Value | Meaning |
 |---|---|
@@ -122,16 +122,16 @@ A CSS selector with its rule block, or a reference into the master stylesheet.
 
 ## DeterminationPolicy
 
-How findings become a determination (D36).
+How findings become a determination.
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `isbn` | [IsbnPolicy](#isbnpolicy) |  | Whether a submission must name an ISBN (M2-S05): `required` (the default) makes a submission without one `failed` (`det.isbn.missing`); `optional` does not. Either way a named ISBN must be one the package states, if it states any (`det.isbn.mismatch`). |
+| `isbn` | [IsbnPolicy](#isbnpolicy) |  | Whether a submission must name an ISBN: `required` (the default) makes a submission without one `failed` (`det.isbn.missing`); `optional` does not. Either way a named ISBN must be one the package states, if it states any (`det.isbn.mismatch`). |
 | `must_review` | list of string |  | Rules whose warnings make a title `conditional` rather than `clean`. |
 
 ## Extends
 
-The parent profile: by path (relative to this file) while developing, by content hash once released, or both, in which case the path says where and the hash says what: the resolver loads the path and refuses it if its content address is not the hash. Hashes are written by `pubstandard release`, never by hand.
+The parent profile: by path (relative to this file) while developing, by content hash once released, or both, in which case the path says where and the hash says what: the resolver loads the path and refuses it if its content address is not the hash. Hashes are written when the profile is released, never by hand.
 
 | Field | Type | Required | Description |
 |---|---|---|---|
@@ -257,7 +257,7 @@ A field-level change to a parent's metadata rule, in `required` or `prohibited`,
 
 ## MetadataPolicy
 
-The package metadata policy (design §6, D36): required and prohibited entries, each cited.
+The package metadata policy: required and prohibited entries, each cited.
 
 | Field | Type | Required | Description |
 |---|---|---|---|
@@ -284,7 +284,7 @@ One metadata rule: an element with attribute predicates and an optional text pat
 
 ## OverridePolicy
 
-Who may override a finding, whether overrides expire, and what vendors see (D36).
+Who may override a finding, whether overrides expire, and what vendors see.
 
 | Field | Type | Required | Description |
 |---|---|---|---|
@@ -294,7 +294,7 @@ Who may override a finding, whether overrides expire, and what vendors see (D36)
 
 ## Severity
 
-The one severity vocabulary for every finding (D36). `error` is not a severity: it is the outcome of a tool that did not run.
+The one severity vocabulary for every finding. `error` is not a severity: it is the outcome of a tool that did not run.
 
 | Value | Meaning |
 |---|---|
@@ -341,7 +341,7 @@ A style name held as three parts: feature, role and modifier.
 
 ## StylesheetRef
 
-A stylesheet reference with its identity hash and the version comment inside the file. Hashes are written by tooling at release (`pubstandard css-hash --write`, `pubstandard release`), never by hand; a profile in development references by path alone.
+A stylesheet reference with its identity hash and the version comment inside the file. Hashes are written by tooling when the stylesheet is built and when the profile is released, never by hand; a profile in development references by path alone.
 
 | Field | Type | Required | Description |
 |---|---|---|---|
