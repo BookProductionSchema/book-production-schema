@@ -1,6 +1,6 @@
 ---
 name: book-production-press
-description: Use when writing, checking, repairing or converting a book of Book Production Press (the house profile book-production-press) in the Book Production Schema (BPS) - XHTML content documents in the BPS vocabulary and the house's own, validated against the house's grammar and Schematron - or when marking a Word manuscript in the house's template. Covers the house's entries, rules, conditions, reference scheme and style guide beside the base's. Open and Apache-licensed; needs no Kruxia service.
+description: Use when writing, checking, repairing or converting a book of Book Production Press (the house profile book-production-press) in the Book Production Schema (BPS) - XHTML content documents in the BPS vocabulary and the house's own, validated against the house's grammar and Schematron - or when marking a Word manuscript in the house's template. Covers the house's entries, rules, conditions, reference scheme and style guide beside the base's. Open and Apache-licensed; needs only public tools.
 ---
 
 <!-- Generated from book-production-press 0.2.0; regenerate, do not edit. -->
@@ -11,7 +11,7 @@ This is the skill of Book Production Press, a house of the Book Production Schem
 
 The Book Production Schema (BPS) is an open standard for producing books. It names every part of a book once - a chapter, a footnote, a figure's caption, an index entry - and says how each is carried: as an XHTML element and class in the canonical XML, as a Word style, and as an EPUB `epub:type` and ARIA role. A publisher's house states what it requires in a profile, which extends the base.
 
-This skill was generated from the profile `book-production-press 0.2.0` (hash `bcb33e06a63176559cdd1d0f7398a6c278510721c3174ec195cf2680b87b5839`): 218 entries, 69 of them sections.
+This skill was generated from the profile `book-production-press 0.2.0` (hash `94498fb7e5a1bca29e52a8c3b2d0f519fb09f50f7339ea9f7741e0ec8bdb7eab`): 218 entries, 69 of them sections.
 
 ## The loop
 

@@ -1,6 +1,12 @@
 WEBVTT
 
-NOTE Placeholder captions for the placeholder video: Sean records the real one and its captions follow it.
+NOTE Placeholder captions for the placeholder video. The recording to come is EPUBCheck and Ace run over this book's EPUB in a terminal; Sean records it, and these captions are timed to it then.
 
-00:00:00.000 --> 00:00:06.000
-[The stages of the verify workflow, shown as a still diagram. No words are spoken.]
+00:00:00.000 --> 00:00:02.000
+This is the book you are reading, packed as an EPUB. It is in the standard, at exemplar/epub. Two public tools read it before anything else does.
+
+00:00:02.000 --> 00:00:04.000
+EPUBCheck holds the file to the EPUB specification. Ace holds it to accessibility.
+
+00:00:04.000 --> 00:00:06.000
+An audit reads both reports, adds the grammar and the check catalogue, and decides. One word for the book, and a record of why.

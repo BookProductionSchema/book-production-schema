@@ -8,8 +8,8 @@
     <title>Chapter 3 The profile</title>
     <link rel="stylesheet" type="text/css" href="../css/fonts.css"/>
     <link rel="stylesheet" type="text/css" href="../css/house.css"/>
-    <meta name="bps:source" content="ch03 docs/profile-format.md sha256:a5ca0689dcbc592fb2a4778e5f64670d629692cfcf294b5f734f35c31ae4a1bb"/>
-    <meta name="bps:source" content="ch03 docs/profile-fields.md sha256:4faeec374866aff941dd2babb2e0ddbd23a131a899f9a0f48f7acb5f82f002e5"/>
+    <meta name="bps:source" content="ch03 docs/profile-format.md sha256:f04cd3f657fac246b825b285156ef056418442ba62e1819aaf4579490cac9f67"/>
+    <meta name="bps:source" content="ch03 docs/profile-fields.md sha256:bc388cf514e9ff71d596ddf08dd2269187bf3717d1d70616249b9378931a83ba"/>
   </head>
   <body>
 <section id="ch03" class="chapter" epub:type="chapter" role="doc-chapter" aria-labelledby="ch03-t">
@@ -47,7 +47,7 @@
     <p class="text-first" id="ix-ch03-entry">Most of a profile is its <code class="code-name">vocabulary</code>, a list of entries. One entry is one meaning: the XHTML element and class that carry it, what it means to a reading system, how each authoring tool spells it, and the constraints the audit checks. <a href="#ch03-l1">Listing 3.1</a> is the standard's own example, every field written out and commented.</p>
     <figure id="ch03-l1" class="listing">
       <pre class="code-listing" data-language="yaml">- name: figure                               # required: stable key; what a child overrides by; the section code for a section
-  element: figure                            # required: the element in the canonical XHTML (D7)
+  element: figure                            # required: the element in the canonical XHTML
   class: null                                # optional: the class, when the element alone is not enough
   kind: object                               # required: paragraph | character | section | list | table | cell | object (§3.2)
   description: A figure with its caption.    # plain language
@@ -187,7 +187,7 @@
     <p class="text-first" id="ix-ch03-worked-example">Ada Example's publisher is Example House, which publishes short books. None of them has parts; its editors say so firmly, and would rather the tools knew it too. The standard has a sentence for exactly this house: <i>a house with no parts disables <code class="code-name">part</code> with a patch</i>. <a href="#ch03-l2">Listing 3.2</a> is the whole of Example House's profile, saved beside the base as <code class="code-path">profiles/example-house/example-house.yaml</code>.</p>
     <figure id="ch03-l2" class="listing">
       <pre class="code-listing" data-language="yaml"># Example House: the house profile of Ada Example's publisher.
-# It extends the base by path while in development; `pubstandard release` pins it by hash.
+# It extends the base by path while in development, and pins it by hash at release.
 name: example-house
 version: 0.1.0
 extends: { path: ../base/base.yaml }
@@ -204,12 +204,12 @@ vocabulary_patches:
       <pre class="code-listing" data-language="xml">  &lt;profile name="example-house" version="0.1.0"/&gt;</pre>
       <figcaption><p class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">3.3</span> The bridges under Example House</p></figcaption>
     </figure>
-    <p class="text">To see what the house resolves to, run the command of <a href="#ch03-l4">listing 3.4</a>. It loads, validates and resolves the profile, and prints its lineage, its layers, its hash and its counts, or, if something is wrong, every problem with its file, line and column.</p>
+    <p class="text">The standard ships the profile's JSON Schema beside the profiles, as <code class="code-path">profiles/profile.schema.json</code>, so any JSON Schema validator can check a profile's shape: every field one the format knows, every value of the right type. <a href="#ch03-l4">Listing 3.4</a> uses <code>check-jsonschema</code>, a public one that reads YAML as happily as JSON. When the file is well formed it prints <code>ok -- validation done</code>; when it is not, it names each field that is wrong and where.</p>
     <figure id="ch03-l4" class="listing">
-      <pre class="code-listing" data-language="shell">$ pubstandard profile-check profiles/example-house/example-house.yaml</pre>
+      <pre class="code-listing" data-language="shell">$ check-jsonschema --schemafile profiles/profile.schema.json profiles/example-house/example-house.yaml</pre>
       <figcaption><p class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">3.4</span> Checking Example House</p></figcaption>
     </figure>
-    <p class="text">The lineage should be the base and then Example House, with no layers. Keep the hash it prints; it will not be the base's, though the house changed one field, and chapter 4's audit will name it.</p>
+    <p class="text">The schema sees one file. Resolving it is the next step, and any tool that reads a profile takes it: load the house, load its parent by path, merge the house over the base by the rules above, and report every problem with its file, line and column. The lineage is the base and then Example House, with no layers. The content address of the result is not the base's, though the house changed one field, because the resolved profile differs by that field and so does its canonical JSON. Chapter 4's audit names the profile by that address.</p>
   </section>
 
   <aside id="ch03-practice" class="practice" epub:type="practice" aria-labelledby="ch03-practice-t">
@@ -219,7 +219,7 @@ vocabulary_patches:
       <li>a metadata patch saying that every book's language is British English, <code>en-GB</code> (the base's rule for <code class="code-name">dc:language</code> has the id <code class="code-name">language</code>);</li>
       <li>a vocabulary patch giving <code class="code-name">chapter</code> a weight of <code>3.0</code>, because a broken chapter costs the house more than most things.</li>
     </ol>
-    <p class="text">Run <code>pubstandard profile-check</code> on your file. When it resolves, its hash differs from the one you kept. Now misspell the entry's name in your second patch, <code>chaptre</code>, and run it again: what does it say, and why is that better than nothing? Finally, ask yourself what the bridges' <code class="code-path">book.xml</code> would need to change if they moved to your profile. (The metadata policy is applied to the control file, and <code>en</code> is not <code>en-GB</code>.)</p>
+    <p class="text">Run listing 3.4 on your file. Now misspell a field in your second patch, <code>weigth</code>, and run it again: what does the validator say? Put it right, and misspell the entry's name instead, <code>chaptre</code>. The schema passes it, since <code>chaptre</code> is a perfectly good string. What refuses it, and why is that better than nothing? Finally, ask yourself what the bridges' <code class="code-path">book.xml</code> would need to change if they moved to your profile. (The metadata policy is applied to the control file, and <code>en</code> is not <code>en-GB</code>.)</p>
   </aside>
 
   <section id="ch03-summary" class="summary" aria-labelledby="ch03-summary-t">

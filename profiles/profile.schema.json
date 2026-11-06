@@ -29,7 +29,7 @@
         },
         "parameters": {
           "additionalProperties": true,
-          "description": "The values the test reads as variables (`$name`), so that what a house may tune is data\nbeside the test, never a constant in it: a string, number or boolean, a list of them (an\nXPath sequence), or a map of them by string key (an XPath map). The generator writes each\nas a Schematron `let` in the assertion's rule (M3-S07).",
+          "description": "The values the test reads as variables (`$name`), so that what a house may tune is data\nbeside the test, never a constant in it: a string, number or boolean, a list of them (an\nXPath sequence), or a map of them by string key (an XPath map). The Schematron states each\nas a `let` in the assertion's rule.",
           "type": "object"
         },
         "severity": {
@@ -344,7 +344,7 @@
     },
     "Grammar": {
       "additionalProperties": false,
-      "description": "A house's own grammar (M3-S02): the hand-written `house.rnc` that replaces the base\ngrammar's include point (`bps.house.flow`, `bps.house.inline`) with the XHTML elements the\nhouse adds. The base names none; its `grammar/house.rnc` is the empty include point.",
+      "description": "A house's own grammar: the hand-written `house.rnc` that replaces the base\ngrammar's include point (`bps.house.flow`, `bps.house.inline`) with the XHTML elements the\nhouse adds. The base names none; its `grammar/house.rnc` is the empty include point.",
       "properties": {
         "house": {
           "anyOf": [
@@ -355,7 +355,7 @@
               "type": "null"
             }
           ],
-          "description": "The house's `house.rnc`, by path in the standard repository and by hash when pinned\n(`pubstandard grammar-hash --write`, `pubstandard release`)."
+          "description": "The house's `house.rnc`, by path in the standard repository and by hash when pinned:\nits SHA-256 is recorded beside the path in development, and a released profile names it\nby hash."
         }
       },
       "type": "object"

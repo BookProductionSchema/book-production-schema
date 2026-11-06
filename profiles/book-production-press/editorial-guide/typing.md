@@ -1,6 +1,6 @@
 <!-- The house's own text for the editorial guide's section on what not to type, written by
-     hand (M3-S05). `pubstandard docs editorial` places it in §4 of the house's editorial
-     guide; this file is the source, not the output. -->
+     hand. The house's editorial guide carries it in §4; this file is the source, not the
+     output. -->
 
 In this house, also:
 

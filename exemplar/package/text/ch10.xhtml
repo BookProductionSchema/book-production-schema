@@ -9,9 +9,9 @@
     <title>Chapter 10 The profile's fields</title>
     <link rel="stylesheet" type="text/css" href="../css/fonts.css"/>
     <link rel="stylesheet" type="text/css" href="../css/house.css"/>
-    <meta name="bps:source" content="ch10 docs/profile-fields.md sha256:4faeec374866aff941dd2babb2e0ddbd23a131a899f9a0f48f7acb5f82f002e5"/>
-    <meta name="bps:source" content="ch10 profiles/base/base.yaml sha256:8cbc1cef40a40d8b3c085b7460a9adb570bf3f608e4c4dc262baf303d04fefce"/>
-    <meta name="bps:source" content="ch10 profiles/book-production-press/book-production-press.yaml sha256:917e057da9b51a9e86caf0a0e349336d79e884d39d87b38de040b877277c2b0d"/>
+    <meta name="bps:source" content="ch10 docs/profile-fields.md sha256:bc388cf514e9ff71d596ddf08dd2269187bf3717d1d70616249b9378931a83ba"/>
+    <meta name="bps:source" content="ch10 profiles/base/base.yaml sha256:884285674310e8744849d41c0a955f58b6e45a7f6c4087b33d8e302133ecf4b9"/>
+    <meta name="bps:source" content="ch10 profiles/book-production-press/book-production-press.yaml sha256:7fae77bce806928c75fd37f3a3f62eb9e87445a8c981a2e348c15bae18d96b76"/>
   </head>
   <body>
 <section id="ch10" class="chapter" epub:type="chapter" role="doc-chapter" aria-labelledby="ch10-t">
@@ -21,7 +21,7 @@
   </header>
     <span id="ch10-p115" class="pagebreak" epub:type="pagebreak" role="doc-pagebreak" aria-label="115"/>
 
-  <p class="text-first" id="ix-ch10-fields">Chapter 3 told the story of a profile: what it is for, how a house lays itself over the base, and why the result has an address. This chapter is the parts list. Every field a profile may carry is set out in the standard's field reference, <code class="code-path">docs/profile-fields.md</code>, which is generated from the types the reference implementation reads, so that it cannot say one thing while the loader accepts another. What follows walks through that reference a section of the profile at a time, says what each part is for, gives the tables worth having beside you, and leaves the rest to the reference itself.</p>
+  <p class="text-first" id="ix-ch10-fields">Chapter 3 told the story of a profile: what it is for, how a house lays itself over the base, and why the result has an address. This chapter is the parts list. Every field a profile may carry is set out in the standard's field reference, <code class="code-path">docs/profile-fields.md</code>, which says what the profile's JSON Schema, <code class="code-path">profiles/profile.schema.json</code>, says, field for field, so that the reference cannot say one thing while a validator accepts another. What follows walks through that reference a section of the profile at a time, says what each part is for, gives the tables worth having beside you, and leaves the rest to the reference itself.</p>
   <p class="text">A <dfn id="ix-ch10-field-term">field</dfn> is one named value in a profile: a key, such as <code class="code-name">name</code>, and what follows it. Each field has a <dfn id="ix-ch10-type-term">type</dfn>, the shape its value must take. Some types are simple, a string, a number, a yes or no; some are lists or maps of simpler ones; and the rest are named shapes of their own, such as <code class="code-name">VocabularyEntry</code> or <code class="code-name">Check</code>, which the reference describes under their own headings, with their own fields. A few are an <dfn id="ix-ch10-enumeration-term">enumeration</dfn>, a type whose value is one word from a fixed list, such as the three severities. "Required" means the field must be present. Every other field may be left out, and the loader refuses a field it does not know, at any level, as <bps:ref ref="3.1" scheme="bps-conformance">statement 3.1</bps:ref> requires.</p>
   <p class="text">The tables below give the reference's own words for each field, with the decision and design numbers it cites left out; the reference has them.</p>
 

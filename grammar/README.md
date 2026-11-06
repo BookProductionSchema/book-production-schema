@@ -20,6 +20,6 @@ saxon -xsl:schxslt2/transpile.xsl -s:grammar/schematron/base.sch -o:base.xsl
 saxon -xsl:base.xsl -s:chapter.xhtml -o:chapter.svrl
 ```
 
-**Validating under a house.** `pubcli validate <package-dir> --profile profiles/book-production-press/book-production-press.yaml -o <out>` composes the house's grammar in its work directory as above and runs the same tools once over every document. The house's `classes.rnc` and `schematron/house.sch` are generated for its resolved profile, the base's entries and rules included, so they stand in for the base's rather than adding to them.
+**Validating under a house.** A house's grammar is the base's `base.rnc`, `bps.rnc` and `package.rnc` in one directory with the house's own `house.rnc` and `classes.rnc` from `profiles/<house>/grammar/`; Jing runs over that `base.rnc`, and the house's `schematron/house.sch` runs in place of the base's. The house skill carries the grammar composed this way, and its `scripts/validate.sh` runs the same tools over a package (`skills/book-production-press/` for Book Production Press). The house's `classes.rnc` and `schematron/house.sch` are generated for its resolved profile, the base's entries and rules included, so they stand in for the base's rather than adding to them.
 
 Content documents are validated after XInclude resolution. XPath in the profile's assertions binds `h` to XHTML (`docs/profile-format.md` §3.6). The open agent skill's `skills/book-production-schema/scripts/validate.sh` runs all of this over a package.

@@ -574,7 +574,7 @@ asserts:
     message: A cross-reference points at the container, not at the heading inside it.
     severity: warning
     citation: DAISY Knowledge Base html/links
-  # The structural rows of the check catalogue that read one content document (M3-S07). What a
+  # The structural rows of the check catalogue that read one content document. What a
   # house may tune is a parameter beside the test, never a constant in it: the generator writes
   # each as a Schematron let (docs/profile-format.md §3.6).
   - id: struct.semantics.prohibited
@@ -820,7 +820,7 @@ audit:
       fixtures: { failing: checks/pkg.metadata.summary/failing, passing: checks/pkg.metadata.summary/passing }
     - id: pkg.guide.consistent
       purpose: "A legacy guide or NCX, when a rendering carries one, agrees with the navigation document."
-      citation: "EPUB 3.3 \u00a75.9.4 (the guide element), \u00a75.9.5 (NCX); D14 (a rendering may carry them)"
+      citation: "EPUB 3.3 \u00a75.9.4 (the guide element), \u00a75.9.5 (NCX); a rendering for a target may carry them"
       severity: notice
       weight: 1
       fixtures: { failing: checks/pkg.guide.consistent/failing, passing: checks/pkg.guide.consistent/passing }

@@ -1,10 +1,10 @@
-# Book Production Press's own elements (M3-S02): the house's replacement for the base grammar's
+# Book Production Press's own elements: the house's replacement for the base grammar's
 # include point (grammar/house.rnc). Written by hand; the class patterns it names
 # (bps.class.pre, bps.class.code) are generated from the house profile into classes.rnc beside
-# this file (`pubstandard grammar-classes`).
+# this file.
 #
 # A house adds XHTML elements here and `bps:` tokens in its profile, never `bps:` elements
-# (kruxia-production/docs/knowledge/extensions.md §10). An element with a class the house does
+# (docs/extensions.md §10). An element with a class the house does
 # not define is refused, and so is a class on `dfn`, which has none.
 #
 #   pre    the code listing (code-listing): program text set line for line, its language in

@@ -8,7 +8,7 @@
     <title>Chapter 2 The package</title>
     <link rel="stylesheet" type="text/css" href="../css/fonts.css"/>
     <link rel="stylesheet" type="text/css" href="../css/house.css"/>
-    <meta name="bps:source" content="ch02 docs/package.md sha256:c479a35f687e28cd071d51607610806dca09ef466f9924fee89b07336e2ddd1a"/>
+    <meta name="bps:source" content="ch02 docs/package.md sha256:49a6f2bb6748c7f7bc504466289cb20bd0a33ebbd8c423355d79f8c2a46e5ca6"/>
   </head>
   <body>
 <section id="ch02" class="chapter" epub:type="chapter" role="doc-chapter" aria-labelledby="ch02-t">
@@ -68,7 +68,7 @@
     <p class="text" id="ix-ch02-spine">The <dfn id="ix-ch02-spine-term">spine</dfn> is the running order: the content documents a reader meets, first to last, named by their manifest ids. A file can be in the manifest and not in the spine. A stylesheet is, and so is a document that another document includes, which is the next section's subject.</p>
     <p class="text" id="ix-ch02-sha256">The <code class="code-name">sha256</code> deserves a word. SHA-256 is a <dfn id="ix-ch02-hash">hash</dfn>: a recipe that turns any file into a 64-character fingerprint, such that a change of even one byte gives a completely different fingerprint and nobody knows how to make two different files that share one. A manifest that records each file's hash can tell, later, whether the file it finds is the file it listed. The standard is firm about who writes them: <i>the tooling, never a person</i>. Nobody should be asked to type 64 hexadecimal digits, and nobody would get them right.<span class="note-reference"><a id="ch02-r1" href="#ch02-n1" epub:type="noteref" role="doc-noteref">1</a></span></p>
     <aside id="ch02-n1" class="footnote" epub:type="footnote" role="doc-footnote">
-      <p class="text"><a href="#ch02-r1" role="doc-backlink">1</a> The converter and the build write the hashes; so does <code>pubcli package --update-hashes</code>, which you will meet in the practice at the end of this chapter. A manifest item with no hash at all is allowed while you work, and earns a warning, not a failure.</p>
+      <p class="text"><a href="#ch02-r1" role="doc-backlink">1</a> The converter and the build write the hashes. When you make a package by hand, as in the practice at the end of this chapter, you stand in for them: <code>sha256sum</code> (or <code>shasum -a 256</code> on a Mac) computes each file's hash, and you paste it into the manifest rather than retype it. A manifest item with no hash at all is allowed while you work, and earns a warning, not a failure.</p>
     </aside>
   </section>
 
@@ -128,7 +128,7 @@
     </figure>
     <span id="ch02-t2-end" class="anchor"/>
     <p class="text">Two of those are worth a second look. <code class="code-name">pkg.manifest.unlisted</code> catches the stray file, the <code class="code-path">cover-old.png</code> nobody deleted, which is the commonest way a parcel grows. And <code class="code-name">pkg.metadata.identifier</code> holds the control file to its own word: its <code class="code-name">unique-identifier</code> attribute names the id of the identifier that is the book's, and that id had better exist.</p>
-    <p class="text">The reference implementation splits the work in two. <code>pubcli package</code> runs every check but the grammar and prints the package hash; <code>pubcli validate</code> runs the grammars over the control file and the spine's documents, which is where <code class="code-name">struct.grammar</code> comes from. Chapter 5 is about the grammar.</p>
+    <p class="text">The work splits in two. A package check that follows <code class="code-path">docs/package.md</code> runs every rule of the table but <code class="code-name">struct.grammar</code>, and reports the package hash. The grammar is checked with Jing, a public validator: <code>jing -c grammar/package.rnc book.xml</code> for the control file, and <code>jing -c grammar/base.rnc</code> over each content document of the spine, its includes expanded first. That is where <code class="code-name">struct.grammar</code> comes from, and chapter 5 is about the grammar.</p>
     <aside id="ch02-conformance" class="conformance" aria-labelledby="ch02-conformance-t">
       <h3 id="ch02-conformance-t" class="title">Conformance: the package</h3>
       <bps:unit ref="2.1" scheme="bps-conformance"><p class="text"><b>2.1</b> A publication is one package: a control file, <code class="code-path">book.xml</code>, and the content documents and assets it lists.</p></bps:unit>
@@ -254,18 +254,21 @@
 
   <aside id="ch02-practice" class="practice" epub:type="practice" aria-labelledby="ch02-practice-t">
     <h2 id="ch02-practice-t" class="title">Practice: pack the bridges</h2>
-    <p class="text-first">Make the package of listing 2.1 in a directory called <code class="code-path">bridges</code>, beside your copy of the standard: type or copy the three files of listings 2.2 to 2.4, copy <code class="code-path">css/base.css</code> from the standard unchanged, and put any PNG of an arch at <code class="code-path">images/arch.png</code>. Then, from the standard's directory, run the commands of <a href="#ch02-l5">listing 2.5</a>.</p>
+    <p class="text-first">Make the package of listing 2.1 in a directory called <code class="code-path">bridges</code>, beside your copy of the standard: type or copy the three files of listings 2.2 to 2.4, copy <code class="code-path">css/base.css</code> from the standard unchanged, and put any PNG of an arch at <code class="code-path">images/arch.png</code>. You need two public tools: Jing and Saxon-HE, on your path as <code>jing</code> and <code>saxon</code>, and a copy of SchXslt2, the Schematron compiler. The standard's open agent skill has a script, <code class="code-path">skills/book-production-schema/scripts/validate.sh</code>, that runs them over a package. Then run the commands of <a href="#ch02-l5">listing 2.5</a>.</p>
     <figure id="ch02-l5" class="listing">
-      <pre class="code-listing" data-language="shell">$ pubcli package bridges --profile profiles/base/base.yaml -o out/package --update-hashes
-$ pubcli validate bridges --profile profiles/base/base.yaml -o out/validate
-$ pubcli pack bridges -o bridges.epub</pre>
-      <figcaption><p class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">2.5</span> Checking and packing the bridges</p></figcaption>
+      <pre class="code-listing" data-language="shell">$ cd bridges
+$ sha256sum text/ch01.xhtml text/ch02.xhtml css/base.css images/arch.png
+$ cd ../book-production-schema
+$ export SCHXSLT2=~/schxslt2
+$ skills/book-production-schema/scripts/validate.sh ../bridges</pre>
+      <figcaption><p class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">2.5</span> Hashing and validating the bridges</p></figcaption>
     </figure>
     <ol class="list-number">
-      <li>The first command writes each manifest item's hash into <code class="code-path">book.xml</code>, checks the package and prints its hash. Open <code class="code-path">book.xml</code> and look at what it wrote. Write the package hash down.</li>
-      <li>Change one word of "Beams" and run <code>pubcli package</code> again, without <code>--update-hashes</code>. Which rule finds the change? Put the word back: is the hash the one you wrote down?</li>
-      <li>Save a file called <code class="code-path">images/arch-old.png</code> in the package, and run the check again. Which rule finds it?</li>
-      <li>The second command validates the documents against the grammar. The third packs the package into an EPUB; open it in any reading system and find the contents you did not write.</li>
+      <li><code>sha256sum</code> prints one line per file: the 64-digit hash, two spaces, the path. Paste each hash into the <code class="code-name">sha256</code> of its item in <code class="code-path">book.xml</code>. (<code>SCHXSLT2</code> names wherever you unpacked SchXslt2, the directory that holds <code class="code-path">transpile.xsl</code>.)</li>
+      <li><code class="code-path">validate.sh</code> checks the control file against <code class="code-path">grammar/package.rnc</code>, each content document against <code class="code-path">grammar/base.rnc</code> and the base's Schematron. A clean package prints <code>validate.sh: no findings</code>. Misspell an element's name in "Arches", run it again, and read what Jing says and where. Put the name right.</li>
+      <li>Change one word of "Beams" and run <code>sha256sum</code> over <code class="code-path">text/ch01.xhtml</code> again. Is the hash the one in the manifest? Which rule of table 2.2 would a package check report? Put the word back: is the hash the manifest's again?</li>
+      <li>Save a file called <code class="code-path">images/arch-old.png</code> in the package. Which rule would a package check report?</li>
+      <li>A packer that follows <code class="code-path">docs/package.md</code> builds an EPUB from the package, deriving the EPUB's package document from <code class="code-path">book.xml</code>. If you have one, pack the bridges as <code class="code-path">bridges.epub</code> and open it in any reading system. Chapter 4 audits it.</li>
     </ol>
   </aside>
 

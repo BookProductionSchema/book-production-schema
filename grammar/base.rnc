@@ -148,7 +148,7 @@ p.attrs = attr.common, attr.semantic, attribute aria-level { xsd:positiveInteger
 p.content = inline*
 p = element p { p.attrs, attribute class { bps.class.p }?, p.content }
 
-# A quotation may be labelled, as a house's labelled excerpt is (M3-S02).
+# A quotation may be labelled, as a house's labelled excerpt is.
 blockquote.attrs = attr.common, attr.labelled, attribute cite { xsd:anyURI }?
 blockquote.content = flow+
 blockquote =
@@ -206,7 +206,7 @@ details.content =
   (flow | table)*
 details = element details { details.attrs, attribute class { bps.class.details }?, details.content }
 
-# ------------------------------------------------------------------ audio and video (M3-S01)
+# ------------------------------------------------------------------ audio and video
 # A recording in the flow, with the reading system's controls, and its transcript (a `details`)
 # following it, named by aria-details; the Schematron states the pairing. The fallback content
 # is a paragraph, shown by a reading system that plays no media.
