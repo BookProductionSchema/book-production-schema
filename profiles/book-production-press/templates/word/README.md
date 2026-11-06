@@ -1,6 +1,6 @@
 # Book Production Press: the Word templates
 
-The house's Word templates and their style manifest (M3-S04). Every file here is generated from the house profile, `../../book-production-press.yaml`, by `just standard` in `kruxia-production`; none is edited by hand. The templates are the standard's one saved skeleton (`templates/word/skeleton.dotx`, saved once in Word 16) with every style of the resolved profile added: the base's and the house's.
+The house's Word templates and their style manifest. Every file here is generated from the house profile, `../../book-production-press.yaml`; none is edited by hand, and the next release regenerates them. The templates are the standard's one saved skeleton (`templates/word/skeleton.dotx`, saved once in Word 16) with every style of the resolved profile added: the base's and the house's.
 
 | File | What it is |
 |---|---|
@@ -31,4 +31,4 @@ Each applies one of the house's styles to the paragraph or the selected text, as
 
 P is for program text, X for excerpt. On a keyboard where Ctrl+Alt is AltGr (many European layouts), Ctrl+Alt+Shift with a letter may type a character instead; an editor whose layout does this assigns other keys in Word's Customize Keyboard dialogue, saved in their own Normal template, and the house template is unchanged.
 
-The shortcuts are the profile's `templates.word.shortcuts`; to change them, change the profile and run `just standard`. `pubstandard word-check profiles/book-production-press/book-production-press.yaml` checks all three templates against the profile, the styles of each and the shortcuts of each platform's (`word.shortcut.missing`, `word.shortcut.different`). The templates carry no macros (D43: none is asked for).
+The shortcuts are the profile's `templates.word.shortcuts`; to change them, change the profile, and the templates are regenerated from it. A check of the templates against the profile compares the styles of each and the shortcuts of each platform's, and reports a shortcut a template lacks (`word.shortcut.missing`) or binds to other keys (`word.shortcut.different`). The templates carry no macros: no working editor has asked for one.

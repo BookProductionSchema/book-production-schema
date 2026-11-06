@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Draw the exemplar's typographic cover as SVG with its lettering outlined (M3-S08).
+"""Draw the exemplar's typographic cover as SVG with its lettering outlined.
 
 An authoring helper, not part of the standard: it sets the cover's text in the house's own
 typefaces (Source Serif 4 and Source Sans 3, from css/fonts/) and writes every glyph as a path,
-so the SVG needs no font and rasterises the same everywhere (`pubstandard rasterise`). Needs
+so the SVG needs no font and rasterises the same in any SVG renderer. Needs
 fontTools and brotli (pip install fonttools brotli). Run from the standard's root:
 
     python3 exemplar/tools/cover.py > exemplar/cover/cover.svg

@@ -9,9 +9,9 @@
     <title>Appendix A: This book's profile</title>
     <link rel="stylesheet" type="text/css" href="../css/fonts.css"/>
     <link rel="stylesheet" type="text/css" href="../css/house.css"/>
-    <meta name="bps:source" content="appendix-a profiles/book-production-press/book-production-press.yaml sha256:917e057da9b51a9e86caf0a0e349336d79e884d39d87b38de040b877277c2b0d"/>
-    <meta name="bps:source" content="appendix-a profiles/book-production-press/README.md sha256:8b9bdf246fcce75934400f6c51f16761b3bd853b3781c097b75eb4aa314bcb3e"/>
-    <meta name="bps:source" content="appendix-a docs/profile-format.md sha256:a5ca0689dcbc592fb2a4778e5f64670d629692cfcf294b5f734f35c31ae4a1bb"/>
+    <meta name="bps:source" content="appendix-a profiles/book-production-press/book-production-press.yaml sha256:7fae77bce806928c75fd37f3a3f62eb9e87445a8c981a2e348c15bae18d96b76"/>
+    <meta name="bps:source" content="appendix-a profiles/book-production-press/README.md sha256:ddf2db5cf6559b43b9dfeb0d61ccc680d364f1796fa80f2db5e169d1c4fdb35b"/>
+    <meta name="bps:source" content="appendix-a docs/profile-format.md sha256:f04cd3f657fac246b825b285156ef056418442ba62e1819aaf4579490cac9f67"/>
   </head>
   <body>
     <section id="appendix-a" class="appendix" epub:type="appendix" role="doc-appendix" aria-labelledby="appendix-a-t">
@@ -28,12 +28,12 @@
         <figure id="appendix-a-l1" class="listing">
           <figcaption><p class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">A.1</span> The profile's opening comment, name, version, parent and description</p></figcaption>
           <pre class="code-listing" data-language="yaml"># Book Production Press: the standard's own demonstration imprint, and the house of its exemplar,
-# the documentation of the Book Production Schema as a book (D40, M3-S01).
+# the documentation of the Book Production Schema as a book.
 #
 # It extends the base by path during development and pins it by hash at release. It adds what a
 # technical book needs: code listings, code and names in the text, defined terms, excerpts from
 # public specifications, conformance statements, specimens of the vocabulary in use, and
-# passages a first reading may skip. It keeps every base entry (M3 settled point 5). Its rules
+# passages a first reading may skip. It keeps every base entry, and its one book uses them all. Its rules
 # are stated in plain sentences in README.md, its style guide, which its assertions cite.
 #
 # Style names follow the base's class rule (docs/profile-format.md §3.1).
@@ -126,7 +126,7 @@ description: The house profile of Book Production Press, the Book Production Sch
   - { name: specimen, element: aside, class: specimen, kind: section, description: "A vocabulary entry shown in use, in the reference part; it holds whatever flow the entry it shows may sit in.", style: { feature: Specimen, role: Title }, structure: { labelled: true } }</pre>
         </figure>
         <p class="text-first">Three boxes, each labelled, and two of them with a paragraph entry of their own. The conformance box holds what conformance to the standard requires, as numbered statements, and each statement is a unit of the house's reference scheme, <code>bps-conformance</code>: an address is a chapter and a statement, <code>3.4</code>, its levels separated by a full stop.</p>
-        <p class="text" id="ix-appendix-a-scheme">You will not find the scheme in the profile. The style guide declares it instead, and says why: a profile field would be read by a check that every address resolves, or by a pass that recognises references in prose, and those are the needs of a Bible publisher's vertical profile, so the field waits for it. Until something reads a field, the house keeps the declaration in a sentence.</p>
+        <p class="text" id="ix-appendix-a-scheme">You will not find the scheme in the profile. The style guide declares it instead, and says why: a profile field would be read by a check that every address resolves, or by a pass that recognises references in prose, and the standard has neither yet, so the field waits for one. Until something reads a field, the house keeps the declaration in a sentence.</p>
         <p class="text">The advanced box is a passage a first reading may skip. Its mark is the house's own, a heavy rule down the left margin, and its title begins "On a second reading", so that a reading system that ignores the rule still shows the label. The specimen, which chapter 9 is made of, has no paragraph entry: it holds whatever the entry it shows may sit in.</p>
       </section>
 
@@ -136,27 +136,27 @@ description: The house profile of Book Production Press, the Book Production Sch
           <figcaption><p class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">A.5</span> The house grammar</p></figcaption>
           <pre class="code-listing" data-language="yaml">grammar:
   # The house's own elements (pre, code, dfn), written by hand in place of the base's empty
-  # include point. Its hash is written by `pubstandard grammar-hash --write` (`just standard`).
-  house: { path: profiles/book-production-press/grammar/house.rnc, sha256: a1c54384fe377a812992b016f320bec96ee76a8f31291a4b545a4e7c3e9c83cb }</pre>
+  # include point. Its SHA-256 is recorded beside its path, and pinned at release.
+  house: { path: profiles/book-production-press/grammar/house.rnc, sha256: f76380635f58e07cf4e692e16d5bc9654db6c20ebce1c47e7081ab4b1bf77723 }</pre>
         </figure>
         <figure id="appendix-a-l6" class="listing">
           <figcaption><p class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">A.6</span> The house stylesheets</p></figcaption>
           <pre class="code-listing" data-language="yaml">stylesheets:
-  # The house's own (M3-S03), in place of the base's: house.css is complete, the base's rules
+  # The house's own, in place of the base's: house.css is complete, the base's rules
   # compiled under the house's settings with the house's entries (css/house.scss), so a book
-  # links it alone; fonts.css declares the base's two families and Source Code Pro. Hashes and
-  # version comments are written by `pubstandard css-hash --write` (`just standard`).
+  # links it alone; fonts.css declares the base's two families and Source Code Pro. Each
+  # stylesheet's SHA-256 and version comment, recorded whenever the stylesheet is built.
   house: { path: profiles/book-production-press/css/house.css, sha256: 33d8e2e110a12aa6d070e250b737764f7015e5cf6be243e47bcc76132f480818, version: "book-production-press.css 0.2.0 2026-11-03" }
-  fonts: { path: profiles/book-production-press/css/fonts.css, sha256: 090640e3b1065688aca605aa6a90bf05dd97008e8f8d9514c51ff857a8cef509, version: "book-production-press-fonts.css 0.2.0 2026-11-03" }</pre>
+  fonts: { path: profiles/book-production-press/css/fonts.css, sha256: 4258f57d4c3fcdeadf51bedfc8c9a908b6599647abd075aa72e00af21af70d8a, version: "book-production-press-fonts.css 0.2.0 2026-11-03" }</pre>
         </figure>
         <figure id="appendix-a-l7" class="listing">
           <figcaption><p class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">A.7</span> The house's Word template</p></figcaption>
           <pre class="code-listing" data-language="yaml">templates:
-  # The house's Word template (M3-S04), generated from the standard's saved skeleton with every
-  # style of the resolved profile, the base's and the house's (`just standard`). Its shortcuts
-  # (D43) are written into one template per platform beside it, book-production-press-windows.dotx
-  # and book-production-press-mac.dotx; this one carries none (templates/word/README.md). The
-  # keys are Ctrl+Alt+Shift on Windows and Command+Option+Shift on a Mac with one letter, which
+  # The house's Word template, generated from the standard's saved skeleton with every style
+  # of the resolved profile, the base's and the house's. Its shortcuts are written into one
+  # template per platform beside it, book-production-press-windows.dotx and
+  # book-production-press-mac.dotx; this one carries none (templates/word/README.md). The keys
+  # are Ctrl+Alt+Shift on Windows and Command+Option+Shift on a Mac with one letter, which
   # Word's own shortcuts leave free for these letters.
   word:
     path: profiles/book-production-press/templates/word/book-production-press.dotx
@@ -168,7 +168,7 @@ description: The house profile of Book Production Press, the Book Production Sch
       - { style: Specification Excerpt, windows: Ctrl+Alt+Shift+X, mac: Cmd+Option+Shift+X }</pre>
         </figure>
         <p class="text-first">The profile is written by hand, and so is the grammar file it names, <code class="code-path">grammar/house.rnc</code>, which defines <code class="code-name">pre</code>, <code class="code-name">code</code> and <code class="code-name">dfn</code> and which the base's grammar includes in place of its own empty include point. The profile records the file's hash; the class lists and the Schematron beside it are generated for the resolved profile, the base's entries and rules included, and the validator composes them with the base's grammar.</p>
-        <p class="text">The stylesheets are the house's own, in place of the base's. The style guide's section on the house's look says how: <code class="code-path">css/house.scss</code> compiles every one of the base's partials under the house's settings and adds one for each kind of thing the house adds, so the compiled <code class="code-path">css/house.css</code> is complete, and a book of the house links it and <code class="code-path">css/fonts.css</code>, not the base's stylesheet beside them. The fonts add Source Code Pro, for the code, to the base's two families. Each file's hash and version comment are written into the profile by tooling, which is how the audit knows that the stylesheet a book links is the house's and not a copy someone improved.</p>
+        <p class="text">The stylesheets are the house's own, in place of the base's. The style guide's section on the house's look says how: <code class="code-path">css/house.scss</code> compiles every one of the base's partials under the house's settings and adds one for each kind of thing the house adds, so the compiled <code class="code-path">css/house.css</code> is complete, and a book of the house links it and <code class="code-path">css/fonts.css</code>, not the base's stylesheet beside them. The fonts add Source Code Pro, for the code, to the base's two families. Any Sass compiler builds the house's stylesheet: with dart-sass, from the house's directory, <code>sass css/house.scss css/house.css</code>. Each file's hash and version comment are recorded in the profile whenever it is built, which is how the audit knows that the stylesheet a book links is the house's and not a copy someone improved.</p>
         <p class="text" id="ix-appendix-a-template">The Word template is generated too, from the standard's saved skeleton, with every style of the resolved profile, the base's and the house's. What the house adds by hand is five keyboard shortcuts, for the styles a writer of this book reaches for most: <code class="code-name">Code Listing</code>, <code class="code-name">Code</code>, <code class="code-name">Code Name</code>, <code class="code-name">Term</code> and <code class="code-name">Specification Excerpt</code>. Each is a letter with Ctrl, Alt and Shift on Windows and with Command, Option and Shift on a Mac, which, the profile's comment notes, Word's own shortcuts leave free. Since the keys differ, they are written into one template for each platform beside the one the profile names, and that one carries none.</p>
       </section>
 
@@ -186,7 +186,7 @@ description: The house profile of Book Production Press, the Book Production Sch
     - id: rights
       element: dc:rights
       text: "(?s).*Apache License, Version 2\\.0.*"
-      citation: EPUB 3.3 §5.5.3.2 (the dc:rights element); D8
+      citation: EPUB 3.3 §5.5.3.2 (the dc:rights element); Book Production Press style guide (README.md, Metadata)
       reason: The house's books are the standard's own documentation, under the Apache License 2.0 with the rest of it.
   guidance:
     - { source: Book Production Press style guide, version: "0.2.0", date: "2026-11-04" }</pre>
@@ -247,11 +247,11 @@ check_patches:
           <pre class="code-listing" data-language="yaml">audit:
   determination:
     # A house sells where Apple Books' 5.6-million-pixel limit applies and where it does not:
-    # an image over it makes a title conditional, so a person decides (M3-S06). table.as-text
-    # joins with its check (M3-S07).
-    must_review: [fig.image.pixels]</pre>
+    # an image over it makes a title conditional, so a person decides. A table over the
+    # measure Kindle recommends is decided the same way: kept, set as text, or split.
+    must_review: [fig.image.pixels, table.as-text]</pre>
         </figure>
-        <p class="text-first">Last, one line of judgement. A warning from a rule in <code class="code-name">must_review</code> makes a title <code>conditional</code> rather than <code>clean</code>, so that a person looks before the book goes out. The house adds <code class="code-name">fig.image.pixels</code>, the check that no image but the cover has more than 5.6 million pixels, and its comment gives the reason: the house sells both where Apple Books' limit applies and where it does not, so an image over it is a matter for a person to decide, not for the audit to pass or refuse. The list is a union with the base's, which keeps <code class="code-name">cover.pixels.min</code>.</p>
+        <p class="text-first">Last, one line of judgement. A warning from a rule in <code class="code-name">must_review</code> makes a title <code>conditional</code> rather than <code>clean</code>, so that a person looks before the book goes out. The house adds <code class="code-name">fig.image.pixels</code>, the check that no image but the cover has more than 5.6 million pixels, and its comment gives the reason: the house sells both where Apple Books' limit applies and where it does not, so an image over it is a matter for a person to decide, not for the audit to pass or refuse. It adds <code class="code-name">table.as-text</code> for the same reason: a table over the measure Kindle recommends may be kept, set as text or split, and only a person can say which. The list is a union with the base's, which keeps <code class="code-name">cover.pixels.min</code>.</p>
         <p class="text">Chapter 11 lists every check of the base with its severity. With the two patches above and this one line, these are all the places where this book is held to more than the base asks.</p>
       </section>
     </section>

@@ -10,10 +10,10 @@
     <title>Chapter 9 The vocabulary</title>
     <link rel="stylesheet" type="text/css" href="../css/fonts.css"/>
     <link rel="stylesheet" type="text/css" href="../css/house.css"/>
-    <meta name="bps:source" content="ch09 profiles/base/base.yaml sha256:8cbc1cef40a40d8b3c085b7460a9adb570bf3f608e4c4dc262baf303d04fefce"/>
-    <meta name="bps:source" content="ch09 profiles/book-production-press/book-production-press.yaml sha256:917e057da9b51a9e86caf0a0e349336d79e884d39d87b38de040b877277c2b0d"/>
-    <meta name="bps:source" content="ch09 profiles/book-production-press/README.md sha256:8b9bdf246fcce75934400f6c51f16761b3bd853b3781c097b75eb4aa314bcb3e"/>
-    <meta name="bps:source" content="ch09 docs/profile-format.md sha256:a5ca0689dcbc592fb2a4778e5f64670d629692cfcf294b5f734f35c31ae4a1bb"/>
+    <meta name="bps:source" content="ch09 profiles/base/base.yaml sha256:884285674310e8744849d41c0a955f58b6e45a7f6c4087b33d8e302133ecf4b9"/>
+    <meta name="bps:source" content="ch09 profiles/book-production-press/book-production-press.yaml sha256:7fae77bce806928c75fd37f3a3f62eb9e87445a8c981a2e348c15bae18d96b76"/>
+    <meta name="bps:source" content="ch09 profiles/book-production-press/README.md sha256:ddf2db5cf6559b43b9dfeb0d61ccc680d364f1796fa80f2db5e169d1c4fdb35b"/>
+    <meta name="bps:source" content="ch09 docs/profile-format.md sha256:f04cd3f657fac246b825b285156ef056418442ba62e1819aaf4579490cac9f67"/>
   </head>
   <body>
 <section id="ch09" class="chapter" epub:type="chapter" role="doc-chapter" aria-labelledby="ch09-t">
@@ -663,7 +663,7 @@
             <tr><th scope="row"><code class="code-name">image-left</code></th><td><p class="text">An image floated left.</p></td><td><p class="text"><code class="code-name">img.image-left</code></p></td><td><p class="text">none</p></td><td><p class="text">generated</p></td></tr>
             <tr><th scope="row"><code class="code-name">image-right</code></th><td><p class="text">An image floated right.</p></td><td><p class="text"><code class="code-name">img.image-right</code></p></td><td><p class="text">none</p></td><td><p class="text">generated</p></td></tr>
             <tr><th scope="row"><code class="code-name">image</code></th><td><p class="text">An image: alt always; empty alt only when presentational; no title.</p></td><td><p class="text"><code class="code-name">img</code></p></td><td><p class="text">none</p></td><td><p class="text">generated</p></td></tr>
-            <tr><th scope="row"><code class="code-name">equation</code></th><td><p class="text">An equation in MathML, display block or inline, with alttext; the source of every rendering (D32).</p></td><td><p class="text"><code class="code-name">m:math</code></p></td><td><p class="text">none</p></td><td><p class="text">generated</p></td></tr>
+            <tr><th scope="row"><code class="code-name">equation</code></th><td><p class="text">An equation in MathML, display block or inline, with alttext; the source of every rendering.</p></td><td><p class="text"><code class="code-name">m:math</code></p></td><td><p class="text">none</p></td><td><p class="text">generated</p></td></tr>
           </tbody>
         </table>
       </div>
@@ -759,7 +759,7 @@
         citation: Book Production Press style guide (README.md, Code)</pre>
       </figure>
       <p class="text">A code listing standing on its own in the text, unnumbered, here a command:</p>
-      <pre class="code-listing" data-language="shell">pubcli validate --profile profiles/book-production-press/book-production-press.yaml -o out exemplar/package</pre>
+      <pre class="code-listing" data-language="shell">skills/book-production-press/scripts/validate.sh exemplar/package</pre>
       <p class="text">And code in the running text. A value is plain code, as <code>yaml</code> is the value of <code class="code-name">data-language</code> above; a name is a code name, as <code class="code-name">code-listing</code> is; and a path is a code path, as <code class="code-path">grammar/house.rnc</code> is.</p>
     </aside>
   </section>

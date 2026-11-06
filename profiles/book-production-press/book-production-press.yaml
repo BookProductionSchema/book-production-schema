@@ -1,11 +1,11 @@
 # yaml-language-server: $schema=../profile.schema.json
 # Book Production Press: the standard's own demonstration imprint, and the house of its exemplar,
-# the documentation of the Book Production Schema as a book (D40, M3-S01).
+# the documentation of the Book Production Schema as a book.
 #
 # It extends the base by path during development and pins it by hash at release. It adds what a
 # technical book needs: code listings, code and names in the text, defined terms, excerpts from
 # public specifications, conformance statements, specimens of the vocabulary in use, and
-# passages a first reading may skip. It keeps every base entry (M3 settled point 5). Its rules
+# passages a first reading may skip. It keeps every base entry, and its one book uses them all. Its rules
 # are stated in plain sentences in README.md, its style guide, which its assertions cite.
 #
 # Style names follow the base's class rule (docs/profile-format.md §3.1).
@@ -71,23 +71,23 @@ vocabulary:
 
 grammar:
   # The house's own elements (pre, code, dfn), written by hand in place of the base's empty
-  # include point. Its hash is written by `pubstandard grammar-hash --write` (`just standard`).
-  house: { path: profiles/book-production-press/grammar/house.rnc, sha256: a1c54384fe377a812992b016f320bec96ee76a8f31291a4b545a4e7c3e9c83cb }
+  # include point. Its SHA-256 is recorded beside its path, and pinned at release.
+  house: { path: profiles/book-production-press/grammar/house.rnc, sha256: f76380635f58e07cf4e692e16d5bc9654db6c20ebce1c47e7081ab4b1bf77723 }
 
 stylesheets:
-  # The house's own (M3-S03), in place of the base's: house.css is complete, the base's rules
+  # The house's own, in place of the base's: house.css is complete, the base's rules
   # compiled under the house's settings with the house's entries (css/house.scss), so a book
-  # links it alone; fonts.css declares the base's two families and Source Code Pro. Hashes and
-  # version comments are written by `pubstandard css-hash --write` (`just standard`).
+  # links it alone; fonts.css declares the base's two families and Source Code Pro. Each
+  # stylesheet's SHA-256 and version comment, recorded whenever the stylesheet is built.
   house: { path: profiles/book-production-press/css/house.css, sha256: 33d8e2e110a12aa6d070e250b737764f7015e5cf6be243e47bcc76132f480818, version: "book-production-press.css 0.2.0 2026-11-03" }
-  fonts: { path: profiles/book-production-press/css/fonts.css, sha256: 090640e3b1065688aca605aa6a90bf05dd97008e8f8d9514c51ff857a8cef509, version: "book-production-press-fonts.css 0.2.0 2026-11-03" }
+  fonts: { path: profiles/book-production-press/css/fonts.css, sha256: 4258f57d4c3fcdeadf51bedfc8c9a908b6599647abd075aa72e00af21af70d8a, version: "book-production-press-fonts.css 0.2.0 2026-11-03" }
 
 templates:
-  # The house's Word template (M3-S04), generated from the standard's saved skeleton with every
-  # style of the resolved profile, the base's and the house's (`just standard`). Its shortcuts
-  # (D43) are written into one template per platform beside it, book-production-press-windows.dotx
-  # and book-production-press-mac.dotx; this one carries none (templates/word/README.md). The
-  # keys are Ctrl+Alt+Shift on Windows and Command+Option+Shift on a Mac with one letter, which
+  # The house's Word template, generated from the standard's saved skeleton with every style
+  # of the resolved profile, the base's and the house's. Its shortcuts are written into one
+  # template per platform beside it, book-production-press-windows.dotx and
+  # book-production-press-mac.dotx; this one carries none (templates/word/README.md). The keys
+  # are Ctrl+Alt+Shift on Windows and Command+Option+Shift on a Mac with one letter, which
   # Word's own shortcuts leave free for these letters.
   word:
     path: profiles/book-production-press/templates/word/book-production-press.dotx
@@ -108,7 +108,7 @@ metadata_policy:
     - id: rights
       element: dc:rights
       text: "(?s).*Apache License, Version 2\\.0.*"
-      citation: EPUB 3.3 §5.5.3.2 (the dc:rights element); D8
+      citation: EPUB 3.3 §5.5.3.2 (the dc:rights element); Book Production Press style guide (README.md, Metadata)
       reason: The house's books are the standard's own documentation, under the Apache License 2.0 with the rest of it.
   guidance:
     - { source: Book Production Press style guide, version: "0.2.0", date: "2026-11-04" }
@@ -141,6 +141,6 @@ check_patches:
 audit:
   determination:
     # A house sells where Apple Books' 5.6-million-pixel limit applies and where it does not:
-    # an image over it makes a title conditional, so a person decides (M3-S06). A table over
-    # the measure Kindle recommends is decided the same way: kept, set as text, or split (M3-S07).
+    # an image over it makes a title conditional, so a person decides. A table over the
+    # measure Kindle recommends is decided the same way: kept, set as text, or split.
     must_review: [fig.image.pixels, table.as-text]

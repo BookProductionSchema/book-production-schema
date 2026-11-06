@@ -1,6 +1,6 @@
 <!-- The house's own text for the editorial guide's section on marking sections and conditional
-     content, written by hand (M3-S09). `pubstandard docs editorial` places it in the house's
-     editorial guide when it generates it (M3-S05); this file is the source, not the output. -->
+     content, written by hand. The house's editorial guide carries it in §1; this file is the
+     source, not the output. -->
 
 ### How this house marks sections
 

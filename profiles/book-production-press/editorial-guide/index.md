@@ -1,6 +1,6 @@
-<!-- The house's own text for the editorial guide's section on index entries, written by hand
-     (M3-S05). `pubstandard docs editorial` places it as a section of its own in the house's
-     editorial guide; this file is the source, not the output. -->
+<!-- The house's own text for the editorial guide's section on index entries, written by hand.
+     The house's editorial guide carries it as a section of its own; this file is the source,
+     not the output. -->
 
 ## Index entries
 

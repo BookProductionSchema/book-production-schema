@@ -1,6 +1,6 @@
 # Book Production Press
 
-The house profile of Book Production Press, the Book Production Schema's own imprint. Its one title is the exemplar: the documentation of the standard, produced to the standard (D40). The profile is `book-production-press.yaml`; this file is the house's style guide, which the house's rules cite, and says how the house's files are made.
+The house profile of Book Production Press, the Book Production Schema's own imprint. Its one title is the exemplar: the documentation of the standard, produced to the standard. The profile is `book-production-press.yaml`; this file is the house's style guide, which the house's rules cite, and says how the house's files are made.
 
 ## What the house adds, and why
 
@@ -45,14 +45,14 @@ These are the rules the house's assertions and patches state, in sentences. An a
 ### Metadata
 
 - The publisher is `Book Production Press`, exactly.
-- The rights statement names the Apache License, Version 2.0, under which the standard and its documentation are published (D8).
+- The rights statement names the Apache License, Version 2.0, under which the standard and its documentation are published.
 - The accessibility summary is the house's own sentence, exactly: "This publication meets EPUB Accessibility 1.1 and WCAG 2.2 Level AA. It has a table of contents, a page list, structured headings and landmarks; every image has alternative text, and the complex ones a long description; every recording has a transcript and every video captions. It contains no hazards."
 - The accessibility hazard is `none`. The house certifies through the audit's record, so it states no `a11y:certifiedBy`.
 
 ### Conditions
 
 - Beside the base's media, `print` and `digital`, the house has one edition, `edition-1`: the first edition's statement on the copyright page is conditional on it.
-- In a Word manuscript, conditional content is marked by condition codes in the section-code grammar: `<cond print>` opens and `</cond>` closes, around blocks in paragraphs of their own, or inline around a run (M3-S09).
+- In a Word manuscript, conditional content is marked by condition codes in the section-code grammar: `<cond print>` opens and `</cond>` closes, around blocks in paragraphs of their own, or inline around a run.
 
 ## The house's look
 
@@ -85,15 +85,15 @@ The settings follow the key rules of Matthew Butterick's *Butterick's Practical 
 
 ## The reference scheme
 
-The house names one reference scheme, `bps-conformance`, for the standard's conformance statements. An address is a chapter and a statement, `3.4`, its levels separated by a full stop. Each statement is a `bps:unit` with its address as `ref`; a statement that runs from a paragraph into its list is marked by `bps:milestone` start and end. Other parts of the book cite statements by `bps:ref` with `scheme="bps-conformance"`, as a range (`3.2-3.5`) or a list. The scheme is declared here rather than in the profile: a profile field would be read by a check that every address resolves, or by a pass that recognises references in prose, which are the Bible vertical's needs (D31) and wait for it.
+The house names one reference scheme, `bps-conformance`, for the standard's conformance statements. An address is a chapter and a statement, `3.4`, its levels separated by a full stop. Each statement is a `bps:unit` with its address as `ref`; a statement that runs from a paragraph into its list is marked by `bps:milestone` start and end. Other parts of the book cite statements by `bps:ref` with `scheme="bps-conformance"`, as a range (`3.2-3.5`) or a list. The scheme is declared here rather than in the profile: a profile field would be read by a check that every address resolves, or by a pass that recognises references in prose, and the standard has neither yet.
 
 ## How the house's files are made
 
-The profile is written by hand. Everything else is generated from it, by `just standard` in `kruxia-production`, or written by hand where it says so:
+The profile is written by hand. Everything else is generated from it, and the next release regenerates it, or is written by hand where it says so:
 
-- `grammar/house.rnc` by hand, its hash recorded in the profile (`grammar.house`); `grammar/classes.rnc` and `grammar/schematron/house.sch` generated for the resolved profile, base included. `pubcli validate --profile book-production-press.yaml` composes them with the base's grammar.
-- `css/house.scss` and its partials under `css/house/` by hand, compiled to `css/house.css` by `pubstandard css-build`; `css/fonts.css` by hand. The hashes and version comments of both are recorded in the profile's `stylesheets` by `pubstandard css-hash --write`, and `pubstandard css-selectors` reports that every selector of `house.css` reaches an entry.
-- `templates/word/`: the Word templates and their manifest, generated from the profile over the base's saved skeleton by `pubstandard word-manifest` and `word-template`: `book-production-press.dotx`, which the profile names, and one per platform with the house's keyboard shortcuts, `book-production-press-windows.dotx` and `book-production-press-mac.dotx`. Its `README.md` says which to use and lists the shortcuts.
-- `docs/`: the house's schema pages, conversion specification, vocabulary reference and editorial guide, generated from the resolved profile, the base's entries beside the house's, by `pubstandard docs all`. The field reference is the standard's alone, since it documents the format.
-- `editorial-guide/` by hand: the house's own text for its editorial guide, one file per section it completes (`marking.md`, `notes.md`, `typing.md`, `index.md`, `listings.md`), which the generator places in `docs/editorial-guide.md`.
-- `skills/book-production-press/` in the standard's root: the house skill for agents, generated (D49).
+- `grammar/house.rnc` by hand, its hash recorded in the profile (`grammar.house`); `grammar/classes.rnc` and `grammar/schematron/house.sch` generated for the resolved profile, base included. A validation under the house composes them with the base's grammar (`grammar/README.md`, "Validating under a house").
+- `css/house.scss` and its partials under `css/house/` by hand, compiled to `css/house.css` by a Sass compiler (`sass css/house.scss css/house.css`); `css/fonts.css` by hand. The hashes and version comments of both are recorded in the profile's `stylesheets`, and every selector of `house.css` reaches an entry of the resolved profile.
+- `templates/word/`: the Word templates and their manifest, generated from the profile over the base's saved skeleton: `book-production-press.dotx`, which the profile names, and one per platform with the house's keyboard shortcuts, `book-production-press-windows.dotx` and `book-production-press-mac.dotx`. Its `README.md` says which to use and lists the shortcuts.
+- `docs/`: the house's schema pages, conversion specification, vocabulary reference and editorial guide, generated from the resolved profile, the base's entries beside the house's. The field reference is the standard's alone, since it documents the format.
+- `editorial-guide/` by hand: the house's own text for its editorial guide, one file per section it completes (`marking.md`, `notes.md`, `typing.md`, `index.md`, `listings.md`), which `docs/editorial-guide.md` carries in its place.
+- `skills/book-production-press/` in the standard's root: the house skill for agents, generated.

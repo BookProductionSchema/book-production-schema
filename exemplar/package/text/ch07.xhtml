@@ -9,12 +9,12 @@
     <title>Chapter 7 The Word template and marking structure</title>
     <link rel="stylesheet" type="text/css" href="../css/fonts.css"/>
     <link rel="stylesheet" type="text/css" href="../css/house.css"/>
-    <meta name="bps:source" content="ch07 templates/word/README.md sha256:f2e19a4ac65376169061c2aa4822906a562489e8016aeab23eda6fd0c319b96e"/>
-    <meta name="bps:source" content="ch07 templates/word/manifest.yaml sha256:1b2d2f803d606f366f0aaa29a838a4e26b52b3f3f1b248f79e6c254ec876af56"/>
-    <meta name="bps:source" content="ch07 docs/editorial-guide.md sha256:aca01d2960f70a9cced06b370cb16f59725deaf4128bfdb66c6b92e3b4effd7d"/>
-    <meta name="bps:source" content="ch07 docs/conversion-spec.md sha256:1f208466726c0392e97d20d34a94b531b987cb15f5ba0dde23b211ca35c6fb78"/>
-    <meta name="bps:source" content="ch07 docs/profile-format.md sha256:a5ca0689dcbc592fb2a4778e5f64670d629692cfcf294b5f734f35c31ae4a1bb"/>
-    <meta name="bps:source" content="ch07 profiles/book-production-press/README.md sha256:8b9bdf246fcce75934400f6c51f16761b3bd853b3781c097b75eb4aa314bcb3e"/>
+    <meta name="bps:source" content="ch07 templates/word/README.md sha256:6b2dd2e92d00032fd2e7c6a6f1828b15074bfc1e71b3947a3ebc6f91f45ffa62"/>
+    <meta name="bps:source" content="ch07 templates/word/manifest.yaml sha256:b70736c7008a4316d07d3e5392b944d9d61c63523a9c33f48f138b4c531e258b"/>
+    <meta name="bps:source" content="ch07 docs/editorial-guide.md sha256:36bec638274193f5672d028a441f02b733abe50850f20111fb89d4c8ff8e0c5c"/>
+    <meta name="bps:source" content="ch07 docs/conversion-spec.md sha256:ccaa93d1ab4687b0d583992f814602b3fb13b1c7deac36692ab550a33e4e6b47"/>
+    <meta name="bps:source" content="ch07 docs/profile-format.md sha256:f04cd3f657fac246b825b285156ef056418442ba62e1819aaf4579490cac9f67"/>
+    <meta name="bps:source" content="ch07 profiles/book-production-press/README.md sha256:ddf2db5cf6559b43b9dfeb0d61ccc680d364f1796fa80f2db5e169d1c4fdb35b"/>
   </head>
   <body>
 <section id="ch07" class="chapter" epub:type="chapter" role="doc-chapter" aria-labelledby="ch07-t">
@@ -57,8 +57,8 @@
   entry: chapter
   code: chapter</pre>
     </figure>
-    <p class="text">Every line of that came from the profile, and none of it was <bps:comment-ref target="ch07-c2">typed into Word</bps:comment-ref><bps:comment id="ch07-c2" author="Book Production Press" date="2026-11-03T00:00:00Z">Worth a footnote on where the skeleton came from?</bps:comment>. The template is checked against the profile rather than kept beside it: <code class="code-name">pubstandard word-check</code> reports any style that is missing, different, or not named by the profile, and the reference implementation's tests fail when either generated file drifts from the profile. A house template is made the same way, from the house's profile,<del bps:author="Book Production Press" bps:date="2026-11-03T00:00:00Z"> and</del> never edited by hand.</p>
-    <p class="text">There is one courtesy in the generator worth knowing if you work with a designer. <code class="code-name">pubstandard word-template</code> sets only a style's name, type, base style and outline level from the profile. A designer's fonts, sizes and spacing on a style survive when the template is regenerated, so the house can have a template that looks like its books without the look ever becoming the profile's business. A house that wants its own page setup replaces the skeleton and regenerates.</p>
+    <p class="text">Every line of that came from the profile, and none of it was <bps:comment-ref target="ch07-c2">typed into Word</bps:comment-ref><bps:comment id="ch07-c2" author="Book Production Press" date="2026-11-03T00:00:00Z">Worth a footnote on where the skeleton came from?</bps:comment>. The template is checked against the profile rather than kept beside it: a check of a template against the profile reports any style that is missing, different, or not named by the profile. A house template is made the same way, from the house's profile,<del bps:author="Book Production Press" bps:date="2026-11-03T00:00:00Z"> and</del> never edited by hand.</p>
+    <p class="text">There is one courtesy in the generation worth knowing if you work with a designer. Generating a template from the skeleton sets only a style's name, type, base style and outline level from the profile. A designer's fonts, sizes and spacing on a style survive when the template is regenerated, so the house can have a template that looks like its books without the look ever becoming the profile's business. A house that wants its own page setup replaces the skeleton and regenerates.</p>
   </section>
 
   <section id="ch07-styles" class="section" aria-labelledby="ch07-styles-t">
@@ -216,7 +216,7 @@
 
   <section id="ch07-summary" class="summary" aria-labelledby="ch07-summary-t">
     <h2 id="ch07-summary-t" class="title">Summary</h2>
-    <p class="text">The Word template's styles are generated from the profile into a manifest and added to a hand-written skeleton; <code class="code-name">word-check</code> holds the template to the profile, and a designer's formatting survives regeneration. A style's name is its feature, role and modifier, and its XML spelling follows from it. Every paragraph and run has a style; nothing is formatted by hand, and an unknown style is a finding, never a new class. A section is marked by a section code, a composed section style, or Word's own structure, read in that order of precedence. In this book's house, condition codes in the same grammar mark content for some outputs or editions only, around blocks or inline. Word's notes, bookmarks, fields, links, equations, comments and tracked changes are used as Word users already use them. Numbers, labels, page references and list markers are generated, and nobody types them.</p>
+    <p class="text">The Word template's styles are generated from the profile into a manifest and added to a hand-written skeleton; a check of the template against the profile holds the two together, and a designer's formatting survives regeneration. A style's name is its feature, role and modifier, and its XML spelling follows from it. Every paragraph and run has a style; nothing is formatted by hand, and an unknown style is a finding, never a new class. A section is marked by a section code, a composed section style, or Word's own structure, read in that order of precedence. In this book's house, condition codes in the same grammar mark content for some outputs or editions only, around blocks or inline. Word's notes, bookmarks, fields, links, equations, comments and tracked changes are used as Word users already use them. Numbers, labels, page references and list markers are generated, and nobody types them.</p>
   </section>
 
   <section id="ch07-questions" class="questions" epub:type="assessments" aria-labelledby="ch07-questions-t">

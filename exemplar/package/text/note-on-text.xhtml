@@ -1,16 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- The exemplar, front matter: a note on the text (front-matter): which documents each chapter presents, and how
-     the book is checked against them. From exemplar/STYLE.md (sources in the head, release-check) and
-     exemplar/README.md (re-validated at every release); the chapters' sources as M3-S08's outline and the
-     chapters' own heads name them. -->
+     the book is checked against them. From exemplar/STYLE.md (sources in the head) and exemplar/README.md
+     (checked with public tools); the chapters' sources as the chapters' own heads name them. -->
 <html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="en" xml:lang="en">
   <head>
     <meta charset="UTF-8"/>
     <title>A note on the text</title>
     <link rel="stylesheet" type="text/css" href="../css/fonts.css"/>
     <link rel="stylesheet" type="text/css" href="../css/house.css"/>
-    <meta name="bps:source" content="note-on-text exemplar/STYLE.md sha256:8e5a571f741d1ce38047e5cd1347593312bcb70240133090c0c22fbaf231558b"/>
-    <meta name="bps:source" content="note-on-text exemplar/README.md sha256:8a9362dffeeda0ac06611fb7fd69d5b7022d0aa638923eced6476704c3301402"/>
+    <meta name="bps:source" content="note-on-text exemplar/STYLE.md sha256:618e07a21c275f86df34177bb83cd0b37232ad20256e3832a7e7a198f6286461"/>
+    <meta name="bps:source" content="note-on-text exemplar/README.md sha256:de305a2fe0ad8dcb9bf4883d318e6a42f80cf8bec43def7c5052184f61215f95"/>
   </head>
   <body>
     <section id="note-on-text" class="front-matter" epub:type="frontmatter" aria-labelledby="note-on-text-t">
@@ -29,8 +28,8 @@
         <li>chapters 9 to 11, the vocabulary of the profiles, <code class="code-path">docs/profile-fields.md</code> and the check catalogue, <code class="code-path">checks/</code>;</li>
         <li>Appendix A, this book's own profile, <code class="code-path">profiles/book-production-press/book-production-press.yaml</code>.</li>
       </ul>
-      <p class="text">The front and back matter name theirs in the same way. When the standard is released, its release check reads every one of these names and hashes, compares each with the document as it now stands, and reports any part of the book whose sources have changed since it was written. A part so reported is read against the new text and revised before the release goes out.</p>
-      <p class="text">With every release, too, the book is made again from its package and audited: validated under the house profile, packed, and checked as any book of the press would be. A book that documents a standard is only as good as its last agreement with it, and this one is asked to agree every time.</p>
+      <p class="text">The front and back matter name theirs in the same way. Anyone can hold the book to them with nothing but <code>sha256sum</code>: compute the hash of each file a part names and compare it with the hash its head records. A part whose sources have changed since it was written is read against the new text and revised before the next release goes out.</p>
+      <p class="text">With every release, too, the book is made again from its package and checked: validated under the house profile, packed, and audited as any book of the press would be. A book that documents a standard is only as good as its last agreement with it, and this one is asked to agree every time.</p>
     </section>
   </body>
 </html>

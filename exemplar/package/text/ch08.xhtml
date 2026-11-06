@@ -1,15 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- The exemplar, chapter 8: from manuscript to canonical XML. Included by part-1.xhtml, whose head names its
-     sources: kruxia-production/docs/knowledge/ingest.md (§1 to §7, the narrative parts) and
-     docs/conversion-spec.md (its introduction, §4 and §5). -->
+     sources: docs/conversion-spec.md (its introduction and every section), docs/extensions.md (§1 and
+     §7, provenance and editorial marks) and docs/editorial-guide.md (§1, nothing formatted by hand). -->
 <html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" xmlns:bps="https://bookproductionschema.org/ns" xmlns:m="http://www.w3.org/1998/Math/MathML" lang="en" xml:lang="en">
   <head>
     <meta charset="UTF-8"/>
     <title>Chapter 8 From manuscript to canonical XML</title>
     <link rel="stylesheet" type="text/css" href="../css/fonts.css"/>
     <link rel="stylesheet" type="text/css" href="../css/house.css"/>
-    <meta name="bps:source" content="ch08 kruxia-production/docs/knowledge/ingest.md sha256:005b9c989bd308e3db89739550187d5cd2657b132249f976d2c564e85fd1f307"/>
-    <meta name="bps:source" content="ch08 docs/conversion-spec.md sha256:1f208466726c0392e97d20d34a94b531b987cb15f5ba0dde23b211ca35c6fb78"/>
+    <meta name="bps:source" content="ch08 docs/conversion-spec.md sha256:ccaa93d1ab4687b0d583992f814602b3fb13b1c7deac36692ab550a33e4e6b47"/>
+    <meta name="bps:source" content="ch08 docs/extensions.md sha256:a3dcd21bebbf85ac64f389480cdfcbca6f7ceaf60e90d73daedeb7d6269b8f35"/>
+    <meta name="bps:source" content="ch08 docs/editorial-guide.md sha256:36bec638274193f5672d028a441f02b733abe50850f20111fb89d4c8ff8e0c5c"/>
   </head>
   <body>
 <section id="ch08" class="chapter" epub:type="chapter" role="doc-chapter" aria-labelledby="ch08-t">
@@ -35,21 +36,21 @@
   <p class="text">The standard calls that thing a <dfn id="ix-converter-term">converter</dfn>, and holds it to one sentence, from the opening of its conversion specification: every style and code maps to exactly one element and class, "and nothing in a manuscript is dropped without a finding". This chapter is about what that sentence costs and what it buys. It is the last chapter of the standard's narrative, and the place where the manuscript of chapter 7 and the XML of chapters 2 to 6 finally meet.</p>
 
   <section id="ch08-sources" class="section" aria-labelledby="ch08-sources-t">
-    <h2 id="ch08-sources-t" class="head-a">Word is one source among several</h2>
-    <p class="text-first" id="ix-source-kinds">Most books start in Word, but not all of them. The design behind the standard's reference implementation names four kinds of source, each of which some publisher has actually used:</p>
+    <h2 id="ch08-sources-t" class="head-a">The converter's contract</h2>
+    <p class="text-first" id="ix-source-kinds">The conversion specification, <code class="code-path">docs/conversion-spec.md</code>, is generated from the profile, so it always says what this profile's styles and codes become. It is written, in its own words, "in a form a vendor's engineers can implement from", and it has five parts:</p>
     <ul class="list-bullet">
-      <li><b>Word</b>, from editors working in a house template, which is what trade and business publishers send;</li>
-      <li><b>schema-specific XML</b>, such as DocBook from an XML editor, from a house with an XML-first archive;</li>
-      <li><b>the typeset document</b>, for publishers whose digital edition is made from the InDesign file;</li>
-      <li><b>data rendered through templates</b>, from a catalogue publisher's database.</li>
+      <li><b>sections</b>: the three marks that open a section, and the order of precedence among them;</li>
+      <li><b>paragraph styles</b>: each style, the element and class it becomes, and the feature it must sit inside;</li>
+      <li><b>character styles</b>: the same, for runs;</li>
+      <li><b>Word's own features</b>: notes, bookmarks, fields, links, comments, tracked changes, equations and breaks;</li>
+      <li><b>what the converter reports</b>: the three findings every converter of the standard makes.</li>
     </ul>
-    <p class="text">Each kind gets its own <dfn id="ix-adapter-term">adapter</dfn>, a converter for that kind of source, and every adapter produces the same thing: the canonical XML package of chapter 2, and findings in the same shape. Every adapter also records, on each document's root element, where the document came from: the source file, its hash and the adapter's version. A book's provenance is not a note in somebody's email.</p>
-    <p class="text">Word is the base's adapter, and the rest of this chapter is about it.</p>
+    <p class="text" id="ix-provenance">The output is the canonical XML package of chapter 2: XHTML in the base grammar, with the <code class="code-name">bps:</code> extensions. Among those extensions is one a converter writes on every document's root, <code class="code-name">bps:src</code>, which records the manuscript file and version the document came from, by its path, its content hash and its revision. A book's provenance is not a note in somebody's email.</p>
   </section>
 
   <section id="ch08-order" class="section" aria-labelledby="ch08-order-t">
     <h2 id="ch08-order-t" class="head-a">The order of a conversion</h2>
-    <p class="text-first" id="ix-conversion-order">A Word file is a zip of XML parts: the document itself, its styles, its numbering, its footnotes and endnotes, its comments, its settings and a few more. A converter reads them all, and then works in a fixed order, which <a href="#ch08-f1">figure 8.1</a> shows.</p>
+    <p class="text-first" id="ix-conversion-order">A Word file is a zip of XML parts: the document itself, its styles, its numbering, its footnotes and endnotes, its comments, its settings and a few more. The specification says what comes out, not the order a converter works in. <a href="#ch08-f1">Figure 8.1</a> shows one order that works, and the rest of this chapter follows it.</p>
     <figure id="ch08-f1" class="figure" aria-details="ch08-f1-desc">
       <p class="media"><img src="../images/ch08-f1.svg" alt="The manuscript goes through the normaliser, then the converter: embed notes, map styles, structural passes, validate, giving the canonical XML package, with findings below."/></p>
       <figcaption><p class="caption"><span class="label" epub:type="label">Figure</span> <span class="ordinal" epub:type="ordinal">8.1</span> From manuscript to canonical XML</p></figcaption>
@@ -62,46 +63,40 @@
       <li><b>Embed the notes.</b> The bodies of footnotes, endnotes and comments live in parts of their own; the converter puts each one in at its reference first, so that every later step sees a note where it belongs.</li>
       <li><b>Map the styles.</b> Every paragraph, run and table goes through the profile's style mapping and comes out as an element and class. This is the easy part, done by declarative rules: this style, that element.</li>
       <li><b>Run the structural passes.</b> Sections, fields, lists and notes are the hard part. In Word each is a range or a milestone, a paragraph that starts something or a field code that begins in one run and ends three paragraphs later, and each has to become a tree. That takes real code.</li>
-      <li><b>Validate.</b> The result is checked against the grammar and Schematron before anything else touches it.</li>
+      <li><b>Validate.</b> The result is checked like any package, against the grammar, the Schematron and the package check, before anything else touches it. This step the specification does require.</li>
     </ol>
-    <p class="text">The second step sounds like the converter, and is the least of it. The design records that the earlier Word converter it learned from took five years to settle, and "the time went into fields, sections, lists and notes, not paragraphs and runs". The base takes the hint and narrows its scope on purpose, and says so.<span class="note-reference"><a id="ch08-r1" href="#ch08-n1" epub:type="noteref" role="doc-noteref">1</a></span></p>
+    <p class="text">The second step sounds like the converter, and is the least of it: a style is looked up in a table. Sections, fields, lists and notes are where a converter earns its keep, and they are where the specification spends its words, in its first section and its fourth.<span class="note-reference"><a id="ch08-r1" href="#ch08-n1" epub:type="noteref" role="doc-noteref">1</a></span></p>
     <aside id="ch08-n1" class="footnote" epub:type="footnote" role="doc-footnote">
-      <p class="text"><a href="#ch08-r1" role="doc-backlink">1</a> Five years is not unusual for a Word converter. It is merely unusual to admit it.</p>
+      <p class="text"><a href="#ch08-r1" role="doc-backlink">1</a> Ask anyone who has written a Word converter about fields. Then clear the afternoon.</p>
     </aside>
   </section>
 
   <section id="ch08-mapping" class="section" aria-labelledby="ch08-mapping-t">
     <h2 id="ch08-mapping-t" class="head-a">Mapped, never passed through</h2>
-    <p class="text-first" id="ix-style-mapping">The rule for styles fits in four words: <i>mapped, never passed through</i>. Every paragraph, run, table and numbering style resolves through the profile. Word lets a style be based on another style, which may be based on a third, and the converter follows that chain to the end and honours the outline levels it finds there.</p>
-    <p class="text">What does not resolve is a finding. It is never turned into a class by copying the style's name, which is the easy thing and the fatal one. The design is blunt about why: the one earlier converter that passed every style through as a class "never closed its vocabulary". Every author's private style became a class, every class needed a rule in every stylesheet, and nobody could ever say what the book's parts were.</p>
-    <p class="text" id="ix-direct-formatting">Then there is <dfn id="ix-direct-formatting-term">direct formatting</dfn>, the bold and italic and small capitals applied with a button rather than a style. Chapter 7 told editors not to, and editors will anyway. The converter resolves Word's toggle semantics first, the rule by which italic applied to an already-italic run turns italic off, and then applies the house's stated policy to what is left, which is one of three:</p>
-    <ul class="list-bullet">
-      <li>allow it, as a semantic class;</li>
-      <li>convert it to a character style;</li>
-      <li>or report it.</li>
-    </ul>
-    <p class="text">Paragraph formatting done by hand, alignment and indents and spacing, is reported and not carried, unless the profile names it. A centred paragraph is not a kind of paragraph, however much its author wanted it to be.</p>
+    <p class="text-first" id="ix-style-mapping">The rule for styles fits in four words: <i>mapped, never passed through</i>. Every style the specification lists maps to exactly one element and class, and a paragraph or run style the profile does not name is a finding, <code class="code-name">ingest.style.unmapped</code>, and a failure.</p>
+    <p class="text">What the rule forbids is turning an unknown style into a class by copying its name, which is the easy thing and the fatal one. A converter that did would never close its vocabulary: every author's private style would become a class, every class would need a rule in every stylesheet, and nobody could ever say what the book's parts were.</p>
+    <p class="text" id="ix-direct-formatting">Then there is <dfn id="ix-direct-formatting-term">direct formatting</dfn>, the bold and italic and small capitals applied with a button rather than a style. Chapter 7's editorial guide puts it first among its rules: nothing is formatted by hand, no bold or italic that is not a style, no spaces or tabs for indents, no typed numbers. Editors will do it anyway. But look at the specification's tables: they list styles, and only styles. Bold applied with a button is in none of them, so there is no element and class for a converter to map it to, and nothing tells it whether the bold was a term, a warning or a whim.</p>
+    <p class="text">The same goes for paragraph formatting done by hand, alignment and indents and spacing. A centred paragraph is not a kind of paragraph, however much its author wanted it to be. What the author meant goes in a style, which is why the guide asks for one.</p>
   </section>
 
   <section id="ch08-carried" class="section" aria-labelledby="ch08-carried-t">
     <h2 id="ch08-carried-t" class="head-a">What the converter carries</h2>
-    <p class="text-first">The base converter's list of what it supports is long, and most of it is what you would hope. Some items deserve a note, because they are where earlier converters quietly lost things.</p>
+    <p class="text-first">Word's own features, the ones chapter 7 told editors to use as they already do, each have a place in the canonical XML. The specification's fourth section gives them, and some deserve a note, because they are where converters quietly lose things.</p>
     <ul class="list-bullet">
-      <li><b>Lists</b> come from Word's numbering definitions, with their formats and starts, as nested lists; a numbering scheme the list model cannot express is a finding.</li>
-      <li><b>Tables</b> keep their spans, which Word stores in two different ways, and take their header rows from the table style or the first row's repeat flag.</li>
-      <li><b>Fields</b>, Word's codes for computed text, are compiled into ranges. Cross-reference fields become references, hyperlink fields links, index entry fields index entries.</li>
-      <li><b>The contents and the index</b>, if Word generated them, are recognised by their fields and styles and <i>removed</i>, because both are generated again from the book's real structure. A finding records that generated text was there.</li>
-      <li><b>Images</b> take their physical size from the drawing, their alt text from its description, and are written out under their content hash, never under the drawing's name, which is usually <code>image1.png</code>.</li>
-      <li><b>Equations</b> in Word's own format become MathML.</li>
-      <li><b>The document's properties</b>, its author and title fields, are recorded as provenance only and never copied into the package's metadata. The product's metadata is stated in the package by the people responsible for it, not inherited from whoever last saved the file.</li>
+      <li><b>Notes.</b> A footnote becomes a note reference in the text and an <code class="code-name">aside.footnote</code> whose first link leads back; an endnote becomes an item of the collected endnotes.</li>
+      <li><b>Bookmarks</b> become an <code class="code-name">id</code> on the element they mark, or on an anchor where they mark no element, so that a cross-reference has something to point at.</li>
+      <li><b>Fields</b>, Word's codes for computed text, become what they compute: a cross-reference field a <code class="code-name">bps:ref</code>, with its target and its format; an index entry field a <code class="code-name">bps:index-entry</code>, its switches kept as attributes.</li>
+      <li><b>Hyperlinks</b> become links, and an external address's text is wrapped so that it can break.</li>
+      <li><b>Equations</b> become MathML, display or inline.</li>
+      <li><b>Section and page breaks</b> are kept, with their type, as <code class="code-name">bps:section-break</code> and <code class="code-name">bps:page-break</code>.</li>
     </ul>
-    <p class="text">Comments and tracked changes are carried too, with their authors and dates: insertions, deletions, moves and the ranges comments apply to. Renderings apply them, accepting the changes and omitting the comments, and report the counts. Nothing refuses them, in a release rendering or anywhere else, because some publishers keep that history on their sources on purpose.</p>
+    <p class="text">Comments and tracked changes are carried too: a comment as <code class="code-name">bps:comment</code> with the range it is anchored to, a change as XHTML's <code class="code-name">ins</code> and <code class="code-name">del</code> with its author and date. Renderings apply them, accepting the changes and omitting the comments, and report the counts. Nothing refuses them, in a release rendering or anywhere else, because some publishers keep that history on their sources on purpose.</p>
   </section>
 
   <section id="ch08-findings" class="section" aria-labelledby="ch08-findings-t">
     <h2 id="ch08-findings-t" class="head-a">Everything else is a finding</h2>
-    <p class="text-first" id="ix-ch08-finding">What the converter does not support, it names. The design lists each case, "because each was a silent loss in the earlier converter": legacy pictures, text boxes and shapes and charts, numbering schemes it cannot express, headers and footers, fields outside the supported set, direct formatting outside the house's policy, empty paragraphs used for spacing, duplicate ids, and characters from symbol fonts. Each has its own finding, and each finding carries its location, the document, the paragraph and the Word style or field, but never more of the paragraph's text than a short excerpt.</p>
-    <p class="text">Of all these, the conversion specification names three that every converter of the standard reports, with their severities. <a href="#ch08-t1">Table 8.1</a> gives them.</p>
+    <p class="text-first" id="ix-ch08-finding">The specification's opening sentence ends with the promise that matters: nothing in a manuscript is dropped without a finding. A converter may meet things the specification does not map, a text box or a chart or a field nobody has heard of, and it may not lose them quietly. Silence is the one thing it is not allowed.</p>
+    <p class="text">The specification's last section names three findings that every converter of the standard reports, with their severities. <a href="#ch08-t1">Table 8.1</a> gives them.</p>
     <p class="table-skip"><a href="#ch08-t1-end">Skip the table</a></p>
     <figure id="ch08-t1" class="table">
       <figcaption><p class="caption"><span class="label" epub:type="label">Table</span> <span class="ordinal" epub:type="ordinal">8.1</span> What the converter reports</p></figcaption>
@@ -137,15 +132,15 @@
 
   <section id="ch08-normaliser" class="section" aria-labelledby="ch08-normaliser-t">
     <h2 id="ch08-normaliser-t" class="head-a">Before the converter: the normaliser</h2>
-    <p class="text-first" id="ix-normaliser">If you have worked in a production department, you may know an editor with a folder of Word macros they run on every manuscript before it goes anywhere: fix the symbol fonts, take out the typed numbers, find the empty paragraphs. The design gives that ritual a name and a place. The <dfn id="ix-normaliser-term">normaliser</dfn> runs before conversion and does what those macros did, the same way on every platform, and reports what it did.</p>
-    <p class="text">It maps symbol-font and private-use characters to proper Unicode, removes typed list numbers in favour of real numbering, reports empty paragraphs used for spacing, brings out equations and text hidden in text boxes, and repairs a short list of known Word quirks, such as a bookmark split across a paragraph or a run split by proofing marks. It never changes words. Its output is a normalised <code class="code-path">.docx</code> and a report of the differences, both kept in the archive beside the original, so that anyone can see exactly what was done to the author's file.</p>
+    <p class="text-first" id="ix-normaliser">If you have worked in a production department, you may know an editor with a folder of Word macros they run on every manuscript before it goes anywhere: fix the symbol fonts, take out the typed numbers, find the empty paragraphs. The standard has a name for the tooling that takes that ritual's place. Its extensions list who writes <code class="code-name">bps:</code> markup, and beside the converter, the exporters and the importers stand the <dfn id="ix-normaliser-term">normaliser</dfn>'s passes, which tidy a manuscript before it is converted.</p>
+    <p class="text">What those passes do is their maker's business; the standard does not list them. What it does fix is where they end: whatever a normaliser does to a manuscript, what reaches the canonical XML is the converter's output, held to statement 8.1 like any other. A tidier manuscript makes fewer findings. It never makes silence acceptable.</p>
   </section>
 
   <section id="ch08-example" class="section" aria-labelledby="ch08-example-t">
     <h2 id="ch08-example-t" class="head-a">Converting the bridges</h2>
     <p class="text-first" id="ix-ch08-worked-example">Here is the payoff for the whole of Part I. Hand the manuscript of chapter 7 to a converter that keeps the specification, and the second chapter comes out as <a href="#ch08-l1">listing 8.1</a>. We show the chapter's section only; the head is the one chapter 2 wrote and chapter 6 explained, and the ids are whatever the converter chooses. Set it beside listing 2.4 and the two differ in only three ways, which we will come to.</p>
     <figure id="ch08-l1" class="listing">
-      <figcaption><p class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">8.1</span> What the converter makes of chapter 2 (long paragraphs and the image's file name shortened)</p></figcaption>
+      <figcaption><p class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">8.1</span> What the converter makes of chapter 2 (long paragraphs shortened)</p></figcaption>
       <pre class="code-listing" data-language="xml">&lt;section id="ch02" class="chapter" epub:type="chapter" role="doc-chapter" aria-labelledby="ch02-t"&gt;
   &lt;h1 id="ch02-t" class="title"&gt;Arches&lt;/h1&gt;
   &lt;p class="text-first"&gt;An arch carries its load by squeezing alone. …&lt;/p&gt;
@@ -153,7 +148,7 @@
     &lt;h2 id="ch02-keystone-t" class="head-a"&gt;The keystone&lt;/h2&gt;
     &lt;p class="text-first"&gt;The stone at the crown, set last, is the keystone. …&lt;/p&gt;
     &lt;figure id="ch02-f1" class="figure"&gt;
-      &lt;p class="media"&gt;&lt;img src="../images/4c1d….png" alt="A round stone arch of nine
+      &lt;p class="media"&gt;&lt;img src="../images/ch02-f1.png" alt="A round stone arch of nine
         wedge-shaped stones on two piers, the keystone at the top of the curve."/&gt;&lt;/p&gt;
       &lt;figcaption&gt;&lt;p class="caption"&gt;An arch and its keystone&lt;/p&gt;&lt;/figcaption&gt;
     &lt;/figure&gt;
@@ -171,7 +166,7 @@
     <ul class="list-bullet">
       <li><code class="code-name">Chapter Title</code> opened a <code class="code-name">section.chapter</code> with its meaning, and became its heading; the heading is an <code class="code-name">h1</code> because the chapter is at the top.</li>
       <li><code class="code-name">Head A</code> opened a <code class="code-name">section.section</code>, closed when the chapter ended, and became an <code class="code-name">h2</code> because it is one section down.</li>
-      <li>The three <code class="code-name">Figure</code> paragraphs became one <code class="code-name">figure</code>: the image, its alternative text moved from its paragraph into <code class="code-name">alt</code>, and the caption. The image's file is named by its content hash, where the hand-made package of chapter 2 called it <code class="code-path">arch.png</code>.</li>
+      <li>The three <code class="code-name">Figure</code> paragraphs became one <code class="code-name">figure</code>: the image, its alternative text moved from its paragraph into <code class="code-name">alt</code>, and the caption. The image's file name is the converter's to choose, where the hand-made package of chapter 2 called it <code class="code-path">arch.png</code>; the specification asks only that the figure be a figure.</li>
       <li>The condition codes became a <code class="code-name">bps:cond</code> on the paragraph between them. They are gone as text; the condition is now an attribute every rendering can read.</li>
       <li>Three <code class="code-name">List Bullet</code> paragraphs became one list of three items.</li>
     </ul>
@@ -202,7 +197,7 @@
   </section>
   <section id="ch08-summary" class="summary" aria-labelledby="ch08-summary-t">
     <h2 id="ch08-summary-t" class="title">Summary</h2>
-    <p class="text">A converter maps every style and code to exactly one element and class, and drops nothing without a finding. Word is one of four kinds of source, each with its own adapter, all producing the same canonical XML package and the same findings, with their provenance on each document's root. A Word conversion embeds the notes, maps the styles, runs the structural passes for sections, fields, lists and notes, and validates. Styles are mapped, never passed through; direct formatting follows a stated house policy. The base converter carries lists, tables, fields, links, images, equations, comments and tracked changes, removes Word's generated contents and index, and reports everything else by name. The specification's three findings are an unmapped style and a malformed code, both failures, and unresolved revisions, a notice. A normaliser runs first, repairing what editors used to fix with macros, and never changes words. The output is validated like any package.</p>
+    <p class="text">A converter maps every style and code to exactly one element and class, and drops nothing without a finding. Its contract is the conversion specification, generated from the profile: sections, paragraph styles, character styles, Word's own features and what the converter reports. Its output is the canonical XML package, each document recording on its root the manuscript it came from. A converter may work in any order; one that works embeds the notes, maps the styles, runs the structural passes for sections, fields, lists and notes, and validates. Styles are mapped, never passed through, and formatting done by hand maps to nothing, which is why the editorial guide forbids it. Notes, bookmarks, fields, links, equations, breaks, comments and tracked changes each have their place. The specification's three findings are an unmapped style and a malformed code, both failures, and unresolved revisions, a notice. A normaliser's passes may tidy a manuscript first, but what reaches the canonical XML is still the converter's output. The output is validated like any package.</p>
   </section>
 
   <section id="ch08-questions" class="questions" epub:type="assessments" aria-labelledby="ch08-questions-t">
@@ -211,13 +206,13 @@
       <li id="ch08-q1">Why does the converter embed note bodies at their references before it maps any styles? <a href="answers.xhtml#ch08-a1">Answer</a></li>
       <li id="ch08-q2">An author's manuscript uses a style called <code class="code-name">Sidebar Body</code>, which no profile names. Why does the converter not simply produce <code>&lt;p class="sidebar-body"&gt;</code>? <a href="answers.xhtml#ch08-a2">Answer</a></li>
       <li id="ch08-q3">A manuscript arrives with forty tracked changes nobody accepted. Is it refused? What does the converter report, at what severity, and what does a rendering do with the changes? <a href="answers.xhtml#ch08-a3">Answer</a></li>
-      <li id="ch08-q4">The manuscript's document properties name its author as "Ada E." and its title as "bridges draft 3". What reaches the package's metadata? <a href="answers.xhtml#ch08-a4">Answer</a></li>
+      <li id="ch08-q4">A year from now, somebody finds a chapter document of the bridges and wants to know which manuscript it was converted from. Where do they look, and what will they find? <a href="answers.xhtml#ch08-a4">Answer</a></li>
     </ol>
   </section>
 
   <section id="ch08-further" class="further-reading" aria-labelledby="ch08-further-t">
     <h2 id="ch08-further-t" class="title">Further reading</h2>
-    <p class="text">The conversion specification, <code class="code-path">docs/conversion-spec.md</code>, is the converter's contract, generated from the profile; its last section is the list of findings in table 8.1. The design behind the reference implementation's converter, with the full lists of what it supports and what it reports, is <code class="code-path">docs/knowledge/ingest.md</code> in Kruxia Production.</p>
+    <p class="text">The conversion specification, <code class="code-path">docs/conversion-spec.md</code>, is the converter's contract, generated from the profile; its last section is the list of findings in table 8.1. The standard's <code class="code-path">docs/extensions.md</code> gives the <code class="code-name">bps:</code> markup a converter writes, with each one's renderings, and its §7 the comments and tracked changes.</p>
   </section>
 
   <section id="ch08-references" class="chapter-references" epub:type="bibliography" role="doc-bibliography" aria-labelledby="ch08-references-t">

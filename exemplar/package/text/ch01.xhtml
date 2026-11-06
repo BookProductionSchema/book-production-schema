@@ -7,8 +7,8 @@
     <title>Chapter 1 What the Book Production Schema is</title>
     <link rel="stylesheet" type="text/css" href="../css/fonts.css"/>
     <link rel="stylesheet" type="text/css" href="../css/house.css"/>
-    <meta name="bps:source" content="ch01 README.md sha256:1487b358f966826a5034e27449b01e3c2d090c73d7b918220a3c61fbabdd0c0c"/>
-    <meta name="bps:source" content="ch01 docs/README.md sha256:142f3e09870b8961ce436e352b712054d377f85ed58aaa92a4edceafdb6baa19"/>
+    <meta name="bps:source" content="ch01 README.md sha256:4098f26514184ec55491f23690f30e8bd54c05d3d28f9036e2717cf184e2f42e"/>
+    <meta name="bps:source" content="ch01 docs/README.md sha256:1c3f2e3c8fdce8040ff7d702268f3c6e5a3c03bda03944df33a411903bce6abc"/>
   </head>
   <body>
 <section id="ch01" class="chapter" epub:type="chapter" role="doc-chapter" aria-labelledby="ch01-t">
@@ -92,7 +92,7 @@
     <span id="ch01-t1-end" class="anchor"/>
     <p class="text">Some of these are written by hand and some are generated from the profile by tools. The generated ones are still the standard's own documents, complete as they stand: a fork of the standard could maintain them by hand and lose nothing but time.</p>
     <p class="text">The production extensions, the few things a book needs that XHTML and EPUB do not provide, live in their own namespace, <code class="code-name">https://bookproductionschema.org/ns</code>, with the prefix <code class="code-name">bps</code> and no version in the address. You will see <code class="code-name">bps:</code> now and then; chapter 5 explains each one.</p>
-    <p class="text" id="ix-implementation">The standard is not a program. Kruxia Production is its reference implementation, the software this book's audit ran in, but any tool that reads these files may implement it, and the check catalogue is what it is held to. That is the point of writing a standard down.</p>
+    <p class="text" id="ix-implementation">The standard is not a program. It is a set of files: profiles, grammars, stylesheets, templates, documents and the check catalogue. Everything in it can be read and checked with public tools, Jing for the grammar, Saxon-HE and SchXslt2 for the Schematron, EPUBCheck and Ace for a built EPUB, and any tool that reads these files may implement it, held to the check catalogue. That is the point of writing a standard down.</p>
   </section>
 
   <section id="ch01-example" class="section" aria-labelledby="ch01-example-t">

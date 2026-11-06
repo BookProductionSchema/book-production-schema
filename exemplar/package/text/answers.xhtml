@@ -7,14 +7,14 @@
     <title>Answers</title>
     <link rel="stylesheet" type="text/css" href="../css/fonts.css"/>
     <link rel="stylesheet" type="text/css" href="../css/house.css"/>
-    <meta name="bps:source" content="answers README.md sha256:1487b358f966826a5034e27449b01e3c2d090c73d7b918220a3c61fbabdd0c0c"/>
-    <meta name="bps:source" content="answers docs/package.md sha256:c479a35f687e28cd071d51607610806dca09ef466f9924fee89b07336e2ddd1a"/>
-    <meta name="bps:source" content="answers docs/profile-format.md sha256:a5ca0689dcbc592fb2a4778e5f64670d629692cfcf294b5f734f35c31ae4a1bb"/>
-    <meta name="bps:source" content="answers grammar/README.md sha256:d2eeef06f5e91e4142a1bff18069aab055315caa2570e50a3aa7094e329c5800"/>
-    <meta name="bps:source" content="answers css/README.md sha256:c53b69b26527beab3df48fcfb885d5d6e70245b115fb5e81802da15bc7f5a38c"/>
-    <meta name="bps:source" content="answers docs/editorial-guide.md sha256:aca01d2960f70a9cced06b370cb16f59725deaf4128bfdb66c6b92e3b4effd7d"/>
-    <meta name="bps:source" content="answers docs/conversion-spec.md sha256:1f208466726c0392e97d20d34a94b531b987cb15f5ba0dde23b211ca35c6fb78"/>
-    <meta name="bps:source" content="answers kruxia-production/docs/knowledge/ingest.md sha256:005b9c989bd308e3db89739550187d5cd2657b132249f976d2c564e85fd1f307"/>
+    <meta name="bps:source" content="answers README.md sha256:4098f26514184ec55491f23690f30e8bd54c05d3d28f9036e2717cf184e2f42e"/>
+    <meta name="bps:source" content="answers docs/package.md sha256:49a6f2bb6748c7f7bc504466289cb20bd0a33ebbd8c423355d79f8c2a46e5ca6"/>
+    <meta name="bps:source" content="answers docs/profile-format.md sha256:f04cd3f657fac246b825b285156ef056418442ba62e1819aaf4579490cac9f67"/>
+    <meta name="bps:source" content="answers grammar/README.md sha256:99489467559d56f99a8f5e1129a5535bfa18ff0ba7f6ab23e9385fbdd1331c45"/>
+    <meta name="bps:source" content="answers css/README.md sha256:bf201c98da8fa36369e1321f42eae461cffbe2f1ab418f2d204c156a227b0131"/>
+    <meta name="bps:source" content="answers docs/editorial-guide.md sha256:36bec638274193f5672d028a441f02b733abe50850f20111fb89d4c8ff8e0c5c"/>
+    <meta name="bps:source" content="answers docs/conversion-spec.md sha256:ccaa93d1ab4687b0d583992f814602b3fb13b1c7deac36692ab550a33e4e6b47"/>
+    <meta name="bps:source" content="answers docs/extensions.md sha256:a3dcd21bebbf85ac64f389480cdfcbca6f7ceaf60e90d73daedeb7d6269b8f35"/>
   </head>
   <body>
     <section id="answers" class="answers" epub:type="answers" aria-labelledby="answers-t">
@@ -25,7 +25,7 @@
         <h2 id="answers-ch01-t" class="head-a">Chapter 1. What the Book Production Schema is</h2>
         <p class="text" id="ch01-a1"><a href="ch01.xhtml#ch01-q1">1.1</a> The standard calls it <code class="code-name">chapter</code>: one vocabulary entry, with one name. In the canonical XML it is carried as <code class="code-name">section.chapter</code>; in an EPUB with the <code class="code-name">epub:type</code> <code>chapter</code> and the role <code>doc-chapter</code>, so that a screen reader can say "chapter"; in a Word manuscript and an InDesign document as a style whose name comes from the entry, <code class="code-name">Chapter Title</code>; and in the stylesheet as the rules that give it its look in this house. Any two will do.</p>
         <p class="text" id="ch01-a2"><a href="ch01.xhtml#ch01-q2">1.2</a> It inherits them. A house profile extends the base and changes only what the house changes, so every entry it does not mention is the base's, unchanged. And when the base improves one of those entries, the house gets the improvement without rewriting a line.</p>
-        <p class="text" id="ch01-a3"><a href="ch01.xhtml#ch01-q3">1.3</a> Because a standard you cannot check is only an opinion, and a check that lives only in one program's code is whatever that program happens to do this year. The catalogue writes every check the audit makes down, each with its citation and a failing and a passing example, so that Kruxia Production, the reference implementation, and any other tool that reads the standard's files are held to the same thing. The catalogue is what an implementation is held to; that is the point of writing a standard down.</p>
+        <p class="text" id="ch01-a3"><a href="ch01.xhtml#ch01-q3">1.3</a> Because a standard you cannot check is only an opinion, and a check that lives only in one program's code is whatever that program happens to do this year. The catalogue writes every check the audit makes down, each with its citation and a failing and a passing example, so that every tool that reads the standard's files is held to the same thing. The catalogue is what an implementation is held to; that is the point of writing a standard down.</p>
       </section>
       <section id="answers-ch02" class="section" aria-labelledby="answers-ch02-t">
         <h2 id="answers-ch02-t" class="head-a">Chapter 2. The package</h2>
@@ -45,7 +45,7 @@
       <section id="answers-ch04" class="section" aria-labelledby="answers-ch04-t">
         <h2 id="answers-ch04-t" class="head-a">Chapter 4. The audit and the check catalogue</h2>
         <p class="text" id="ch04-a1"><a href="ch04.xhtml#ch04-q1">4.1</a> Under the base the book is <code>clean</code>: neither warning comes from a must-review rule, since the base lists only <code class="code-name">cover.pixels.min</code>. Under Book Production Press's profile it is <code>failed</code>, because the house patches <code class="code-name">cover.alt</code> to a failure.</p>
-        <p class="text" id="ch04-a2"><a href="ch04.xhtml#ch04-q2">4.2</a> The determination is <code>error</code>. A stage that did not run means nothing is known about what it checks, so the book can be neither clean nor failed. The stage says so, with its reason, and the determination says why; an answer of "clean" here would be a guess.</p>
+        <p class="text" id="ch04-a2"><a href="ch04.xhtml#ch04-q2">4.2</a> The determination is <code>error</code>. A part of the audit that did not run means nothing is known about what it checks, so the book can be neither clean nor failed. The audit says so, with its reason, and the determination says why; an answer of "clean" here would be a guess.</p>
         <p class="text" id="ch04-a3"><a href="ch04.xhtml#ch04-q3">4.3</a> The passing fixture is the catalogue's minimal EPUB, which passes every check of the base, and each failing fixture is that same EPUB with the one check's damage done to it. So a pair differs in exactly what the check examines and nothing else, and a check that fires on one and not the other is firing for the right reason. Generating them keeps every pair consistent as the base changes, which a few dozen hand-made pairs would not stay.</p>
         <p class="text" id="ch04-a4"><a href="ch04.xhtml#ch04-q4">4.4</a> <code>check_patches: [{ id: cover.pixels.min, severity: failure }]</code>. The base's minimum width is already 1,000 pixels, so only the severity changes: a cover under it is then a failure rather than a warning for a person to review.</p>
       </section>
@@ -69,14 +69,14 @@
         <p class="text" id="ch07-a2"><a href="ch07.xhtml#ch07-q2">7.2</a> In order of precedence: a section code in a paragraph of the Section style, for a section with no title to style, or to overrule what the styles imply; a composed section style, for a well-styled manuscript; and Word's own section breaks and outline levels, for a manuscript nobody styled.</p>
         <p class="text" id="ch07-a3"><a href="ch07.xhtml#ch07-q3">7.3</a> An unnested section is closed by the next code of its own level. Chapters do not nest, so the next <code>&lt;chapter&gt;</code> closes the last one. A box is nested inside a chapter, so it must be closed explicitly, or the converter cannot tell where it ends; an unclosed one is <code class="code-name">ingest.code.malformed</code>, a failure.</p>
         <p class="text" id="ch07-a4"><a href="ch07.xhtml#ch07-q4">7.4</a> Put the whole parenthesis between inline condition codes, with the page number as a cross-reference field to a bookmark rather than typed: <code>… &lt;cond print&gt;(see page [cross-reference field])&lt;/cond&gt;</code>. In the EPUB the run is simply absent; in print the field gives the page.</p>
-        <p class="text" id="ch07-a5"><a href="ch07.xhtml#ch07-q5">7.5</a> Hand formatting is not a style, so the converter cannot know the text is a pull quote. The house's direct-formatting policy decides what happens: it is allowed as a semantic class, converted to a character style, or reported, as <code class="code-name">ingest.format.direct</code>. The editor should have used the <code class="code-name">Pull Quote</code> style, or opened the passage with the code <code>&lt;pullquote&gt;</code>.</p>
+        <p class="text" id="ch07-a5"><a href="ch07.xhtml#ch07-q5">7.5</a> Hand formatting is not a style, and the conversion specification maps styles only, so there is no element and class for it to become: the converter cannot know the text is a pull quote. The editor should have used the <code class="code-name">Pull Quote</code> style, or opened the passage with the code <code>&lt;pullquote&gt;</code>.</p>
       </section>
       <section id="answers-ch08" class="section" aria-labelledby="answers-ch08-t">
         <h2 id="answers-ch08-t" class="head-a">Chapter 8. From manuscript to canonical XML</h2>
         <p class="text" id="ch08-a1"><a href="ch08.xhtml#ch08-q1">8.1</a> Note bodies live in parts of their own. Embedding each at its reference first means every later step, the style mapping and the structural passes, sees the note where it belongs in the text, rather than in a separate part where its context is lost.</p>
-        <p class="text" id="ch08-a2"><a href="ch08.xhtml#ch08-q2">8.2</a> Styles are mapped, never passed through. An unnamed style is <code class="code-name">ingest.style.unmapped</code>, a failure, because a class copied from a style's name has no meaning, and a converter that passed styles through "never closed its vocabulary". The fix is to map the style to an existing entry, or to add an entry for it to the profile.</p>
+        <p class="text" id="ch08-a2"><a href="ch08.xhtml#ch08-q2">8.2</a> Styles are mapped, never passed through. A style the profile does not name is <code class="code-name">ingest.style.unmapped</code>, a failure, because a class copied from a style's name has no meaning, and a converter that passed styles through would never close its vocabulary. The fix is to map the style to an existing entry, or to add an entry for it to the profile.</p>
         <p class="text" id="ch08-a3"><a href="ch08.xhtml#ch08-q3">8.3</a> It is not refused. The converter carries the changes, with their authors and dates, and reports <code class="code-name">ingest.revision.unresolved</code>, a notice, with the counts. A rendering accepts the changes, omits any comments and reports the counts.</p>
-        <p class="text" id="ch08-a4"><a href="ch08.xhtml#ch08-q4">8.4</a> Nothing. Document properties are recorded as provenance only, never copied into the package's metadata. The package states its own metadata, written by the people responsible for it, so "Ada E." and "bridges draft 3" go no further than the provenance record.</p>
+        <p class="text" id="ch08-a4"><a href="ch08.xhtml#ch08-q4">8.4</a> On the document's root element. The converter writes <code class="code-name">bps:src</code> there, recording the manuscript file and version the document came from: its path, its content hash and its revision. The hash settles the question even if the file has since been renamed.</p>
       </section>
     </section>
   </body>

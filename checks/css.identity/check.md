@@ -12,7 +12,7 @@ None.
 
 ## The finding
 
-One finding at the stylesheet when its hash differs and its version comment is the profile's, naming both hashes. When the profile's bundle carries the house stylesheet's text (M3-S02), the excerpt is the line diff of the submitted stylesheet against it, and the message gives the number of lines that differ; otherwise the excerpt is the stylesheet as submitted. A version comment that disagrees is `css.version-comment`'s, which owns that edit. A profile that states no hash (in development) is not checked.
+One finding at the stylesheet when its hash differs and its version comment is the profile's, naming both hashes. When the audit has the house stylesheet's text (a profile bundle carries it, `docs/profile-format.md` §5), the excerpt is the line diff of the submitted stylesheet against it, and the message gives the number of lines that differ; otherwise the excerpt is the stylesheet as submitted. A version comment that disagrees is `css.version-comment`'s, which owns that edit. A profile that states no hash (in development) is not checked.
 
 ## Citation
 

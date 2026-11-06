@@ -9,7 +9,7 @@
 #
 # A house names its own house.rnc in its profile (grammar.house), and a validation under it
 # composes that file in place of this one; Book Production Press's is
-# profiles/book-production-press/grammar/house.rnc (M3-S02).
+# profiles/book-production-press/grammar/house.rnc.
 
 bps.house.flow = notAllowed
 bps.house.inline = notAllowed

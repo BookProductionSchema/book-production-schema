@@ -58,12 +58,12 @@ bps.ref =
     inline*
   }
 
-# Editorial provenance (extensions.md §7, D27): a comment and the run it is anchored to, and the
+# Editorial provenance (docs/extensions.md §7): a comment and the run it is anchored to, and the
 # attributes of a tracked change (XHTML's ins and del, in base.rnc). A comment stands where
 # Word's comment reference does, after the run its bps:comment-ref holds; one with no
 # bps:comment-ref is anchored at its place. Every rendering drops the comments and accepts the
-# changes (the packer, pubflow::pack::digital); the converter writes them from Word's (M4) and
-# the manuscript writer writes Word's from them (M3-S09).
+# changes; a converter writes them from Word's comments and revisions, and a writer of Word
+# manuscripts writes Word's from them.
 bps.comment =
   element bps:comment {
     attr.id,

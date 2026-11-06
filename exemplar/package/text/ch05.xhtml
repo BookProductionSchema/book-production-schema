@@ -2,7 +2,7 @@
 <!-- The exemplar, chapter 5: the grammar. Its head names its sources:
      grammar/README.md, grammar/base.rnc, grammar/bps.rnc, grammar/house.rnc, grammar/package.rnc
      (with grammar/classes.rnc and grammar/schematron/base.sch, shown as generated specimens), and
-     kruxia-production/docs/knowledge/extensions.md; the reference scheme from
+     docs/extensions.md, and the open skill's scripts/validate.sh for running them; the reference scheme from
      profiles/book-production-press/README.md. The poem is the book's own. -->
 <html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" xmlns:bps="https://bookproductionschema.org/ns" xmlns:m="http://www.w3.org/1998/Math/MathML" lang="en" xml:lang="en">
   <head>
@@ -10,15 +10,16 @@
     <title>Chapter 5 The grammar</title>
     <link rel="stylesheet" type="text/css" href="../css/fonts.css"/>
     <link rel="stylesheet" type="text/css" href="../css/house.css"/>
-    <meta name="bps:source" content="ch05 grammar/README.md sha256:d2eeef06f5e91e4142a1bff18069aab055315caa2570e50a3aa7094e329c5800"/>
-    <meta name="bps:source" content="ch05 grammar/base.rnc sha256:ccede1a337e6c0a56302458c6a81ada8b674cacd3ea4db3c33747ef09b2e6be9"/>
-    <meta name="bps:source" content="ch05 grammar/bps.rnc sha256:7792023af08c437210795f97a56e6a44182a6ecabbcbe201cfe739df6b947c50"/>
-    <meta name="bps:source" content="ch05 grammar/house.rnc sha256:af4a4d33d75f5f4d75b72fd3180c21390885e755e4e82c6feb2188e058e9e80a"/>
-    <meta name="bps:source" content="ch05 grammar/package.rnc sha256:51a72fa021975b1b123d015973a2a28ca368b5c7cf0a428cb06547749fba85c4"/>
-    <meta name="bps:source" content="ch05 grammar/classes.rnc sha256:7c73b4791b1939417224e71dee071808d834e87abfdf4b6f46cec69b3e3af6d5"/>
-    <meta name="bps:source" content="ch05 grammar/schematron/base.sch sha256:457ee5b93347a7bbf70891997181023abfdd79fceb6c07eba90bd0324fd5c731"/>
-    <meta name="bps:source" content="ch05 kruxia-production/docs/knowledge/extensions.md sha256:b2b4e66c5e028e6fb182d721e96d9e39f41c0918d077e474b87eca152117e840"/>
-    <meta name="bps:source" content="ch05 profiles/book-production-press/README.md sha256:8b9bdf246fcce75934400f6c51f16761b3bd853b3781c097b75eb4aa314bcb3e"/>
+    <meta name="bps:source" content="ch05 grammar/README.md sha256:99489467559d56f99a8f5e1129a5535bfa18ff0ba7f6ab23e9385fbdd1331c45"/>
+    <meta name="bps:source" content="ch05 grammar/base.rnc sha256:ee9767b9529d398983a049af37a533d3248b0c903b790c3d3bd01b0e0119c1ef"/>
+    <meta name="bps:source" content="ch05 grammar/bps.rnc sha256:fdc7c006c91caf170d34280aa583b9ae9b0a18e79c61111af63e84b29e6be9cf"/>
+    <meta name="bps:source" content="ch05 grammar/house.rnc sha256:2cf358dccd5569cf3268786767ccb58ff8058357ad18c9045337d0bc7219cc6b"/>
+    <meta name="bps:source" content="ch05 grammar/package.rnc sha256:3426c6d1a203b5032b6bbb1937e8d959cc8b39cdc2a2ce1e4c0a0b40037ff2e9"/>
+    <meta name="bps:source" content="ch05 grammar/classes.rnc sha256:61e100ff8401c1713cef9a154886ec32333ebaf93d55d546dc452a03a7d24c74"/>
+    <meta name="bps:source" content="ch05 grammar/schematron/base.sch sha256:091244954dc98873fbd662fa76e43138746861a1909334e20d7a30dbc078b014"/>
+    <meta name="bps:source" content="ch05 docs/extensions.md sha256:a3dcd21bebbf85ac64f389480cdfcbca6f7ceaf60e90d73daedeb7d6269b8f35"/>
+    <meta name="bps:source" content="ch05 skills/book-production-schema/scripts/validate.sh sha256:0e5c590a9f87d3dca9831dd73b22ababccfe69d9a7652cb69c98c281645133f1"/>
+    <meta name="bps:source" content="ch05 profiles/book-production-press/README.md sha256:ddf2db5cf6559b43b9dfeb0d61ccc680d364f1796fa80f2db5e169d1c4fdb35b"/>
   </head>
   <body>
 <section id="ch05" class="chapter" epub:type="chapter" role="doc-chapter" aria-labelledby="ch05-t">
@@ -285,7 +286,7 @@ bps.house.inline = notAllowed</pre>
 
       <aside id="ch05-adv" class="advanced" aria-labelledby="ch05-adv-t">
         <h4 id="ch05-adv-t" class="title">On a second reading: why the scheme is not in the profile</h4>
-        <p class="text">You might expect a reference scheme to be a field of the profile, like everything else this book has praised for being stated once. The house declares it in its README instead, and says why: a profile field earns its place only when something reads it, such as a check that every address parses and resolves, or a pass that recognises references in running prose. Those are the needs of the Bible vertical, where a reference scheme is the whole game, so the field waits for that. Until then a sentence in a style guide is the honest place for a rule nothing yet enforces.</p>
+        <p class="text">You might expect a reference scheme to be a field of the profile, like everything else this book has praised for being stated once. The house declares it in its README instead, and says why: a profile field earns its place only when something reads it, such as a check that every address parses and resolves, or a pass that recognises references in running prose. The standard has neither yet, so the field waits for the first of them. Until then a sentence in a style guide is the honest place for a rule nothing yet enforces.</p>
       </aside>
     </section>
   </section>
@@ -312,9 +313,9 @@ item =
 
   <section id="ch05-running" class="section" aria-labelledby="ch05-running-t">
     <h2 id="ch05-running-t" class="head-a">Running the grammar</h2>
-    <p class="text-first" id="ix-validation">To validate a package, you run <code class="code-name">pubcli validate</code> with the package's folder, the profile it is authored under and a folder for the results. It runs Jing, a RELAX NG validator, over <code class="code-path">base.rnc</code>, and the compiled Schematron, on Saxon, over every content document in the spine, with its includes resolved. All of these tools run in a container image, <code class="code-name">kruxia/xmltools</code>, so nothing has to be installed on your own machine but the container runtime.</p>
-    <p class="text">Every finding goes into a file called <code class="code-path">stage.json</code> in the results folder, each with its rule's id, the file, the line and, for a Schematron finding, an XPath to the element. A grammar violation is always <code class="code-name">struct.grammar</code>, because RELAX NG has only one way of saying no. A Schematron finding carries the id of the rule that made it, such as <code class="code-name">vocab.chapter.meaning</code>: the finding says which rule, and the rule says which entry and why.</p>
-    <p class="text">The same tools can be run by hand, which is useful when you want to see a refusal without the ceremony. The grammar's README gives the commands:</p>
+    <p class="text-first" id="ix-validation">To validate a package, you run the open agent skill's script, <code class="code-path">skills/book-production-schema/scripts/validate.sh</code>, with the package's folder. It runs Jing, a RELAX NG validator, over every content document against <code class="code-path">base.rnc</code>, with its includes expanded, and over the control file against <code class="code-path">package.rnc</code>; then it compiles the Schematron with SchXslt2 and runs it, on Saxon-HE, over every content document. It needs only public tools: Jing and Saxon-HE on your path (or named by <code>JING</code> and <code>SAXON</code>), and <code>SCHXSLT2</code> naming the directory of SchXslt2 that holds <code class="code-path">transpile.xsl</code>. A house's own skill carries the same script, with the house's grammar and Schematron in place of the base's.</p>
+    <p class="text">The script prints every finding, one a line: Jing's as the file, line and column, then <code>error:</code> and what is wrong; the Schematron's as the file, then the rule's id, its severity in brackets, <code>at</code> an XPath to the element, and the rule's message. It exits with the status 0 when there is nothing to report, printing <code>validate.sh: no findings</code>, and 1 when there is something, which is what a build script reads to know that something failed. To an audit, a grammar violation is always <code class="code-name">struct.grammar</code>, because RELAX NG has only one way of saying no. A Schematron finding carries the id of the rule that made it, such as <code class="code-name">vocab.chapter.meaning</code>: the finding says which rule, and the rule says which entry and why.</p>
+    <p class="text">The same tools can be run one at a time, which is useful when you want to see a refusal without the ceremony. The grammar's README gives the commands:</p>
     <figure id="ch05-l8" class="listing">
       <figcaption><p class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">5.8</span> The grammar and the Schematron, run by hand</p></figcaption>
       <pre class="code-listing" data-language="shell">jing -c grammar/base.rnc chapter.xhtml
@@ -326,7 +327,7 @@ saxon -xsl:base.xsl -s:chapter.xhtml -o:chapter.svrl</pre>
 
   <section id="ch05-example" class="section" aria-labelledby="ch05-example-t">
     <h2 id="ch05-example-t" class="head-a">Validating the bridges</h2>
-    <p class="text-first" id="ix-ch05-worked-example">Back to <cite>A Small Book of Bridges</cite>. Chapter 2 ran <code class="code-name">pubcli validate</code> over it, and it passed, which is the least informative thing a validator can do. To see the grammar at work we need a book that breaks it. So suppose that Ada Example, tidying chapter 2 after the audit of chapter 4, decided the paragraph about the keystone deserved a class of its own.</p>
+    <p class="text-first" id="ix-ch05-worked-example">Back to <cite>A Small Book of Bridges</cite>. Chapter 2 ran <code class="code-path">validate.sh</code> over it, and it passed, which is the least informative thing a validator can do. To see the grammar at work we need a book that breaks it. So suppose that Ada Example, tidying chapter 2 after the audit of chapter 4, decided the paragraph about the keystone deserved a class of its own.</p>
     <figure id="ch05-l9" class="listing">
       <figcaption><p class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">5.9</span> The keystone section of <code class="code-path">text/ch02.xhtml</code>, with a class of Ada's own (shortened)</p></figcaption>
       <pre class="code-listing" data-language="xml">&lt;section id="ch02-keystone" class="section" aria-labelledby="ch02-keystone-t"&gt;
@@ -335,27 +336,25 @@ saxon -xsl:base.xsl -s:chapter.xhtml -o:chapter.svrl</pre>
   …
 &lt;/section&gt;</pre>
     </figure>
-    <p class="text">Run the validator over the package from the standard's directory, as chapter 2 did, but now under the profile chapter 3 gave Example House. The house disables one entry and has no grammar of its own, so the validator uses the standard's grammar and Schematron, which sit beside the profiles.</p>
+    <p class="text">Run the script over the package again, as chapter 4 did, from the directory that holds the bridges and the standard. Example House, the profile chapter 3 gave the bridges, disables one entry and has no grammar of its own, so the base's grammar and Schematron, which the open skill carries, serve: a disabled entry the bridges never use changes nothing they contain.</p>
     <figure id="ch05-l10" class="listing">
-      <figcaption><p class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">5.10</span> Validating the package, and the refusal (its list of classes shortened)</p></figcaption>
-      <pre class="code-listing" data-language="shell">$ pubcli validate bridges --profile profiles/example-house/example-house.yaml -o out/validate
-text/ch02.xhtml:17: Failure struct.grammar: value of attribute "class" is invalid; must be equal to "alt", "alt-long", "authors", "block", "block-equation", … "text-first" or "title"
-2 documents: 1 failures, 0 warnings, 0 notices</pre>
+      <figcaption><p class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">5.10</span> Validating the package, and the refusal (its path and its list of classes shortened)</p></figcaption>
+      <pre class="code-listing" data-language="shell">$ book-production-schema/skills/book-production-schema/scripts/validate.sh bridges
+…/bridges/text/ch02.xhtml:17:29: error: value of attribute "class" is invalid; must be equal to "alt", "alt-long", "authors", "block", "block-equation", … "text-first" or "title"</pre>
     </figure>
-    <p class="text">Read it from the left. The file and line say where; the summary counts both chapters, though only one has anything wrong. <code>Failure</code> is the severity, and <code class="code-name">struct.grammar</code> says the grammar, not a Schematron rule, made the finding. The message is Jing's, and it is as plain as a refusal gets: the attribute's value is not one it accepts, and here is every one it does. The command also exits with the status 1, which is what a build script reads to know that something failed; it would be 2 if the tools had not run at all.</p>
+    <p class="text">Read it from the left. The file, line and column say where; the other chapter is silent, because it has nothing wrong. <code>error:</code> is Jing's word, and a Jing error is what an audit reports as <code class="code-name">struct.grammar</code>, a failure. The message is Jing's too, and it is as plain as a refusal gets: the attribute's value is not one it accepts, and here is every one it does. The script exits with the status 1.</p>
     <p class="text">The fix is not to add <code>keystone</code> to the list. The sentence is a paragraph, the first after a heading, and the profile already has a name for that: <code>text-first</code>. If Ada really did need a keystone paragraph that looked different from every other, the place to say so would be a profile, as an entry with a meaning, and the grammar would follow. That is the poem's fourth stanza, in prose.</p>
     <p class="text">Now suppose, as one does while tidying, that the same edit also lost the chapter's <code class="code-name">role</code>. The class is fixed, so the grammar is satisfied. The Schematron is not:</p>
     <figure id="ch05-l11" class="listing">
       <figcaption><p class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">5.11</span> A refusal from the Schematron</p></figcaption>
-      <pre class="code-listing" data-language="text">text/ch02.xhtml:9: Failure vocab.chapter.meaning: `chapter` (section.chapter) carries epub:type `chapter` and role `doc-chapter`.
-2 documents: 1 failures, 0 warnings, 0 notices</pre>
+      <pre class="code-listing" data-language="text">…/bridges/text/ch02.xhtml: vocab.chapter.meaning (failure) at /html[1]/body[1]/section[1]: `chapter` (section.chapter) carries epub:type `chapter` and role `doc-chapter`.</pre>
     </figure>
-    <p class="text">This time the id is the rule's own, and the message is the rule's text from <a href="#ch05-l3">listing 5.3</a>, word for word. In <code class="code-path">stage.json</code> the same finding has an XPath that points at the first <code class="code-name">section</code> in the body. Put back <code>role="doc-chapter"</code>, run it again, and the summary reads no failures, no warnings and no notices. The bridges are grammatical. Chapter 6 gives them a stylesheet.</p>
+    <p class="text">This time the id is the rule's own, the severity is the rule's, and the message is the rule's text from <a href="#ch05-l3">listing 5.3</a>, word for word. The XPath points at the first <code class="code-name">section</code> in the body. Put back <code>role="doc-chapter"</code>, run it again, and the script says <code>validate.sh: no findings</code>. The bridges are grammatical. Chapter 6 gives them a stylesheet.</p>
   </section>
 
   <section id="ch05-summary" class="summary" aria-labelledby="ch05-summary-t">
     <h2 id="ch05-summary-t" class="title">Summary</h2>
-    <p class="text">The grammar states what may contain what in a content document, in RELAX NG's compact syntax. <code class="code-path">base.rnc</code> is written by hand and changes rarely; the classes each element may carry are generated from the profile into <code class="code-path">classes.rnc</code>, and the grammar is closed, so an unknown class is refused. What a grammar cannot state, meaning, labelling, sequence and context, is Schematron generated from the same profile, one rule per pattern, each with an id, a severity and a citation. Attributes are few, and none is about the look. A house adds elements only at the include points in <code class="code-path">house.rnc</code>. The <code class="code-name">bps:</code> extensions, admitted by <code class="code-path">bps.rnc</code>, carry what XHTML lacks, are written by tools and never dropped; three of them form the reference scheme this book uses for its conformance statements. <code class="code-name">pubcli validate</code> runs it all and reports each finding with its rule.</p>
+    <p class="text">The grammar states what may contain what in a content document, in RELAX NG's compact syntax. <code class="code-path">base.rnc</code> is written by hand and changes rarely; the classes each element may carry are generated from the profile into <code class="code-path">classes.rnc</code>, and the grammar is closed, so an unknown class is refused. What a grammar cannot state, meaning, labelling, sequence and context, is Schematron generated from the same profile, one rule per pattern, each with an id, a severity and a citation. Attributes are few, and none is about the look. A house adds elements only at the include points in <code class="code-path">house.rnc</code>. The <code class="code-name">bps:</code> extensions, admitted by <code class="code-path">bps.rnc</code>, carry what XHTML lacks, are written by tools and never dropped; three of them form the reference scheme this book uses for its conformance statements. The open skill's <code class="code-path">validate.sh</code> runs it all with public tools and reports each finding with its rule.</p>
   </section>
 
   <section id="ch05-questions" class="questions" epub:type="assessments" aria-labelledby="ch05-questions-t">
@@ -370,7 +369,7 @@ text/ch02.xhtml:17: Failure struct.grammar: value of attribute "class" is invali
 
   <section id="ch05-further" class="further-reading" aria-labelledby="ch05-further-t">
     <h2 id="ch05-further-t" class="title">Further reading</h2>
-    <p class="text">The grammar's <code class="code-path">README.md</code> is a page long. <code class="code-path">base.rnc</code> rewards an hour with a cup of tea: its comments say why each choice was made. For the extensions in full, with their renderings in EPUB and InDesign, see <code class="code-path">docs/knowledge/extensions.md</code> in Kruxia Production. The RELAX NG compact syntax specification is short and clear, and reads better than most specifications.</p>
+    <p class="text">The grammar's <code class="code-path">README.md</code> is a page long. <code class="code-path">base.rnc</code> rewards an hour with a cup of tea: its comments say why each choice was made. For the extensions in full, with their renderings in EPUB and InDesign, see the standard's <code class="code-path">docs/extensions.md</code>. The RELAX NG compact syntax specification is short and clear, and reads better than most specifications.</p>
   </section>
 
   <section id="ch05-references" class="chapter-references" epub:type="bibliography" role="doc-bibliography" aria-labelledby="ch05-references-t">

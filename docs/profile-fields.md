@@ -39,7 +39,7 @@ One Schematron assertion, carried in the profile so that every rule has its id, 
 | `disabled` | boolean |  | A child disables a base assertion with `disabled: true`. |
 | `id` | string | yes | Stable id, unique across the resolved profile; the key for `extends` overrides. |
 | `message` | string | yes | What a reader is told when it does not hold. |
-| `parameters` | map |  | The values the test reads as variables (`$name`), so that what a house may tune is data beside the test, never a constant in it: a string, number or boolean, a list of them (an XPath sequence), or a map of them by string key (an XPath map). The generator writes each as a Schematron `let` in the assertion's rule (M3-S07). |
+| `parameters` | map |  | The values the test reads as variables (`$name`), so that what a house may tune is data beside the test, never a constant in it: a string, number or boolean, a list of them (an XPath sequence), or a map of them by string key (an XPath map). The Schematron states each as a `let` in the assertion's rule. |
 | `severity` | [Severity](#severity) | yes | The severity of a finding. |
 | `test` | string | yes | The test (XPath 3.1) that must hold for every node in the context. |
 
@@ -149,11 +149,11 @@ A file the profile names by path and, when pinned, by hash.
 
 ## Grammar
 
-A house's own grammar (M3-S02): the hand-written `house.rnc` that replaces the base grammar's include point (`bps.house.flow`, `bps.house.inline`) with the XHTML elements the house adds. The base names none; its `grammar/house.rnc` is the empty include point.
+A house's own grammar: the hand-written `house.rnc` that replaces the base grammar's include point (`bps.house.flow`, `bps.house.inline`) with the XHTML elements the house adds. The base names none; its `grammar/house.rnc` is the empty include point.
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `house` | [FileRef](#fileref) |  | The house's `house.rnc`, by path in the standard repository and by hash when pinned (`pubstandard grammar-hash --write`, `pubstandard release`). |
+| `house` | [FileRef](#fileref) |  | The house's `house.rnc`, by path in the standard repository and by hash when pinned: its SHA-256 is recorded beside the path in development, and a released profile names it by hash. |
 
 ## Guidance
 

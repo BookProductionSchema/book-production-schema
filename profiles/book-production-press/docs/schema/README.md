@@ -2,7 +2,7 @@
 
 # The schema of book-production-press 0.2.0
 
-One page per entry of the vocabulary: what it means, how each tool spells it, what it must contain, the rules that check it, its CSS and its content model. Generated from the profile whose content address is `bcb33e06a63176559cdd1d0f7398a6c278510721c3174ec195cf2680b87b5839`.
+One page per entry of the vocabulary: what it means, how each tool spells it, what it must contain, the rules that check it, its CSS and its content model. Generated from the profile whose content address is `94498fb7e5a1bca29e52a8c3b2d0f519fb09f50f7339ea9f7741e0ec8bdb7eab`.
 
 ## The frame
 

@@ -8,9 +8,9 @@
     <title>Notes</title>
     <link rel="stylesheet" type="text/css" href="../css/fonts.css"/>
     <link rel="stylesheet" type="text/css" href="../css/house.css"/>
-    <meta name="bps:source" content="endnotes profiles/book-production-press/README.md sha256:8b9bdf246fcce75934400f6c51f16761b3bd853b3781c097b75eb4aa314bcb3e"/>
-    <meta name="bps:source" content="endnotes exemplar/STYLE.md sha256:8e5a571f741d1ce38047e5cd1347593312bcb70240133090c0c22fbaf231558b"/>
-    <meta name="bps:source" content="endnotes docs/profile-format.md sha256:a5ca0689dcbc592fb2a4778e5f64670d629692cfcf294b5f734f35c31ae4a1bb"/>
+    <meta name="bps:source" content="endnotes profiles/book-production-press/README.md sha256:ddf2db5cf6559b43b9dfeb0d61ccc680d364f1796fa80f2db5e169d1c4fdb35b"/>
+    <meta name="bps:source" content="endnotes exemplar/STYLE.md sha256:618e07a21c275f86df34177bb83cd0b37232ad20256e3832a7e7a198f6286461"/>
+    <meta name="bps:source" content="endnotes docs/profile-format.md sha256:f04cd3f657fac246b825b285156ef056418442ba62e1819aaf4579490cac9f67"/>
   </head>
   <body>
     <section id="endnotes" class="endnotes" epub:type="endnotes" role="doc-endnotes" aria-labelledby="endnotes-t">
@@ -18,13 +18,13 @@
     <span id="endnotes-p149" class="pagebreak" epub:type="pagebreak" role="doc-pagebreak" aria-label="149"/>
       <ol class="list">
         <li id="en1" class="endnote" epub:type="endnote">
-          <p class="text"><a href="conclusion.xhtml#conclusion-r1" role="doc-backlink">1</a> Conclusion. The house's style guide gives the reason: a profile field for the scheme would be read by a check that every address resolves, or by a pass that recognises references in running prose, and those are the needs of the Bible vertical, where a reference scheme is the whole game. The field waits for it. Chapter 5's box "On a second reading: why the scheme is not in the profile" says the same at more length.</p>
+          <p class="text"><a href="conclusion.xhtml#conclusion-r1" role="doc-backlink">1</a> Conclusion. The house's style guide gives the reason: a profile field for the scheme would be read by a check that every address resolves, or by a pass that recognises references in running prose, and the standard has neither yet. The field waits for one. Chapter 5's box "On a second reading: why the scheme is not in the profile" says the same at more length.</p>
         </li>
         <li id="en2" class="endnote" epub:type="endnote">
           <p class="text"><a href="conclusion.xhtml#conclusion-r2" role="doc-backlink">2</a> Conclusion. The words are chapter 8's, from its last section, where the manuscript of chapter 7 turns into the package of chapter 2 "without anybody having to look at it and say 'I think that's a chapter'". It is the standard's promise in a sentence, and the reason chapter 1 began with a chapter.</p>
         </li>
         <li id="en3" class="endnote" epub:type="endnote">
-          <p class="text"><a href="afterword.xhtml#afterword-r1" role="doc-backlink">3</a> Afterword. The check is <code>release-check --house</code>. It reads every source a document's head names, with its hash, compares each with the document as it now stands, and reports the part of the book whose sources have changed. A chapter has no head of its own, so its sources are in the head of the part that includes it. The note on the text, at the front of the book, lists every chapter's sources.</p>
+          <p class="text"><a href="afterword.xhtml#afterword-r1" role="doc-backlink">3</a> Afterword. The check needs nothing but <code>sha256sum</code>: for every source a document's head names, compute the file's hash and compare it with the hash recorded; a part whose sources differ was written against an older text. A chapter has no head of its own, so its sources are in the head of the part that includes it. The note on the text, at the front of the book, lists every chapter's sources.</p>
         </li>
         <li id="en4" class="endnote" epub:type="endnote">
           <p class="text"><a href="afterword.xhtml#afterword-r2" role="doc-backlink">4</a> Afterword. The book quotes a specification once, in chapter 9: the standard's own account of the style name, from <code class="code-path">docs/profile-format.md</code>, §3.1. It is set as the house sets every excerpt, in the sans and indented both sides, so that a specification's words are never taken for the book's.</p>
