@@ -26,7 +26,7 @@ Amazon Kindle Publishing Guidelines, version 2026.3, §11.3.4 ("Avoid using fixe
 
 ## Severity
 
-`warning`, weight 1: a fixed font size defeats the reader's choice of size; a media query no target reads is dead code, or worse, read by a device it was not written for.
+`warning`: a fixed font size defeats the reader's choice of size; a media query no target reads is dead code, or worse, read by a device it was not written for.
 
 ## Repair
 

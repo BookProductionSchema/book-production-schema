@@ -20,7 +20,7 @@ EPUB Accessibility 1.1 §2.4 (WCAG 2.2 SC 2.4.5, multiple ways); DAISY Knowledge
 
 ## Severity
 
-`failure`, weight 2: a document the contents does not reach can only be read by paging to it.
+`failure`: a document the contents does not reach can only be read by paging to it.
 
 ## Repair
 

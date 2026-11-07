@@ -22,7 +22,7 @@ EPUB 3.3 §3.2 (core media types: fonts); CSS Fonts 4 §4 (`@font-face`).
 
 ## Severity
 
-`warning`, weight 1: a font with an unrecognised type may not be used, and one no stylesheet names is carried for nothing.
+`warning`: a font with an unrecognised type may not be used, and one no stylesheet names is carried for nothing.
 
 ## Repair
 

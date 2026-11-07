@@ -22,7 +22,7 @@ WCAG 2.2 SC 1.1.1 (non-text content); DAISY Knowledge Base, html/images (cover i
 
 ## Severity
 
-`warning`, weight 2: a cover described as "cover" tells a blind reader nothing.
+`warning`: a cover described as "cover" tells a blind reader nothing.
 
 ## Repair
 

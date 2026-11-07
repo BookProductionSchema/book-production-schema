@@ -20,7 +20,7 @@ EPUB 3.3 §5.5.6 (source-of, pagination); EPUB Accessibility 1.1 §3.4.1 (page n
 
 ## Severity
 
-`failure`, weight 2: page numbers cited from print are useless without knowing which print.
+`failure`: page numbers cited from print are useless without knowing which print.
 
 ## Repair
 

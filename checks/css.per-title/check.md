@@ -20,7 +20,7 @@ The profile's vocabulary (class lists).
 
 ## Severity
 
-`notice`, weight 1: a title may need its own styles; the record says which.
+`notice`: a title may need its own styles; the record says which.
 
 ## Repair
 

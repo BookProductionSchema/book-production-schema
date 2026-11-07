@@ -20,7 +20,7 @@ DAISY Knowledge Base, navigation/pagebreaks; EPUB Structural Semantics Vocabular
 
 ## Severity
 
-`failure`, weight 1: "go to page 12" must find the entry labelled 12.
+`failure`: "go to page 12" must find the entry labelled 12.
 
 ## Repair
 

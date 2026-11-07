@@ -23,7 +23,7 @@ Kindle Direct Publishing help, cover image guidelines: no side over 10,000 pixel
 
 ## Severity
 
-`warning`, weight 1: Kindle refuses a cover with a side over its limit and Apple Books one with too many pixels; other retailers scale it.
+`warning`: Kindle refuses a cover with a side over its limit and Apple Books one with too many pixels; other retailers scale it.
 
 ## Repair
 

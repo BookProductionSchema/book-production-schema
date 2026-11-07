@@ -22,7 +22,7 @@ Amazon Kindle Publishing Guidelines, version 2026.3, §11.4.1 ("Kindle devices a
 
 ## Severity
 
-`failure`, weight 2, for CMYK and Lab: screens show RGB, and a CMYK or Lab image shows with the wrong colours or not at all. `notice`, weight 1, for transparency: Kindle converts a transparent background to white, which is right on a white page and wrong in a dark theme, so a person looks.
+`failure`, for CMYK and Lab: screens show RGB, and a CMYK or Lab image shows with the wrong colours or not at all. `notice`, for transparency: Kindle converts a transparent background to white, which is right on a white page and wrong in a dark theme, so a person looks.
 
 ## Repair
 

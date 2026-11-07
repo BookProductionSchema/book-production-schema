@@ -22,7 +22,7 @@ Kindle Direct Publishing help, "What criteria does my eBook's cover image need t
 
 ## Severity
 
-`notice`, weight 1: a screen shows pixels, not inches, so the stated density changes nothing a reader sees; a retailer's upload check may still warn on it.
+`notice`: a screen shows pixels, not inches, so the stated density changes nothing a reader sees; a retailer's upload check may still warn on it.
 
 ## Repair
 

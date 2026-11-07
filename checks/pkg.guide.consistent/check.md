@@ -21,7 +21,7 @@ EPUB 3.3 §5.9.4 (the `guide` element) and §5.9.5 (NCX): legacy features a read
 
 ## Severity
 
-`notice`, weight 1: only older reading systems read the guide and the NCX.
+`notice`: only older reading systems read the guide and the NCX.
 
 ## Repair
 

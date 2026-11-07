@@ -20,7 +20,7 @@ EPUB 3.3 §5.5.3.2 (the dc:date element: at most one, W3C-DTF).
 
 ## Severity
 
-`warning`, weight 1: retailers read the date, but a publication without one is valid.
+`warning`: retailers read the date, but a publication without one is valid.
 
 ## Repair
 

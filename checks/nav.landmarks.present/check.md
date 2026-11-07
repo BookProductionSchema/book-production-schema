@@ -22,7 +22,7 @@ EPUB 3.3 §7.4.4 (the landmarks nav); DAISY Knowledge Base, navigation/landmarks
 
 ## Severity
 
-`failure`, weight 2: reading systems open the book at `bodymatter`.
+`failure`: reading systems open the book at `bodymatter`.
 
 ## Repair
 

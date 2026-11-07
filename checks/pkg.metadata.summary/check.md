@@ -25,7 +25,7 @@ EPUB Accessibility 1.1 §2.2 (package metadata: the summary is a SHOULD); schema
 
 ## Severity
 
-`warning`, weight 1: a long or marked-up summary is cut off or shown with its tags in a retailer's listing.
+`warning`: a long or marked-up summary is cut off or shown with its tags in a retailer's listing.
 
 ## Repair
 

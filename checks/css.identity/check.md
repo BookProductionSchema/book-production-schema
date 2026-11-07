@@ -20,7 +20,7 @@ The profile's `stylesheets.house` (the house stylesheet's identity).
 
 ## Severity
 
-`failure`, weight 2: the house stylesheet is the house's typography; an edited one is a different book.
+`failure`: the house stylesheet is the house's typography; an edited one is a different book.
 
 ## Repair
 

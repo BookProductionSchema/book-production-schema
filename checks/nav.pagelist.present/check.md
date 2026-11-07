@@ -26,7 +26,7 @@ EPUB Accessibility 1.1 §3.4.1 (page navigation) and §3.4.1.3.2 (page list); EP
 
 ## Severity
 
-`failure`, weight 2: a reader who cites a page, in a class or a court, cannot reach it.
+`failure`: a reader who cites a page, in a class or a court, cannot reach it.
 
 ## Repair
 

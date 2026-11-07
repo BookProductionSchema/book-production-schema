@@ -20,7 +20,7 @@ EPUB Accessibility 1.1 §2.2 (discovery metadata); DAISY Knowledge Base, metadat
 
 ## Severity
 
-`failure`, weight 2: a false claim misleads the reader who searches by it.
+`failure`: a false claim misleads the reader who searches by it.
 
 ## Repair
 

@@ -20,7 +20,7 @@ EPUB Structural Semantics Vocabulary (cover); DPUB-ARIA 1.1 (doc-cover); DAISY K
 
 ## Severity
 
-`failure`, weight 2: assistive technology announces the cover by its role.
+`failure`: assistive technology announces the cover by its role.
 
 ## Repair
 

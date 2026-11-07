@@ -20,7 +20,7 @@ EPUB 3.3 §5.4 (the package element, unique-identifier); §5.5.3.1.1 (the dc:ide
 
 ## Severity
 
-`failure`, weight 3: a reading system and every retailer key the publication by its unique identifier.
+`failure`: a reading system and every retailer key the publication by its unique identifier.
 
 ## Repair
 

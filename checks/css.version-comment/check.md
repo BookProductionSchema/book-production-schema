@@ -20,7 +20,7 @@ The profile's `stylesheets.house` (version).
 
 ## Severity
 
-`warning`, weight 1: a version mismatch is the commonest sign of a vendor's stale copy.
+`warning`: a version mismatch is the commonest sign of a vendor's stale copy.
 
 ## Repair
 

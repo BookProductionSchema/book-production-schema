@@ -20,7 +20,7 @@ The profile's `stylesheets.vendor` (one additional stylesheet).
 
 ## Severity
 
-`failure`, weight 1: a second extra sheet overrides the house's without the house knowing.
+`failure`: a second extra sheet overrides the house's without the house knowing.
 
 ## Repair
 

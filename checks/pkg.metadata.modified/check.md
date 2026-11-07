@@ -20,7 +20,7 @@ EPUB 3.3 §5.5.5 (last modified date).
 
 ## Severity
 
-`failure`, weight 2: the date distinguishes one release from the next.
+`failure`: the date distinguishes one release from the next.
 
 ## Repair
 

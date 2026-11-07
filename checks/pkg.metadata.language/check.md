@@ -22,7 +22,7 @@ EPUB 3.3 §5.4 (xml:lang on the package element), §5.5.3.1.3 (the dc:language e
 
 ## Severity
 
-`failure`, weight 2: reading systems choose voices, hyphenation and fonts by it.
+`failure`: reading systems choose voices, hyphenation and fonts by it.
 
 ## Repair
 

@@ -24,7 +24,7 @@ Kindle Direct Publishing help, "Table Guidelines - Reflowable" (read 3 November 
 
 ## Severity
 
-`notice`, weight 1: a large table still reads; on a small screen it may be hard to use, and over Kindle's cell and character limits it falls back from Enhanced Typesetting.
+`notice`: a large table still reads; on a small screen it may be hard to use, and over Kindle's cell and character limits it falls back from Enhanced Typesetting.
 
 ## Repair
 

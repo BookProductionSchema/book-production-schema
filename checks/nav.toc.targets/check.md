@@ -20,7 +20,7 @@ EPUB 3.3 §7.3 (the navigation document's content model); DAISY Knowledge Base, 
 
 ## Severity
 
-`failure`, weight 2: a broken link strands the reader.
+`failure`: a broken link strands the reader.
 
 ## Repair
 

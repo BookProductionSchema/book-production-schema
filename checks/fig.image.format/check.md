@@ -22,7 +22,7 @@ EPUB 3.3 §3.2 (core media types: `image/gif`, `image/jpeg`, `image/png`, `image
 
 ## Severity
 
-`failure`, weight 2: an image in a format the reading system does not know, or whose type misstates it, is not shown at all.
+`failure`: an image in a format the reading system does not know, or whose type misstates it, is not shown at all.
 
 ## Repair
 

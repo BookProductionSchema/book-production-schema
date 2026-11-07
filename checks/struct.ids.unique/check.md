@@ -20,7 +20,7 @@ XML 1.0 §3.3.1 (validity constraint: ID): an id names one element. WAI-ARIA 1.2
 
 ## Severity
 
-`failure`, weight 2: a link or a description that names the wrong element, or none, misleads a reader or gives them nothing.
+`failure`: a link or a description that names the wrong element, or none, misleads a reader or gives them nothing.
 
 ## Repair
 

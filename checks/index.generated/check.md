@@ -24,7 +24,7 @@ The Book Production Schema's indexing specification: an index is generated from 
 
 ## Severity
 
-`warning`, weight 1: a hand-made or hand-corrected index may read well, but its locators drift from the text at the next change, and the print and digital indexes no longer agree.
+`warning`: a hand-made or hand-corrected index may read well, but its locators drift from the text at the next change, and the print and digital indexes no longer agree.
 
 ## Repair
 

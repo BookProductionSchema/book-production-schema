@@ -20,7 +20,7 @@ DAISY Knowledge Base, navigation/toc: the navigation document's contents is what
 
 ## Severity
 
-`warning`, weight 2: a reader who uses the reading system's contents misses what the page offers.
+`warning`: a reader who uses the reading system's contents misses what the page offers.
 
 ## Repair
 

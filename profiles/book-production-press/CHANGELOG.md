@@ -4,7 +4,7 @@
 
 The house complete, for its one title, the exemplar.
 
-- **Extends bps-base 0.4.0** and keeps every base entry, so that its one book uses the whole standard.
+- **Extends bps-base 0.4.0** and keeps every base entry, so that its one book uses the whole standard. The base's removal of `weight` changes the house's content address with it.
 - **Vocabulary**: thirteen house entries for a technical book: `code-listing`, `listing`, `code-inline`, `code-name`, `code-path`, `term`, `specification-excerpt` with `specification-text`, `conformance` with `conformance-text`, `advanced` with `advanced-text`, and `specimen`.
 - **Rules**: `bpp.listing.language`, `bpp.listing.structure` and `bpp.specification.cited`, citing the house's style guide (`README.md`).
 - **Metadata**: the publisher and the Apache 2.0 rights statement required; the house's accessibility summary and hazard by patch.

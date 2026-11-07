@@ -20,7 +20,7 @@ The formats' own specifications: PNG (Third Edition) §11.2.1 (`IHDR` must be th
 
 ## Severity
 
-`failure`, weight 2: an image that cannot be read is not shown, and EPUBCheck and the retailers refuse the file.
+`failure`: an image that cannot be read is not shown, and EPUBCheck and the retailers refuse the file.
 
 ## Repair
 

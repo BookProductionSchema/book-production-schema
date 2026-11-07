@@ -20,7 +20,7 @@ DPUB-ARIA 1.1 (doc-backlink: from a note back to its reference, never navigation
 
 ## Severity
 
-`warning`, weight 1: assistive technology announces the wrong thing.
+`warning`: assistive technology announces the wrong thing.
 
 ## Repair
 

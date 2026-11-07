@@ -20,7 +20,7 @@ DAISY Knowledge Base, navigation/pagelist.
 
 ## Severity
 
-`warning`, weight 1: an out-of-order list still reaches every page.
+`warning`: an out-of-order list still reaches every page.
 
 ## Repair
 

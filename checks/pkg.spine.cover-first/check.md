@@ -20,7 +20,7 @@ EPUB 3.3 §5.6.2 (the itemref element, linear); DAISY Knowledge Base, html/cover
 
 ## Severity
 
-`warning`, weight 1: a cover out of place is a poor first page, not an inaccessible one.
+`warning`: a cover out of place is a poor first page, not an inaccessible one.
 
 ## Repair
 

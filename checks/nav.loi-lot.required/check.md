@@ -20,7 +20,7 @@ EPUB Structural Semantics Vocabulary (loi, lot); DAISY Knowledge Base, navigatio
 
 ## Severity
 
-`failure`, weight 2: a reader who cannot see the page finds a figure only through the list.
+`failure`: a reader who cannot see the page finds a figure only through the list.
 
 ## Repair
 

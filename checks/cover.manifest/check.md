@@ -20,7 +20,7 @@ EPUB 3.3 Appendix D.6.1 (the cover-image property).
 
 ## Severity
 
-`failure`, weight 3: every retailer and reading system finds the cover by it.
+`failure`: every retailer and reading system finds the cover by it.
 
 ## Repair
 

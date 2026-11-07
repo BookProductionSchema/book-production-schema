@@ -58,8 +58,7 @@ Every section other than `name` and `version` may be omitted; an omitted section
   structure:                                 # §3.3
     list_membership: loi
     required_children: [figcaption]
-  severity: failure                          # notice | warning | failure: how the audit treats a violation
-  weight: null                               # weight in measurement
+  severity: failure                          # notice | warning | failure: of its meaning and structure (§3.4)
   asserts: [ ]                               # Schematron assertions with this entry as their context (§3.6)
   disabled: false                            # set through a patch (§8); a disabled entry is kept, never deleted
 ```
@@ -118,7 +117,7 @@ The element does not decide whether an entry is a section; the kind does. The ba
 
 All of `structure` is optional. Names in `parents` and the children lists are entry names, not element names, so a constraint survives a house renaming its classes.
 
-### 3.4 Severity and weight
+### 3.4 Severity
 
 `severity` is the one vocabulary every finding uses:
 
@@ -128,7 +127,7 @@ All of `structure` is optional. Names in `parents` and the children lists are en
 | `warning` | must be reviewed where the house says so; makes a title `conditional` |
 | `failure` | blocking; makes a title `failed` |
 
-`weight` is the entry's weight in measurement. Both are optional; a check in the audit section (§9) carries its own.
+An entry's `severity` is the severity of the findings of the rules generated from its `meaning` and `structure` (§3.6), and `failure` when it sets none; each of its assertions states its own. A check in the audit section (§9) carries its own.
 
 ### 3.5 Meaning
 
@@ -335,7 +334,7 @@ Replacement and patching are kept apart on purpose, the way `kustomize` keeps a 
 ```yaml
 vocabulary_patches:
   - name: chapter
-    weight: 3.0                # one field changed; element, kind, style and assertions kept
+    severity: warning          # one field changed; element, kind, style and assertions kept
   - name: pagebreak
     disabled: true             # the smallest patch there is
 metadata_patches:
@@ -384,7 +383,6 @@ audit:
       citation: EPUB 3.3 Packages §5.7.1
       parameters: { }                   # what the check takes; replaced whole by a patch
       severity: failure
-      weight: 3
       fixtures: { failing: …, passing: … }   # the pair that proves the check, when proven
   tool_severity_map:                    # each tool's own words to the one vocabulary
     - { tool: epubcheck, from: ERROR, to: failure }
@@ -432,21 +430,20 @@ The determination is a function of every finding of the audit (the validator's, 
 | `vocabulary[].css.{selector,rule}` | string | `selector` | §3 |
 | `vocabulary[].structure.*` | see §3.3 (`parents`, `required_children`, `forbidden_children`, `allowed_children`, `heading_level`, `outline_level`, `labelled`, `list_membership`, `table_kind`, `headings`) | no | §3.3 |
 | `vocabulary[].severity` | enum | no | §3.4 |
-| `vocabulary[].weight` | number | no | §3.4 |
 | `vocabulary[].asserts[].{id,test,parameters,message,severity,citation,disabled}` | see §3.6 | `id`, `test`, `message`, `severity`, `citation` | §3.6 |
 | `vocabulary[].disabled` | boolean | no | §8 |
 | `vocabulary_patches[].name` | string | yes | §8 |
 | `vocabulary_patches[].*` | every entry field, optional, plus `disabled` | no | §8 |
 | `metadata_patches[].id` | string | yes | §8 |
 | `metadata_patches[].*` | every rule field, optional, plus `disabled` | no | §8 |
-| `audit.checks[].{id,purpose,citation,parameters,severity,weight,fixtures,disabled}` | see §9 | `id`, `purpose`, `citation`, `severity` | §9 |
+| `audit.checks[].{id,purpose,citation,parameters,severity,fixtures,disabled}` | see §9 | `id`, `purpose`, `citation`, `severity` | §9 |
 | `audit.tool_severity_map[].{tool,from,to}` | string, string, enum | all | §9 |
 | `audit.determination.must_review` | list of ids | no | §9 |
 | `audit.determination.must_review_removed` | list of ids | no | §8 |
 | `audit.override_vocabulary` | list of strings | no | §9 |
 | `audit.override_vocabulary_removed` | list of strings | no | §8 |
 | `audit.overrides.{roles,expires_after_days,vendor_visibility}` | list, integer, enum | no | §9 |
-| `check_patches[].{id,parameters,severity,weight,disabled}` | see §8 | `id` | §8 |
+| `check_patches[].{id,parameters,severity,disabled}` | see §8 | `id` | §8 |
 | `asserts[].{id,context,test,parameters,message,severity,citation,disabled}` | see §3.6 | `id`, `context`, `test`, `message`, `severity`, `citation` | §3.6 |
 | `metadata_policy.required[]`, `.prohibited[]` | rule: `id`, `element`, `attributes`, `text`, `citation`, `since`, `tool_conditions`, `severity`, `reason`, `disabled` | `id`, `element`, `citation` | §4.1 |
 | `metadata_policy.guidance[].{source,version,date,url}` | string | `source`, `date` | §4.2 |

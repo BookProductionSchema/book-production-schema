@@ -35,7 +35,7 @@ EPUB Accessibility 1.1 §3.5.2 (publication conformance: the string `EPUB Access
 
 ## Severity
 
-`failure`, weight 2: a claim in a string no reading system or retailer recognises is no claim at all, and a claim that names a version that does not exist is a false one.
+`failure`: a claim in a string no reading system or retailer recognises is no claim at all, and a claim that names a version that does not exist is a false one.
 
 ## Repair
 

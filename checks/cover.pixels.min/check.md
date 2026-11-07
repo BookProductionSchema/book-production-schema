@@ -25,7 +25,7 @@ Kindle Direct Publishing help, "What criteria does my eBook's cover image need t
 
 ## Severity
 
-`warning`, weight 1, and listed in `audit.determination.must_review`: a small cover is accepted by some retailers and refused by others, so a person decides; a house that sells only where it is refused raises it to `failure`.
+`warning`, and listed in `audit.determination.must_review`: a small cover is accepted by some retailers and refused by others, so a person decides; a house that sells only where it is refused raises it to `failure`.
 
 ## Repair
 

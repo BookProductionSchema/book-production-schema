@@ -20,7 +20,7 @@ DAISY Knowledge Base, css; WCAG 2.2 SC 1.4.4 (resize text): inline styles defeat
 
 ## Severity
 
-`failure`, weight 1: an inline style overrides the house stylesheet and the reader both.
+`failure`: an inline style overrides the house stylesheet and the reader both.
 
 ## Repair
 

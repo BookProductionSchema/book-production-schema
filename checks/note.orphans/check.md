@@ -20,7 +20,7 @@ DPUB-ARIA 1.1 (`doc-noteref`, `doc-footnote`) and the EPUB 3 Structural Semantic
 
 ## Severity
 
-`warning`, weight 1: the text reads, but a note is lost or misplaced.
+`warning`: the text reads, but a note is lost or misplaced.
 
 ## Repair
 

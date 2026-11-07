@@ -20,7 +20,7 @@ EPUB 3.3 §5.5.1 (vocabulary association mechanisms); Appendix D.1 (reserved pre
 
 ## Severity
 
-`failure`, weight 2: an unknown property is an error to EPUB 3.3 and means nothing to a reading system.
+`failure`: an unknown property is an error to EPUB 3.3 and means nothing to a reading system.
 
 ## Repair
 

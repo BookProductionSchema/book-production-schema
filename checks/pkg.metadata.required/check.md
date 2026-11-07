@@ -20,7 +20,7 @@ EPUB 3.3 §5.5 (metadata); EPUB Accessibility 1.1 §2.2 (discovery metadata); sc
 
 ## Severity
 
-`failure`, weight 3, for the policy's MUSTs; each rule may state its own severity.
+`failure`, for the policy's MUSTs; each rule may state its own severity.
 
 ## Repair
 

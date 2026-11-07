@@ -27,7 +27,7 @@ EPUB 3.3 §5.6.2.1 (resource properties) and §D.6.3 (the `nav` property: exactl
 
 ## Severity
 
-`failure`, weight 3: without a table of contents a reading system cannot offer navigation, and a retailer's ingestion refuses the file.
+`failure`: without a table of contents a reading system cannot offer navigation, and a retailer's ingestion refuses the file.
 
 ## Repair
 

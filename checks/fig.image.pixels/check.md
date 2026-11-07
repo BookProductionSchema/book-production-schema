@@ -23,7 +23,7 @@ Apple Books Asset Guide, Interior Image Requirements: "Images within the EPUB ca
 
 ## Severity
 
-`warning`, weight 1, and listed by Book Production Press in `audit.determination.must_review`: Apple Books refuses the file, other retailers take it, so whether it matters depends on where the book is sold.
+`warning`, and listed by Book Production Press in `audit.determination.must_review`: Apple Books refuses the file, other retailers take it, so whether it matters depends on where the book is sold.
 
 ## Repair
 

@@ -20,7 +20,7 @@ EPUB 3.3 §7.4.2 (the toc nav); DAISY Knowledge Base, navigation/toc.
 
 ## Severity
 
-`failure`, weight 1: some reading systems show the navigation document itself, and a hidden contents is then no contents.
+`failure`: some reading systems show the navigation document itself, and a hidden contents is then no contents.
 
 ## Repair
 

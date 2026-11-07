@@ -22,7 +22,7 @@ Kindle Publishing Guidelines (cover image: JPEG or TIFF, RGB); Apple Books Asset
 
 ## Severity
 
-`warning`, weight 1: a CMYK cover shows with the wrong colours, or not at all, on some devices.
+`warning`: a CMYK cover shows with the wrong colours, or not at all, on some devices.
 
 ## Repair
 

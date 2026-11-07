@@ -20,7 +20,7 @@ EPUB 3.3 §6.2 (SVG content documents) and §3.2 (core media types: fonts); DAIS
 
 ## Severity
 
-`warning`, weight 1: the text is still there, but may overrun or misalign.
+`warning`: the text is still there, but may overrun or misalign.
 
 ## Repair
 

@@ -139,12 +139,6 @@
         "severity": {
           "$ref": "#/$defs/Severity",
           "description": "Default severity of a finding."
-        },
-        "weight": {
-          "default": 1.0,
-          "description": "Weight in measurement.",
-          "format": "double",
-          "type": "number"
         }
       },
       "required": [
@@ -207,14 +201,6 @@
             }
           ],
           "description": "See [`Check::severity`]."
-        },
-        "weight": {
-          "description": "See [`Check::weight`].",
-          "format": "double",
-          "type": [
-            "number",
-            "null"
-          ]
         }
       },
       "required": [
@@ -1274,14 +1260,6 @@
             }
           ],
           "description": "The style name as three parts; each carrier's spelling is generated from them."
-        },
-        "weight": {
-          "description": "Weight in measurement.",
-          "format": "double",
-          "type": [
-            "number",
-            "null"
-          ]
         }
       },
       "required": [
@@ -1399,14 +1377,6 @@
             }
           ],
           "description": "See [`VocabularyEntry::style`]."
-        },
-        "weight": {
-          "description": "See [`VocabularyEntry::weight`].",
-          "format": "double",
-          "type": [
-            "number",
-            "null"
-          ]
         }
       },
       "required": [

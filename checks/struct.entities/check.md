@@ -20,7 +20,7 @@ XML 1.0 §4.6 (predefined entities) and EPUB 3.3 §6.1 (XHTML content documents 
 
 ## Severity
 
-`failure`, weight 1: a named reference stops the document from being read at all, and a ligature breaks the words it is in for search and for speech.
+`failure`: a named reference stops the document from being read at all, and a ligature breaks the words it is in for search and for speech.
 
 ## Repair
 

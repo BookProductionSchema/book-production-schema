@@ -20,7 +20,7 @@ EPUB 3.3 §6.1 (XHTML content documents): a link's target is a resource of the p
 
 ## Severity
 
-`failure`, weight 2: a reader who follows the link reaches nothing.
+`failure`: a reader who follows the link reaches nothing.
 
 ## Repair
 

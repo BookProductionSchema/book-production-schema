@@ -69,7 +69,6 @@ One check in the catalogue.
 | `parameters` | map |  | Parameters the check takes. |
 | `purpose` | string | yes | What the check is for. |
 | `severity` | [Severity](#severity) | yes | Default severity of a finding. |
-| `weight` | number |  | Weight in measurement. |
 
 ## CheckFixtures
 
@@ -90,7 +89,6 @@ A field-level change to a parent's check, by id (see `vocabulary_patches`).
 | `id` | string | yes | The parent check to change. |
 | `parameters` | map |  | See [`Check::parameters`]; replaces the whole map. |
 | `severity` | [Severity](#severity) |  | See [`Check::severity`]. |
-| `weight` | number |  | See [`Check::weight`]. |
 
 ## ConditionKind
 
@@ -439,7 +437,6 @@ One meaning in the vocabulary: the element and class that carry it, and how each
 | `severity` | [Severity](#severity) |  | How the audit treats a violation of this entry. |
 | `structure` | [Structure](#structure) |  | Structural constraints the audit checks and the grammar generator reads. |
 | `style` | [StyleName](#stylename) |  | The style name as three parts; each carrier's spelling is generated from them. |
-| `weight` | number |  | Weight in measurement. |
 
 ## VocabularyPatch
 
@@ -459,4 +456,3 @@ A field-level change to a parent's vocabulary entry: every field optional, `name
 | `severity` | [Severity](#severity) |  | See [`VocabularyEntry::severity`]. |
 | `structure` | [Structure](#structure) |  | See [`VocabularyEntry::structure`]; replaces the whole block. |
 | `style` | [StyleName](#stylename) |  | See [`VocabularyEntry::style`]. |
-| `weight` | number |  | See [`VocabularyEntry::weight`]. |

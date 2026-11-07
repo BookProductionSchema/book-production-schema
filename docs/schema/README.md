@@ -2,7 +2,7 @@
 
 # The schema of bps-base 0.4.0
 
-One page per entry of the vocabulary: what it means, how each tool spells it, what it must contain, the rules that check it, its CSS and its content model. Generated from the profile whose content address is `3c4d1df8ce51a759c0dd2f7a8df363c5571ebb2a0f0d1f7505b50dc4ddbf4cb2`.
+One page per entry of the vocabulary: what it means, how each tool spells it, what it must contain, the rules that check it, its CSS and its content model. Generated from the profile whose content address is `bb0005145fae7b46795ae5bdcc456a9681cb592c060af74161c3b6e3129909ab`.
 
 ## The frame
 

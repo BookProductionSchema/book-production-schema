@@ -20,7 +20,7 @@ DAISY Knowledge Base, navigation/toc; EPUB 3.3 §7.3 (nested lists).
 
 ## Severity
 
-`warning`, weight 1: a flat contents loses the book's shape but still reaches everything.
+`warning`: a flat contents loses the book's shape but still reaches everything.
 
 ## Repair
 

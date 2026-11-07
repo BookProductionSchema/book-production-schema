@@ -634,7 +634,6 @@ vocabulary:
     heading_level: 1
     labelled: true
   severity: failure
-  weight: 2.0
 - name: chapter-number
   element: p
   class: number
@@ -2357,7 +2356,6 @@ audit:
     purpose: A nav document with a toc nav exists and is in the manifest with properties="nav".
     citation: EPUB 3.3 §D.6.3 (the nav property), §7.4.2 (the toc nav)
     severity: failure
-    weight: 3.0
     fixtures:
       failing: checks/nav.toc.present/failing
       passing: checks/nav.toc.present/passing
@@ -2365,7 +2363,6 @@ audit:
     purpose: Where interior page breaks exist, a page-list nav exists and is complete.
     citation: EPUB Accessibility 1.1 §3.4.1 (page navigation); EPUB 3.3 §7.4.3 (the page-list nav)
     severity: failure
-    weight: 2.0
     fixtures:
       failing: checks/nav.pagelist.present/failing
       passing: checks/nav.pagelist.present/passing
@@ -2376,7 +2373,6 @@ audit:
       min_height: 625
       min_width: 1000
     severity: warning
-    weight: 1.0
     fixtures:
       failing: checks/cover.pixels.min/failing
       passing: checks/cover.pixels.min/passing
