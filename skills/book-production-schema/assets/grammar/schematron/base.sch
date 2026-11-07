@@ -1164,7 +1164,7 @@
   </pattern>
   <pattern id="pattern.table.caption">
     <rule context="h:figure[contains-token(@class, 'table')]">
-      <assert id="table.caption" role="warning" properties="citation.table.caption" test="exists(h:figcaption)">A table figure carries a caption.</assert>
+      <assert id="table.caption" role="warning" properties="citation.table.caption" test="exists(h:figcaption[h:span[contains-token(@class, 'label')] and h:span[contains-token(@class, 'ordinal')]])">A table figure's caption carries its label and its ordinal, each in its span.</assert>
     </rule>
   </pattern>
   <pattern id="pattern.vocab.table-credits.attribute.epub-type">
@@ -1227,11 +1227,6 @@
       <assert id="vocab.right-to-left.attribute.dir" role="failure" properties="citation.vocab.right-to-left.attribute.dir check.vocab.right-to-left.attribute.dir" test="@dir = 'rtl'">`right-to-left` (span.rtl) carries dir `rtl`.</assert>
     </rule>
   </pattern>
-  <pattern id="pattern.struct.dir">
-    <rule context="h:span[contains-token(@class, 'rtl')]">
-      <assert id="struct.dir" role="warning" properties="citation.struct.dir" test="@dir = 'rtl'">A right-to-left run carries dir=&quot;rtl&quot;.</assert>
-    </rule>
-  </pattern>
   <pattern id="pattern.struct.heading.sequence">
     <rule context="h:h1 | h:h2 | h:h3 | h:h4 | h:h5 | h:h6">
       <assert id="struct.heading.sequence" role="failure" properties="citation.struct.heading.sequence" test="xs:integer(substring(local-name(), 2)) = count(ancestor::h:section | ancestor::h:aside | ancestor::h:nav) and (exists(parent::h:header) or empty(preceding-sibling::*[not(self::h:span[contains-token(@class, 'pagebreak')])]))">A heading's level is the depth of its enclosing sections, and it comes first in its section or its header.</assert>
@@ -1270,11 +1265,6 @@
   <pattern id="pattern.fig.img.alt">
     <rule context="h:img">
       <assert id="fig.img.alt" role="failure" properties="citation.fig.img.alt" test="exists(@alt) and (normalize-space(@alt) != '' or @role = 'presentation') and empty(@title) and empty(@aria-label)">Every image has alt; an empty alt only with role presentation; no title or aria-label.</assert>
-    </rule>
-  </pattern>
-  <pattern id="pattern.table.th.scope">
-    <rule context="h:th">
-      <assert id="table.th.scope" role="failure" properties="citation.table.th.scope" test="@scope = ('col', 'row', 'colgroup', 'rowgroup')">Every header cell is scoped.</assert>
     </rule>
   </pattern>
   <pattern id="pattern.link.cross-reference.target">
@@ -1856,7 +1846,7 @@
     <property id="citation.vocab.table.attribute.role" role="citation">WAI-ARIA 1.2; DPUB-ARIA 1.1 §4</property>
     <property id="check.vocab.table.attribute.role" role="check">struct.semantics.required</property>
     <property id="citation.vocab.header-cell.attribute.scope" role="citation">WCAG 2.2 1.3.1; DAISY Knowledge Base html/tables</property>
-    <property id="check.vocab.header-cell.attribute.scope" role="check">struct.semantics.required</property>
+    <property id="check.vocab.header-cell.attribute.scope" role="check">table.th.scope</property>
     <property id="citation.av.audio.transcript" role="citation">WCAG 2.2 SC 1.2.1 (audio-only, prerecorded); EPUB 3.3 §3.2 (core media types)</property>
     <property id="citation.av.video.captions" role="citation">WCAG 2.2 SC 1.2.2 (captions, prerecorded), SC 1.2.3 (audio description or media alternative)</property>
     <property id="citation.av.transcript.pairing" role="citation">WCAG 2.2 SC 1.2.1, SC 1.2.3 (media alternative); WAI-ARIA 1.2 aria-details</property>
@@ -1865,8 +1855,7 @@
     <property id="check.vocab.language.attribute.lang" role="check">struct.semantics.required</property>
     <property id="citation.struct.lang.spans" role="citation">WCAG 2.2 3.1.2; DAISY Knowledge Base html/lang</property>
     <property id="citation.vocab.right-to-left.attribute.dir" role="citation">Book Production Schema vocabulary (attributes)</property>
-    <property id="check.vocab.right-to-left.attribute.dir" role="check">struct.semantics.required</property>
-    <property id="citation.struct.dir" role="citation">WCAG 2.2 1.3.2; DAISY Knowledge Base html/dir</property>
+    <property id="check.vocab.right-to-left.attribute.dir" role="check">struct.dir</property>
     <property id="citation.struct.heading.sequence" role="citation">WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings</property>
     <property id="citation.struct.heading.one-per-section" role="citation">DAISY Knowledge Base html/headings, html/sections</property>
     <property id="citation.struct.aside.label-unique" role="citation">WCAG 2.2 2.4.6; DAISY Knowledge Base html/asides</property>
@@ -1875,7 +1864,6 @@
     <property id="citation.struct.attributes.prohibited" role="citation">DAISY Knowledge Base css; WCAG 2.2 1.3.1</property>
     <property id="citation.struct.whitespace-paragraph" role="citation">DAISY Knowledge Base html/paragraphs</property>
     <property id="citation.fig.img.alt" role="citation">WCAG 2.2 1.1.1; DAISY Knowledge Base html/images</property>
-    <property id="citation.table.th.scope" role="citation">WCAG 2.2 1.3.1 (H63); DAISY Knowledge Base html/tables</property>
     <property id="citation.link.cross-reference.target" role="citation">DAISY Knowledge Base html/links</property>
     <property id="citation.struct.semantics.prohibited" role="citation">ARIA in HTML (W3C Recommendation), allowed roles per element (no doc-tip on a section, no doc-notice on an aside, no implicit role restated); DPUB-ARIA 1.1 (doc-endnote deprecated); EPUB 3 Structural Semantics Vocabulary 1.1 (noteref, pagebreak); DAISY Knowledge Base html/roles</property>
     <property id="citation.struct.heading.format" role="citation">WCAG 2.2 1.3.1 (presentation is not structure); DAISY Knowledge Base html/headings</property>

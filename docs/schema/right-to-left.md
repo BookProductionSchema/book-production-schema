@@ -16,7 +16,6 @@ A right-to-left run, followed by a left-to-right mark where needed.
 | Rule | Severity | What it says | Citation |
 |---|---|---|---|
 | `vocab.right-to-left.attribute.dir` | failure | `right-to-left` (span.rtl) carries dir `rtl`. | Book Production Schema vocabulary (attributes) |
-| `struct.dir` | warning | A right-to-left run carries dir="rtl". | WCAG 2.2 1.3.2; DAISY Knowledge Base html/dir |
 
 ## Content model
 

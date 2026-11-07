@@ -1556,8 +1556,12 @@ vocabulary:
     nav: lot
   severity: failure
   assertions:
-  - {id: table.caption, test: 'exists(h:figcaption)', message: A table figure carries a caption., severity: warning,
-    citation: EPUB Structural Semantics Vocabulary lot; DAISY Knowledge Base navigation/toc}
+  - id: table.caption
+    test: >-
+      exists(h:figcaption[h:span[contains-token(@class, 'label')] and h:span[contains-token(@class, 'ordinal')]])
+    message: A table figure's caption carries its label and its ordinal, each in its span.
+    severity: warning
+    citation: EPUB Structural Semantics Vocabulary lot; DAISY Knowledge Base navigation/toc
 - name: table-caption
   kind: paragraph
   within: table-figure
@@ -1746,9 +1750,6 @@ vocabulary:
   description: A right-to-left run, followed by a left-to-right mark where needed.
   xhtml: {element: span, class: rtl, dir: rtl}
   style: {role: RTL}
-  assertions:
-  - {id: struct.dir, test: '@dir = ''rtl''', message: A right-to-left run carries dir="rtl"., severity: warning,
-    citation: WCAG 2.2 1.3.2; DAISY Knowledge Base html/dir}
 - name: link
   kind: character
   description: >-
@@ -1978,12 +1979,6 @@ assertions:
   message: Every image has alt; an empty alt only with role presentation; no title or aria-label.
   severity: failure
   citation: WCAG 2.2 1.1.1; DAISY Knowledge Base html/images
-- id: table.th.scope
-  context: h:th
-  test: '@scope = (''col'', ''row'', ''colgroup'', ''rowgroup'')'
-  message: Every header cell is scoped.
-  severity: failure
-  citation: WCAG 2.2 1.3.1 (H63); DAISY Knowledge Base html/tables
 - id: link.cross-reference.target
   context: h:a[starts-with(@href, '#')]
   test: >-

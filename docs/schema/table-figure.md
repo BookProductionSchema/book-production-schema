@@ -25,7 +25,7 @@ A table with its caption.
 |---|---|---|---|
 | `vocab.table-figure.required` | failure | `table-figure` (figure.table) holds `table-caption`. | Book Production Schema vocabulary (structure.required) |
 | `vocab.table-figure.nav` | failure | `table-figure` (figure.table) carries an id, for the `lot` list to point at. | EPUB 3 Structural Semantics Vocabulary loi, lot; DAISY Knowledge Base navigation/toc |
-| `table.caption` | warning | A table figure carries a caption. | EPUB Structural Semantics Vocabulary lot; DAISY Knowledge Base navigation/toc |
+| `table.caption` | warning | A table figure's caption carries its label and its ordinal, each in its span. | EPUB Structural Semantics Vocabulary lot; DAISY Knowledge Base navigation/toc |
 
 ## CSS
 

@@ -5,7 +5,7 @@
 # It extends the base by path during development and pins it by hash at release. It adds what a
 # technical book needs: code listings, code and names in the text, defined terms, excerpts from
 # public specifications, conformance statements, specimens of the vocabulary in use, and
-# passages a first reading may skip. It keeps every base entry, and its one book uses them all. Its rules
+# passages a first reading may skip. It keeps every base entry, and its specimen uses them all. Its rules
 # are stated in plain sentences in README.md, its style guide, which its assertions cite.
 #
 # Style names follow the base's composed-name rule (docs/profile-format.md §3.1): a container

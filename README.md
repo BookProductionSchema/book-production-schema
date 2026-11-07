@@ -12,7 +12,7 @@ profiles/releases/           each released profile, every reference pinned, name
                              address
 profiles/profile.schema.json the JSON Schema of a profile document
 profiles/book-production-press/  the demonstration house profile (Book Production Press, the
-                             standard's own imprint; its one title is the exemplar)
+                             standard's own imprint; its specimen is under exemplar/)
 grammar/                     base.rnc (hand-written, with include points), classes.rnc and
                              schematron/base.sch (generated), package.rnc
 css/                         base.scss and its partials, the compiled base.css, fonts.css and the
@@ -30,8 +30,9 @@ docs/                        the profile format, the package, the vocabulary's p
                              reference, conversion specification and editorial guide (generated)
 skills/                      the agent skills: book-production-schema, the open skill, and one per
                              house (book-production-press), generated
-exemplar/                    the open-access exemplar title: manuscript, canonical XML package,
-                             EPUB, ICML, PDF, reports
+exemplar/                    the specimens, the base's and each house's: a book generated from the
+                             profile, using every entry, as a package, an EPUB and a Word
+                             manuscript; the corpus they are set in and the media they embed
 ```
 
 ## Namespace

@@ -15,7 +15,6 @@ A header cell, scoped by the algorithm: colgroup, rowgroup, row or col.
 | Rule | Severity | What it says | Citation |
 |---|---|---|---|
 | `vocab.header-cell.attribute.scope` | failure | `header-cell` (th) carries scope with one of col, row, colgroup, rowgroup. | WCAG 2.2 1.3.1; DAISY Knowledge Base html/tables |
-| `table.th.scope` | failure | Every header cell is scoped. | WCAG 2.2 1.3.1 (H63); DAISY Knowledge Base html/tables |
 
 ## CSS
 

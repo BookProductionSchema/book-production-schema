@@ -2,7 +2,7 @@
 
 # The schema of book-production-press 0.2.0
 
-One page per entry of the vocabulary: its selector and attributes, how each tool spells its style, what it must contain, the rules that check it, its CSS and its content model. The profile's content address is `70612d232515add537cdb351a284c8540693bbf23706199c3ce6373c7ad2f2d5`.
+One page per entry of the vocabulary: its selector and attributes, how each tool spells its style, what it must contain, the rules that check it, its CSS and its content model. The profile's content address is `84e016cb1591d5bba9afa8ef40808fe205d11cd9e4e1f5d2446a64ca0ef8f053`.
 
 ## Code
 
