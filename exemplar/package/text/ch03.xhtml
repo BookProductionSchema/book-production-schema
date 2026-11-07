@@ -8,8 +8,8 @@
     <title>Chapter 3 The profile</title>
     <link rel="stylesheet" type="text/css" href="../css/fonts.css"/>
     <link rel="stylesheet" type="text/css" href="../css/house.css"/>
-    <meta name="bps:source" content="ch03 docs/profile-format.md sha256:f04cd3f657fac246b825b285156ef056418442ba62e1819aaf4579490cac9f67"/>
-    <meta name="bps:source" content="ch03 docs/profile-fields.md sha256:bc388cf514e9ff71d596ddf08dd2269187bf3717d1d70616249b9378931a83ba"/>
+    <meta name="bps:source" content="ch03 docs/profile-format.md sha256:aaacd4573878daed47c9d4711fb7742e5af1c4ff5c44b722a1333ca50052b7f2"/>
+    <meta name="bps:source" content="ch03 docs/profile-fields.md sha256:f97bf152af71e26c38eff25b96c347b86a264da19320887d849841b37c3e1e97"/>
   </head>
   <body>
 <section id="ch03" class="chapter" epub:type="chapter" role="doc-chapter" aria-labelledby="ch03-t">
@@ -139,7 +139,7 @@
   <section id="ch03-extends" class="section" aria-labelledby="ch03-extends-t">
     <h2 id="ch03-extends-t" class="head-a">Extending and resolving</h2>
     <p class="text-first" id="ix-ch03-extends">A house profile begins with <code class="code-name">extends</code>, which names its parent in one of three ways. During development, by path, relative to the house's own file. At release, by path <i>and</i> hash: the path says where, the hash says what, and a parent whose content does not match the hash is refused rather than used. Or by hash alone, for a profile read from the archive with no checkout to hand. Layers are named the same three ways. The chain may be as deep as an organisation is: base, group core, imprint. A cycle is an error, though it would take a determined organisation to build one.</p>
-    <p class="text" id="ix-ch03-resolution"><dfn id="ix-ch03-resolution-term">Resolution</dfn> merges the child over its resolved parent, section by section. The rule for the vocabulary is the one to know: entries are matched by <code class="code-name">name</code>; a child entry with a parent's name replaces that entry <i>whole</i>; entries the child does not mention are kept; a new name is added. Metadata rules, checks, targets, conditions and profile-level assertions merge the same way, by id or by name. A few things are simply the child's when it sets them, else the parent's: the stylesheets, the templates, the description. The lists of must-review rules and override reasons are unions. The guidance is appended.</p>
+    <p class="text" id="ix-ch03-resolution"><dfn id="ix-ch03-resolution-term">Resolution</dfn> merges the child over its resolved parent, section by section. The rule for the vocabulary is the one to know: entries are matched by <code class="code-name">name</code>; a child entry with a parent's name replaces that entry <i>whole</i>; entries the child does not mention are kept; a new name is added. Metadata rules, checks, targets, conditions and profile-level assertions merge the same way, by id or by name. A few things are simply the child's when it sets them, else the parent's: the stylesheets, the templates, the description, the override policy, and whether a submission must name its ISBN. The lists of must-review rules and override reasons are unions, and a child takes a rule or a reason out of its parent's list by naming it in <code class="code-name">must_review_removed</code> or <code class="code-name">override_vocabulary_removed</code>; naming one the parent's list does not hold is an error, as a patch to a missing entry is. The guidance is appended.</p>
 
     <section id="ch03-patch" class="section" aria-labelledby="ch03-patch-t">
       <h3 id="ch03-patch-t" class="head-b">Replacing, and patching</h3>

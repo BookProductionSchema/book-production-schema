@@ -316,7 +316,8 @@ Resolution merges the child over the resolved parent, section by section:
 | `metadata_patches` | as `vocabulary_patches`, by `id`, over `required` and `prohibited` |
 | `audit.checks` | by `id`, as `vocabulary` |
 | `audit.tool_severity_map` | by tool and native word: a child mapping replaces the parent's, else is added |
-| `audit.determination.must_review`, `audit.override_vocabulary` | union |
+| `audit.determination.must_review`, `audit.override_vocabulary` | union of the parent's set and the child's, then less the ids the child names in `audit.determination.must_review_removed` and `audit.override_vocabulary_removed`; removing an id the parent's set lacks is an error, as is naming one id both in a set and in its removal list; the removal lists are consumed |
+| `audit.determination.isbn` | the child's when set, else the parent's; `required` is the default and counts as not set, so a child cannot make a parent's `optional` required again |
 | `audit.overrides` | the child's when set, else the parent's |
 | `check_patches` | as `vocabulary_patches`, by `id`, over `audit.checks` |
 | `metadata_policy.guidance` | appended |
@@ -342,6 +343,21 @@ metadata_patches:
     text: "en-GB"
 ```
 
+**Taking an id out of a union set.** The must-review set and the override vocabulary are sets of ids, not entries, so they have no `disabled`; a child takes an id out by naming it in the set's removal list, which applies after the union. An imprint over Book Production Press, whose resolved must-review set is `[cover.pixels.min, fig.image.pixels, table.as-text]`:
+
+```yaml
+name: an-imprint
+version: 0.1.0
+extends: { path: ../book-production-press/book-production-press.yaml }
+audit:
+  determination:
+    must_review: [cover.dpi]                  # added to the parent's set
+    must_review_removed: [fig.image.pixels]   # taken out of it
+  override_vocabulary_removed: [vendor-limitation]
+```
+
+resolves to `must_review: [cover.pixels.min, table.as-text, cover.dpi]` (the parent's ids in their order, then the child's additions, less the removals) and to the base's override vocabulary without `vendor-limitation`. A removal names only what the parent's resolved set holds, so a typo is an error rather than a removal that does nothing, and an id named in both lists is an error rather than a question of which list wins. A grandchild that wants the id back adds it again. The removal lists are consumed like patches: the resolved profile and its content address never carry them, so a profile that names none resolves to the hash it would have had if the format had never had them.
+
 **Layers.** A profile may apply fragments between its parent and its own sections:
 
 ```yaml
@@ -350,9 +366,9 @@ layers:
   - { name: gca, path: ../certifiers/gca-2025-10.yaml }     # by hash at release
 ```
 
-A layer file has the shape of a child profile (its own `name`, `version` and description; entries, patches, metadata rules, guidance, assertions, conditions, targets) but no `extends` and no `layers` of its own, because its parent is whichever profile includes it, and none of what a house alone decides (`grammar`, `stylesheets`, `templates`). Layers apply in order, each merged over the result so far by the rules above, and the house's own sections apply last, so the house can still patch what a layer added. The resolved profile records the layers applied as `name version`; the content hash is over the result, so removing a layer changes the hash of every house that used it, which is what should happen when a certifier's rules are dropped.
+A layer file has the shape of a child profile (its own `name`, `version` and description; entries, patches, metadata rules, guidance, assertions, conditions, targets) but no `extends` and no `layers` of its own, because its parent is whichever profile includes it, and none of what a house alone decides (`grammar`, `stylesheets`, `templates`). Layers apply in order, each merged over the result so far by the rules above, and the house's own sections apply last, so the house can still patch what a layer added, take out of a union set what a layer put in, or put back what a layer took out. The resolved profile records the layers applied as `name version`; the content hash is over the result, so removing a layer changes the hash of every house that used it, which is what should happen when a certifier's rules are dropped.
 
-Three consequences follow. A child never deletes a parent entry silently: it disables it with a patch, the entry stays in the resolved profile, and patching a name the parent does not have is an error, so a typo cannot pass as a disablement. A profile with no `extends` may carry no patches. The resolved profile has no `extends`, no patches (they are consumed) and carries its `lineage`, the chain of names from the base to the house.
+Three consequences follow. A child never deletes a parent entry silently: it disables it with a patch, the entry stays in the resolved profile, and patching a name the parent does not have is an error, so a typo cannot pass as a disablement. A profile with no `extends` may carry no patches and no removals. The resolved profile has no `extends`, no patches and no removal lists (they are consumed) and carries its `lineage`, the chain of names from the base to the house.
 
 The content hash is taken over the resolved profile, so a house's hash changes when its parent changes, which is what pinning by hash is for: a house released against base `0.3.0` keeps producing identical results until it chooses to move.
 
@@ -426,7 +442,9 @@ The determination is a function of every finding of the audit (the validator's, 
 | `audit.checks[].{id,purpose,citation,parameters,severity,weight,fixtures,disabled}` | see §9 | `id`, `purpose`, `citation`, `severity` | §9 |
 | `audit.tool_severity_map[].{tool,from,to}` | string, string, enum | all | §9 |
 | `audit.determination.must_review` | list of ids | no | §9 |
+| `audit.determination.must_review_removed` | list of ids | no | §8 |
 | `audit.override_vocabulary` | list of strings | no | §9 |
+| `audit.override_vocabulary_removed` | list of strings | no | §8 |
 | `audit.overrides.{roles,expires_after_days,vendor_visibility}` | list, integer, enum | no | §9 |
 | `check_patches[].{id,parameters,severity,weight,disabled}` | see §8 | `id` | §8 |
 | `asserts[].{id,context,test,parameters,message,severity,citation,disabled}` | see §3.6 | `id`, `context`, `test`, `message`, `severity`, `citation` | §3.6 |

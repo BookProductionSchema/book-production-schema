@@ -66,7 +66,14 @@
           "description": "How findings become a determination."
         },
         "override_vocabulary": {
-          "description": "The reasons an override may give.",
+          "description": "The reasons an override may give. Merged under `extends` as a union with the parent's.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "override_vocabulary_removed": {
+          "description": "Reasons in the parent's override vocabulary that this profile takes out, after the\nunion. Naming a reason the parent's vocabulary lacks, or one this profile also adds, is\nan error. Consumed by resolution: a resolved profile never carries it.",
           "items": {
             "type": "string"
           },
@@ -291,7 +298,14 @@
           "description": "Whether a submission must name an ISBN: `required` (the default) makes a submission\nwithout one `failed` (`det.isbn.missing`); `optional` does not. Either way a named ISBN\nmust be one the package states, if it states any (`det.isbn.mismatch`)."
         },
         "must_review": {
-          "description": "Rules whose warnings make a title `conditional` rather than `clean`.",
+          "description": "Rules whose warnings make a title `conditional` rather than `clean`. Merged under\n`extends` as a union with the parent's.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "must_review_removed": {
+          "description": "Rules in the parent's `must_review` that this profile takes out, after the union.\nNaming a rule the parent's set lacks, or one this profile also adds, is an error.\nConsumed by resolution: a resolved profile never carries it.",
           "items": {
             "type": "string"
           },

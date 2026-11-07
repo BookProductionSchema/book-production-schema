@@ -51,7 +51,8 @@ The audit section. Everything here is a delta over the parent's, like the rest o
 |---|---|---|---|
 | `checks` | list of [Check](#check) |  | The checks implemented in code (EPUBCheck, Ace and the audit's own), tuned here. |
 | `determination` | [DeterminationPolicy](#determinationpolicy) |  | How findings become a determination. |
-| `override_vocabulary` | list of string |  | The reasons an override may give. |
+| `override_vocabulary` | list of string |  | The reasons an override may give. Merged under `extends` as a union with the parent's. |
+| `override_vocabulary_removed` | list of string |  | Reasons in the parent's override vocabulary that this profile takes out, after the union. Naming a reason the parent's vocabulary lacks, or one this profile also adds, is an error. Consumed by resolution: a resolved profile never carries it. |
 | `overrides` | [OverridePolicy](#overridepolicy) |  | Who may override a finding, whether overrides expire, and what vendors see; the parent's when not set. |
 | `tool_severity_map` | list of [ToolSeverityMapping](#toolseveritymapping) |  | How each tool's native severities map to the one vocabulary. |
 
@@ -127,7 +128,8 @@ How findings become a determination.
 | Field | Type | Required | Description |
 |---|---|---|---|
 | `isbn` | [IsbnPolicy](#isbnpolicy) |  | Whether a submission must name an ISBN: `required` (the default) makes a submission without one `failed` (`det.isbn.missing`); `optional` does not. Either way a named ISBN must be one the package states, if it states any (`det.isbn.mismatch`). |
-| `must_review` | list of string |  | Rules whose warnings make a title `conditional` rather than `clean`. |
+| `must_review` | list of string |  | Rules whose warnings make a title `conditional` rather than `clean`. Merged under `extends` as a union with the parent's. |
+| `must_review_removed` | list of string |  | Rules in the parent's `must_review` that this profile takes out, after the union. Naming a rule the parent's set lacks, or one this profile also adds, is an error. Consumed by resolution: a resolved profile never carries it. |
 
 ## Extends
 
