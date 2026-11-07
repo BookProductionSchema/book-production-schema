@@ -6,10 +6,10 @@ A paragraph in a notice.
 
 | | |
 |---|---|
-| Element and class | `p.text` |
+| Selector | `aside.notice p.text` |
 | Kind | paragraph |
+| Within | [`notice-box`](notice-box.md) |
 | Word and InDesign style | `Notice Text` |
-| Feature | inside `.notice` |
 
 ## CSS
 

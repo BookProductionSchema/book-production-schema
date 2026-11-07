@@ -6,7 +6,7 @@ The title of a cited work.
 
 | | |
 |---|---|
-| Element and class | `cite` |
+| Selector | `cite` |
 | Kind | character |
 | Word and InDesign style | `Citation` |
 

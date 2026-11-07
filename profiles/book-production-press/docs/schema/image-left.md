@@ -6,8 +6,10 @@ An image floated left.
 
 | | |
 |---|---|
-| Element and class | `img.image-left` |
+| Selector | `img.image-left` |
 | Kind | object |
+| Code | `<image-left>` |
+| In a manuscript | the code `<image-left>` |
 
 ## CSS
 

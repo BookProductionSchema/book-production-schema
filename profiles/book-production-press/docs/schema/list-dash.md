@@ -6,19 +6,23 @@ A list marked with dashes.
 
 | | |
 |---|---|
-| Element and class | `ul.list-dash` |
+| Selector | `ul.list-dash` |
 | Kind | list |
-| Word and InDesign style | `List Dash` |
+| Word and InDesign style | `List Dash` (the list style; its levels' paragraph styles are below) |
+
+## Levels
+
+| Level | Numbering | Number text | Word style | InDesign style |
+|---|---|---|---|---|
+| 1 | none | `–` | `List Dash 1` | `List Dash 1` |
+| 2 | none | `–` | `List Dash 2` | `List Dash 2` |
+| 3 | none | `–` | `List Dash 3` | `List Dash 3` |
 
 ## CSS
 
 ```css
 ul.list-dash,
-ul.list-dash-sub,
-ul.list-dash-sub-sub,
-ul.list-tick,
-ul.list-tick-sub,
-ul.list-tick-sub-sub {
+ul.list-tick {
   list-style-type: none;
 }
 ```

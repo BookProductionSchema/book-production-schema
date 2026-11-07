@@ -6,19 +6,23 @@ A list marked with ticks.
 
 | | |
 |---|---|
-| Element and class | `ul.list-tick` |
+| Selector | `ul.list-tick` |
 | Kind | list |
-| Word and InDesign style | `List Tick` |
+| Word and InDesign style | `List Tick` (the list style; its levels' paragraph styles are below) |
+
+## Levels
+
+| Level | Numbering | Number text | Word style | InDesign style |
+|---|---|---|---|---|
+| 1 | none | `✓` | `List Tick 1` | `List Tick 1` |
+| 2 | none | `✓` | `List Tick 2` | `List Tick 2` |
+| 3 | none | `✓` | `List Tick 3` | `List Tick 3` |
 
 ## CSS
 
 ```css
 ul.list-dash,
-ul.list-dash-sub,
-ul.list-dash-sub-sub,
-ul.list-tick,
-ul.list-tick-sub,
-ul.list-tick-sub-sub {
+ul.list-tick {
   list-style-type: none;
 }
 ```

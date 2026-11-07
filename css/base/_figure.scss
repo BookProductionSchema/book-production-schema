@@ -8,7 +8,7 @@ figure.table {
   page-break-inside: avoid;
   break-inside: avoid;
 
-  > figcaption > p.caption {
+  > figcaption.caption {
     @include caption;
   }
 

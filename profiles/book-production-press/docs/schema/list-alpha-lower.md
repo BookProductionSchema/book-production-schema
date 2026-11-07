@@ -6,17 +6,31 @@ A list lettered a, b, c.
 
 | | |
 |---|---|
-| Element and class | `ol.list-alpha-lower` |
+| Selector | `ol.list-alpha-lower` |
 | Kind | list |
-| Word and InDesign style | `List Alpha Lower` |
+| Word and InDesign style | `List Alpha Lower` (the list style; its levels' paragraph styles are below) |
+
+## Levels
+
+| Level | Numbering | Number text | Word style | InDesign style |
+|---|---|---|---|---|
+| 1 | lower-alpha | `%1.` | `List Alpha Lower 1` | `List Alpha Lower 1` |
+| 2 | lower-roman | `%2.` | `List Alpha Lower 2` | `List Alpha Lower 2` |
+| 3 | decimal | `%3.` | `List Alpha Lower 3` | `List Alpha Lower 3` |
 
 ## CSS
 
 ```css
-ol.list-alpha-lower,
-ol.list-alpha-lower-sub,
-ol.list-alpha-lower-sub-sub {
+ol.list-alpha-lower {
   list-style-type: lower-alpha;
+}
+
+ol.list-alpha-lower ol.list-alpha-lower {
+  list-style-type: lower-roman;
+}
+
+ol.list-alpha-lower ol.list-alpha-lower ol.list-alpha-lower {
+  list-style-type: decimal;
 }
 ```
 

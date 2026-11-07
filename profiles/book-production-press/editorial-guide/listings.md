@@ -20,7 +20,7 @@ Three character styles, by what the words are, not how they look:
 
 - `Code Name` for the name of an element, an attribute, a class, a field, a check or a style: `figure`, `data-language`, `cover.alt`, `Listing Caption`.
 - `Code Path` for a file or a directory: `profiles/base/base.yaml`, `css/fonts/`.
-- `Code` for anything else typed exactly: a value, an expression, a command, `sha256sum book.xml`.
+- `Code` for anything else typed exactly: a value, an expression, a command, `sha256sum package.xml`.
 
 A name keeps its exact spelling and case, even at the start of a sentence; rewrite the sentence rather than capitalise it.
 

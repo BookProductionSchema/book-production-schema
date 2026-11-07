@@ -6,21 +6,22 @@ A multi-column block, such as addresses on a copyright page.
 
 | | |
 |---|---|
-| Element and class | `div.columns` |
-| Kind | section |
-| Word and InDesign style | `Columns` (opens the section; its heading is `.columns`) |
-| Section code | `<columns>` |
-| Outline level in a manuscript | 1 |
+| Selector | `div.columns` |
+| Kind | group |
+| Feature | `Columns`: the first part of the style names of everything within it |
+| Code | `<columns>` |
+| In a manuscript | the code `<columns>` |
 
 ## Structure
 
 - holds only [`column`](column.md) (its own content model in the grammar)
+- within it: [`column`](column.md)
 
 ## Rules
 
 | Rule | Severity | What it says | Citation |
 |---|---|---|---|
-| `vocab.columns.allowed-children` | failure | `columns` (div.columns) holds only `column`. | Book Production Schema base profile (structure) |
+| `vocab.columns.allowed` | failure | `columns` (div.columns) holds only `column`. | Book Production Schema vocabulary (structure.allowed) |
 
 ## CSS
 

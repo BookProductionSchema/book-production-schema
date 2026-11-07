@@ -6,7 +6,7 @@ A line of verse.
 
 | | |
 |---|---|
-| Element and class | `p.poetry-1` |
+| Selector | `p.poetry-1` |
 | Kind | paragraph |
 | Word and InDesign style | `Poetry 1` |
 

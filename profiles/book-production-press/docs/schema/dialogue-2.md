@@ -6,7 +6,7 @@ An indented speech.
 
 | | |
 |---|---|
-| Element and class | `p.dialogue-2` |
+| Selector | `p.dialogue-2` |
 | Kind | paragraph |
 | Word and InDesign style | `Dialogue 2` |
 

@@ -6,7 +6,7 @@ A section subtitle, inside the section's header.
 
 | | |
 |---|---|
-| Element and class | `p.subtitle` |
+| Selector | `p.subtitle` |
 | Kind | paragraph |
 | `epub:type` | `subtitle` |
 | `role` | `doc-subtitle` |
@@ -16,7 +16,8 @@ A section subtitle, inside the section's header.
 
 | Rule | Severity | What it says | Citation |
 |---|---|---|---|
-| `vocab.subtitle.meaning` | failure | `subtitle` (p.subtitle) carries epub:type `subtitle` and role `doc-subtitle`. | EPUB 3 Structural Semantics Vocabulary 1.1; DPUB-ARIA 1.1 §4; EPUB 3.3 Content Documents §2.4 |
+| `vocab.subtitle.attribute.epub-type` | failure | `subtitle` (p.subtitle) carries epub:type `subtitle`. | EPUB 3 Structural Semantics Vocabulary 1.1; EPUB 3.3 Content Documents §2.4 |
+| `vocab.subtitle.attribute.role` | failure | `subtitle` (p.subtitle) carries role `doc-subtitle`. | WAI-ARIA 1.2; DPUB-ARIA 1.1 §4 |
 
 ## CSS
 

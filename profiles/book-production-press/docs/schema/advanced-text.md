@@ -6,10 +6,10 @@ A paragraph of a passage a first reading may skip.
 
 | | |
 |---|---|
-| Element and class | `p.text` |
+| Selector | `aside.advanced p.text` |
 | Kind | paragraph |
+| Within | [`advanced`](advanced.md) |
 | Word and InDesign style | `Advanced Text` |
-| Feature | inside `.advanced` |
 
 ## CSS
 

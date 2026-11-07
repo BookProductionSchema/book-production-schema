@@ -6,13 +6,15 @@ An equation in MathML, display block or inline, with alttext; the source of ever
 
 | | |
 |---|---|
-| Element and class | `m:math` |
+| Selector | `math:math` |
 | Kind | object |
+| Code | `<equation>` |
+| In a manuscript | the code `<equation>` |
 
 ## Content model
 
 From `grammar/base.rnc`; the classes it may carry are `bps.class.*` in `grammar/classes.rnc`.
 
 ```rnc
-m.math = element m:math { m.attributes, m.content* }
+m.math = element math:math { m.attributes, m.content* }
 ```

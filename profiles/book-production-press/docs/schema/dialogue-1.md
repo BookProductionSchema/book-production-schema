@@ -6,7 +6,7 @@ A speech.
 
 | | |
 |---|---|
-| Element and class | `p.dialogue-1` |
+| Selector | `p.dialogue-1` |
 | Kind | paragraph |
 | Word and InDesign style | `Dialogue 1` |
 

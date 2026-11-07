@@ -6,10 +6,10 @@ The edition line of the title page.
 
 | | |
 |---|---|
-| Element and class | `p.edition` |
+| Selector | `section.title-page p.edition` |
 | Kind | paragraph |
+| Within | [`title-page`](title-page.md) |
 | Word and InDesign style | `Title Page Edition` |
-| Feature | inside `.title-page` |
 
 ## CSS
 

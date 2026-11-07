@@ -6,10 +6,10 @@ A paragraph in a tip.
 
 | | |
 |---|---|
-| Element and class | `p.text` |
+| Selector | `aside.tip p.text` |
 | Kind | paragraph |
+| Within | [`tip`](tip.md) |
 | Word and InDesign style | `Tip Text` |
-| Feature | inside `.tip` |
 
 ## CSS
 

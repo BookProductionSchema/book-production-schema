@@ -6,16 +6,19 @@ The cover image, in a paragraph of the cover document.
 
 | | |
 |---|---|
-| Element and class | `img.cover` |
+| Selector | `img.cover` |
 | Kind | object |
 | `epub:type` | `cover` |
 | `role` | `doc-cover` |
+| Code | `<cover-image>` |
+| In a manuscript | the code `<cover-image>` |
 
 ## Rules
 
 | Rule | Severity | What it says | Citation |
 |---|---|---|---|
-| `vocab.cover-image.meaning` | failure | `cover-image` (img.cover) carries epub:type `cover` and role `doc-cover`. | EPUB 3 Structural Semantics Vocabulary 1.1; DPUB-ARIA 1.1 §4; EPUB 3.3 Content Documents §2.4 |
+| `vocab.cover-image.attribute.epub-type` | failure | `cover-image` (img.cover) carries epub:type `cover`. | EPUB 3 Structural Semantics Vocabulary 1.1; EPUB 3.3 Content Documents §2.4 |
+| `vocab.cover-image.attribute.role` | failure | `cover-image` (img.cover) carries role `doc-cover`. | WAI-ARIA 1.2; DPUB-ARIA 1.1 §4 |
 
 ## Content model
 

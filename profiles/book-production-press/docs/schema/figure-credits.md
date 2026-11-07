@@ -6,18 +6,19 @@ The credit line of a figure.
 
 | | |
 |---|---|
-| Element and class | `p.credits` |
+| Selector | `figure.figure p.credits` |
 | Kind | paragraph |
+| Within | [`figure`](figure.md) |
 | `epub:type` | `credits` |
 | `role` | `doc-credits` |
 | Word and InDesign style | `Figure Credits` |
-| Feature | inside `.figure` |
 
 ## Rules
 
 | Rule | Severity | What it says | Citation |
 |---|---|---|---|
-| `vocab.figure-credits.meaning` | failure | `figure-credits` (p.credits) carries epub:type `credits` and role `doc-credits`. | EPUB 3 Structural Semantics Vocabulary 1.1; DPUB-ARIA 1.1 §4; EPUB 3.3 Content Documents §2.4 |
+| `vocab.figure-credits.attribute.epub-type` | failure | `figure-credits` (figure.figure p.credits) carries epub:type `credits`. | EPUB 3 Structural Semantics Vocabulary 1.1; EPUB 3.3 Content Documents §2.4 |
+| `vocab.figure-credits.attribute.role` | failure | `figure-credits` (figure.figure p.credits) carries role `doc-credits`. | WAI-ARIA 1.2; DPUB-ARIA 1.1 §4 |
 
 ## CSS
 

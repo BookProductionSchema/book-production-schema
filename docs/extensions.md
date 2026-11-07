@@ -27,7 +27,7 @@ The canonical XML is the house grammar's XHTML plus a small set of production-on
 
 | Extension | Purpose | Attributes | EPUB rendering | InDesign rendering | ICML carrier | Written by |
 |---|---|---|---|---|---|---|
-| `bps:cond` on any element | the element appears only under the named conditions | a space-separated token list | each rendering declares the conditions it satisfies and drops what it does not, keeping any anchors inside dropped text | InDesign Conditions named by the token; content excluded from the current edition is wrapped whole in a Note so a returned story is still complete | Condition; Note for excluded content | converter (from a house's marking), normaliser |
+| `bps:cond` on any element | the element appears only under the named conditions | a space-separated token list | each rendering declares the conditions it satisfies and drops what it does not, keeping any anchors inside dropped text | InDesign Conditions named by the token, which match the model exactly: content excluded from the current edition stays in the story under its Condition, hidden and never removed, and the IDML export shows every Condition, so a returned story is complete | Condition | converter (from a house's marking), normaliser |
 | `bps:condlink` on `a` | the link is kept only under these conditions, its text always | a token list | the link unwrapped where the condition fails | the hyperlink removed, text kept | Condition on the hyperlink | converter |
 
 ### 3.1 The conditions token vocabulary (draft for review)
@@ -45,14 +45,14 @@ Rules:
 1. A `bps:cond` value lists tokens from any facet; an element is kept when every facet it names has at least one token the rendering declares. Tokens within one facet are alternatives; facets combine as all-of.
 2. A rendering declares the conditions it satisfies: the base EPUB declares `digital`; a Kindle rendering declares `digital kindle`; the ICML export for a print edition declares `print` plus the edition; a house's app export declares `digital app` plus the edition.
 3. The Print and Digital pair is the example of the medium facet and the only pair the InDesign templates need as named Conditions by default; edition and target tokens become InDesign Conditions when a house uses them in print.
-4. Content excluded from the current edition travels in the ICML as a Note (§4) so the returned story is complete and the import does not see a deletion.
+4. Content excluded from the current edition stays in the story under its InDesign Condition, hidden rather than removed, so the returned story is complete and the import does not see a deletion; the IDML export shows every Condition.
 5. The audit checks that every `cond` group within a unit covers the edition set or declares which editions it omits, and that the conditions visible at export agree with the edition exported.
 
 ## 4. Embedded identity for the return path
 
 The exporter writes each unit's key and structure into non-printing InDesign Notes in a reserved syntax, and every anchor as a hyperlink destination, so the typeset document can be read back as the source with no positional or textual matching. Production systems have used the technique for whole books and for index entries and anchors.
 
-**The reserved form (proposal, for review).** A Note's text is one element in a double-brace syntax, `{{bps <kind> key="value" …}}` … `{{/bps <kind>}}`, which InDesign never interprets. The kinds are `unit`, `cond`, `xe`, `image`, `page` and `include`.
+**The reserved form.** Notes are the identity carrier of the first release: the form is proven in production at one house over several years, and whether a later release carries identity in InDesign XML tags or hyperlink destinations instead, which editors cannot see or delete, is an open question with a spike to settle it. A Note's text is one element in a double-brace syntax, `{{bps <kind> key="value" …}}` … `{{/bps <kind>}}`, which InDesign never interprets. The kinds are `unit`, `xe`, `image` and `page`.
 
 ```
 {{bps unit key="ch03-s02" element="section" class="chapter" id="ch03" title="…"}}
@@ -61,7 +61,6 @@ The exporter writes each unit's key and structure into non-printing InDesign Not
 ```
 
 - `{{bps unit …}}` opens a unit and carries its key, its element and class, its id, and any `bps:` attributes (numbering, placement) the typeset text cannot carry; `{{/bps unit}}` closes it. Attributes are quoted; the syntax is the same for every unit kind.
-- `{{bps cond tokens="…"}} … {{/bps cond}}` wraps content excluded from the current edition, so the returned story is complete.
 - `{{bps xe text="…" sub="…" sort="…" index="…"}}` is an index entry marker (§5, `bps:index-entry`).
 - `{{bps image src="…" alt="…" placement="…"}}` is the image placeholder Note.
 - `{{bps page n="iv"}}` is the page Note a script writes at the first insertion point of each frame, when a house uses the scripted page map; one per page after de-duplication.
@@ -89,9 +88,8 @@ The exporter writes each unit's key and structure into non-printing InDesign Not
 | `bps:page-break`, `bps:column-break`, `bps:section-break` | typesetting intent: force a new page, column or section, with the break type | `kind` (`next`, `odd`, `even`, `continuous`) | ignored or mapped to CSS | InDesign paragraph start attributes and section breaks | paragraph attributes | converter (from Word section breaks and page breaks) |
 | `bps:keep` | keep-with-next and keep-together intent | `with-next`, `together` | CSS `break-inside: avoid` where a target honours it | `KeepWithNext`, `KeepLinesTogether` | paragraph attributes | converter; deferred in the base |
 | `bps:tab` | a tab with alignment, including indent-to-here and right-indent tabs | `align` (`left`, `right`, `center`, `decimal`, `here`) | a space or CSS | the InDesign tab or special character | character | converter |
-| production characters as elements: `bps:nbsp`, `bps:thinsp`, `bps:hairsp`, `bps:ensp`, `bps:emsp`, `bps:figsp`, `bps:nnbsp`, `bps:zwsp`, `bps:shy`, `bps:nbhy`, `bps:line-break` | special spaces, discretionary and non-breaking hyphens, zero-width space, a forced line break, which InDesign import normalises away if left as characters | none | the Unicode character, or omitted where a reading system mishandles it (per target) | the InDesign special character | character | converter, normaliser |
+| production characters, no extension: the Unicode character itself, written as a numeric character reference where it is invisible (`&#x00A0;` no-break space, `&#x2009;` thin space, `&#x200A;` hair space, `&#x2002;` en space, `&#x2003;` em space, `&#x2007;` figure space, `&#x202F;` narrow no-break space, `&#x200B;` zero-width space, `&#x00AD;` soft hyphen, `&#x2011;` non-breaking hyphen); a forced line break is XHTML's `br` | special spaces, discretionary and non-breaking hyphens, the zero-width space and the forced line break are characters, and travel as characters; an element for each would break runs, searching and reading aloud for the sake of one importer | none | the character, or omitted where a reading system mishandles it (per target) | the InDesign special character: a conforming exporter maps each code point to InDesign's own before import normalises it away, and the importer maps it back | character | the author or converter; the exporter and importer map |
 | `bps:image` attributes on `img`: `width-physical`, `placement` | the physical width as the invariant from which pixels are derived per output; a placement code for art set by hand | `width-physical` (mm or in); `placement` | pixels derived from the physical width and the target | a placement Note; anchored frames through the scripting component | Note (`{{bps image …}}`) | converter, normaliser |
-| `bps:include` | a book assembled from chapter files; a story produced after typesetting (figures, sidebars) pulled into the flow for digital | `src` (file and optional fragment); `cond` | resolved at build | resolved at export | the included story | normaliser |
 | `bps:timestamp` | a visible build time on the digital copyright page, for support | none | text at build | a text variable | text variable | builder |
 
 ## 7. Editorial provenance
@@ -107,15 +105,9 @@ The exporter writes each unit's key and structure into non-printing InDesign Not
 |---|---|---|---|---|---|---|
 | MathML `math` (its own namespace) | an equation as source, from Word's native equations, MathType or LaTeX | `display`, `alttext`; `bps:number` after numbering | MathML in the base EPUB; a fallback image with `alt` in vendor renderings, with the renderer's metrics for size and baseline | an anchored SVG with its baseline offset set from the metrics and the MathML source and hash in the object's script label; or the plug-in path for a house that owns it | anchored object with Label | converter; renderer; exporter |
 
-## 9. Exercises and apparatus
-
-| Extension | Purpose | Attributes | EPUB rendering | InDesign rendering | ICML carrier | Written by |
-|---|---|---|---|---|---|---|
-| `bps:exercise`, `bps:solution` | paired question and answer with ids and symmetric links; answers relocated per book type; numbering scope per container | `id`, `pair`, `scope` | sections and links | sections and cross-references | Note and CrossReferenceSource | converter, normaliser |
-
-## 10. Rules that apply to every extension
+## 9. Rules that apply to every extension
 
 - Every `bps:` attribute and element has a rendering in both outputs or an explicit "ignored" in one; nothing is silently dropped.
 - Any `bps:` attribute an output cannot carry is folded into a carrier (a Note, a Label, a condition) rather than lost, so the return path restores it.
 - The audit checks the extensions as it sees them in EPUB, never the `bps:` form itself; the `bps:` form is validated on ingest by the grammar.
-- A house profile may add `bps:` tokens (conditions, placement codes, box kinds) but not elements; new elements enter through the base.
+- A house profile may add `bps:` tokens (conditions, placement codes, box kinds) but not `bps:` elements or attributes; new ones enter through the base, because the production namespace is the standard's. A house that needs elements or attributes of its own binds a namespace it owns in its profile (`profile-format.md` §5) and defines them in its house grammar.

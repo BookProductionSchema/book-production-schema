@@ -6,14 +6,25 @@ An image: alt always; empty alt only when presentational; no title.
 
 | | |
 |---|---|
-| Element and class | `img` |
+| Selector | `img` |
 | Kind | object |
+| Code | `<image>` |
+| In a manuscript | the code `<image>` |
 
 ## Rules
 
 | Rule | Severity | What it says | Citation |
 |---|---|---|---|
 | `fig.img.alt` | failure | Every image has alt; an empty alt only with role presentation; no title or aria-label. | WCAG 2.2 1.1.1; DAISY Knowledge Base html/images |
+
+## CSS
+
+```css
+img {
+  max-width: 100%;
+  height: auto;
+}
+```
 
 ## Content model
 

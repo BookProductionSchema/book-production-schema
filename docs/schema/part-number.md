@@ -6,10 +6,10 @@ The number line of a part opener.
 
 | | |
 |---|---|
-| Element and class | `p.number` |
+| Selector | `section.part p.number` |
 | Kind | paragraph |
+| Within | [`part`](part.md) |
 | Word and InDesign style | `Part Number` |
-| Feature | inside `.part` |
 
 ## CSS
 

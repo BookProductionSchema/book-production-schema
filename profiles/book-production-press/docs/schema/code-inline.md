@@ -6,9 +6,20 @@ Code in the running text: a value, an expression, a command.
 
 | | |
 |---|---|
-| Element and class | `code` |
+| Selector | `code` |
 | Kind | character |
 | Word and InDesign style | `Code` |
+
+## CSS
+
+```css
+code {
+  font-family: "Source Code Pro", Menlo, Consolas, "DejaVu Sans Mono", monospace;
+  font-size: 0.9em;
+  -webkit-hyphens: none;
+  hyphens: none;
+}
+```
 
 ## Content model
 

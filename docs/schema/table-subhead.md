@@ -6,10 +6,10 @@ A subheading paragraph in a cell.
 
 | | |
 |---|---|
-| Element and class | `p.subhead` |
+| Selector | `figure.table p.subhead` |
 | Kind | paragraph |
+| Within | [`table-figure`](table-figure.md) |
 | Word and InDesign style | `Table Subhead` |
-| Feature | inside `.table` |
 
 ## CSS
 

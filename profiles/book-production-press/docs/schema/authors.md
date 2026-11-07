@@ -6,7 +6,7 @@ One author line of a section or the title page.
 
 | | |
 |---|---|
-| Element and class | `p.authors` |
+| Selector | `p.authors` |
 | Kind | paragraph |
 | `epub:type` | `contributors` |
 | Word and InDesign style | `Authors` |
@@ -15,7 +15,7 @@ One author line of a section or the title page.
 
 | Rule | Severity | What it says | Citation |
 |---|---|---|---|
-| `vocab.authors.meaning` | failure | `authors` (p.authors) carries epub:type `contributors`. | EPUB 3 Structural Semantics Vocabulary 1.1; DPUB-ARIA 1.1 §4; EPUB 3.3 Content Documents §2.4 |
+| `vocab.authors.attribute.epub-type` | failure | `authors` (p.authors) carries epub:type `contributors`. | EPUB 3 Structural Semantics Vocabulary 1.1; EPUB 3.3 Content Documents §2.4 |
 
 ## CSS
 

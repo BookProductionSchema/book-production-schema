@@ -6,42 +6,28 @@ A preface.
 
 | | |
 |---|---|
-| Element and class | `section.preface` |
+| Selector | `section.preface` |
 | Kind | section |
 | `epub:type` | `preface` |
 | `role` | `doc-preface` |
-| Word and InDesign style | `Preface Title` (opens the section; its heading is `.title`) |
-| Section code | `<preface>` |
-| Outline level in a manuscript | 1 |
+| Labelled | `aria-label`, or `aria-labelledby` naming an id inside it |
+| Feature | `Preface`: the first part of the style names of everything within it |
+| Code | `<preface>` |
+| In a manuscript | `Preface Title`, or the code `<preface>` |
 
 ## Structure
 
-- carries `aria-label` or `aria-labelledby`
+- opens with a heading, one of [`preface-title`](preface-title.md)
+- within it: [`preface-title`](preface-title.md)
 
 ## Rules
 
 | Rule | Severity | What it says | Citation |
 |---|---|---|---|
-| `vocab.preface.meaning` | failure | `preface` (section.preface) carries epub:type `preface` and role `doc-preface`. | EPUB 3 Structural Semantics Vocabulary 1.1; DPUB-ARIA 1.1 §4; EPUB 3.3 Content Documents §2.4 |
+| `vocab.preface.attribute.epub-type` | failure | `preface` (section.preface) carries epub:type `preface`. | EPUB 3 Structural Semantics Vocabulary 1.1; EPUB 3.3 Content Documents §2.4 |
+| `vocab.preface.attribute.role` | failure | `preface` (section.preface) carries role `doc-preface`. | WAI-ARIA 1.2; DPUB-ARIA 1.1 §4 |
 | `vocab.preface.labelled` | failure | `preface` (section.preface) carries aria-label, or an aria-labelledby that resolves inside it. | WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections |
-
-## CSS
-
-```css
-.title {
-  font-family: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
-  font-weight: bold;
-  font-size: 1.44em;
-  line-height: 1.2;
-  text-align: left;
-  text-indent: 0;
-  margin: 1.5em 0 0.5em 0;
-  page-break-after: avoid;
-  break-after: avoid;
-  -webkit-hyphens: manual;
-  hyphens: manual;
-}
-```
+| `vocab.preface.heading` | failure | `preface` (section.preface) opens with its heading, one of `preface-title`. | WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings |
 
 ## Content model
 

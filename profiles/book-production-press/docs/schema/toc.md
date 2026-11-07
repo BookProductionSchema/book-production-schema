@@ -6,46 +6,32 @@ The contents.
 
 | | |
 |---|---|
-| Element and class | `nav.toc` |
+| Selector | `nav.toc` |
 | Kind | section |
 | `epub:type` | `toc` |
 | `role` | `doc-toc` |
-| Word and InDesign style | `TOC Title` (opens the section; its heading is `.title`) |
-| Section code | `<toc>` |
-| Outline level in a manuscript | 1 |
+| Labelled | `aria-label`, or `aria-labelledby` naming an id inside it |
+| Feature | `TOC`: the first part of the style names of everything within it |
+| Code | `<toc>` |
+| In a manuscript | `TOC Title`, or the code `<toc>` |
 
 ## Structure
 
+- opens with a heading, one of [`toc-title`](toc-title.md)
 - contains [`toc-list`](toc-list.md)
 - holds only [`toc-list`](toc-list.md) (its own content model in the grammar)
-- carries `aria-label` or `aria-labelledby`
+- within it: [`toc-title`](toc-title.md) or [`toc-list`](toc-list.md) or [`toc-part`](toc-part.md) or [`toc-front`](toc-front.md) or [`toc-back`](toc-back.md) or [`toc-authors`](toc-authors.md)
 
 ## Rules
 
 | Rule | Severity | What it says | Citation |
 |---|---|---|---|
-| `vocab.toc.meaning` | failure | `toc` (nav.toc) carries epub:type `toc` and role `doc-toc`. | EPUB 3 Structural Semantics Vocabulary 1.1; DPUB-ARIA 1.1 §4; EPUB 3.3 Content Documents §2.4 |
-| `vocab.toc.required-children` | failure | `toc` (nav.toc) contains `toc-list`. | Book Production Schema base profile (structure) |
-| `vocab.toc.allowed-children` | failure | `toc` (nav.toc) holds only `toc-list`. | Book Production Schema base profile (structure) |
+| `vocab.toc.attribute.epub-type` | failure | `toc` (nav.toc) carries epub:type `toc`. | EPUB 3 Structural Semantics Vocabulary 1.1; EPUB 3.3 Content Documents §2.4 |
+| `vocab.toc.attribute.role` | failure | `toc` (nav.toc) carries role `doc-toc`. | WAI-ARIA 1.2; DPUB-ARIA 1.1 §4 |
 | `vocab.toc.labelled` | failure | `toc` (nav.toc) carries aria-label, or an aria-labelledby that resolves inside it. | WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections |
-
-## CSS
-
-```css
-.title {
-  font-family: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
-  font-weight: bold;
-  font-size: 1.44em;
-  line-height: 1.2;
-  text-align: left;
-  text-indent: 0;
-  margin: 1.5em 0 0.5em 0;
-  page-break-after: avoid;
-  break-after: avoid;
-  -webkit-hyphens: manual;
-  hyphens: manual;
-}
-```
+| `vocab.toc.required` | failure | `toc` (nav.toc) holds `toc-list`. | Book Production Schema vocabulary (structure.required) |
+| `vocab.toc.allowed` | failure | `toc` (nav.toc) holds only `toc-list`. | Book Production Schema vocabulary (structure.allowed) |
+| `vocab.toc.heading` | failure | `toc` (nav.toc) opens with its heading, one of `toc-title`. | WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings |
 
 ## Content model
 

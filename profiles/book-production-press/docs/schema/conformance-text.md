@@ -6,10 +6,10 @@ A paragraph of a conformance statement.
 
 | | |
 |---|---|
-| Element and class | `p.text` |
+| Selector | `aside.conformance p.text` |
 | Kind | paragraph |
+| Within | [`conformance`](conformance.md) |
 | Word and InDesign style | `Conformance Text` |
-| Feature | inside `.conformance` |
 
 ## CSS
 

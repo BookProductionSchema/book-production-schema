@@ -2,11 +2,13 @@
 
 # Editorial guide
 
-*Generated from `book-production-press 0.2.0`. The house's own text is written by hand in `editorial-guide/` beside its profile; everything else regenerates with the profile.*
+*The guide of `book-production-press 0.2.0`. The house's own text is written by hand in `editorial-guide/` beside its profile; everything else follows from the profile and regenerates with it.*
 
 ## 1. How a manuscript is styled
 
 Every paragraph has a style from the template, and every run of text that is not plain has a character style. Nothing is formatted by hand: no bold or italic that is not a style, no spaces or tabs for indents, no typed numbers for lists or headings.
+
+A section (a chapter, a box) opens with the style of its heading, `Chapter Title` or `Box Title`, or with its code in a paragraph of the `Section` style, `<chapter 1>` to `</chapter>`; the heads inside it, `Head A` to `Head D`, open its subsections, and nest by their outline levels: a head of a lower rank opens a subsection, and a head of a higher rank closes the subsections back to its own. A feature with no heading, a figure or a block of a copyright page, opens with its first paragraph in the styles spelled under its name and closes at the first paragraph not in them, or is marked with its code. A list is its level styles, one per depth, `List Number 1` inside `List Number 2`.
 
 ### How this house marks sections
 
@@ -38,31 +40,62 @@ Some text belongs in one edition or one medium only: a page reference only in pr
 
 ## 2. Which style for what
 
-### The frame
+### Code
+
+| Use | For |
+|---|---|
+| `Code Listing` | Program text or markup, set as it is written, line for line; its language in data-language. |
+| the code `<listing>`, or the styles spelled `Listing …` | A numbered, captioned code listing: one code listing and its caption, listed with the figures. |
+| `Listing Caption` | The caption of a listing, with its label and number. |
+| `Code` | Code in the running text: a value, an expression, a command. |
+| `Code Name` | The name of an element, attribute, class, field, check or style, in the running text. |
+| `Code Path` | A file or directory path, in the running text. |
+
+### Terms and excerpts
+
+| Use | For |
+|---|---|
+| `Term` | The defining instance of a term, linked to its glossary entry where the glossary has one. |
+| the code `<specification-excerpt>`, or the styles spelled `Specification …` | Words quoted from a public specification, with its address in cite and a closing source paragraph naming it. |
+| `Specification Text` | A paragraph of a specification excerpt. |
+
+### Boxed matter
+
+| Use | For |
+|---|---|
+| `Conformance Title`, or the code `<conformance>` | What conformance to the standard requires, as numbered statements, each a unit of the house's reference scheme. |
+| `Conformance Text` | A paragraph of a conformance statement. |
+| `Advanced Title`, or the code `<advanced>` | A passage a first reading may skip, marked in the margin in print and by its label in the EPUB. |
+| `Advanced Text` | A paragraph of a passage a first reading may skip. |
+| `Specimen Title`, or the code `<specimen>` | A vocabulary entry shown in use, in the reference part; it holds whatever flow the entry it shows may sit in. |
+
+### Other entries
 
 | Use | For |
 |---|---|
 | `Subtitle` | A section subtitle, inside the section's header. |
 | `Authors` | One author line of a section or the title page. |
-
-### Front matter
-
-| Use | For |
-|---|---|
-| `Half Title`, or the code `<half-title>` | The half-title page. |
+| the code `<cover>`, or a break | The cover document, first in the spine and not linear; one image. |
+| the code `<half-title>`, or a break | The half-title page. |
+| `Half Title Text` | A paragraph of half title text. |
 | `Series Page Title`, or the code `<series-page>` | The list of the series the book belongs to; precedes the title page. |
 | `Title Page Title`, or the code `<title-page>` | The title page: title, subtitle, edition, authors, publisher. |
 | `Title Page Edition` | The edition line of the title page. |
 | `Title Page Publisher` | The publisher line of the title page. |
 | `Copyright Title`, or the code `<copyright>` | The copyright page; front or back by the house's choice. |
+| `Copyright Colophon` | A paragraph of the copyright page's colophon. |
+| `Copyright CIP` | A paragraph of the copyright page's cataloguing-in-publication data. |
+| `Copyright Notice` | A paragraph of the copyright page's notice. |
 | `Copyright Text` | A paragraph of the copyright page. |
 | `Copyright Head` | A run-in head on the copyright page. |
 | `Copyright Break` | A copyright paragraph after a space break, full out. |
-| `Copyright Notice`, or the code `<notice>` | The publisher's notice, within the copyright page. |
-| `Copyright CIP`, or the code `<cip>` | The cataloguing-in-publication data, within the copyright page. |
-| `Copyright Colophon`, or the code `<colophon>` | The colophon, within the copyright page. |
-| `Dedication Text`, or the code `<dedication>` | The dedication; follows the title page. |
-| `Epigraph Text`, or the code `<epigraph>` | A book epigraph. |
+| the code `<notice>`, or a break | The publisher's notice, within the copyright page. |
+| the code `<cip>`, or a break | The cataloguing-in-publication data, within the copyright page. |
+| the code `<colophon>`, or a break | The colophon, within the copyright page. |
+| the code `<dedication>`, or a break | The dedication; follows the title page. |
+| `Dedication Text` | A paragraph of dedication text. |
+| the code `<epigraph>`, or a break | A book epigraph. |
+| `Epigraph Text` | A paragraph of epigraph text. |
 | `Epigraph Credits` | The source of an epigraph. |
 | `Endorsements Title`, or the code `<endorsements>` | The praise page. |
 | `Endorsements Text` | One endorsement. |
@@ -78,9 +111,8 @@ Some text belongs in one edition or one medium only: a page reference only in pr
 | `Chronology Title`, or the code `<chronology>` | A chronology. |
 | `Front Matter Title`, or the code `<front-matter>` | Any other front matter. |
 | `TOC Title`, or the code `<toc>` | The contents. |
-| `TOC List` | The ordered list of contents items. |
-| `TOC Level 1` | A first-level contents item. |
-| `TOC Level 2` | A second-level contents item. |
+| `TOC Level 1`, `TOC Level 2` (the list style `TOC List`) | The ordered list of contents items. |
+| `Part TOC Level 1` (the list style `Part TOC List`) | The list of a part's contents. |
 | `TOC Part` | A part in the contents. |
 | `TOC Front` | A front-matter item in the contents. |
 | `TOC Back` | A back-matter item in the contents. |
@@ -89,11 +121,6 @@ Some text belongs in one edition or one medium only: a page reference only in pr
 | `LOT Title`, or the code `<lot>` | The list of tables, required when numbered tables exist. |
 | `LOA Title`, or the code `<loa>` | The list of audio. |
 | `LOV Title`, or the code `<lov>` | The list of video. |
-
-### Body sections
-
-| Use | For |
-|---|---|
 | `Part Title`, or the code `<part>` | A part. In the base, parts and chapters stand side by side at the top level and the nav nests chapters under parts (flat hierarchy). |
 | `Part Number` | The number line of a part opener. |
 | `Part TOC Title`, or the code `<part-toc>` | A part's own contents list, inside its header. |
@@ -102,25 +129,18 @@ Some text belongs in one edition or one medium only: a page reference only in pr
 | `Conclusion Title`, or the code `<conclusion>` | A conclusion. |
 | `Epilogue Title`, or the code `<epilogue>` | An epilogue. |
 | `Afterword Title`, or the code `<afterword>` | An afterword. |
-| `Head A`, or the code `<section-a>` | An interior section at the first level below a chapter; its heading element is its depth. |
-| `Head B`, or the code `<section-b>` | An interior section at the second level. |
-| `Head C`, or the code `<section-c>` | An interior section at the third level; its heading is not wholly italic. |
-| `Head D`, or the code `<section-d>` | An interior section at the fourth level. |
+| `Head A`, `Head B`, `Head C` or `Head D`, or the code `<section>` | An interior section below a chapter, at any depth; its heading is one of the heads, by the editor's choice. |
 | `Chapter Endnotes Title`, or the code `<chapter-endnotes>` | A chapter's own notes, at its end. |
 | `Chapter References Title`, or the code `<chapter-references>` | A chapter's references. |
 | `Questions Title`, or the code `<questions>` | Questions for review at the end of a chapter. |
 | `Review Title`, or the code `<review>` | A chapter review. |
 | `Summary Title`, or the code `<summary>` | A chapter summary. |
 | `Further Reading Title`, or the code `<further-reading>` | Further reading for a chapter. |
-
-### Back matter
-
-| Use | For |
-|---|---|
 | `Appendix Title`, or the code `<appendix>` | An appendix. |
 | `Appendix Number` | The number line of an appendix. |
 | `Endnotes Title`, or the code `<endnotes>` | The collected notes. |
-| `Endnotes List` | The ordered list of endnotes. |
+| `Endnotes Note 1` (the list style `Endnotes List`) | The ordered list of endnotes. |
+| the code `<endnote>`, or the styles spelled `Endnote …` | One endnote, generated from a Word endnote; its first link is a backlink. No role: DPUB-ARIA 1.1 deprecates doc-endnote, and the list's section carries doc-endnotes. |
 | `Endnote Text` | The text of an endnote. |
 | `Glossary Title`, or the code `<glossary>` | The glossary. |
 | `Glossary Term` | A glossary term. |
@@ -131,21 +151,12 @@ Some text belongs in one edition or one medium only: a page reference only in pr
 | `Answers Text` | An answer. |
 | `Index Title`, or the code `<index>` | The index. |
 | `Index Letter`, or the code `<index-group>` | One letter of the index, labelled. |
-| `Index List` | A list of index entries at one level. |
-| `Index Entry 1` | A main index entry. |
-| `Index Entry 2` | A subentry. |
-| `Index Entry 3` | A sub-subentry. |
-| `Index Entry 4` | A fourth-level entry. |
+| `Index Entry 1`, `Index Entry 2`, `Index Entry 3`, `Index Entry 4` (the list style `Index List`) | A list of index entries at one level. |
 | `Back Matter Title`, or the code `<back-matter>` | Any other back matter. |
-
-### Boxed matter
-
-| Use | For |
-|---|---|
 | `Box Title`, or the code `<box>` | Boxed matter set apart from the running text; labelled uniquely by the generator; heading levels inside continue by default. |
 | `Box Text` | A paragraph in a box. |
 | `Box Text First` | The first paragraph in a box, or after a heading in one. |
-| `Box List` | A bulleted list in a box. |
+| `Box List 1` (the list style `Box List`) | A bulleted list in a box. |
 | `Tip Title`, or the code `<tip>` | A tip. |
 | `Tip Text` | A paragraph in a tip. |
 | `Notice Title`, or the code `<notice-box>` | An advisory notice set apart from the text. Its role is note: ARIA in HTML allows no doc-notice on an aside. |
@@ -156,23 +167,15 @@ Some text belongs in one edition or one medium only: a page reference only in pr
 | `Learning Outcomes Title`, or the code `<learning-outcomes>` | The outcomes a chapter assesses. |
 | `Practice Title`, or the code `<practice>` | A practice exercise. |
 | `Case Study Title`, or the code `<case-study>` | A case study (the Structural Semantics Vocabulary's term). |
-| `Footnote Text`, or the code `<footnote>` | A note placed at the foot of the page in print and at the end of the section in EPUB. |
-| `Pull Quote`, or the code `<pullquote>` | A pull quote, repeating text from the page. |
-| `Conformance Title`, or the code `<conformance>` | What conformance to the standard requires, as numbered statements, each a unit of the house's reference scheme. |
-| `Conformance Text` | A paragraph of a conformance statement. |
-| `Advanced Title`, or the code `<advanced>` | A passage a first reading may skip, marked in the margin in print and by its label in the EPUB. |
-| `Advanced Text` | A paragraph of a passage a first reading may skip. |
-| `Specimen Title`, or the code `<specimen>` | A vocabulary entry shown in use, in the reference part; it holds whatever flow the entry it shows may sit in. |
-
-### Block content
-
-| Use | For |
-|---|---|
+| the code `<footnote>`, or a break | A note placed at the foot of the page in print and at the end of the section in EPUB. |
+| `Footnote Text` | A paragraph of footnote text. |
+| the code `<pullquote>`, or a break | A pull quote, repeating text from the page. |
+| `Pull Quote Text` | A paragraph of pullquote text. |
 | `Text` | An indented body paragraph. |
 | `Text First` | The first paragraph after a heading or a block, set full out. |
 | `Text Break` | A full-out paragraph after a space break. |
 | `Block` | An indented block. |
-| `Quote`, or the code `<quote>` | A block quotation of one or more paragraphs, opened and closed in the manuscript. |
+| the code `<quote>` | A block quotation of one or more paragraphs, opened and closed in the manuscript. |
 | `Block Quote` | A paragraph of a block quotation. |
 | `Block Equation` | A display equation: a MathML math element, display block. |
 | `Poetry Title` | The title of a poem. |
@@ -187,61 +190,36 @@ Some text belongs in one edition or one medium only: a page reference only in pr
 | `Dialogue Break` | A speech after a break. |
 | `Signature` | A signature at the end of a section, lines by br. |
 | `Source` | A source line. |
-| `Columns`, or the code `<columns>` | A multi-column block, such as addresses on a copyright page. |
-| `Column`, or the code `<column>` | One column of a multi-column block. |
-| `List Number` | A numbered list. |
-| `List Number Sub` | A numbered list nested once. |
-| `List Number Sub Sub` | A numbered list nested twice. |
-| `List Alpha Upper` | A list lettered A, B, C. |
-| `List Alpha Upper Sub` | An upper-alpha list nested once. |
-| `List Alpha Upper Sub Sub` | An upper-alpha list nested twice. |
-| `List Alpha Lower` | A list lettered a, b, c. |
-| `List Alpha Lower Sub` | A lower-alpha list nested once. |
-| `List Alpha Lower Sub Sub` | A lower-alpha list nested twice. |
-| `List Roman Upper` | A list numbered I, II, III. |
-| `List Roman Upper Sub` | An upper-roman list nested once. |
-| `List Roman Upper Sub Sub` | An upper-roman list nested twice. |
-| `List Roman Lower` | A list numbered i, ii, iii. |
-| `List Roman Lower Sub` | A lower-roman list nested once. |
-| `List Roman Lower Sub Sub` | A lower-roman list nested twice. |
-| `List Legal` | A list numbered 1, 1.1, 1.1.1. |
-| `List Legal Sub` | A legal list nested once. |
-| `List Legal Sub Sub` | A legal list nested twice. |
-| `List Unnumbered` | An ordered list whose numbers are not shown. |
-| `List Unnumbered Sub` | An unnumbered list nested once. |
-| `List Unnumbered Sub Sub` | An unnumbered list nested twice. |
-| `List` | An unordered list with no marker. |
-| `List Sub` | An unmarked list nested once. |
-| `List Sub Sub` | An unmarked list nested twice. |
-| `List Bullet` | A bulleted list. |
-| `List Bullet Sub` | A bulleted list nested once. |
-| `List Bullet Sub Sub` | A bulleted list nested twice. |
-| `List Dash` | A list marked with dashes. |
-| `List Dash Sub` | A dashed list nested once. |
-| `List Dash Sub Sub` | A dashed list nested twice. |
-| `List Tick` | A list marked with ticks. |
-| `List Tick Sub` | A ticked list nested once. |
-| `List Tick Sub Sub` | A ticked list nested twice. |
+| the code `<columns>` | A multi-column block, such as addresses on a copyright page. |
+| `List Number 1`, `List Number 2`, `List Number 3` (the list style `List Number`) | A numbered list. |
+| `List Alpha Upper 1`, `List Alpha Upper 2`, `List Alpha Upper 3` (the list style `List Alpha Upper`) | A list lettered A, B, C. |
+| `List Alpha Lower 1`, `List Alpha Lower 2`, `List Alpha Lower 3` (the list style `List Alpha Lower`) | A list lettered a, b, c. |
+| `List Roman Upper 1`, `List Roman Upper 2`, `List Roman Upper 3` (the list style `List Roman Upper`) | A list numbered I, II, III. |
+| `List Roman Lower 1`, `List Roman Lower 2`, `List Roman Lower 3` (the list style `List Roman Lower`) | A list numbered i, ii, iii. |
+| `List Legal 1`, `List Legal 2`, `List Legal 3` (the list style `List Legal`) | A list numbered 1, 1.1, 1.1.1. |
+| `List Unnumbered 1`, `List Unnumbered 2`, `List Unnumbered 3` (the list style `List Unnumbered`) | An ordered list whose numbers are not shown. |
+| `List 1`, `List 2`, `List 3` (the list style `List`) | An unordered list with no marker. |
+| `List Bullet 1`, `List Bullet 2`, `List Bullet 3` (the list style `List Bullet`) | A bulleted list. |
+| `List Dash 1`, `List Dash 2`, `List Dash 3` (the list style `List Dash`) | A list marked with dashes. |
+| `List Tick 1`, `List Tick 2`, `List Tick 3` (the list style `List Tick`) | A list marked with ticks. |
 | `List Definition` | A stacked term list. |
 | `List Term` | A two-column term list. |
-| `Figure Caption` | A figure: one image and its caption; never a table. |
+| the code `<figure>`, or the styles spelled `Figure …` | A figure: one image and its caption; never a table. |
+| `Figure Caption` | The caption of a figure, with its label and number. |
 | `Figure Media` | The paragraph that holds the figure's image. |
 | `Figure Credits` | The credit line of a figure. |
 | `Figure Note` | A note under a figure. |
 | `Figure Alt` | The alternative text, as typed in the manuscript; the converter moves it to the image's alt. |
-| `Figure Alt Long` | A figure's long description, immediately after the figure, which points at it with aria-details. |
-| `Table Caption` | A table with its caption. |
+| the code `<long-description>`, or the styles spelled `Long Description …` | A figure's long description, immediately after the figure, which points at it with aria-details. |
+| `Long Description Text` | A paragraph of a long description. |
+| the code `<table-figure>`, or the styles spelled `Table …` | A table with its caption. |
+| `Table Caption` | The caption of a table, with its label and number. |
 | `Table Credits` | The credit line of a table. |
 | `Table Note` | A note under a table. |
 | `Table Head` | A paragraph in a header cell. |
 | `Table Subhead` | A subheading paragraph in a cell. |
 | `Table Text` | A paragraph in a data cell. |
 | `Table` | A data table, in its wrapper; thead and tbody as row groups; header cells scoped. |
-
-### Inline content
-
-| Use | For |
-|---|---|
 | `Emphasis` | Emphasis (italic). |
 | `Strong` | Strong (bold). |
 | `Superscript` | Superscript. |
@@ -254,24 +232,6 @@ Some text belongs in one edition or one medium only: a page reference only in pr
 | `Equation Inline` | An inline equation: a MathML math element, display inline. |
 | `Lang` | A run in another language than its surroundings. |
 | `RTL` | A right-to-left run, followed by a left-to-right mark where needed. |
-
-### Code
-
-| Use | For |
-|---|---|
-| `Code Listing` | Program text or markup, set as it is written, line for line; its language in data-language. |
-| `Listing Caption` | A numbered, captioned code listing: one code listing and its caption, listed with the figures. |
-| `Code` | Code in the running text: a value, an expression, a command. |
-| `Code Name` | The name of an element, attribute, class, field, check or style, in the running text. |
-| `Code Path` | A file or directory path, in the running text. |
-
-### Terms and excerpts
-
-| Use | For |
-|---|---|
-| `Term` | The defining instance of a term, linked to its glossary entry where the glossary has one. |
-| `Specification Excerpt`, or the code `<specification-excerpt>` | Words quoted from a public specification, with its address in cite and a closing source paragraph naming it. |
-| `Specification Text` | A paragraph of a specification excerpt. |
 
 ## 3. Word's own features
 
@@ -336,7 +296,7 @@ Three character styles, by what the words are, not how they look:
 
 - `Code Name` for the name of an element, an attribute, a class, a field, a check or a style: `figure`, `data-language`, `cover.alt`, `Listing Caption`.
 - `Code Path` for a file or a directory: `profiles/base/base.yaml`, `css/fonts/`.
-- `Code` for anything else typed exactly: a value, an expression, a command, `sha256sum book.xml`.
+- `Code` for anything else typed exactly: a value, an expression, a command, `sha256sum package.xml`.
 
 A name keeps its exact spelling and case, even at the start of a sentence; rewrite the sentence rather than capitalise it.
 

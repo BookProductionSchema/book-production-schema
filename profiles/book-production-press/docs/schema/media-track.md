@@ -6,8 +6,10 @@ A video's timed text track: WebVTT, kind captions, with srclang and label.
 
 | | |
 |---|---|
-| Element and class | `track` |
+| Selector | `track` |
 | Kind | object |
+| Code | `<media-track>` |
+| In a manuscript | the code `<media-track>` |
 
 ## Content model
 

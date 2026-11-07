@@ -6,9 +6,9 @@ A stacked term list.
 
 | | |
 |---|---|
-| Element and class | `dl.list-definition` |
+| Selector | `dl.list-definition` |
 | Kind | list |
-| Word and InDesign style | `List Definition` |
+| Word and InDesign style | `List Definition` (the list style; its levels' paragraph styles are below) |
 
 ## CSS
 

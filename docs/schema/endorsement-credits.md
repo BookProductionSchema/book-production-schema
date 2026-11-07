@@ -6,18 +6,19 @@ Who gave an endorsement.
 
 | | |
 |---|---|
-| Element and class | `p.credits` |
+| Selector | `section.endorsements p.credits` |
 | Kind | paragraph |
+| Within | [`endorsements`](endorsements.md) |
 | `epub:type` | `credits` |
 | `role` | `doc-credits` |
 | Word and InDesign style | `Endorsements Credits` |
-| Feature | inside `.endorsements` |
 
 ## Rules
 
 | Rule | Severity | What it says | Citation |
 |---|---|---|---|
-| `vocab.endorsement-credits.meaning` | failure | `endorsement-credits` (p.credits) carries epub:type `credits` and role `doc-credits`. | EPUB 3 Structural Semantics Vocabulary 1.1; DPUB-ARIA 1.1 §4; EPUB 3.3 Content Documents §2.4 |
+| `vocab.endorsement-credits.attribute.epub-type` | failure | `endorsement-credits` (section.endorsements p.credits) carries epub:type `credits`. | EPUB 3 Structural Semantics Vocabulary 1.1; EPUB 3.3 Content Documents §2.4 |
+| `vocab.endorsement-credits.attribute.role` | failure | `endorsement-credits` (section.endorsements p.credits) carries role `doc-credits`. | WAI-ARIA 1.2; DPUB-ARIA 1.1 §4 |
 
 ## CSS
 

@@ -9,12 +9,12 @@ description: Use when writing, checking, repairing or converting to a book packa
 
 The Book Production Schema (BPS) is an open standard for producing books. It names every part of a book once - a chapter, a footnote, a figure's caption, an index entry - and says how each is carried: as an XHTML element and class in the canonical XML, as a Word style, and as an EPUB `epub:type` and ARIA role. A publisher's house states what it requires in a profile, which extends the base.
 
-This skill was generated from the profile `bps-base 0.4.0` (hash `bb0005145fae7b46795ae5bdcc456a9681cb592c060af74161c3b6e3129909ab`): 205 entries, 65 of them sections.
+This skill follows the profile `bps-base 0.4.0` (hash `29fe9a6af11f43d8346158d9e6e46e24192e8af5afd68aa5424e8d3842bee9c5`): 238 entries, 57 of them sections.
 
 ## The loop
 
-1. **Write or repair the package.** A package is a control file, `book.xml`, and one XHTML content document per top-level part of the book, with its images and stylesheet. Read [the package model](references/package.md), and give the control file every item of [the metadata the profile requires](references/metadata.md): `validate.sh` does not check the metadata, and the audit does.
-2. **Mark every part of the book with its entry.** Each entry is an element and a class: `section.chapter`, `p.text-first`, `aside.footnote`. The heading element is the section's depth, never its look. Find entries by what they mean in [the vocabulary](references/vocabulary.md).
+1. **Write or repair the package.** A package is a control file, `package.xml`, and one XHTML content document per top-level part of the book, with its images and stylesheet. Read [the package model](references/package.md), and give the control file every item of [the metadata the profile requires](references/metadata.md): `validate.sh` does not check the metadata, and the audit does.
+2. **Mark every part of the book with its entry.** Each entry is an element and a class, selected inside its container where it has one: `section.chapter`, `p.text-first`, `aside.box p.text`. A section's heading is `h1` to `h6` by its depth, never its look, with the heading entry's class. Find entries by what they mean in [the vocabulary](references/vocabulary.md).
 3. **Validate.** `scripts/validate.sh <package-directory>` runs the grammar (Jing) and the Schematron (Saxon) over every content document and the control file, and prints every finding. It needs Java and the public tools named at its head.
 4. **Read each finding, fix the cause, validate again**, until it prints none. A Schematron finding names its rule (`fig.img.alt`), its severity and the element; a grammar finding names the line. One cause often makes several findings.
 
@@ -24,13 +24,13 @@ A built EPUB is audited by the public tools and by the profile's checks. `script
 
 ## When the source is a Word manuscript
 
-Each Word paragraph and character style maps to exactly one entry, and each section is opened by a section code (`<chapter 1>`), a composed section style, or Word's own structure, in that order. See [Word styles and codes](references/word-styles.md).
+Each Word paragraph and character style maps to exactly one entry, and each section is opened by a section code (`<chapter 1>`), by the style of its heading entry (`Chapter Title`), or by Word's own structure, in that order; sections opened by headings nest by the outline levels of the heading styles. See [Word styles and codes](references/word-styles.md).
 
 ## The references
 
 | Reference | What it holds |
 |---|---|
-| [vocabulary](references/vocabulary.md) | every entry: XHTML, meaning, Word style, section code, where it may sit |
+| [vocabulary](references/vocabulary.md) | every entry: selector, meaning, Word style, code, the container it sits in |
 | [word-styles](references/word-styles.md) | what a converter produces for each style, code and Word feature |
 | [package](references/package.md) | the control file, the spine, includes and the package's checks |
 | [extensions](references/extensions.md) | the `bps:` namespace: what tooling may write beyond XHTML |

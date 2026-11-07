@@ -6,28 +6,30 @@ A note placed at the foot of the page in print and at the end of the section in 
 
 | | |
 |---|---|
-| Element and class | `aside.footnote` |
+| Selector | `aside.footnote` |
 | Kind | section |
 | `epub:type` | `footnote` |
 | `role` | `doc-footnote` |
-| Word and InDesign style | `Footnote Text` (opens the section; its heading is `.text`) |
-| Section code | `<footnote>` |
-| Outline level in a manuscript | 1 |
+| Feature | `Footnote`: the first part of the style names of everything within it |
+| Code | `<footnote>` |
+| In a manuscript | the code `<footnote>`, or a break |
+
+## Structure
+
+- within it: [`footnote-text`](footnote-text.md)
 
 ## Rules
 
 | Rule | Severity | What it says | Citation |
 |---|---|---|---|
-| `vocab.footnote.meaning` | failure | `footnote` (aside.footnote) carries epub:type `footnote` and role `doc-footnote`. | EPUB 3 Structural Semantics Vocabulary 1.1; DPUB-ARIA 1.1 §4; EPUB 3.3 Content Documents §2.4 |
+| `vocab.footnote.attribute.epub-type` | failure | `footnote` (aside.footnote) carries epub:type `footnote`. | EPUB 3 Structural Semantics Vocabulary 1.1; EPUB 3.3 Content Documents §2.4 |
+| `vocab.footnote.attribute.role` | failure | `footnote` (aside.footnote) carries role `doc-footnote`. | WAI-ARIA 1.2; DPUB-ARIA 1.1 §4 |
+| `vocab.footnote.heading` | failure | `footnote` (aside.footnote) has no heading. | Book Production Schema vocabulary (structure.heading) |
 | `note.backlink` | failure | A note's first link is a backlink to its reference. | DPUB-ARIA 1.1 doc-backlink; DAISY Knowledge Base html/notes |
 
 ## CSS
 
 ```css
-p.text {
-  text-indent: 1.5em;
-}
-
 aside.footnote {
   font-size: 0.833em;
   line-height: 1.3;

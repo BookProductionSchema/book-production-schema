@@ -6,10 +6,10 @@ The alternative text, as typed in the manuscript; the converter moves it to the 
 
 | | |
 |---|---|
-| Element and class | `p.alt` |
+| Selector | `figure.figure p.alt` |
 | Kind | paragraph |
+| Within | [`figure`](figure.md) |
 | Word and InDesign style | `Figure Alt` |
-| Feature | inside `.figure` |
 
 ## Content model
 

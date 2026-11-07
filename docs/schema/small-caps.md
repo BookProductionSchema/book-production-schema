@@ -6,7 +6,7 @@ Small capitals.
 
 | | |
 |---|---|
-| Element and class | `span.small-caps` |
+| Selector | `span.small-caps` |
 | Kind | character |
 | Word and InDesign style | `Small Caps` |
 

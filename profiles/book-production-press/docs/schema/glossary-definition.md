@@ -6,17 +6,17 @@ A glossary term's definition.
 
 | | |
 |---|---|
-| Element and class | `dd.definition` |
+| Selector | `section.glossary dd.definition` |
 | Kind | paragraph |
+| Within | [`glossary`](glossary.md) |
 | `role` | `definition` |
 | Word and InDesign style | `Glossary Definition` |
-| Feature | inside `.glossary` |
 
 ## Rules
 
 | Rule | Severity | What it says | Citation |
 |---|---|---|---|
-| `vocab.glossary-definition.meaning` | failure | `glossary-definition` (dd.definition) carries role `definition`. | EPUB 3 Structural Semantics Vocabulary 1.1; DPUB-ARIA 1.1 §4; EPUB 3.3 Content Documents §2.4 |
+| `vocab.glossary-definition.attribute.role` | failure | `glossary-definition` (section.glossary dd.definition) carries role `definition`. | WAI-ARIA 1.2; DPUB-ARIA 1.1 §4 |
 
 ## CSS
 

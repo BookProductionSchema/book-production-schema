@@ -6,29 +6,11 @@ One column of a multi-column block.
 
 | | |
 |---|---|
-| Element and class | `div.column` |
-| Kind | section |
-| Word and InDesign style | `Column` (opens the section; its heading is `.column`) |
-| Section code | `<column>` |
-| Outline level in a manuscript | 2 |
-
-## Structure
-
-- sits directly inside [`columns`](columns.md)
-
-## Rules
-
-| Rule | Severity | What it says | Citation |
-|---|---|---|---|
-| `vocab.column.parents` | failure | `column` (div.column) sits directly inside `columns`. | Book Production Schema base profile (structure) |
-
-## CSS
-
-```css
-div.column {
-  margin-bottom: 0.7em;
-}
-```
+| Selector | `div.columns div.column` |
+| Kind | group |
+| Within | [`columns`](columns.md) |
+| Code | `<column>` |
+| In a manuscript | the code `<column>` |
 
 ## Content model
 

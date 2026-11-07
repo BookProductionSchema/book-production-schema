@@ -6,7 +6,7 @@ Emphasis (italic).
 
 | | |
 |---|---|
-| Element and class | `i` |
+| Selector | `i` |
 | Kind | character |
 | Word and InDesign style | `Emphasis` |
 

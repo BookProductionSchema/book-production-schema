@@ -1,4 +1,4 @@
-# The control file of a Book Production Schema package, book.xml: book-level
+# The control file of a Book Production Schema package, package.xml: book-level
 # metadata, the profile the package was authored under, a manifest of every file with its media
 # type and content hash, and a spine in reading order. In the manner of the EPUB package
 # document, so that the build derives the OPF from it; docs/package.md is the model.

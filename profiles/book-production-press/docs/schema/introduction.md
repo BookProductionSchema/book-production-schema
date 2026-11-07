@@ -6,42 +6,28 @@ An introduction.
 
 | | |
 |---|---|
-| Element and class | `section.introduction` |
+| Selector | `section.introduction` |
 | Kind | section |
 | `epub:type` | `introduction` |
 | `role` | `doc-introduction` |
-| Word and InDesign style | `Introduction Title` (opens the section; its heading is `.title`) |
-| Section code | `<introduction>` |
-| Outline level in a manuscript | 1 |
+| Labelled | `aria-label`, or `aria-labelledby` naming an id inside it |
+| Feature | `Introduction`: the first part of the style names of everything within it |
+| Code | `<introduction>` |
+| In a manuscript | `Introduction Title`, or the code `<introduction>` |
 
 ## Structure
 
-- carries `aria-label` or `aria-labelledby`
+- opens with a heading, one of [`introduction-title`](introduction-title.md)
+- within it: [`introduction-title`](introduction-title.md)
 
 ## Rules
 
 | Rule | Severity | What it says | Citation |
 |---|---|---|---|
-| `vocab.introduction.meaning` | failure | `introduction` (section.introduction) carries epub:type `introduction` and role `doc-introduction`. | EPUB 3 Structural Semantics Vocabulary 1.1; DPUB-ARIA 1.1 §4; EPUB 3.3 Content Documents §2.4 |
+| `vocab.introduction.attribute.epub-type` | failure | `introduction` (section.introduction) carries epub:type `introduction`. | EPUB 3 Structural Semantics Vocabulary 1.1; EPUB 3.3 Content Documents §2.4 |
+| `vocab.introduction.attribute.role` | failure | `introduction` (section.introduction) carries role `doc-introduction`. | WAI-ARIA 1.2; DPUB-ARIA 1.1 §4 |
 | `vocab.introduction.labelled` | failure | `introduction` (section.introduction) carries aria-label, or an aria-labelledby that resolves inside it. | WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections |
-
-## CSS
-
-```css
-.title {
-  font-family: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
-  font-weight: bold;
-  font-size: 1.44em;
-  line-height: 1.2;
-  text-align: left;
-  text-indent: 0;
-  margin: 1.5em 0 0.5em 0;
-  page-break-after: avoid;
-  break-after: avoid;
-  -webkit-hyphens: manual;
-  hyphens: manual;
-}
-```
+| `vocab.introduction.heading` | failure | `introduction` (section.introduction) opens with its heading, one of `introduction-title`. | WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings |
 
 ## Content model
 

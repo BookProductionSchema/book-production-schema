@@ -6,8 +6,10 @@ An image in the line of text.
 
 | | |
 |---|---|
-| Element and class | `img.image-inline` |
+| Selector | `img.image-inline` |
 | Kind | object |
+| Code | `<image-inline>` |
+| In a manuscript | the code `<image-inline>` |
 
 ## CSS
 

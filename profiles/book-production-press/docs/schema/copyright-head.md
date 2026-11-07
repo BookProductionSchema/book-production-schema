@@ -6,10 +6,10 @@ A run-in head on the copyright page.
 
 | | |
 |---|---|
-| Element and class | `p.head` |
+| Selector | `section.copyright p.head` |
 | Kind | paragraph |
+| Within | [`copyright`](copyright.md) |
 | Word and InDesign style | `Copyright Head` |
-| Feature | inside `.copyright` |
 
 ## CSS
 

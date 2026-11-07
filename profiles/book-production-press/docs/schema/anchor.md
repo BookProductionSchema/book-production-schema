@@ -6,7 +6,7 @@ A link target with no content: a Word bookmark, an InDesign hyperlink destinatio
 
 | | |
 |---|---|
-| Element and class | `span.anchor` |
+| Selector | `span.anchor` |
 | Kind | character |
 
 ## Content model

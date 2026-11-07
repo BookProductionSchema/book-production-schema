@@ -6,26 +6,23 @@ The colophon, within the copyright page.
 
 | | |
 |---|---|
-| Element and class | `section.colophon` |
+| Selector | `section.copyright section.colophon` |
 | Kind | section |
+| Within | [`copyright`](copyright.md) |
 | `epub:type` | `colophon` |
 | `role` | `doc-colophon` |
-| Word and InDesign style | `Copyright Colophon` (opens the section; its heading is `.colophon`) |
-| Section code | `<colophon>` |
-| Outline level in a manuscript | 2 |
-
-## Structure
-
-- sits directly inside [`copyright`](copyright.md)
-- carries `aria-label` or `aria-labelledby`
+| Labelled | `aria-label`, or `aria-labelledby` naming an id inside it |
+| Code | `<colophon>` |
+| In a manuscript | the code `<colophon>`, or a break |
 
 ## Rules
 
 | Rule | Severity | What it says | Citation |
 |---|---|---|---|
-| `vocab.colophon.meaning` | failure | `colophon` (section.colophon) carries epub:type `colophon` and role `doc-colophon`. | EPUB 3 Structural Semantics Vocabulary 1.1; DPUB-ARIA 1.1 §4; EPUB 3.3 Content Documents §2.4 |
-| `vocab.colophon.parents` | failure | `colophon` (section.colophon) sits directly inside `copyright`. | Book Production Schema base profile (structure) |
-| `vocab.colophon.labelled` | failure | `colophon` (section.colophon) carries aria-label, or an aria-labelledby that resolves inside it. | WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections |
+| `vocab.colophon.attribute.epub-type` | failure | `colophon` (section.copyright section.colophon) carries epub:type `colophon`. | EPUB 3 Structural Semantics Vocabulary 1.1; EPUB 3.3 Content Documents §2.4 |
+| `vocab.colophon.attribute.role` | failure | `colophon` (section.copyright section.colophon) carries role `doc-colophon`. | WAI-ARIA 1.2; DPUB-ARIA 1.1 §4 |
+| `vocab.colophon.labelled` | failure | `colophon` (section.copyright section.colophon) carries aria-label, or an aria-labelledby that resolves inside it. | WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections |
+| `vocab.colophon.heading` | failure | `colophon` (section.copyright section.colophon) has no heading. | Book Production Schema vocabulary (structure.heading) |
 
 ## Content model
 

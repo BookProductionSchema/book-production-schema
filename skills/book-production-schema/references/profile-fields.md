@@ -10,7 +10,7 @@ A house profile as authored (before `extends` resolution).
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `asserts` | list of [Assertion](#assertion) |  | Assertions that belong to no one entry, each with its own `context`. |
+| `assertions` | list of [Assertion](#assertion) |  | Assertions that belong to no one entry, each with its own `context`. |
 | `audit` | [Audit](#audit) |  | The audit section: the checks implemented in code and how findings are judged. |
 | `check_patches` | list of [CheckPatch](#checkpatch) |  | Field-level changes to the parent's checks, by id. Empty after resolution. |
 | `conditions` | list of [ConditionToken](#conditiontoken) |  | The conditions vocabulary: whole tokens, never substrings. |
@@ -21,27 +21,40 @@ A house profile as authored (before `extends` resolution).
 | `metadata_patches` | list of [MetadataPatch](#metadatapatch) |  | Field-level changes to the parent's metadata rules, by id. Empty after resolution. |
 | `metadata_policy` | [MetadataPolicy](#metadatapolicy) |  | Required and prohibited package metadata, with citations and certifier guidance. |
 | `name` | string | yes | The profile's name, such as `bps-base` or a house's slug. |
+| `namespaces` | map of string |  | Namespace prefixes, bound once for the grammar, the vocabulary and the assertions; the base binds `h`, `epub`, `bps`, `math`, `xs` and `xml`, which no profile may rebind. |
 | `stylesheets` | [Stylesheets](#stylesheets) |  | The stylesheets the house uses and their identity hashes. |
 | `targets` | list of [TargetRef](#targetref) |  | Vendor rendering targets the house produces. |
 | `templates` | [Templates](#templates) |  | The Word and InDesign template manifests. |
+| `value_sets` | map of [ValueSet](#valueset) |  | Named, cited vocabularies of attribute values (`{ set: language }` in an entry's `xhtml`); a child adds or replaces a set whole, and removes one with `null`. |
 | `version` | string | yes | The profile's version string (semantic version for the base). |
 | `vocabulary` | list of [VocabularyEntry](#vocabularyentry) |  | The vocabulary: element and class carrying each meaning. |
 | `vocabulary_patches` | list of [VocabularyPatch](#vocabularypatch) |  | Field-level changes to the parent's vocabulary entries, by name; explicit, so that a partial entry is never mistaken for a whole one. Empty after resolution. |
 
 ## Assertion
 
-One Schematron assertion, carried in the profile so that every rule has its id, severity and citation beside the rest of the house's knowledge. The grammar generator emits one rule per assertion; a finding carries the id.
+One Schematron assertion, carried in the profile so that every rule has its id, severity and citation beside the rest of the house's knowledge. The Schematron carries one rule per assertion; a finding carries the id.
 
 | Field | Type | Required | Description |
 |---|---|---|---|
 | `citation` | string | yes | The public specification or guidance this assertion enforces, or the house's own style guide for a house assertion. |
-| `context` | string |  | The rule context (XPath), required on a profile-level assertion and not allowed on an entry's, whose context is the entry's element and class. |
+| `context` | string |  | The rule context (XPath), required on a profile-level assertion and not allowed on an entry's, whose context is the entry's selector. |
 | `disabled` | boolean |  | A child disables a base assertion with `disabled: true`. |
 | `id` | string | yes | Stable id, unique across the resolved profile; the key for `extends` overrides. |
 | `message` | string | yes | What a reader is told when it does not hold. |
 | `parameters` | map |  | The values the test reads as variables (`$name`), so that what a house may tune is data beside the test, never a constant in it: a string, number or boolean, a list of them (an XPath sequence), or a map of them by string key (an XPath map). The Schematron states each as a `let` in the assertion's rule. |
 | `severity` | [Severity](#severity) | yes | The severity of a finding. |
 | `test` | string | yes | The test (XPath 3.1) that must hold for every node in the context. |
+
+## AttributeValue
+
+What an attribute must hold: a regular expression the whole value matches (a literal matches itself), one of a list of them, a value of a named value set, or any value at all (`true`). On a token-list attribute (`class`, `epub:type`, `role`, `bps:cond`) each form is read per token.
+
+| Form | Meaning |
+|---|---|
+| boolean | `true`: the attribute is present, with any value. (`false` is refused by the validator.) |
+| string | A regular expression the whole value must match; a literal matches itself. |
+| list of string | The value matches one of these. |
+| { set: string } | The value is in the named value set (`value_sets`, or `conditions`). |
 
 ## Audit
 
@@ -52,7 +65,7 @@ The audit section. Everything here is a delta over the parent's, like the rest o
 | `checks` | list of [Check](#check) |  | The checks implemented in code (EPUBCheck, Ace and the audit's own), tuned here. |
 | `determination` | [DeterminationPolicy](#determinationpolicy) |  | How findings become a determination. |
 | `override_vocabulary` | list of string |  | The reasons an override may give. Merged under `extends` as a union with the parent's. |
-| `override_vocabulary_removed` | list of string |  | Reasons in the parent's override vocabulary that this profile takes out, after the union. Naming a reason the parent's vocabulary lacks, or one this profile also adds, is an error. Consumed by resolution: a resolved profile never carries it. |
+| `override_vocabulary_disabled` | list of string |  | Reasons in the parent's override vocabulary that this profile disables, after the union. Naming a reason the parent's vocabulary lacks, or one this profile also adds, is an error. A resolved profile keeps the disabled reasons listed, as it keeps a disabled entry; a child enables one again by naming it in `override_vocabulary`. |
 | `overrides` | [OverridePolicy](#overridepolicy) |  | Who may override a finding, whether overrides expire, and what vendors see; the parent's when not set. |
 | `tool_severity_map` | list of [ToolSeverityMapping](#toolseveritymapping) |  | How each tool's native severities map to the one vocabulary. |
 
@@ -94,7 +107,7 @@ A field-level change to a parent's check, by id (see `vocabulary_patches`).
 
 Kinds of condition.
 
-| Value | Meaning |
+| Form | Meaning |
 |---|---|
 | `medium` | Print versus digital, and the like. |
 | `edition` | An edition or translation. |
@@ -110,15 +123,6 @@ One token in the conditions vocabulary.
 | `kind` | [ConditionKind](#conditionkind) | yes | What kind of condition it is. |
 | `name` | string | yes | The token, matched whole. |
 
-## CssRef
-
-A CSS selector with its rule block, or a reference into the master stylesheet.
-
-| Field | Type | Required | Description |
-|---|---|---|---|
-| `rule` | string |  | The rule block, when held here rather than in the master stylesheet. |
-| `selector` | string | yes | The selector. |
-
 ## DeterminationPolicy
 
 How findings become a determination.
@@ -127,7 +131,7 @@ How findings become a determination.
 |---|---|---|---|
 | `isbn` | [IsbnPolicy](#isbnpolicy) |  | Whether a submission must name an ISBN: `required` (the default) makes a submission without one `failed` (`det.isbn.missing`); `optional` does not. Either way a named ISBN must be one the package states, if it states any (`det.isbn.mismatch`). |
 | `must_review` | list of string |  | Rules whose warnings make a title `conditional` rather than `clean`. Merged under `extends` as a union with the parent's. |
-| `must_review_removed` | list of string |  | Rules in the parent's `must_review` that this profile takes out, after the union. Naming a rule the parent's set lacks, or one this profile also adds, is an error. Consumed by resolution: a resolved profile never carries it. |
+| `must_review_disabled` | list of string |  | Rules in the parent's `must_review` that this profile disables, after the union. Naming a rule the parent's set lacks, or one this profile also adds, is an error. A resolved profile keeps the disabled rules listed, as it keeps a disabled entry; a child enables one again by naming it in `must_review`. |
 
 ## Extends
 
@@ -166,37 +170,39 @@ A public guidance source the metadata policy follows.
 | `url` | string |  | The public URL. |
 | `version` | string |  | The version or bulletin. |
 
-## Headings
+## Heading
 
-Heading behaviour inside a container.
+A section's heading: whether it is required, and the `heading` entries it may be.
 
-| Value | Meaning |
-|---|---|
-| `continue` | Heading levels continue from the surrounding section. |
-| `restart` | Heading levels restart inside the container. |
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `allowed` | list of string |  | The `heading` entries the heading may be. |
+| `required` | boolean |  | Whether the section must open with a heading; `false` admits one without demanding it. |
 
 ## IsbnPolicy
 
 Whether a submission must name an ISBN.
 
-| Value | Meaning |
+| Form | Meaning |
 |---|---|
 | `required` | Every submission names an ISBN-13 (or ISBN-10) with a valid check digit. |
 | `optional` | A submission may name none. |
 
 ## Kind
 
-What kind of thing a vocabulary entry is, named as editors and typesetters name it, independent of the carrier. Each carrier's style type follows: Word has paragraph, character, table and numbering styles; InDesign has paragraph, character, object, table and cell styles and named lists. A `section` is a container of paragraphs that Word has no element for, so a manuscript marks it: by its opening paragraph's composed style, by a code in its own paragraph whose name is the entry's `name`, or by Word's own section breaks; the converter recognises all three.
+What kind of thing a vocabulary entry is, named as editors and typesetters name it, independent of the carrier. Each carrier's style type follows from it.
 
-| Value | Meaning |
+| Form | Meaning |
 |---|---|
 | `paragraph` | A paragraph-level run of text, or a container of one paragraph: a paragraph style in Word and InDesign; a block element. |
 | `character` | A span within a paragraph: a character style in Word and InDesign; an inline element. |
-| `section` | A container of paragraphs: its `style` is the paragraph style that opens it, and its `name` is its section code. |
-| `list` | Numbering or bullets shared by paragraphs: a numbering style in Word; a named list that InDesign paragraph styles refer to; `ol` or `ul`. |
+| `heading` | The heading of a section: a paragraph style with an outline level; `h1` to `h6` by depth, so it states no element. |
+| `section` | A sectioning container: a part of the book with a place in the outline, which may have a heading and counts toward the depth of the headings inside it; `section`, `aside`, `nav`. No style of its own: opened by its heading's style, a code named by `name`, or a break. |
+| `group` | A grouping container: paragraphs held together for what they are, with no heading and no effect on depth; `div`, `blockquote`, `li`. No style of its own. |
+| `list` | Numbering or bullets shared by paragraphs: a numbering style in Word; a named list that InDesign paragraph styles refer to; `ol` or `ul`, with a paragraph style per level. |
 | `table` | A whole table: a table style in Word and InDesign. |
 | `cell` | Cells within a table: the conditional parts of a Word table style; a cell style in InDesign; `th` or `td`. |
-| `object` | A frame, image or box as an object: no Word style; an object style in InDesign; `figure`, `aside` or `img`. Its `style` is the paragraph style of its caption. |
+| `object` | A frame, image or box as an object: no Word style; an object style in InDesign; `figure`, `img`. Its caption is a `paragraph` entry within it. |
 
 ## LayerRef
 
@@ -208,15 +214,25 @@ A layer to apply: a profile fragment by path (relative to this file), by content
 | `name` | string | yes | A short name for the layer in this profile, such as `gca`. |
 | `path` | string |  | The layer's path, relative to this file, when developing. |
 
-## ListMembership
+## Level
 
-Generated lists an entry may belong to.
+One level of a list: its numbering, its number text and its paragraph style.
 
-| Value | Meaning |
-|---|---|
-| `loi` | List of illustrations. |
-| `lot` | List of tables. |
-| `none` | No generated list. |
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `number` | string |  | The numbering, in CSS's `list-style-type` vocabulary (`decimal`, `lower-alpha`, …); absent or `null`, the level is not numbered and its marker is `text`. |
+| `style` | [StyleName](#stylename) | yes | The paragraph style of items at this level. |
+| `text` | string | yes | The number text, `%1` to `%9` standing for the number at each level (`%1.`, `%1.%2.`), or the bullet character. |
+
+## LevelPatch
+
+A change to one list level: a field given replaces the level's.
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `number` | string |  | See [`Level::number`]; `null` removes it. |
+| `style` | [StylePatch](#stylepatch) |  | See [`Level::style`], merged by part. |
+| `text` | string |  | See [`Level::text`]. |
 
 ## Macro
 
@@ -228,15 +244,6 @@ A macro a Word template carries.
 | `mac` | string |  | The Mac keys. |
 | `name` | string | yes | The macro's name in the template. |
 | `windows` | string |  | Its shortcut, if any, as [`Shortcut`] has them. |
-
-## Meaning
-
-The semantic attributes an entry carries: the values processors write on the element and the audit expects to find there. Each is drawn from a published vocabulary.
-
-| Field | Type | Required | Description |
-|---|---|---|---|
-| `epub_type` | string |  | The `epub:type` value (EPUB 3 Structural Semantics Vocabulary), if any. |
-| `role` | string |  | The ARIA or DPUB-ARIA `role`, if any. |
 
 ## MetadataPatch
 
@@ -251,7 +258,6 @@ A field-level change to a parent's metadata rule, in `required` or `prohibited`,
 | `id` | string | yes | The parent rule to change. |
 | `reason` | string |  | See [`MetadataRule::reason`]. |
 | `severity` | [Severity](#severity) |  | See [`MetadataRule::severity`]. |
-| `since` | string |  | See [`MetadataRule::since`]. |
 | `text` | string |  | See [`MetadataRule::text`]. |
 | `tool_conditions` | list of string |  | See [`MetadataRule::tool_conditions`]; replaces the whole list. |
 
@@ -278,7 +284,6 @@ One metadata rule: an element with attribute predicates and an optional text pat
 | `id` | string | yes | Stable id, the key for `extends` overrides. |
 | `reason` | string |  | Why the rule exists, in a sentence: what it guards against, or why a prohibition or a tool condition is there. |
 | `severity` | [Severity](#severity) |  | The severity of a finding: `failure` when not set. A specification's SHOULD is a `warning`. |
-| `since` | string |  | The guidance version and date this rule was taken from. |
 | `text` | string |  | A regular expression the element's text must match in full. |
 | `tool_conditions` | list of string |  | Tool versions this rule is conditional on, such as `epubcheck >=5.0`. |
 
@@ -296,7 +301,7 @@ Who may override a finding, whether overrides expire, and what vendors see.
 
 The one severity vocabulary for every finding. `error` is not a severity: it is the outcome of a tool that did not run.
 
-| Value | Meaning |
+| Form | Meaning |
 |---|---|
 | `notice` | Informational; never affects the determination. |
 | `warning` | Must be reviewed where the house says so; makes a title `conditional`. |
@@ -314,30 +319,51 @@ A keyboard shortcut for a style, in a Word template. Keys are modifiers then one
 
 ## Structure
 
-Structural constraints on an entry.
+What is checked of an entry's contents. Every name is an entry name, never an element name.
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `allowed_children` | list of string |  | The only entries that may appear directly inside (the section head and a figure's caption aside), stated in the grammar itself as the entry's own content model; not with `forbidden_children`, and a superset of `required_children`. |
-| `forbidden_children` | list of string |  | Entries that must not appear inside. |
-| `heading_level` | integer |  | Heading level, where the element is a heading: outline depth, not visual class. |
-| `headings` | [Headings](#headings) |  | For a container of paragraphs such as boxed matter: whether heading levels inside it continue from the surrounding section (the DAISY Knowledge Base's recommendation and the default) or restart. |
-| `labelled` | boolean |  | Whether the entry must carry a label (`aria-label` or `aria-labelledby`). |
-| `list_membership` | [ListMembership](#listmembership) |  | Membership of a generated list. |
-| `outline_level` | integer |  | The outline level of a section's opening style in a manuscript (1 for a chapter title, 2 for the first interior head): what Word's navigation pane shows, what a template sets on the style, and what the converter reads back as depth when nothing else marks the section. When not set: `heading_level`, else 1 for a section with no parents, else one more than its first parent's. |
-| `parents` | list of string |  | Allowed parent entries (by name); empty means unconstrained here. |
-| `required_children` | list of string |  | Entries that must appear inside. |
-| `table_kind` | [TableKind](#tablekind) |  | Table kind, where the element is a table. |
+| `allowed` | list of string |  | The only entries that may appear directly inside; absent, the entry admits what the hand-written grammar admits for its element and kind. A superset of `required`. |
+| `heading` | [Heading](#heading) or `none` |  | On a `section`: whether it has a heading and which `heading` entries it may be; absent (or `none`) admits none. |
+| `nav` | string |  | The `nav` entry whose list points at this entry (`loi`, `lot`, `loa`, `lov`). |
+| `required` | list of string |  | Entries that must each appear directly inside. |
+
+## StructurePatch
+
+A change to an entry's `structure`: a field given replaces the entry's; `null` removes it.
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `allowed` | list of string |  | See [`Structure::allowed`]. |
+| `heading` | [Heading](#heading) or `none` |  | See [`Structure::heading`]; `none` or `null` removes it. |
+| `nav` | string |  | See [`Structure::nav`]. |
+| `required` | list of string |  | See [`Structure::required`]. |
 
 ## StyleName
 
-A style name held as three parts: feature, role and modifier.
+A style name as parts. On a container (`section`, `group`, `object`) only `feature`: the apparatus name as Word and InDesign spell it, the prefix of every member's style name. On a member: `role` and `modifier`, `outline_level` on a heading (or a paragraph whose style carries one), and `word` or `indesign` where one carrier's whole name differs from the composed one.
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `feature` | string |  | The feature (apparatus) the style belongs to, such as `Case Study`; empty for body text. |
-| `modifier` | string |  | A modifier, such as `First` or `Continued`. |
-| `role` | string | yes | The role within the feature, such as `Title` or `Body`. |
+| `feature` | string |  | On a container: the feature's name as the tools spell it, such as `Case Study`. |
+| `indesign` | string |  | The whole InDesign style name, when it is not the composed one. |
+| `modifier` | string |  | On a member: a modifier, such as `First` or `Continued`, or a list level's `'2'`. |
+| `outline_level` | integer |  | The outline level the Word template sets on the paragraph style, 1 to 9: required on a `heading`, allowed on a `paragraph`. |
+| `role` | string |  | On a member: the role within its feature, such as `Title`, `Text` or `Caption`. |
+| `word` | string |  | The whole Word style name, when it is not the composed one. |
+
+## StylePatch
+
+A change to a style name: a part given replaces the entry's; a part set to `null` is removed.
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `feature` | string |  | See [`StyleName::feature`]. |
+| `indesign` | string |  | See [`StyleName::indesign`]. |
+| `modifier` | string |  | See [`StyleName::modifier`]. |
+| `outline_level` | integer |  | See [`StyleName::outline_level`]. |
+| `role` | string |  | See [`StyleName::role`]. |
+| `word` | string |  | See [`StyleName::word`]. |
 
 ## StylesheetRef
 
@@ -358,15 +384,6 @@ The stylesheets a house uses, each identified by hash.
 | `fonts` | [StylesheetRef](#stylesheetref) |  | The `@font-face` declarations, separate from the house stylesheet so a house may drop the base's fonts and use its own. |
 | `house` | [StylesheetRef](#stylesheetref) |  | The house stylesheet (the base, overridden by the house). |
 | `vendor` | [StylesheetRef](#stylesheetref) |  | One additional vendor stylesheet the house allows. |
-
-## TableKind
-
-Table kinds.
-
-| Value | Meaning |
-|---|---|
-| `data` | A data table with headers. |
-| `layout` | A layout table, which the audit flags. |
 
 ## TargetRef
 
@@ -409,11 +426,21 @@ A tool's native severity mapped to the one vocabulary.
 | `to` | [Severity](#severity) | yes | The severity in the one vocabulary. |
 | `tool` | string | yes | The tool, such as `epubcheck` or `ace`. |
 
+## ValueSet
+
+A named, cited vocabulary of attribute values: closed (`values`) or open (`pattern`).
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `citation` | string | yes | The public vocabulary the set comes from. |
+| `pattern` | string |  | A regular expression the whole value must match, when the vocabulary is open. |
+| `values` | list of string |  | The values, when the vocabulary is closed. |
+
 ## VendorVisibility
 
 What a vendor sees of an override.
 
-| Value | Meaning |
+| Form | Meaning |
 |---|---|
 | `exists` | The vendor sees that an override exists, not its rationale. |
 | `none` | The vendor sees nothing (the default). |
@@ -421,38 +448,56 @@ What a vendor sees of an override.
 
 ## VocabularyEntry
 
-One meaning in the vocabulary: the element and class that carry it, and how each tool spells it.
+One entry of the vocabulary: one type of content element, with what is needed to carry it through every stage: its element and attributes in the canonical XHTML (`xhtml`), its style name parts in Word and InDesign (`style`), the container it occurs inside (`within`), and what is checked of its contents (`structure`).
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `asserts` | list of [Assertion](#assertion) |  | Assertions over this entry, each a Schematron rule with the entry's element and class as its context (no `context` of their own). |
-| `class` | string |  | The class, if the meaning needs one beyond the element. |
-| `css` | [CssRef](#cssref) |  | The CSS selector and rule block, or a reference into the master stylesheet. |
+| `assertions` | list of [Assertion](#assertion) |  | Assertions over this entry, each a Schematron rule with the entry's selector as its context (no `context` of their own). |
 | `description` | string |  | Plain-language description of the entry. |
-| `disabled` | boolean |  | Whether the entry is disabled (set by a parent's child through a patch); a disabled entry is kept, never deleted. |
-| `element` | string | yes | The XHTML element. |
+| `disabled` | boolean |  | Whether the entry is disabled (set by a child through a patch); a disabled entry is kept, never deleted. |
 | `kind` | [Kind](#kind) | yes | What kind of thing the entry is; each carrier's style type and the Word marking follow from it. |
-| `meaning` | [Meaning](#meaning) |  | The semantic attributes processors add to the element. |
-| `name` | string | yes | Stable name, the key for `extends` overrides (such as `chapter`, `case-study`, `note-ref`). |
-| `severity` | [Severity](#severity) |  | How the audit treats a violation of this entry. |
-| `structure` | [Structure](#structure) |  | Structural constraints the audit checks and the grammar generator reads. |
-| `style` | [StyleName](#stylename) |  | The style name as three parts; each carrier's spelling is generated from them. |
+| `levels` | map of [Level](#level) |  | A list's levels, keyed by level number (1 the outermost, 9 at most), each with its numbering and paragraph style. |
+| `name` | string | yes | Stable name, the key for `extends` overrides and the section code of a section. |
+| `severity` | [Severity](#severity) |  | The severity of the findings of the rules that follow from `xhtml` and `structure`; `failure` when not set. |
+| `structure` | [Structure](#structure) |  | What is checked of the entry's contents. |
+| `style` | [StyleName](#stylename) |  | The style name parts: `feature` on a container; `role`, `modifier` and the carrier overrides on a member; `outline_level` on a heading. |
+| `within` | string |  | The container entry (a `section`, `group` or `object`) this entry occurs inside, by name: the selector's ancestor, and the entry whose `style.feature` prefixes this entry's style name. An entry with no `within` occurs anywhere and is the fallback for its element and class. |
+| `xhtml` | [Xhtml](#xhtml) |  | The element and the attributes it carries in the canonical XHTML. |
 
 ## VocabularyPatch
 
-A field-level change to a parent's vocabulary entry: every field optional, `name` the key. A field given replaces the parent's; `structure` replaces whole; `asserts` merge by id.
+A field-level change to a parent's vocabulary entry: every field optional, `name` the key. `xhtml`, `style` and `structure` merge by field and an attribute or field set to `null` is removed; `levels` merge by level number, field by field, and a level set to `null` is removed; `assertions` merge by id.
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `asserts` | list of [Assertion](#assertion) |  | Assertions to add, override or disable, merged by id. |
-| `class` | string |  | See [`VocabularyEntry::class`]. |
-| `css` | [CssRef](#cssref) |  | See [`VocabularyEntry::css`]. |
+| `assertions` | list of [Assertion](#assertion) |  | Assertions to add, override or disable, merged by id. |
 | `description` | string |  | See [`VocabularyEntry::description`]. |
 | `disabled` | boolean |  | Disable (`true`) or re-enable (`false`) the entry. |
-| `element` | string |  | See [`VocabularyEntry::element`]. |
 | `kind` | [Kind](#kind) |  | See [`VocabularyEntry::kind`]. |
-| `meaning` | [Meaning](#meaning) |  | See [`VocabularyEntry::meaning`]. |
+| `levels` | map of [LevelPatch](#levelpatch) |  | See [`VocabularyEntry::levels`]; merged by level number, a level set to `null` removed. |
 | `name` | string | yes | The parent entry to change. |
 | `severity` | [Severity](#severity) |  | See [`VocabularyEntry::severity`]. |
-| `structure` | [Structure](#structure) |  | See [`VocabularyEntry::structure`]; replaces the whole block. |
-| `style` | [StyleName](#stylename) |  | See [`VocabularyEntry::style`]. |
+| `structure` | [StructurePatch](#structurepatch) |  | See [`VocabularyEntry::structure`]; merged by field, a field set to `null` removed. |
+| `style` | [StylePatch](#stylepatch) |  | See [`VocabularyEntry::style`]; merged by field, a part set to `null` removed. |
+| `within` | string |  | See [`VocabularyEntry::within`]; `null` removes it. |
+| `xhtml` | [XhtmlPatch](#xhtmlpatch) |  | See [`VocabularyEntry::xhtml`]; merged by field, an attribute set to `null` removed. |
+
+## Xhtml
+
+The XHTML form of an entry: the element, whether it must be labelled, and the attributes it carries, each a requirement spelled as the attribute is written (`class`, `epub:type`, `role`, `scope`, `lang`), each the source of one generated rule.
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `element` | string |  | The element in the canonical XHTML, with its prefix when not XHTML (`math:math`, `bps:milestone`); absent on a `heading` entry, whose element is its depth. |
+| `labelled` | boolean |  | Whether the element carries `aria-label` or `aria-labelledby` naming an id inside it. |
+| *any other key* | [AttributeValue](#attributevalue) |  | A further field, keyed by its own name. |
+
+## XhtmlPatch
+
+A change to an entry's `xhtml`: fields given replace the entry's; an attribute set to `null` is removed.
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `element` | string |  | See [`Xhtml::element`]. |
+| `labelled` | boolean |  | See [`Xhtml::labelled`]. |
+| *any other key* | [AttributeValue](#attributevalue) |  | A further field, keyed by its own name. |

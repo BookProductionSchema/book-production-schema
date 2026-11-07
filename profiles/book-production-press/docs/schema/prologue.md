@@ -6,42 +6,28 @@ A prologue.
 
 | | |
 |---|---|
-| Element and class | `section.prologue` |
+| Selector | `section.prologue` |
 | Kind | section |
 | `epub:type` | `prologue` |
 | `role` | `doc-prologue` |
-| Word and InDesign style | `Prologue Title` (opens the section; its heading is `.title`) |
-| Section code | `<prologue>` |
-| Outline level in a manuscript | 1 |
+| Labelled | `aria-label`, or `aria-labelledby` naming an id inside it |
+| Feature | `Prologue`: the first part of the style names of everything within it |
+| Code | `<prologue>` |
+| In a manuscript | `Prologue Title`, or the code `<prologue>` |
 
 ## Structure
 
-- carries `aria-label` or `aria-labelledby`
+- opens with a heading, one of [`prologue-title`](prologue-title.md)
+- within it: [`prologue-title`](prologue-title.md)
 
 ## Rules
 
 | Rule | Severity | What it says | Citation |
 |---|---|---|---|
-| `vocab.prologue.meaning` | failure | `prologue` (section.prologue) carries epub:type `prologue` and role `doc-prologue`. | EPUB 3 Structural Semantics Vocabulary 1.1; DPUB-ARIA 1.1 §4; EPUB 3.3 Content Documents §2.4 |
+| `vocab.prologue.attribute.epub-type` | failure | `prologue` (section.prologue) carries epub:type `prologue`. | EPUB 3 Structural Semantics Vocabulary 1.1; EPUB 3.3 Content Documents §2.4 |
+| `vocab.prologue.attribute.role` | failure | `prologue` (section.prologue) carries role `doc-prologue`. | WAI-ARIA 1.2; DPUB-ARIA 1.1 §4 |
 | `vocab.prologue.labelled` | failure | `prologue` (section.prologue) carries aria-label, or an aria-labelledby that resolves inside it. | WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections |
-
-## CSS
-
-```css
-.title {
-  font-family: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
-  font-weight: bold;
-  font-size: 1.44em;
-  line-height: 1.2;
-  text-align: left;
-  text-indent: 0;
-  margin: 1.5em 0 0.5em 0;
-  page-break-after: avoid;
-  break-after: avoid;
-  -webkit-hyphens: manual;
-  hyphens: manual;
-}
-```
+| `vocab.prologue.heading` | failure | `prologue` (section.prologue) opens with its heading, one of `prologue-title`. | WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings |
 
 ## Content model
 

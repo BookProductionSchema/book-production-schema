@@ -6,7 +6,7 @@ Superscript.
 
 | | |
 |---|---|
-| Element and class | `sup` |
+| Selector | `sup` |
 | Kind | character |
 | Word and InDesign style | `Superscript` |
 

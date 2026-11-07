@@ -6,8 +6,10 @@ The transcript of an audio or video item, immediately after it, which names it w
 
 | | |
 |---|---|
-| Element and class | `details.transcript` |
+| Selector | `details.transcript` |
 | Kind | object |
+| Code | `<transcript>` |
+| In a manuscript | the code `<transcript>` |
 
 ## Rules
 

@@ -6,9 +6,10 @@ The title of a dialogue.
 
 | | |
 |---|---|
-| Element and class | `p.dialogue-title` |
+| Selector | `p.dialogue-title` |
 | Kind | paragraph |
 | Word and InDesign style | `Dialogue Title` |
+| Outline level | 8 |
 
 ## CSS
 

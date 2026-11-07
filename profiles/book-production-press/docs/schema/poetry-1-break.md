@@ -6,7 +6,7 @@ The first line of a stanza.
 
 | | |
 |---|---|
-| Element and class | `p.poetry-1-break` |
+| Selector | `p.poetry-1-break` |
 | Kind | paragraph |
 | Word and InDesign style | `Poetry 1 Break` |
 

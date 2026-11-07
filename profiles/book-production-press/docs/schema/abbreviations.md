@@ -6,42 +6,28 @@ A list of abbreviations as a term list.
 
 | | |
 |---|---|
-| Element and class | `section.abbreviations` |
+| Selector | `section.abbreviations` |
 | Kind | section |
 | `epub:type` | `glossary` |
 | `role` | `doc-glossary` |
-| Word and InDesign style | `Abbreviations Title` (opens the section; its heading is `.title`) |
-| Section code | `<abbreviations>` |
-| Outline level in a manuscript | 1 |
+| Labelled | `aria-label`, or `aria-labelledby` naming an id inside it |
+| Feature | `Abbreviations`: the first part of the style names of everything within it |
+| Code | `<abbreviations>` |
+| In a manuscript | `Abbreviations Title`, or the code `<abbreviations>` |
 
 ## Structure
 
-- carries `aria-label` or `aria-labelledby`
+- opens with a heading, one of [`abbreviations-title`](abbreviations-title.md)
+- within it: [`abbreviations-title`](abbreviations-title.md)
 
 ## Rules
 
 | Rule | Severity | What it says | Citation |
 |---|---|---|---|
-| `vocab.abbreviations.meaning` | failure | `abbreviations` (section.abbreviations) carries epub:type `glossary` and role `doc-glossary`. | EPUB 3 Structural Semantics Vocabulary 1.1; DPUB-ARIA 1.1 §4; EPUB 3.3 Content Documents §2.4 |
+| `vocab.abbreviations.attribute.epub-type` | failure | `abbreviations` (section.abbreviations) carries epub:type `glossary`. | EPUB 3 Structural Semantics Vocabulary 1.1; EPUB 3.3 Content Documents §2.4 |
+| `vocab.abbreviations.attribute.role` | failure | `abbreviations` (section.abbreviations) carries role `doc-glossary`. | WAI-ARIA 1.2; DPUB-ARIA 1.1 §4 |
 | `vocab.abbreviations.labelled` | failure | `abbreviations` (section.abbreviations) carries aria-label, or an aria-labelledby that resolves inside it. | WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections |
-
-## CSS
-
-```css
-.title {
-  font-family: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
-  font-weight: bold;
-  font-size: 1.44em;
-  line-height: 1.2;
-  text-align: left;
-  text-indent: 0;
-  margin: 1.5em 0 0.5em 0;
-  page-break-after: avoid;
-  break-after: avoid;
-  -webkit-hyphens: manual;
-  hyphens: manual;
-}
-```
+| `vocab.abbreviations.heading` | failure | `abbreviations` (section.abbreviations) opens with its heading, one of `abbreviations-title`. | WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings |
 
 ## Content model
 

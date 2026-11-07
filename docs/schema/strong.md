@@ -6,7 +6,7 @@ Strong (bold).
 
 | | |
 |---|---|
-| Element and class | `b` |
+| Selector | `b` |
 | Kind | character |
 | Word and InDesign style | `Strong` |
 

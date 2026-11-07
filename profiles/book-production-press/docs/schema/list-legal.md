@@ -6,19 +6,26 @@ A list numbered 1, 1.1, 1.1.1.
 
 | | |
 |---|---|
-| Element and class | `ol.list-legal` |
+| Selector | `ol.list-legal` |
 | Kind | list |
-| Word and InDesign style | `List Legal` |
+| Word and InDesign style | `List Legal` (the list style; its levels' paragraph styles are below) |
+
+## Levels
+
+| Level | Numbering | Number text | Word style | InDesign style |
+|---|---|---|---|---|
+| 1 | decimal | `%1.` | `List Legal 1` | `List Legal 1` |
+| 2 | decimal | `%1.%2.` | `List Legal 2` | `List Legal 2` |
+| 3 | decimal | `%1.%2.%3.` | `List Legal 3` | `List Legal 3` |
 
 ## CSS
 
 ```css
-ol.list-number,
-ol.list-number-sub,
-ol.list-number-sub-sub,
-ol.list-legal,
-ol.list-legal-sub,
-ol.list-legal-sub-sub {
+ol.list-legal {
+  list-style-type: decimal;
+}
+
+ol.list-legal ol.list-legal {
   list-style-type: decimal;
 }
 ```

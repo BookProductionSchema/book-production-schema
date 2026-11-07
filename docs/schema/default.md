@@ -6,7 +6,7 @@ A plain run inside a styled item.
 
 | | |
 |---|---|
-| Element and class | `span.default` |
+| Selector | `span.default` |
 | Kind | character |
 
 ## Content model

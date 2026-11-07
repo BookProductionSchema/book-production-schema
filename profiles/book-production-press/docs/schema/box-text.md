@@ -6,10 +6,10 @@ A paragraph in a box.
 
 | | |
 |---|---|
-| Element and class | `p.text` |
+| Selector | `aside.box p.text` |
 | Kind | paragraph |
+| Within | [`box`](box.md) |
 | Word and InDesign style | `Box Text` |
-| Feature | inside `.box` |
 
 ## CSS
 

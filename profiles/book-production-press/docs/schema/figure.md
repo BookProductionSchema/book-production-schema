@@ -6,20 +6,25 @@ A figure: one image and its caption; never a table.
 
 | | |
 |---|---|
-| Element and class | `figure.figure` |
+| Selector | `figure.figure` |
 | Kind | object |
-| Word and InDesign style | `Figure Caption` (the caption, `p.caption`) |
+| Feature | `Figure`: the first part of the style names of everything within it |
+| Code | `<figure>` |
+| In a manuscript | the code `<figure>`, or its members' styles (`Figure Caption`, `Figure Media`, `Figure Credits`, `Figure Note`, `Figure Alt`) |
 | Severity | failure |
 
 ## Structure
 
-- a member of the generated list: illustrations
+- contains [`figure-caption`](figure-caption.md)
+- listed in [`loi`](loi.md)
+- within it: [`figure-caption`](figure-caption.md) or [`figure-media`](figure-media.md) or [`figure-credits`](figure-credits.md) or [`figure-note`](figure-note.md) or [`figure-alt`](figure-alt.md)
 
 ## Rules
 
 | Rule | Severity | What it says | Citation |
 |---|---|---|---|
-| `vocab.figure.list-membership` | failure | `figure` (figure.figure) carries an id, for the list of illustrations to point at. | EPUB 3 Structural Semantics Vocabulary loi, lot; DAISY Knowledge Base navigation/toc |
+| `vocab.figure.required` | failure | `figure` (figure.figure) holds `figure-caption`. | Book Production Schema vocabulary (structure.required) |
+| `vocab.figure.nav` | failure | `figure` (figure.figure) carries an id, for the `loi` list to point at. | EPUB 3 Structural Semantics Vocabulary loi, lot; DAISY Knowledge Base navigation/toc |
 | `fig.figure.structure` | failure | A figure holds one image and a caption, and never a table. | DAISY Knowledge Base html/figures; HTML figure element |
 
 ## CSS
@@ -30,15 +35,6 @@ figure.table {
   margin: 1.35em 0;
   page-break-inside: avoid;
   break-inside: avoid;
-}
-
-figure.figure > figcaption > p.caption,
-figure.table > figcaption > p.caption {
-  font-family: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
-  font-size: 0.833em;
-  line-height: 1.3;
-  text-indent: 0;
-  margin: 0.5em 0 0 0;
 }
 ```
 

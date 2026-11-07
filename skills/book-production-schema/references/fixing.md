@@ -188,7 +188,7 @@ Reorder the page list so its links follow the reading order, and fix any label o
 
 Captioned figures and tables each have an entry in a loi or lot nav (failure).
 
-Add a list of illustrations (`nav` with `epub:type="loi"`) when the book has captioned figures, and a list of tables (`lot`) when it has captioned tables, each linking every figure or table by its id.
+Add a list of illustrations (`nav` with `epub:type="loi"`) when the book has figures, and a list of tables (`lot`) when it has tables, each linking every figure or table by its id.
 
 ## `nav.backlinks`
 

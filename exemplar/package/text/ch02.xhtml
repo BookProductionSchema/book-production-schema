@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- The exemplar, chapter 2: the package. Its head names its sources:
-     ch02 docs/package.md. The worked example's step: A Small Book of Bridges' book.xml and its two
+     ch02 docs/package.md. The worked example's step: A Small Book of Bridges' package.xml and its two
      chapter documents. -->
 <html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" xmlns:bps="https://bookproductionschema.org/ns" xmlns:m="http://www.w3.org/1998/Math/MathML" lang="en" xml:lang="en">
   <head>
@@ -8,7 +8,7 @@
     <title>Chapter 2 The package</title>
     <link rel="stylesheet" type="text/css" href="../css/fonts.css"/>
     <link rel="stylesheet" type="text/css" href="../css/house.css"/>
-    <meta name="bps:source" content="ch02 docs/package.md sha256:49a6f2bb6748c7f7bc504466289cb20bd0a33ebbd8c423355d79f8c2a46e5ca6"/>
+    <meta name="bps:source" content="ch02 docs/package.md sha256:0a036d965019836e6aa59ce6c81d79cfe41ab1e1246a47d1b1439ec44d991393"/>
   </head>
   <body>
 <section id="ch02" class="chapter" epub:type="chapter" role="doc-chapter" aria-labelledby="ch02-t">
@@ -23,7 +23,7 @@
     <p class="text">When you have read it, you will be able to:</p>
     <ul class="list-bullet">
       <li>name the parts of a package and say what each one is for;</li>
-      <li>read a control file, <code class="code-path">book.xml</code>, and say what its four sections hold;</li>
+      <li>read a control file, <code class="code-path">package.xml</code>, and say what its four sections hold;</li>
       <li>include one content document in another;</li>
       <li>say what the package hash covers, and why one changed comma changes it;</li>
       <li>write a small package of your own and have the tools check it.</li>
@@ -35,7 +35,7 @@
 
   <section id="ch02-parts" class="section" aria-labelledby="ch02-parts-t">
     <h2 id="ch02-parts-t" class="head-a">The parts of a package</h2>
-    <p class="text-first">A package is a directory. At its root is the control file, <code class="code-path">book.xml</code>; under it are the files the control file lists, in whatever folders suit them. The standard's own example lays them out as <code class="code-path">text/</code> for the content documents, <code class="code-path">css/</code> for the stylesheets they link and <code class="code-path">images/</code> for the pictures, and nothing obliges you to do otherwise except good sense.</p>
+    <p class="text-first">A package is a directory. At its root is the control file, <code class="code-path">package.xml</code>; under it are the files the control file lists, in whatever folders suit them. The standard's own example lays them out as <code class="code-path">text/</code> for the content documents, <code class="code-path">css/</code> for the stylesheets they link and <code class="code-path">images/</code> for the pictures, and nothing obliges you to do otherwise except good sense.</p>
     <p class="text" id="ix-ch02-content-document">A <dfn id="ix-ch02-content-document-term">content document</dfn> is a file of the book's text: XHTML, in the base grammar, one for each top-level section or as a house prefers. It carries in its <code class="code-name">head</code> only what belongs to the document itself, its <code class="code-name">title</code>, a <code class="code-name">meta charset</code> and the link to its stylesheet. What belongs to the whole book, its title and author, its identifier, its language and its accessibility, is in the control file only.</p>
     <p class="text">That last rule saves more trouble than it looks. A book whose title is typed into every chapter file has as many titles as files, and they agree only until somebody changes one. A book whose title is stated once has one title.</p>
     <p class="text">The other files, the stylesheets, images, fonts and recordings, the standard calls <dfn id="ix-ch02-asset">assets</dfn>. The content documents point at them by relative path, as a web page points at its pictures.</p>
@@ -48,7 +48,7 @@
     <p class="text">The control file has four sections, in this order (<a href="#ch02-t1">table 2.1</a>).</p>
     <p class="table-skip"><a href="#ch02-t1-end">Skip the table</a></p>
     <figure id="ch02-t1" class="table">
-      <figcaption><p class="caption"><span class="label" epub:type="label">Table</span> <span class="ordinal" epub:type="ordinal">2.1</span> The sections of the control file</p></figcaption>
+      <figcaption class="caption"><span class="label" epub:type="label">Table</span> <span class="ordinal" epub:type="ordinal">2.1</span> The sections of the control file</figcaption>
       <div class="table" tabindex="0">
         <table role="table">
           <thead><tr><th scope="col"><p class="head">Section</p></th><th scope="col"><p class="head">What it holds</p></th></tr></thead>
@@ -83,7 +83,7 @@
     <h2 id="ch02-hash-t" class="head-a">One hash for the whole book</h2>
     <p class="text-first" id="ix-ch02-package-hash">Each file has its hash in the manifest. The package as a whole has one too, the <dfn id="ix-ch02-package-hash-term">package hash</dfn>, and it is the name a record uses for the book. The recipe:</p>
     <ol class="list-number">
-      <li>for every manifest item, and for the control file itself, take its path, its media type and the SHA-256 of its bytes (the control file's media type is <code>application/vnd.bookproductionschema.book+xml</code>);</li>
+      <li>for every manifest item, and for the control file itself, take its path, its media type and the SHA-256 of its bytes (the control file's media type is <code>application/vnd.bookproductionschema.package+xml</code>);</li>
       <li>sort the list by path;</li>
       <li>write it as JSON in the canonical form RFC 8785 defines;</li>
       <li>take the SHA-256 of that.</li>
@@ -95,11 +95,11 @@
     <p class="text"><a href="#ch02-f1">Figure 2.1</a> draws the whole arrangement.</p>
     <figure id="ch02-f1" class="figure" aria-details="ch02-f1-desc">
       <p class="media"><img src="../images/ch02-f1.svg" alt="A package: the control file lists the content documents, a document one of them includes, the stylesheet and an image; the path, media type and hash of every file, the control file's too, are combined into one package hash."/></p>
-      <figcaption><p class="caption"><span class="label" epub:type="label">Figure</span> <span class="ordinal" epub:type="ordinal">2.1</span> A package and its hash</p></figcaption>
+      <figcaption class="caption"><span class="label" epub:type="label">Figure</span> <span class="ordinal" epub:type="ordinal">2.1</span> A package and its hash</figcaption>
     </figure>
     <details id="ch02-f1-desc">
       <summary>Description of figure 2.1</summary>
-      <p>A large box, labelled "package (a directory)", holds a box for the control file, <code class="code-path">book.xml</code>, with its four sections: metadata, profile, manifest and spine. Arrows run from the manifest to five files below it: two content documents, <code class="code-path">text/ch01.xhtml</code> and <code class="code-path">text/ch02.xhtml</code>; a third document, <code class="code-path">text/ch02-keystone.xhtml</code>, joined to the second by a dashed arrow labelled "xi:include"; the stylesheet <code class="code-path">css/base.css</code>; and the image <code class="code-path">images/arch.png</code>. The spine points only at the first two documents. To the right, every file, the control file included, feeds a box labelled "path, media type, SHA-256 of each, in path order", which feeds "RFC 8785 canonical JSON", which feeds "SHA-256", which gives "the package hash".</p>
+      <p class="text">A large box, labelled "package (a directory)", holds a box for the control file, <code class="code-path">package.xml</code>, with its four sections: metadata, profile, manifest and spine. Arrows run from the manifest to five files below it: two content documents, <code class="code-path">text/ch01.xhtml</code> and <code class="code-path">text/ch02.xhtml</code>; a third document, <code class="code-path">text/ch02-keystone.xhtml</code>, joined to the second by a dashed arrow labelled "xi:include"; the stylesheet <code class="code-path">css/base.css</code>; and the image <code class="code-path">images/arch.png</code>. The spine points only at the first two documents. To the right, every file, the control file included, feeds a box labelled "path, media type, SHA-256 of each, in path order", which feeds "RFC 8785 canonical JSON", which feeds "SHA-256", which gives "the package hash".</p>
     </details>
   </section>
 
@@ -108,7 +108,7 @@
     <p class="text-first" id="ix-ch02-package-check">A packing list is only useful if somebody compares it with the parcel. The standard names the comparisons, each as a rule with an id, so that a finding says exactly what was wrong (<a href="#ch02-t2">table 2.2</a>).</p>
     <p class="table-skip"><a href="#ch02-t2-end">Skip the table</a></p>
     <figure id="ch02-t2" class="table">
-      <figcaption><p class="caption"><span class="label" epub:type="label">Table</span> <span class="ordinal" epub:type="ordinal">2.2</span> The package rules</p></figcaption>
+      <figcaption class="caption"><span class="label" epub:type="label">Table</span> <span class="ordinal" epub:type="ordinal">2.2</span> The package rules</figcaption>
       <div class="table" tabindex="0">
         <table role="table">
           <thead><tr><th scope="col"><p class="head">Rule</p></th><th scope="col"><p class="head">What it means</p></th></tr></thead>
@@ -128,10 +128,10 @@
     </figure>
     <span id="ch02-t2-end" class="anchor"/>
     <p class="text">Two of those are worth a second look. <code class="code-name">pkg.manifest.unlisted</code> catches the stray file, the <code class="code-path">cover-old.png</code> nobody deleted, which is the commonest way a parcel grows. And <code class="code-name">pkg.metadata.identifier</code> holds the control file to its own word: its <code class="code-name">unique-identifier</code> attribute names the id of the identifier that is the book's, and that id had better exist.</p>
-    <p class="text">The work splits in two. A package check that follows <code class="code-path">docs/package.md</code> runs every rule of the table but <code class="code-name">struct.grammar</code>, and reports the package hash. The grammar is checked with Jing, a public validator: <code>jing -c grammar/package.rnc book.xml</code> for the control file, and <code>jing -c grammar/base.rnc</code> over each content document of the spine, its includes expanded first. That is where <code class="code-name">struct.grammar</code> comes from, and chapter 5 is about the grammar.</p>
+    <p class="text">The work splits in two. A package check that follows <code class="code-path">docs/package.md</code> runs every rule of the table but <code class="code-name">struct.grammar</code>, and reports the package hash. The grammar is checked with Jing, a public validator: <code>jing -c grammar/package.rnc package.xml</code> for the control file, and <code>jing -c grammar/base.rnc</code> over each content document of the spine, its includes expanded first. That is where <code class="code-name">struct.grammar</code> comes from, and chapter 5 is about the grammar.</p>
     <aside id="ch02-conformance" class="conformance" aria-labelledby="ch02-conformance-t">
       <h3 id="ch02-conformance-t" class="title">Conformance: the package</h3>
-      <bps:unit ref="2.1" scheme="bps-conformance"><p class="text"><b>2.1</b> A publication is one package: a control file, <code class="code-path">book.xml</code>, and the content documents and assets it lists.</p></bps:unit>
+      <bps:unit ref="2.1" scheme="bps-conformance"><p class="text"><b>2.1</b> A publication is one package: a control file, <code class="code-path">package.xml</code>, and the content documents and assets it lists.</p></bps:unit>
       <bps:unit ref="2.2" scheme="bps-conformance"><p class="text"><b>2.2</b> Book-level metadata is in the control file only.</p></bps:unit>
       <bps:unit ref="2.3" scheme="bps-conformance"><p class="text"><b>2.3</b> The manifest lists every file of the package except the control file, each with an id, a path relative to the package root, a media type and the SHA-256 of its bytes; the hashes are written by the tooling, never by hand.</p></bps:unit>
       <bps:unit ref="2.4" scheme="bps-conformance"><p class="text"><b>2.4</b> The spine lists the content documents in reading order by manifest id; an included document is in the manifest and not in the spine.</p></bps:unit>
@@ -145,12 +145,12 @@
     <p class="text-first" id="ix-ch02-worked-example">Chapter 1 left us a list: a title page and a contents, then "Beams" and "Arches". The contents we need not write, because it is made from the chapters' headings when the package is packed into an EPUB. The title page can wait; a package is complete at any size, and two chapters are enough to show every part of one. <a href="#ch02-l1">Listing 2.1</a> is the directory.</p>
     <figure id="ch02-l1" class="listing">
       <pre class="code-listing" data-language="text">bridges/
-  book.xml             the control file
+  package.xml             the control file
   text/ch01.xhtml      chapter 1, "Beams"
   text/ch02.xhtml      chapter 2, "Arches"
   css/base.css         the base stylesheet, copied from the standard unchanged
   images/arch.png      the figure of an arch</pre>
-      <figcaption><p class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">2.1</span> The bridges package</p></figcaption>
+      <figcaption class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">2.1</span> The bridges package</figcaption>
     </figure>
     <p class="text">The control file comes first (<a href="#ch02-l2">listing 2.2</a>). Its identifier is a UUID, a number made up once and never reused, and the ISBN rides beside it as a second identifier in the <code>urn:isbn:</code> form; <code class="code-name">unique-identifier</code> names the first. The ISBN is a test ISBN, with a valid check digit and no book behind it. The accessibility metadata says the book is text and pictures, that the text alone is enough to read it, and that it has headings to navigate by and a text alternative for its figure; chapter 3 explains which of these the base requires and which it merely asks for. The profile is the base, by name and version, until chapter 3 gives Ada Example's publisher one of its own. The manifest has no hashes yet. The tools will write them.</p>
     <figure id="ch02-l2" class="listing">
@@ -187,7 +187,7 @@
     &lt;itemref idref="ch02"/&gt;
   &lt;/spine&gt;
 &lt;/package&gt;</pre>
-      <figcaption><p class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">2.2</span> <code class="code-path">book.xml</code>, the bridges' control file</p></figcaption>
+      <figcaption class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">2.2</span> <code class="code-path">package.xml</code>, the bridges' control file</figcaption>
     </figure>
     <p class="text">Then the chapters. Each is a whole XHTML document, with a <code class="code-name">head</code> holding only its title, its character set and its stylesheet, and a <code class="code-name">body</code> holding one <code class="code-name">section.chapter</code>. The footnote in "Beams" (<a href="#ch02-l3">listing 2.3</a>) is linked both ways: the reference points at the note, and the note's first link points back, with the role <code>doc-backlink</code> that tells a screen reader what it is.</p>
     <figure id="ch02-l3" class="listing">
@@ -212,7 +212,7 @@
     &lt;/section&gt;
   &lt;/body&gt;
 &lt;/html&gt;</pre>
-      <figcaption><p class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">2.3</span> <code class="code-path">text/ch01.xhtml</code>, "Beams"</p></figcaption>
+      <figcaption class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">2.3</span> <code class="code-path">text/ch01.xhtml</code>, "Beams"</figcaption>
     </figure>
     <p class="text">"Arches" (<a href="#ch02-l4">listing 2.4</a>) has the rest: the section called "The keystone", with its heading one level below the chapter's, the figure, whose image has a text alternative and whose caption is numbered, and the list of three kinds of arch.</p>
     <figure id="ch02-l4" class="listing">
@@ -247,7 +247,7 @@
     &lt;/section&gt;
   &lt;/body&gt;
 &lt;/html&gt;</pre>
-      <figcaption><p class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">2.4</span> <code class="code-path">text/ch02.xhtml</code>, "Arches"</p></figcaption>
+      <figcaption class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">2.4</span> <code class="code-path">text/ch02.xhtml</code>, "Arches"</figcaption>
     </figure>
     <p class="text">If "The keystone" grew long enough to deserve a file of its own, it would move to <code class="code-path">text/ch02-keystone.xhtml</code> as a bare <code class="code-name">section</code> with the XHTML namespace on it, the chapter would hold <code>&lt;xi:include href="ch02-keystone.xhtml"/&gt;</code> in its place, and the manifest would gain an item that the spine does not mention. It has not grown that long. Bridges books seldom do.</p>
   </section>
@@ -261,14 +261,14 @@ $ sha256sum text/ch01.xhtml text/ch02.xhtml css/base.css images/arch.png
 $ cd ../book-production-schema
 $ export SCHXSLT2=~/schxslt2
 $ skills/book-production-schema/scripts/validate.sh ../bridges</pre>
-      <figcaption><p class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">2.5</span> Hashing and validating the bridges</p></figcaption>
+      <figcaption class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">2.5</span> Hashing and validating the bridges</figcaption>
     </figure>
     <ol class="list-number">
-      <li><code>sha256sum</code> prints one line per file: the 64-digit hash, two spaces, the path. Paste each hash into the <code class="code-name">sha256</code> of its item in <code class="code-path">book.xml</code>. (<code>SCHXSLT2</code> names wherever you unpacked SchXslt2, the directory that holds <code class="code-path">transpile.xsl</code>.)</li>
+      <li><code>sha256sum</code> prints one line per file: the 64-digit hash, two spaces, the path. Paste each hash into the <code class="code-name">sha256</code> of its item in <code class="code-path">package.xml</code>. (<code>SCHXSLT2</code> names wherever you unpacked SchXslt2, the directory that holds <code class="code-path">transpile.xsl</code>.)</li>
       <li><code class="code-path">validate.sh</code> checks the control file against <code class="code-path">grammar/package.rnc</code>, each content document against <code class="code-path">grammar/base.rnc</code> and the base's Schematron. A clean package prints <code>validate.sh: no findings</code>. Misspell an element's name in "Arches", run it again, and read what Jing says and where. Put the name right.</li>
       <li>Change one word of "Beams" and run <code>sha256sum</code> over <code class="code-path">text/ch01.xhtml</code> again. Is the hash the one in the manifest? Which rule of table 2.2 would a package check report? Put the word back: is the hash the manifest's again?</li>
       <li>Save a file called <code class="code-path">images/arch-old.png</code> in the package. Which rule would a package check report?</li>
-      <li>A packer that follows <code class="code-path">docs/package.md</code> builds an EPUB from the package, deriving the EPUB's package document from <code class="code-path">book.xml</code>. If you have one, pack the bridges as <code class="code-path">bridges.epub</code> and open it in any reading system. Chapter 4 audits it.</li>
+      <li>A packer that follows <code class="code-path">docs/package.md</code> builds an EPUB from the package, deriving the EPUB's package document from <code class="code-path">package.xml</code>. If you have one, pack the bridges as <code class="code-path">bridges.epub</code> and open it in any reading system. Chapter 4 audits it.</li>
     </ol>
   </aside>
 
@@ -285,7 +285,7 @@ $ skills/book-production-schema/scripts/validate.sh ../bridges</pre>
 
   <section id="ch02-summary" class="summary" aria-labelledby="ch02-summary-t">
     <h2 id="ch02-summary-t" class="title">Summary</h2>
-    <p class="text">A publication is one package: a control file, <code class="code-path">book.xml</code>, and the content documents and assets it lists. The control file has the shape of an EPUB package document, with metadata, the profile, a manifest of every file with its media type and hash, and a spine in reading order. Book-level metadata is stated there and nowhere else. A content document may include another with XInclude; the included one is in the manifest, not the spine. The package hash is taken over every file's path, media type and hash, so any change to any file changes it, and anyone can compute it again. Each mistake a package check finds has its own rule id.</p>
+    <p class="text">A publication is one package: a control file, <code class="code-path">package.xml</code>, and the content documents and assets it lists. The control file has the shape of an EPUB package document, with metadata, the profile, a manifest of every file with its media type and hash, and a spine in reading order. Book-level metadata is stated there and nowhere else. A content document may include another with XInclude; the included one is in the manifest, not the spine. The package hash is taken over every file's path, media type and hash, so any change to any file changes it, and anyone can compute it again. Each mistake a package check finds has its own rule id.</p>
   </section>
 
   <section id="ch02-questions" class="questions" epub:type="assessments" aria-labelledby="ch02-questions-t">

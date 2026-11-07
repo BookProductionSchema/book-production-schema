@@ -6,10 +6,10 @@ A chapter's authors, inside a contents item.
 
 | | |
 |---|---|
-| Element and class | `span.authors` |
+| Selector | `nav.toc span.authors` |
 | Kind | character |
+| Within | [`toc`](toc.md) |
 | Word and InDesign style | `TOC Authors` |
-| Feature | inside `.toc` |
 
 ## Content model
 

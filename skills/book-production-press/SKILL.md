@@ -11,12 +11,12 @@ This is the skill of Book Production Press, a house of the Book Production Schem
 
 The Book Production Schema (BPS) is an open standard for producing books. It names every part of a book once - a chapter, a footnote, a figure's caption, an index entry - and says how each is carried: as an XHTML element and class in the canonical XML, as a Word style, and as an EPUB `epub:type` and ARIA role. A publisher's house states what it requires in a profile, which extends the base.
 
-This skill was generated from the profile `book-production-press 0.2.0` (hash `5b72c4e2c28297f179d511a965b2ad53fa06f0932d859d44eb2c38e172b846e7`): 218 entries, 69 of them sections.
+This skill follows the profile `book-production-press 0.2.0` (hash `70612d232515add537cdb351a284c8540693bbf23706199c3ce6373c7ad2f2d5`): 255 entries, 60 of them sections.
 
 ## The loop
 
-1. **Write or repair the package.** A package is a control file, `book.xml`, and one XHTML content document per top-level part of the book, with its images and stylesheet. Read [the package model](references/package.md), and give the control file every item of [the metadata the profile requires](references/metadata.md): `validate.sh` does not check the metadata, and the audit does.
-2. **Mark every part of the book with its entry.** Each entry is an element and a class: `section.chapter`, `p.text-first`, `aside.footnote`. The heading element is the section's depth, never its look. Find entries by what they mean in [the vocabulary](references/vocabulary.md).
+1. **Write or repair the package.** A package is a control file, `package.xml`, and one XHTML content document per top-level part of the book, with its images and stylesheet. Read [the package model](references/package.md), and give the control file every item of [the metadata the profile requires](references/metadata.md): `validate.sh` does not check the metadata, and the audit does.
+2. **Mark every part of the book with its entry.** Each entry is an element and a class, selected inside its container where it has one: `section.chapter`, `p.text-first`, `aside.box p.text`. A section's heading is `h1` to `h6` by its depth, never its look, with the heading entry's class. Find entries by what they mean in [the vocabulary](references/vocabulary.md).
 3. **Validate.** `scripts/validate.sh <package-directory>` runs the grammar (Jing) and the Schematron (Saxon) over every content document and the control file, and prints every finding. It needs Java and the public tools named at its head.
 4. **Read each finding, fix the cause, validate again**, until it prints none. A Schematron finding names its rule (`fig.img.alt`), its severity and the element; a grammar finding names the line. One cause often makes several findings.
 
@@ -26,13 +26,13 @@ A built EPUB is audited by the public tools and by the profile's checks. `script
 
 ## When the source is a Word manuscript
 
-Each Word paragraph and character style maps to exactly one entry, and each section is opened by a section code (`<chapter 1>`), a composed section style, or Word's own structure, in that order. See [Word styles and codes](references/word-styles.md).
+Each Word paragraph and character style maps to exactly one entry, and each section is opened by a section code (`<chapter 1>`), by the style of its heading entry (`Chapter Title`), or by Word's own structure, in that order; sections opened by headings nest by the outline levels of the heading styles. See [Word styles and codes](references/word-styles.md).
 
 ## The references
 
 | Reference | What it holds |
 |---|---|
-| [vocabulary](references/vocabulary.md) | every entry: XHTML, meaning, Word style, section code, where it may sit |
+| [vocabulary](references/vocabulary.md) | every entry: selector, meaning, Word style, code, the container it sits in |
 | [word-styles](references/word-styles.md) | what a converter produces for each style, code and Word feature |
 | [package](references/package.md) | the control file, the spine, includes and the package's checks |
 | [extensions](references/extensions.md) | the `bps:` namespace: what tooling may write beyond XHTML |
@@ -58,21 +58,25 @@ The house's profile is `book-production-press 0.2.0`, and its lineage `bps-base 
 
 ### Its own entries
 
-| Entry | XHTML | Word style | What it is for |
+| Entry | Selector | Word style | What it is for |
 |---|---|---|---|
 | `code-listing` | `pre.code-listing` | `Code Listing` | Program text or markup, set as it is written, line for line; its language in data-language. |
-| `listing` | `figure.listing` | `Listing Caption` | A numbered, captioned code listing: one code listing and its caption, listed with the figures. |
+| `listing` | `figure.listing` | the code `<listing>`, or its members' styles (`Listing Caption`) | A numbered, captioned code listing: one code listing and its caption, listed with the figures. |
+| `listing-caption` | `figure.listing figcaption.caption` | `Listing Caption` | The caption of a listing, with its label and number. |
 | `code-inline` | `code` | `Code` | Code in the running text: a value, an expression, a command. |
 | `code-name` | `code.code-name` | `Code Name` | The name of an element, attribute, class, field, check or style, in the running text. |
 | `code-path` | `code.code-path` | `Code Path` | A file or directory path, in the running text. |
 | `term` | `dfn` | `Term` | The defining instance of a term, linked to its glossary entry where the glossary has one. |
-| `specification-excerpt` | `blockquote.specification` | `Specification Excerpt` | Words quoted from a public specification, with its address in cite and a closing source paragraph naming it. |
-| `specification-text` | `p.text` | `Specification Text` | A paragraph of a specification excerpt. |
-| `conformance` | `aside.conformance` | `Conformance Title` | What conformance to the standard requires, as numbered statements, each a unit of the house's reference scheme. |
-| `conformance-text` | `p.text` | `Conformance Text` | A paragraph of a conformance statement. |
-| `advanced` | `aside.advanced` | `Advanced Title` | A passage a first reading may skip, marked in the margin in print and by its label in the EPUB. |
-| `advanced-text` | `p.text` | `Advanced Text` | A paragraph of a passage a first reading may skip. |
-| `specimen` | `aside.specimen` | `Specimen Title` | A vocabulary entry shown in use, in the reference part; it holds whatever flow the entry it shows may sit in. |
+| `specification-excerpt` | `blockquote.specification` | the code `<specification-excerpt>`, or its members' styles (`Specification Text`) | Words quoted from a public specification, with its address in cite and a closing source paragraph naming it. |
+| `specification-text` | `blockquote.specification p.text` | `Specification Text` | A paragraph of a specification excerpt. |
+| `conformance` | `aside.conformance` | `Conformance Title`, or the code `<conformance>` | What conformance to the standard requires, as numbered statements, each a unit of the house's reference scheme. |
+| `conformance-title` | `aside.conformance h*.title` | `Conformance Title` | The heading that opens a conformance statement, when it has one. |
+| `conformance-text` | `aside.conformance p.text` | `Conformance Text` | A paragraph of a conformance statement. |
+| `advanced` | `aside.advanced` | `Advanced Title`, or the code `<advanced>` | A passage a first reading may skip, marked in the margin in print and by its label in the EPUB. |
+| `advanced-title` | `aside.advanced h*.title` | `Advanced Title` | The heading that opens a passage a first reading may skip. |
+| `advanced-text` | `aside.advanced p.text` | `Advanced Text` | A paragraph of a passage a first reading may skip. |
+| `specimen` | `aside.specimen` | `Specimen Title`, or the code `<specimen>` | A vocabulary entry shown in use, in the reference part; it holds whatever flow the entry it shows may sit in. |
+| `specimen-title` | `aside.specimen h*.title` | `Specimen Title` | The heading that opens a specimen. |
 
 ### Its rules
 
@@ -80,7 +84,7 @@ The house's profile is `book-production-press 0.2.0`, and its lineage `bps-base 
 |---|---|---|---|
 | `bpp.listing.language` | warning | Every code listing names its language in data-language. | Book Production Press style guide (README.md, Code) |
 | `bpp.listing.structure` | failure | A listing holds one code listing and a caption, and no image. | Book Production Press style guide (README.md, Code); HTML figure element |
-| `bpp.specification.cited` | failure | A specification excerpt gives its address in cite and ends with a source paragraph naming it. | Book Production Press style guide (README.md, Quotation) |
+| `bpp.specification.cited` | failure | A specification excerpt ends with a source paragraph naming the specification, its version and its section. | Book Production Press style guide (README.md, Quotation) |
 
 ### What it changes in the base
 
@@ -98,11 +102,13 @@ An editor works in `profiles/book-production-press/templates/word/book-productio
 
 | Style | Windows | Mac |
 |---|---|---|
+| `Strong` | Ctrl+B | Cmd+B |
+| `Emphasis` | Ctrl+I | Cmd+I |
 | `Code Listing` | Ctrl+Alt+Shift+P | Cmd+Option+Shift+P |
 | `Code` | Ctrl+Alt+Shift+C | Cmd+Option+Shift+C |
 | `Code Name` | Ctrl+Alt+Shift+N | Cmd+Option+Shift+N |
 | `Term` | Ctrl+Alt+Shift+T | Cmd+Option+Shift+T |
-| `Specification Excerpt` | Ctrl+Alt+Shift+X | Cmd+Option+Shift+X |
+| `Specification Text` | Ctrl+Alt+Shift+X | Cmd+Option+Shift+X |
 
 ### Its conditions, its reference scheme and its style guide
 

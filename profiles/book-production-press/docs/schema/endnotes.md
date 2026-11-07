@@ -6,44 +6,30 @@ The collected notes.
 
 | | |
 |---|---|
-| Element and class | `section.endnotes` |
+| Selector | `section.endnotes` |
 | Kind | section |
 | `epub:type` | `endnotes` |
 | `role` | `doc-endnotes` |
-| Word and InDesign style | `Endnotes Title` (opens the section; its heading is `.title`) |
-| Section code | `<endnotes>` |
-| Outline level in a manuscript | 1 |
+| Labelled | `aria-label`, or `aria-labelledby` naming an id inside it |
+| Feature | `Endnotes`: the first part of the style names of everything within it |
+| Code | `<endnotes>` |
+| In a manuscript | `Endnotes Title`, or the code `<endnotes>` |
 
 ## Structure
 
+- opens with a heading, one of [`endnotes-title`](endnotes-title.md)
 - contains [`endnote-list`](endnote-list.md)
-- carries `aria-label` or `aria-labelledby`
+- within it: [`endnotes-title`](endnotes-title.md) or [`endnote-list`](endnote-list.md) or [`endnote`](endnote.md)
 
 ## Rules
 
 | Rule | Severity | What it says | Citation |
 |---|---|---|---|
-| `vocab.endnotes.meaning` | failure | `endnotes` (section.endnotes) carries epub:type `endnotes` and role `doc-endnotes`. | EPUB 3 Structural Semantics Vocabulary 1.1; DPUB-ARIA 1.1 §4; EPUB 3.3 Content Documents §2.4 |
-| `vocab.endnotes.required-children` | failure | `endnotes` (section.endnotes) contains `endnote-list`. | Book Production Schema base profile (structure) |
+| `vocab.endnotes.attribute.epub-type` | failure | `endnotes` (section.endnotes) carries epub:type `endnotes`. | EPUB 3 Structural Semantics Vocabulary 1.1; EPUB 3.3 Content Documents §2.4 |
+| `vocab.endnotes.attribute.role` | failure | `endnotes` (section.endnotes) carries role `doc-endnotes`. | WAI-ARIA 1.2; DPUB-ARIA 1.1 §4 |
 | `vocab.endnotes.labelled` | failure | `endnotes` (section.endnotes) carries aria-label, or an aria-labelledby that resolves inside it. | WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections |
-
-## CSS
-
-```css
-.title {
-  font-family: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
-  font-weight: bold;
-  font-size: 1.44em;
-  line-height: 1.2;
-  text-align: left;
-  text-indent: 0;
-  margin: 1.5em 0 0.5em 0;
-  page-break-after: avoid;
-  break-after: avoid;
-  -webkit-hyphens: manual;
-  hyphens: manual;
-}
-```
+| `vocab.endnotes.required` | failure | `endnotes` (section.endnotes) holds `endnote-list`. | Book Production Schema vocabulary (structure.required) |
+| `vocab.endnotes.heading` | failure | `endnotes` (section.endnotes) opens with its heading, one of `endnotes-title`. | WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings |
 
 ## Content model
 

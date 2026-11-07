@@ -6,8 +6,10 @@ An image floated right.
 
 | | |
 |---|---|
-| Element and class | `img.image-right` |
+| Selector | `img.image-right` |
 | Kind | object |
+| Code | `<image-right>` |
+| In a manuscript | the code `<image-right>` |
 
 ## CSS
 

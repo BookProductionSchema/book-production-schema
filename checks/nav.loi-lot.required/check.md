@@ -4,7 +4,7 @@ Captioned figures and tables are listed.
 
 ## What is examined
 
-The spine's `figure` elements with an id and a `figcaption`: those holding a `table` are tables, the rest figures; against the `loi` and `lot` navs.
+The spine's elements of every entry the profile lists in a nav (`structure.nav`: in the base, a `figure` in the `loi` and a table figure in the `lot`), each by its id; against the `loi` and `lot` navs.
 
 ## Parameters
 
@@ -24,7 +24,7 @@ EPUB Structural Semantics Vocabulary (loi, lot); DAISY Knowledge Base, navigatio
 
 ## Repair
 
-Add a list of illustrations (`nav` with `epub:type="loi"`) when the book has captioned figures, and a list of tables (`lot`) when it has captioned tables, each linking every figure or table by its id.
+Add a list of illustrations (`nav` with `epub:type="loi"`) when the book has figures, and a list of tables (`lot`) when it has tables, each linking every figure or table by its id.
 
 ## Fixtures
 

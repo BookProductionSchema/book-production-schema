@@ -6,10 +6,10 @@ A front-matter item in the contents.
 
 | | |
 |---|---|
-| Element and class | `li.front` |
+| Selector | `nav.toc li.front` |
 | Kind | paragraph |
+| Within | [`toc`](toc.md) |
 | Word and InDesign style | `TOC Front` |
-| Feature | inside `.toc` |
 
 ## Content model
 

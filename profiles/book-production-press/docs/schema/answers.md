@@ -6,41 +6,26 @@ Answers to the questions, linked to them both ways.
 
 | | |
 |---|---|
-| Element and class | `section.answers` |
+| Selector | `section.answers` |
 | Kind | section |
 | `epub:type` | `answers` |
-| Word and InDesign style | `Answers Title` (opens the section; its heading is `.title`) |
-| Section code | `<answers>` |
-| Outline level in a manuscript | 1 |
+| Labelled | `aria-label`, or `aria-labelledby` naming an id inside it |
+| Feature | `Answers`: the first part of the style names of everything within it |
+| Code | `<answers>` |
+| In a manuscript | `Answers Title`, or the code `<answers>` |
 
 ## Structure
 
-- carries `aria-label` or `aria-labelledby`
+- opens with a heading, one of [`answers-title`](answers-title.md)
+- within it: [`answers-title`](answers-title.md) or [`answer-text`](answer-text.md)
 
 ## Rules
 
 | Rule | Severity | What it says | Citation |
 |---|---|---|---|
-| `vocab.answers.meaning` | failure | `answers` (section.answers) carries epub:type `answers`. | EPUB 3 Structural Semantics Vocabulary 1.1; DPUB-ARIA 1.1 §4; EPUB 3.3 Content Documents §2.4 |
+| `vocab.answers.attribute.epub-type` | failure | `answers` (section.answers) carries epub:type `answers`. | EPUB 3 Structural Semantics Vocabulary 1.1; EPUB 3.3 Content Documents §2.4 |
 | `vocab.answers.labelled` | failure | `answers` (section.answers) carries aria-label, or an aria-labelledby that resolves inside it. | WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections |
-
-## CSS
-
-```css
-.title {
-  font-family: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
-  font-weight: bold;
-  font-size: 1.44em;
-  line-height: 1.2;
-  text-align: left;
-  text-indent: 0;
-  margin: 1.5em 0 0.5em 0;
-  page-break-after: avoid;
-  break-after: avoid;
-  -webkit-hyphens: manual;
-  hyphens: manual;
-}
-```
+| `vocab.answers.heading` | failure | `answers` (section.answers) opens with its heading, one of `answers-title`. | WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings |
 
 ## Content model
 

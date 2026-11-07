@@ -6,7 +6,7 @@ An inline equation: a MathML math element, display inline.
 
 | | |
 |---|---|
-| Element and class | `span.equation-inline` |
+| Selector | `span.equation-inline` |
 | Kind | character |
 | Word and InDesign style | `Equation Inline` |
 

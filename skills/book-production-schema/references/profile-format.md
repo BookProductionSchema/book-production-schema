@@ -2,19 +2,21 @@
 
 # The profile format
 
-*The grammar of a Book Production Schema profile document: what a profile is, every field it may carry, how a house profile layers on the base, and how a profile is validated and identified. This is the narrative reference, checked by hand against the generated field-by-field reference, [`profile-fields.md`](profile-fields.md), at each base release. The profile's JSON Schema, [`profiles/profile.schema.json`] (`../profiles/profile.schema.json` in the standard), states every field and its type exactly; where this document and the schema differ, the schema is right and this document is corrected.*
+*The grammar of a Book Production Schema profile document: what a profile is, every field it may carry, how a house profile layers on the base, and how a profile is validated and identified. This is the narrative reference, checked by hand against the field-by-field reference, [`profile-fields.md`](profile-fields.md), at each base release. The profile's JSON Schema, [`profiles/profile.schema.json`] (`../profiles/profile.schema.json` in the standard), states every field and its type exactly; where this document and the schema differ, the schema is right and this document is corrected.*
 
 ## 1. What a profile is
 
 A profile is one YAML data file (or JSON, which is equivalent) that states a house's vocabulary and its meaning, the metadata policy, the stylesheets and templates by identity, the rendering targets and the conditions vocabulary. The base profile, `profiles/base/base.yaml`, is the standard's own. A house profile `extends` the base and changes only what the house needs; an imprint extends a group core the same way.
 
-A profile does not try to be the grammar. The grammar (RELAX NG with Schematron) owns what may contain what; the profile owns the vocabulary and its meaning, and the grammar's class-choice lists are generated from it, so a class is added in one place.
+A profile does not try to be the grammar. The grammar (RELAX NG with Schematron) owns what may contain what; the profile owns the vocabulary and its meaning, and the grammar's class-choice lists follow from it, so a class is added in one place.
 
-A profile is content-addressed: its identity is the SHA-256 of the RFC 8785 canonical JSON of the *resolved* profile (every ancestor merged in). Two profiles that resolve to the same content have the same hash, whether written in YAML or JSON and whatever the key order. A house pins its parent by that hash at release and by path during development.
+A profile is content-addressed: its identity is the SHA-256 of the RFC 8785 canonical JSON of the *resolved* profile (every ancestor merged in). Two profiles that resolve to the same content have the same hash, whether written in YAML or JSON, and whatever the key order. A house pins its parent by that hash at release and by path during development.
 
 Keyed lists follow one rule: a thing has a `name` (an entry, a target, a condition, a profile), used as a name in a section code, a style group or the editorial guide; a rule has an `id` (a metadata rule, an assertion, a check), cited by every finding it produces. Assertion ids and check ids share one space, since both appear on findings.
 
-Every field is listed below. Unknown fields are an error, not a warning: the loader denies unknown keys at every level, so a misspelt key is caught at load time with its line and column.
+Every field is listed below. Unknown fields are an error, not a warning: an unknown key at any level is refused, so a misspelt key is caught when the profile is read, with its line and column.
+
+This document specifies the profile and what follows from it: what follows from a profile (a grammar, a Schematron, templates, a stylesheet partial, documents), whether a house makes them by hand or by tool, what the canonical XML made from a manuscript under it contains, and what is checked against it. It never says how. Conformance is of the artefact, never of the means: a grammar or a Schematron written by hand that says what the profile says conforms as fully as one a tool wrote, and adopting the standard commits a house to no toolchain.
 
 ## 2. The top level
 
@@ -30,8 +32,10 @@ stylesheets: { … }               # §5
 templates: { … }                 # §5
 targets: [ … ]                   # §6
 conditions: [ … ]                # §6
+value_sets: { … }                # §6: named sets of attribute values, each with its citation
+namespaces: { … }                # §5: prefix to namespace, for the grammar, the vocabulary and the assertions
 layers: [ … ]                    # §8: fragments applied between the parent and this profile (a certifier's rules)
-asserts: [ … ]                   # §3.6: assertions with their own context
+assertions: [ … ]                   # §3.7: assertions with their own context
 vocabulary_patches: [ … ]        # §8: field-level changes to the parent's entries, by name
 metadata_patches: [ … ]          # §8: field-level changes to the parent's metadata rules, by id
 audit: { … }                     # §9: the checks implemented in code, and how findings are judged
@@ -42,82 +46,178 @@ Every section other than `name` and `version` may be omitted; an omitted section
 
 ## 3. The vocabulary
 
-`vocabulary` is the vocabulary of the content documents: the canonical XML of a publication is XHTML with the `bps:` production namespace ([`extensions.md`](extensions.md)), so `element` and `class` are the XHTML element and class that carry each entry. One entry is one meaning: the element and class that carry it, its semantic attributes, how each authoring tool spells it, and the structural constraints the audit checks.
+The `vocabulary` is the set of content elements that can occur in the profile's content documents. One vocabulary entry is one type of content element, with the definition needed to communicate that element's meaning, its structure and semantics, and carry that element throughout the book production process.
 
 ```yaml
-- name: figure                               # required: stable key; what a child overrides by; the section code for a section
-  element: figure                            # required: the element in the canonical XHTML
-  class: null                                # optional: the class, when the element alone is not enough
-  kind: object                               # required: paragraph | character | section | list | table | cell | object (§3.2)
-  description: A figure with its caption.    # plain language
-  meaning:                                   # the semantic attributes processors write on the element (§3.5)
-    epub_type: null                          #   the epub:type value, if any
-    role: null                               #   the ARIA or DPUB-ARIA role, if any
-  style: { feature: Figure, role: Caption }  # the style name as three parts (§3.1)
-  css: null                                  # { selector, rule? } or a reference into the master stylesheet
-  structure:                                 # §3.3
-    list_membership: loi
-    required_children: [figcaption]
-  severity: failure                          # notice | warning | failure: of its meaning and structure (§3.4)
-  asserts: [ ]                               # Schematron assertions with this entry as their context (§3.6)
-  disabled: false                            # set through a patch (§8); a disabled entry is kept, never deleted
+- name: figure                               
+  kind: object                              # required: paragraph | character | heading | section | group | list | table | cell | object (§3.2)
+  description: A figure with its caption.   # plain language
+  within: null                              # the container this entry occurs inside, by entry name (§3.1, §3.3)
+  style: { feature: Figure }                # §3.1: on a container, the feature's name as Word and InDesign spell it
+  xhtml:                                    # §3.3: the element and the attributes it carries
+    element: figure                         #   required, except on a heading: the element in the canonical XHTML
+    class: figure                           #   an attribute: its exact value
+    epub:type: null                         #   an attribute: its exact value, a list of allowed values, or true (present, any value)
+    role: null
+    labelled: false                         #   aria-label or aria-labelledby, resolving inside the element
+  structure:                                # §3.4: where it's included and what it contains
+    allowed: [image, figure-caption]
+    required: [figure-caption]
+    nav: loi
+  severity: failure                         # §3.6: severity of a rule violation in the audit: notice | warning | failure
+  assertions: [ ]                           # §3.7: Schematron assertions with this entry as their context
+  disabled: false                           # set `true` to remove a base element from the house schema
+- name: figure-caption
+  kind: paragraph
+  within: figure                            # occurs inside the figure; spelled Figure Caption, selected as figure.figure figcaption.caption
+  xhtml: { element: figcaption, class: caption }
+  style: { role: Caption }                  # §3.1: on a member, the role and modifier of its style name; a heading's outline level
+  levels: [ ]                               # §3.5: a list's numbering and Word styles by depth
 ```
 
-`name`, `element` and `kind` are required.
+- `name` and `kind` are required. 
+- `xhtml.element` occurs on every entry but a `heading`; heading elements (`h1`..`h9`) are derived from the document hierarchy. 
+- `within` names the container, a `section`, a `group` or an `object`, that the entry occurs inside; an entry with no `within` occurs anywhere.
+- A container's `style` holds only `feature`, the name under which the styles of everything within it are spelled; it has no style of its own, since a container is structure. A member's `style` holds `role` and `modifier`, and a `heading`'s its `outline_level`.
 
 ### 3.1 The style name
 
-A style name is held as three parts, **feature**, **role** and **modifier**, and each carrier's spelling is generated from them, because the same pair was spelled four ways across the tools in the earlier systems.
+A style name is held as three parts, **feature**, **role** and **modifier**, and the three are not stated in one place. The `feature` is stated on the feature entry (a box, a case study, a figure), as `style.feature`, spelled as Word and InDesign spell it. Entries that occur only within that feature specify `within` by name; their `style` specifies `role` (Title, Body, Caption) and `modifier` (First, Continued). Body text has no single feature that it occurs `within` — it can occur anywhere. Each carrier's spelling is composed from the parts, and a profile states the parts, never a spelled name. The Word and InDesign style name is the container's feature, then the member's role and modifier, joined by spaces. The XHTML class is the role and the modifier only, each lower-cased and its spaces made hyphens, joined by a hyphen; the feature is not in it, because in the XHTML the feature is the container element itself. A house that marks its features by codes rather than by composed style names (§3.2) gives its containers no `feature`, and the Word name is then the role and modifier alone.
 
-| Parts | Word and InDesign (`tool_name`) | XHTML class (`class_name`) | Enclosing element's class (`feature_class`) |
+| Member's `within` and `style` | Container's `style.feature` | Word and InDesign style name* | XHTML class |
 |---|---|---|---|
-| `{ role: Body }` | `Body` | `body` | none |
-| `{ role: Body, modifier: First }` | `Body First` | `body-first` | none |
-| `{ feature: Case Study, role: Title }` | `Case Study Title` | `title` | `case-study` |
-| `{ feature: Box, role: Text, modifier: First }` | `Box Text First` | `text-first` | `box` |
+| `{ role: Body }` | none | `Body` | `body` |
+| `{ role: Body, modifier: First }` | none | `Body First` | `body-first` |
+| `within: case-study`, `{ role: Title }` | `Case Study` | `Case Study Title` | `title` |
+| `within: box`, `{ role: Text, modifier: First }` | `Box` | `Box Text First` | `text-first` |
 
-In XHTML and CSS the feature is not repeated on every paragraph: it is the class of the enclosing element, and the paragraph carries role and modifier only, so `Box Text First` is `aside.box > p.text-first` and the stylesheet nests. This is the base rule (the pattern of the business-book publisher's stylesheet); a house whose stylesheet wants the feature repeated on each class is a parameter to add when one asks.
+\* The Word and Indesign style name values are expressed as _composed style names_. See below, "Marking a feature in a Word manuscript," for an alternate way of marking feature elements in Word.
 
-`feature` is the apparatus the style belongs to (a box, a case study, a figure) and is empty for body text; `role` is the part within it (Title, Body, Caption); `modifier` distinguishes variants (First, Continued). Only `role` is required. For a `section` the style is the paragraph style that opens it, and the section's heading carries that style's class: `Chapter Title` opens `section.chapter`, whose heading is `h1.title` (the element is the depth, the class is the style); `Head A` opens an interior `section.section` whose heading is `h2.head-a` or deeper. For an `object` the style is the paragraph style of its caption. A feature names the class of a section or object entry: `Box` is `aside.box`, `Copyright` is `section.copyright`, `Figure` is `figure.figure`. A house that does not adopt the three-part naming writes the whole style name in `role` and leaves the other parts empty; the generated spellings are the same, and only the grouping of styles by feature is lost.
+In XHTML and CSS the feature is not repeated on every paragraph: the paragraph carries role and modifier only, and the selector is the container's element and class, then the member's (§3.3), so `Box Text First` is `aside.box p.text-first` and the stylesheet nests.
+
+Only `role` is required of a member's style, and only `feature` is allowed in a container's.
+
+**A different name in one carrier.** A house whose InDesign styles are not named as its Word styles are, which is common where the two templates grew up apart, states the spelling that differs on the style: `word` or `indesign`, each an exact name that replaces the composed spelling in that carrier alone, with the other carrier still composed. `style: { role: Text, indesign: body }` is `Text` in Word and `body` in InDesign; a list level's style may carry the same. The override is the whole name, so a house whose feature prefix differs in InDesign writes it on each member that differs. The invariants then hold per carrier: names are unique within a container in Word and, separately, in InDesign (§3.8); each template is checked against the profile's names for its own carrier; and the return path from InDesign maps a style back to its entry by the InDesign name. A house that works in one tool only still has both spellings composed and loses nothing. A `heading` entry's style is the heading's paragraph style: `Chapter Title` is the style of `chapter-title`, the heading entry within `chapter`, and it is what opens the chapter in a manuscript. For a `list` the style is the list style (Word's numbering style, InDesign's named list), and each level's paragraph style is in `levels` (§3.5). A `section`, a `group` and an `object` have no style of their own, only the feature their members' styles are spelled under: a section is opened by its heading's style, its code or a break (§3.2), and a caption is a `paragraph` entry within its object (`figure-caption`, spelled `Figure Caption` from the figure's feature). (A house that does not adopt the three-part naming writes the whole style name in `role`, gives its containers no feature, and leaves `within` to the selector; the composed spellings are the same, and only the grouping of styles by feature is lost.)
+
+**`outline_level`.** A `heading` entry's style carries `outline_level`, 1 to 9, and must: it is the outline level the Word template sets on the heading's paragraph style, and the one fact by which a manuscript's sections are nested in the canonical XML when nothing else marks them. It is an attribute of the Word style, not of the XHTML, where depth is nesting (§3.4), and the two are decoupled by design: which heading an editor uses is an editorial choice (for example, Head A then Head C in one section, because the Head Cs of two sections are parallel). 
+
+Nesting follows from the outline levels in sequence. The nesting rule: a heading of outline level *B* opens a new subsection at depth *N + 1* below the preceding section whose heading's outline level *N* is less than *B*, and it closes the intervening sections that have outline level greater than *N*. The depth rises by one whatever the gap in outline levels, so headings Head A, Head C, Head C, Head B (outline levels 2, 4, 4, 3) make one section holding three subsections, with the Head Cs and the Head B as siblings at the same depth. Only a `heading` entry opens a section. 
+
+The outline levels in the Word template are the house's choice and follow from how it marks its features (§3.2): 
+
+- with composed title styles: `Part Title` is outline level 1, `Chapter Title` is outline level 2, and `Box Title` is outline level 3; then Head A to Head D are outline levels 4 to 7. 
+- with one `Title` for every kind of section using codes like `<part One>`: `Title` at outline level 1, then Head A to Head D at outline levels 2 to 5. 
+
+In either case, other block heads — for figures, tables, lists, poetry, etc. — carry an outline level above Head D's, for Word's navigation pane and the lists Word builds from outline levels.
 
 ### 3.2 Kind
 
-`kind` says what kind of thing the entry is, named as editors and typesetters name it, independent of the carrier. Each carrier's style type follows from it, so a profile never names a program's style menu, and the Word marking follows from it too:
+`kind` says what kind of thing the entry is, named as editors and typesetters name it, independent of the carrier format. Each carrier's style type follows from it, so a profile never names a program's style menu, and the Word marking follows from it too:
 
 | `kind` | What it is | Word | InDesign | XHTML |
 |---|---|---|---|---|
 | `paragraph` | a paragraph-level run of text, or a container of one paragraph | paragraph style | paragraph style | block element and class |
 | `character` | a span within a paragraph | character style | character style | inline element and class |
-| `section` | a container of paragraphs that Word has no element for | the opening paragraph's composed style, or a code in its own paragraph named by the entry's `name`, or a section break | the opening paragraph style | `section`, `aside`, `nav`, `blockquote`, `div` and class |
-| `list` | numbering or bullets shared by paragraphs | numbering style | a named list the paragraph styles refer to | `ol`, `ul` and class |
+| `heading` | the heading of a section | paragraph style, with an outline level (§3.1) | paragraph style | `h1` to `h6` by depth, and class; no element is stated |
+| `section` | a sectioning container: a part of the book with a place in its outline, which may have a heading and counts toward the depth of the headings inside it | no style of its own: its heading's style (a `heading` entry, §3.4), or a code in its own paragraph named by the entry's `name`, or a section break | its heading's style | `section`, `aside`, `nav` and class |
+| `group` | a grouping container: paragraphs held together for what they are, with no place in the outline, no heading and no effect on depth | no style of its own: a code, or the run of its paragraphs' styles | none | `div`, `blockquote`, `li` and class |
+| `list` | numbering or bullets shared by paragraphs | a numbering style, and a paragraph style per level (§3.5) | a named list, and the paragraph styles that refer to it by level | `ol`, `ul` and class |
 | `table` | a whole table | table style | table style | `table` and class |
 | `cell` | cells within a table | the conditional parts of a table style (header row, first column and so on); no style of its own | cell style | `th`, `td` and class |
-| `object` | a frame, image or box as an object | the caption's paragraph style | object style, with the caption's paragraph style | `figure`, `img` and class |
+| `object` | a frame, image or box as an object | no style of its own: its caption is a `paragraph` entry within it | object style | `figure`, `img` and class |
 
-**Sections.** The profile does not say how a house marks its sections, because that is a fact about a manuscript, not about a section type: the same house's freelancers will open a chapter with the `Chapter Title` style, with a `<chapter>` code and with a Word section break, and the converter recognises all three, a code taking precedence over a composed style and a composed style over a section break. The profile carries only what each approach consumes: the opening paragraph style (`style`) and the section code, which is the entry's `name`. The template carries what all three need: the composed styles, a `Section` style for code paragraphs, and the outline levels.
+**Marking a feature in a Word manuscript.** A feature, a section, a group or an object with its members, is marked in a Word manuscript in one of two ways, and the choice is the house's:
 
-The element does not decide whether an entry is a section; the kind does. The base's extract (`blockquote`, kind `paragraph`, style `Extract`) is one paragraph in Word, identified by its paragraph style alone and wrapped in the element by the converter; a house's multi-paragraph excerpt (`blockquote`, kind `section`) is opened and closed in the manuscript. An entry of kind `section` whose element cannot contain paragraphs is an error in the profile, which generating the grammar reports. An entry that needs two kinds, a box as a `section` whose text is `paragraph`, is two entries, which is how the base treats `box` and its `Box Text` paragraphs. Generating a template emits a style for each kind the carrier has and skip the rest: Word gets no style for `cell`, and InDesign attaches a `list` to the paragraph styles that use it rather than emitting a style.
+1. **By composed style names.** The feature's members carry styles spelled with the feature first: `Box Title`, `Box Text`, `Box List`. The style name alone places a paragraph in its feature, so the feature opens with its first member's style and closes at the first paragraph not in its styles. This is the commoner way, and the base's: its containers carry a `feature` (§3.1), its titles are one style per kind (`Part Title`, `Chapter Title`, `Box Title`), and the heads section implicitly by outline level.
 
-### 3.3 Structure
+2. **By codes around the feature.** The members carry generic styles, `Title`, `Text`, `List`, with no feature prefix, and a code in a paragraph of its own, in the `Section` style, names the feature: `<box Objectives>` opens it and `</box>` closes it, the code being the entry's `name` and the text after it the feature's number or label. One `Title` style serves every kind of section, part, chapter and box alike, and the kind is the code's. Some houses work this way to keep the Word template small, at the cost of visible codes in the manuscript; their containers carry no `feature`, and `Text` in a box is told from `Text` outside by the open code, as the selector does by the nearest container (§3.3).
 
-`structure` carries what the audit checks and the grammar generator reads for this entry:
+A converter should recognise both methods in any manuscript, and a third method alongside them: Word's own structure, section breaks and the outline levels of headings, which is all an untemplated manuscript has. A code takes precedence over a composed style, and a composed style over a section break. A feature that holds something in another feature's styles needs to use codes, whichever method is being used for the rest of the manuscript. For example, a box with a figure in it needs to use `<box Type>`...`</box>` around it so that the figure can be understand as occuring inside the box. The more structurally complex the content of the manuscript, the more likely the code method will need to be employed.
+
+**Sectioning and grouping.** XHTML distinguishes between its sectioning content (`section`, `aside`, `nav`) and its grouping content (`div`, `blockquote`, `li`); the profile also keeps it as two kinds. A `section` is a part of the book: it has a place in the outline, it may open with a heading, and every heading inside it is one level deeper for it. A `group` holds paragraphs together for what they are and nothing more: the block of cataloguing data on a copyright page in a `div`, an endnote's paragraphs in an `li`, a multi-paragraph excerpt in a `blockquote`. It adds nothing to the document's section/heading hierarchy, and it never appears in the table of contents. A list's items are groups, and a list's depth is its own system (§3.5). An `object` is on the grouping side of the line too: a `figure` is grouping content in XHTML, its caption is a paragraph and not a heading, and it adds nothing to the hierarchy; it is its own kind because the carriers treat it differently (an InDesign object style, no Word style, a place in a list of figures or tables), not because it sections. The base wraps a table in a `figure` as it does an illustration, `figure.table` with its caption listed in the list of tables, so a table and a figure are two features. The element does not decide the kind: for example, the base's extract is a `blockquote` of kind `paragraph`, one styled paragraph in Word, wrapped in the element in the canonical XML; but a house's multi-paragraph excerpt might be a `blockquote` of kind `group`, opened and closed in the manuscript (either by composed style names or by codes, as explained above).
+
+### 3.3 The XHTML form
+
+The `xhtml` block defines what the canonical XHTML holds: the element and the attributes the element carries.
+
+**The selector** for the entry is built from two places: the entry's `within` (§3.1), which sits beside `kind` and not in the `xhtml` block, and the block's own `element` and `class`. It is the `within` entry's selector, then `element`, then `class`: e.g., a box text entry (`within: box, xhtml: { element: p, class: text }`) would have the selector `aside.box p.text`. The container's selector applies as an ancestor, not as a parent, so the paragraph may sit in a list or a quotation inside the box. An element matches the entry with the nearest enclosing `within`; an entry with no `within` is the fallback for its element and class, so `p.text` in a chapter selects the `text` element, while `p.text` in a box selects the `box-text` element. In the Schematron the rules are ordered by that specificity, and the grammar's class lists are per element, so the two never disagree. Selectors are unique across the resolved profile (§3.8). 
+
+A `heading` entry states no element, because its element is its depth (§3.4): its selector is its container's, then the class on any of `h1` to `h6`, so `chapter-title` has selectors `section.chapter h1.title` to `section.chapter h6.title`, and `head-a`, which has no container, has selectors `h1.head-a` to `h6.head-a` and occurs anywhere. 
+
+The entry's `within` is not a placement constraint: where an entry may sit is stated by the container's `structure.allowed` (§3.4) or, for a container with no such list, by an assertion on the entry (§3.7).
+
+**The attributes** are the rest of the block's keys, each spelled as it is written in the XHTML (`class`, `epub:type`, `role`, `scope`, `id`, `data-language`), and each a requirement the Schematron carries as one rule, `vocab.<entry>.attribute.<name>`, at the entry's severity (§3.6). A value is one of four forms:
+
+| Value | Meaning | Example |
+|---|---|---|
+| a string | a regular expression the whole value must match, as the metadata policy's `text` is (§4); a literal matches itself | `role: doc-chapter`, `id: '[a-z][a-z0-9-]*'` |
+| a list of strings | the attribute is present, and its value matches one of them | `scope: [col, row, colgroup, rowgroup]` |
+| `{ set: <name> }` | the attribute is present and its value is in the named value set (§6) | `lang: { set: language }` |
+| `true` | the attribute is present, with any value | `cite: true` on a quotation that must say where it is from |
+
+A literal that contains a character the regular expression syntax reserves is escaped, so a media type is written `image/svg\+xml`; the base has few such values. Four attributes are token lists in XHTML, `class`, `epub:type`, `role` and `bps:cond`, and a requirement on one of them is read per token: a string means a token matches it, a list means at least one token matches one of them, and a set means every token is in the set.
+
+A value set is a named, cited vocabulary of attribute values declared once at the top level, such as the base's `language`, `epub-type` and `dpub-role` (see §6). `lang` and `xml:lang` are never `true`: a language attribute must hold a language tag, so the base writes them as `{ set: language }`.
+
+`class` is the attribute the selector reads, and the grammar's class-choice lists follow from it. `epub:type` takes its values from the EPUB 3 Structural Semantics Vocabulary 1.1 (still part of EPUB 3.3; reading systems act on a few values, `noteref` and `footnote` for pop-up notes, `pagebreak` for page lists) and `role` from WAI-ARIA 1.2 and DPUB-ARIA 1.1 (what assistive technology reads; the W3C's authoring guide maps `epub:type` values to roles and recommends `role` for accessibility). A house that does not want `epub:type` written leaves it out; the base carries both where both exist. The base's `table` carries `role: table` and its header cell `scope` with the four values, so a layout table (`role="presentation"`) and an unscoped header are findings against those entries, with no rule outside the profile.
+
+**`labelled`** is the one requirement that is not a single attribute: the element carries `aria-label`, or `aria-labelledby` naming an id inside it, so that assistive technology announces the section by name. Its rule is `vocab.<entry>.labelled`.
+
+### 3.4 Structure
+
+`structure` is what is checked of the entry's contents. All of it is optional, and every name in it is an entry name, not an element name, so a constraint survives a house renaming its classes:
 
 | Field | Type | Meaning |
 |---|---|---|
-| `parents` | list of entry names | allowed parents; empty means unconstrained here |
-| `required_children` | list of entry names | entries that must appear inside |
-| `forbidden_children` | list of entry names | entries that must not appear inside |
-| `allowed_children` | list of entry names | the only entries that may appear directly inside, beside the section head or a figure's caption: the grammar generator writes the entry its own content model (`bps.entry.copyright`, chosen by the entry's class), and a Schematron rule names the stray child. Only on a block container (`section`, `aside`, `nav`, `div`, `blockquote`, `figure`) with a class; never beside `forbidden_children`; a superset of `required_children` |
-| `heading_level` | integer | outline depth where the element is a heading; depth, not visual class |
-| `outline_level` | integer, 1 to 9 | on a section: the outline level of its opening style in a manuscript (1 for a chapter title, 2 for the first interior head), which a template sets on the style and the converter reads back as depth when nothing else marks the section; defaults to `heading_level`, else 1 with no `parents`, else one more than the first parent's |
-| `labelled` | boolean | the entry must carry `aria-label` or `aria-labelledby` |
-| `list_membership` | `loi` \| `lot` \| `none` | membership of a generated list (illustrations, tables) |
-| `table_kind` | `data` \| `layout` | where the element is a table; the audit flags `layout` |
-| `headings` | `continue` \| `restart` | for a container of paragraphs such as boxed matter: whether heading levels inside it continue from the surrounding section (the DAISY Knowledge Base's recommendation, the default) or restart |
+| `allowed` | list of entry names | the only entries that may appear directly inside: the grammar gives the entry its own content model (`bps.entry.copyright`, chosen by its class), and a Schematron rule names a stray child. On any entry whose element has content: a container's children, a paragraph's or heading's inline entries, a list's items, a table's cells. Absent, the entry admits what the hand-written grammar admits for its element and kind (`base.rnc`'s inline content for a paragraph, say); given, exactly these and nothing else. A superset of `required` |
+| `required` | list of entry names | entries that must each appear directly inside |
+| `heading` | `{ required: boolean, allowed: list of entry names }` \| `none` | on a `section` entry only: whether it has a heading, and the `heading` entries it may be (e.g., a chapter entry with `{ required: true, allowed: [chapter-title] }`); `required: false` admits a heading without demanding one; `heading: none`, the default, admits none. The heading comes first, and its element is `h1` to `h6` by depth, never stated |
+| `nav` | an entry name | the `nav` entry whose list points at this entry (`loi`, `lot`, `loa`, `lov`, or a house's); the entry carries an `id` for the list to name, and the list is complete when it names every one |
 
-All of `structure` is optional. Names in `parents` and the children lists are entry names, not element names, so a constraint survives a house renaming its classes.
+A section's content model is its heading, then `allowed`; a group's and an object's is `allowed`, an object's caption among them. There is no child a container with an `allowed` list admits that `structure` does not name. For text, the common case needs no list: a paragraph with no `allowed` takes the grammar's inline content, every active `character` entry and the unstyled inline elements the base grammar defines once for all text, as a house grammar defines its common inline set once; `allowed` on a paragraph or heading is for the exceptions, a chapter heading that admits only its number and its title proper, or a code listing that admits no inline entry at all. The common attributes of every element, `id`, `lang`, `dir` and the `bps:` attributes, are likewise the hand-written grammar's, stated once, and an entry's `xhtml` adds the attributes that are its own.
 
-### 3.4 Severity
+**Levels are position.** A heading's level is the depth of its enclosing `section` entries, and a `group` or an `object` between them adds nothing: a chapter in its own content document opens with `h1`, and the same chapter nested in a part's document with `h2`, and the base's `struct.heading.sequence` holds every heading to it. No entry states a level, and no class repeats one: the base's interior section is one entry, `section.section`, at whatever depth it sits. Which of Head A to Head D its heading carries is the editor's choice, stated by the heading entry (§3.1), not by the depth. The same holds for a list nested in a list and an index entry nested in an entry: the depth is the nesting, and the Word style follows from it (§3.5).
+
+**A group is not a section.** An `li` that holds paragraphs, the base's `endnote`, and a `div` that holds a block of a copyright page are `group` entries (§3.2): they take `allowed` and `required` like a section, never `heading`, and a heading inside one is at the depth of the nearest enclosing section. An `li` group's nesting is its list's, so a list inside it is a level of the list (§3.5), never a section.
+
+What is not position stays a class. The first paragraph after a heading is first by position, but the first after an extract or a list is an editorial decision, set full out when it continues the interrupted paragraph and indented when it begins a new one, so `text-first` remains an entry, and two `assertions` in the base hold `text` and `text-first` to their assigned positions. A paragraph after a space break (`text-break`) and a line of verse at its indent (`poetry-1`) are the editor's and the poet's, and no neighbour tells them.
+
+### 3.5 List Levels
+
+A `list` entry has a Word style per depth, and states them as `levels`, a map keyed by the level number as Word and InDesign count it, 1 for the outermost, each with its numbering; the depth of a list in the XHTML chooses its level:
+
+```yaml
+- name: list-number
+  kind: list
+  description: A numbered list.
+  xhtml: { element: ol, class: list-number }
+  style: { role: List Numbers }                    # the list style: Word's numbering style, InDesign's named list
+  levels:
+    1: { number: decimal,     text: "%1.", style: { role: List Number, modifier: '1' } }
+    2: { number: lower-alpha, text: "%2.", style: { role: List Number, modifier: '2' } }
+    3: { number: lower-roman, text: "%3.", style: { role: List Number, modifier: '3' } }
+- name: box-list
+  kind: list
+  within: box
+  xhtml: { element: ul, class: list }
+  style: { role: Lists }                           # spelled Box Lists, from the box's feature
+  levels:
+    1: { text: "•", style: { role: List } }                 # Box List: no number, so no `number`
+```
+
+| Field | Type | Meaning |
+|---|---|---|
+| `number` | string, or absent | the numbering of the level, in CSS's `list-style-type` vocabulary (`decimal`, `lower-alpha`, `upper-alpha`, `lower-roman`, `upper-roman`, …), extended with what CSS has no keyword for as the standard meets it. Absent, or `null`, which means the same, the level is not numbered and its marker is `text` |
+| `text` | string | the number text, with `%1` to `%9` standing for the number at each level, as Word writes it: `%1.` for a plain number, `%1.%2.` for legal numbering, the bullet character for a bullet. In the InDesign template it is the `^1` form, and in the stylesheet partial CSS counters |
+| `style` | a style name | the paragraph style of items at this level (§3.1); its modifier is conventionally the level number, quoted so that YAML reads it as a word (`'2'`), which spells Word's own `List Number 2` |
+
+The keys run from 1 without a gap, to 9 at most, which is as many as Word has; a patch may change a level field by field or remove the deepest with `null` (§8), and the result keeps the run. YAML reads the keys as integers; in JSON, and so in the canonical form a profile's hash is taken from, they are the strings `"1"` to `"9"`.
+
+A list's `levels` are the numbering definition every carrier builds: in Word, one numbering instance per list style, each level with its number format, its text and a link to its paragraph style, and each paragraph style naming the list and its level, so a level is never left to inheritance; in InDesign, a named list and the paragraph styles that name it by level; in the stylesheet, a partial of `list-style-type` and counters by depth that follows from `levels` (`css/README.md`), which the rest of the stylesheet imports rather than restating. Indents and spacing are the template's and the stylesheet's typography, not the profile's.
+
+A list is grouping, not sectioning (§3.2): an item holds its paragraphs as a group does, and a list's depth is its own system, not the headings'. A list paragraph's depth in the canonical XML is the list level its paragraph style names, never an outline level, and a list's styles carry none; a run of list paragraphs is one list, a paragraph at a deeper level opens a list inside the item before it, and a heading never opens or closes a list. The outline-level rule of §3.1 nests sections and knows nothing of lists. A list item that carries attributes of its own (the index's `li`, with `epub:type: index-entry`) is its own entry, `within` the list, and takes no part in `levels`.
+
+### 3.6 Severity
 
 `severity` is the one vocabulary every finding uses:
 
@@ -127,29 +227,17 @@ All of `structure` is optional. Names in `parents` and the children lists are en
 | `warning` | must be reviewed where the house says so; makes a title `conditional` |
 | `failure` | blocking; makes a title `failed` |
 
-An entry's `severity` is the severity of the findings of the rules generated from its `meaning` and `structure` (§3.6), and `failure` when it sets none; each of its assertions states its own. A check in the audit section (§9) carries its own.
+An entry's `severity` is the severity of the findings of the rules that follow from its `xhtml` and `structure` (§3.7), and `failure` when it sets none; each of its assertions states its own. A check in the audit section (§9) carries its own.
 
-### 3.5 Meaning
+### 3.7 Assertions
 
-`meaning` holds exactly the semantic attributes a processor writes on the element and the audit expects to find there, each drawn from a published vocabulary:
-
-| Field | Vocabulary | Status |
-|---|---|---|
-| `epub_type` | EPUB 3 Structural Semantics Vocabulary 1.1 | still part of EPUB 3.3, not deprecated; reading systems act on a few values (`noteref` and `footnote` for pop-up notes, `pagebreak` for page lists); some values in the vocabulary are themselves deprecated |
-| `role` | WAI-ARIA and DPUB-ARIA 1.1 | what assistive technology reads; the W3C's authoring guide maps `epub:type` values to roles and recommends `role` for accessibility |
-
-A house that does not want `epub:type` written leaves it empty in its profile; the base carries both where both exist. The plain-language description of an entry is `description`, at the entry level, not part of `meaning`.
-
-### 3.6 Assertions
-
-Everything the grammar cannot state is Schematron, and the profile is where Schematron is written. An assertion is one rule: an XPath 3.1 test that must hold, the message a reader sees when it does not, a severity, a citation and a stable id. On an entry, the context is the entry's element and class and is not written; at the profile level (§2, `asserts`), the assertion carries its own `context`.
+Everything the grammar cannot state directly is stated as Schematron assertions, and the profile is where these assertions are written. An assertion is one rule: an XPath 3.1 `test` that must hold, the `message` a reader sees when it does not, a `severity`, a `citation` and a stable `id` to identify the test. On an entry, the context is the entry's selector (§3.3) and is not written; at the profile level (§2, `assertions`), the assertion carries its own `context`.
 
 ```yaml
 - name: footnote
-  element: aside
-  class: footnote
   kind: paragraph
-  asserts:
+  xhtml: { element: aside, class: footnote, epub:type: footnote, role: doc-footnote }
+  assertions:
     - id: note.backlink
       test: "(.//a)[1][contains-token(@role, 'doc-backlink')]"
       message: A note's first link is a backlink to its reference.
@@ -158,7 +246,7 @@ Everything the grammar cannot state is Schematron, and the profile is where Sche
 ```
 
 ```yaml
-asserts:
+assertions:
   - id: struct.lang.document
     context: "/h:html"
     test: "exists(@lang) and @lang = @xml:lang"
@@ -167,44 +255,81 @@ asserts:
     citation: EPUB 3.3 Content Documents §2.4.3; WCAG 2.2 3.1.1
 ```
 
-**Parameters.** What a house may tune in an assertion is a parameter beside its test, never a constant inside it. `parameters` maps a variable name to a string, a number, a boolean, a list of them (an XPath sequence) or a map of them by string key (an XPath map, whose values may be lists); the test reads each as `$name`, and the generator writes each as a Schematron `let` in the assertion's rule, so the Schematron a house generates carries the house's values. A house that tunes a base assertion restates it whole under its id, with its own parameters.
+A constraint an entry can state for itself is stated on the entry, so the constraint is written, cited and patchable by id. For example, where a chapter's endnotes may sit, when the chapter container has no `allowed` list; in the following test, a chapter's endnotes sit directly inside the chapter: `exists(parent::h:section[contains-token(@class, 'chapter')])`.
+
+Profile-level assertions are for what crosses entries: the document's language, heading sequence, the uniqueness of labels.
+
+The Schematron carries one rule per assertion, per attribute of `xhtml` and per `structure` field, with the id, severity and citation carried as rule properties, so that a finding from any validator names the rule the way every other finding does and the audit section (§9) can list it as must-review. The base's own constraints are written this way, in `base.yaml`, each with its check-catalogue id and public citation; a house adds its own with a citation to its style guide. Ids are unique across the resolved profile, a profile-level assertion must have a context and an entry's must not, and a test that does not parse is an error in the profile. A child overrides a base assertion by restating its id and disables one with `disabled: true`, as with entries.
+
+**Parameters.** What a house may tune in an assertion is a parameter beside its test, never a constant inside it. `parameters` maps a variable name to a string, a number, a boolean, a list of them (an XPath sequence) or a map of them by string key (an XPath map, whose values may be lists); the test reads each as `$name`, and each is written as a Schematron `<let>` in the assertion's rule, so a house's Schematron carries the house's values. A house that tunes a base assertion restates it whole under its id, with its own parameters.
 
 ```yaml
-asserts:
+assertions:
+  - id: struct.heading.as-paragraph
+    context: "h:p"
+    parameters: { classes: [title, head-a, head-b, head-c, head-d] }
+    test: "empty(tokenize(@class)[. = $classes]) or (@role = 'heading' and exists(@aria-level))"
+    message: A paragraph does not carry a heading's class unless it stands as a heading deeper than six (role heading, aria-level).
+    severity: failure
+    citation: WCAG 2.2 1.3.1; DAISY Knowledge Base html/headings
+```
+
+**Variables of the test's own.** Independently of parameters, a test may bind names for itself with XPath's `let … return`, to say a thing once and use it twice. These are the assertion's, not the house's: nothing outside the test sets them, and a house that wants a different value changes the test. The two are different things with one word between them, the Schematron `<let>` that `parameters` becomes and the XPath `let` the author writes, and neither needs the other.
+
+```yaml
+assertions:
+  - id: struct.aside.label-unique
+    context: "h:aside[@aria-label]"
+    test: "let $l := @aria-label return count(//h:aside[@aria-label = $l]) = 1"
+    message: Boxed-matter labels are unique within the document.
+    severity: warning
+    citation: WCAG 2.2 2.4.6; DAISY Knowledge Base html/asides
+```
+
+An assertion may use both. The skip-link rule takes the link's class and text from the house and binds the block the link must precede for itself:
+
+```yaml
+assertions:
   - id: table.skip-link
     context: "h:table"
     parameters: { class: table-skip, text: Skip the table }
-    test: "… $b/preceding-sibling::*[1][self::h:p][contains-token(@class, $class)]/h:a[normalize-space(.) = $text] …"
+    test: >-
+      @role = ('presentation', 'none') or empty(.//h:th) or
+      (let $b := (ancestor::h:figure[1], parent::h:div, .)[1],
+           $a := $b/preceding-sibling::*[1][self::h:p][contains-token(@class, $class)]
+                   /h:a[normalize-space(.) = $text][starts-with(@href, '#')]
+       return exists($a) and exists($b/following-sibling::*[1][@id = substring($a[1]/@href, 2)]))
     message: A skip link with the profile's text comes just before a data table and targets the element just after it.
     severity: warning
     citation: DAISY Knowledge Base html/tables (skip links); WCAG 2.2 2.4.1 (bypass blocks)
 ```
 
-A constraint an entry can state for itself is stated on the entry, not as a profile-level assertion over every element of its kind: labelling is `structure.labelled`, from which the generator writes one rule per entry (`vocab.chapter.labelled`), so one missing label is one finding with one id. Profile-level assertions are for what crosses entries: the document's language, heading sequence, the uniqueness of labels.
+**The rules beside the assertions.** The Schematron also carries one rule for each attribute of `xhtml` and each `structure` field of each active entry, with the id `vocab.<entry>.<aspect>`, the entry's severity (failure when it sets none), a citation, and the catalogue check it belongs to as a property: `attribute.<name>` (`struct.semantics.required`), `labelled` (`struct.section.labelled`), `allowed` and `required` (`struct.grammar`), `heading` (`struct.heading.sequence`: the heading is present where required, is one of the heading entries admitted, and comes first) and `nav` (`nav.loi-lot.required`: a member carries an id for the list to point at, and the check reads from the profile which entries each list names). A finding from one of these rules names the entry, so `vocab.chapter.attribute.role` says which entry's role is missing.
 
-The grammar generator emits one Schematron rule per assertion and per `structure` field, with the id, severity and citation carried as rule properties, so a finding from the validator names the rule the way every other finding does and the audit section (§9) can list it as must-review. The base's own constraints are written this way, in `base.yaml`, each with its check-catalogue id and public citation; a house adds its own with a citation to its style guide. Ids are unique across the resolved profile, a profile-level assertion must have a context and an entry's must not, and the generator rejects a test that does not parse. A child overrides a base assertion by restating its id and disables one with `disabled: true`, as with entries.
+**Namespaces.** Schematron has no default namespace, so XPath in an assertion names elements by prefix, and the prefixes it may use are those the resolved profile binds in `namespaces` (§5): the base's six, `h` for XHTML (`h:section`, `.//h:a`), `epub` (`@epub:type`), `bps` for the standard's extensions, `math` for MathML, and `xs` and `xml`, and any the house adds. The Schematron declares each as an `<ns>`, and a test that uses a prefix the profile does not bind is an error in the profile. 
 
-**The rules generated beside the assertions.** The generator also writes one rule for each `meaning` and each `structure` field of each active entry, with the id `vocab.<entry>.<aspect>`, the entry's severity (failure when it sets none), a citation, and the catalogue check it belongs to as a property: `meaning` (`struct.semantics.required`), `parents`, `required-children` and `forbidden-children` (`struct.grammar`), `heading-level` (`struct.heading.sequence`), `labelled` (`struct.section.labelled`), `list-membership` (`nav.loi-lot.required`: a member carries an id for the list to point at) and `table-kind` (`table.data-vs-layout`). `headings` is read by the heading assertions rather than generating a rule. A finding from a generated rule names the entry, so `vocab.chapter.meaning` says which entry's meaning is missing.
+What the profile does not allow, deliberately: a Schematron rule that is not in the profile. A house may write its Schematron file by hand or have it written, but every rule in it is one of the profile's, an assertion or a rule that follows from an entry, with its id, severity and citation, so that the rules stay in the profile with the rest of the house's knowledge and the audit can explain every finding by rule id.
 
-**Namespaces.** Schematron has no default namespace, so XPath in an assertion names XHTML elements with the prefix `h`: `h:section`, `.//h:a`. The other prefixes bound for every assertion are `epub` (`http://www.idpf.org/2007/ops`, for `@epub:type`), `bps` (`https://bookproductionschema.org/ns`), `m` (MathML) and the standard `xs`, `xml`. The context the generator writes for an entry uses the same prefixes: `h:aside[contains-token(@class, 'footnote')]`.
+### 3.8 What is enforced on a profile
 
-What this does not allow, deliberately: a house cannot ship a hand-written Schematron file. Generated rules keep ids, severities and citations in the profile with the rest of the house's knowledge, and keep the audit able to explain every finding by rule id.
-
-### 3.7 What the validator enforces
-
-The vocabulary has principles a profile must keep ([`vocabulary-principles.md`] (`vocabulary-principles.md` in the standard) §1). Those that are properties of the profile are checked every time a profile is validated and resolved, and every problem is reported, one per line; those that are properties of a document are assertions in the base (§3.6) and run on every document.
+The vocabulary has principles a profile must keep ([`vocabulary-principles.md`] (`vocabulary-principles.md` in the standard) §1). Those that are properties of the profile are checked every time a profile is validated and resolved, and every problem is reported, one per line; those that are properties of a document are assertions in the base (§3.7) and run on every document.
 
 | Rule | Why |
 |---|---|
 | Entry names are unique | a name is a key and a section code |
-| No entry's element is `h1` to `h6` | a heading's element is its depth; the section entry carries the heading's style |
-| A `section` entry's element contains paragraphs: `section`, `aside`, `nav`, `blockquote`, `div`, `li`, `bps:unit` | a section is a container |
-| `heading_level` is on a `section` entry and between 1 and 6 | it is the depth of that section's heading |
-| A `paragraph`, `character` or `list` entry's class is its style's class (role and modifier, hyphenated) | one spelling, generated |
-| A style's feature names the class of a `section` or `object` entry | the feature is the enclosing element |
-| No two active entries share a style name, and no two share a feature and class within one kind of style | a composed class maps one to one to a Word and an InDesign style |
-| Names in `structure` are entries; none is both required and forbidden | constraints survive a house renaming its classes |
-| A styled `character` entry requires no styled `character` child | spans do not nest; generated spans (a number around its ordinal) have no style and may group |
+| Selectors (the `within` entry, `element`, `class`) are unique among active entries | an element is one entry |
+| A `heading` entry states no element, and no other entry's element is `h1` to `h6` | a heading's element is its depth |
+| A `section` entry's element is sectioning content: `section`, `aside`, `nav`; a `group` entry's is grouping content: `div`, `blockquote`, `li` | the kind is stated, and XHTML's own distinction holds the element to it |
+| `heading` is on a `section` entry and names `heading` entries; `outline_level` is on a `heading` or `paragraph` entry's style, required on a heading's and absent from a list's levels; `levels` is on a `list` entry, keyed 1 to 9 without a gap, each level with a `text` and a `style`, and `number` a `list-style-type` keyword when given | they are facts about sections, headings and lists, and Word has nine list levels |
+| `within` names a `section`, `group` or `object` entry | containment is a reference to an entry, so it survives a house renaming its classes |
+| A `section`, `group` or `object` entry's `style` holds `feature` alone, and any other entry's holds no `feature`; a container some entry is `within` has one | the feature is the container's, stated once; a container is otherwise structure, and its heading or caption carries the style |
+| `nav` names a `nav` entry; names in `structure` are entries | constraints survive a house renaming its classes |
+| A `paragraph`, `character`, `heading` or `list` entry's class is its style's class (role and modifier, hyphenated) | one spelling, composed from the parts |
+| No two active entries `within` one container (or none) spell the same style name in a carrier, Word's and InDesign's counted separately with their overrides applied, or share a class, within one kind of style; a list's level styles count | a style name and a class each map to one entry given the container, which the open code or composed style tells in a manuscript, as the nearest container tells the selector in the XML; a house that composes its names has no two alike anywhere |
+| An attribute value is a non-empty string that compiles as a regular expression, a non-empty list of them, a `set` the resolved profile declares (or `conditions`), or `true`; `class` is a literal string; `lang` and `xml:lang` are never `true` | the Schematron carries a rule for each, and a language attribute must be a language tag |
+| A value set has a citation and exactly one of `values` (non-empty) or `pattern`; set names are unique | a set is a cited vocabulary, closed or open |
+| Every prefix used in an `element`, an attribute key or an assertion test is bound in `namespaces`; the base's six prefixes are bound to their URIs and to no other; the house grammar's declarations agree with the profile's | one binding per prefix, stated once, shared by the grammar, the vocabulary and the Schematron |
+| A styled `character` entry requires no styled `character` child | spans do not nest; the spans written around a number's ordinal have no style and may group |
 
 A disabled entry is kept but takes no part in the one-to-one rules, so a house that disables an entry may reuse its style name.
 
@@ -218,11 +343,10 @@ metadata_policy:
       attributes: { }                   # attributes the element must carry; each value a regex matched in full
       text: null                        # a regular expression the text must match in full
       citation: EPUB 3.3 §3.4.3         # required: the public specification or guidance cited
-      since: null                       # the guidance version and date the rule was taken from
       tool_conditions: [ ]              # tool versions the rule is conditional on, such as "epubcheck >=5.0"
-      severity: null                    # failure when not set; a specification's SHOULD is a warning
+      severity: null                    # of the finding when the rule is not met: failure when not set; a specification's SHOULD is a warning
       reason: null                      # why the rule exists, in a sentence (every prohibition has one)
-      disabled: false                   # set through a metadata patch (§8)
+      disabled: false                   # set `true` to remove a base rule from the house policy (§8)
   prohibited: [ ]                       # the same rule shape: entries that must be absent
   guidance:                             # the public guidance the policy follows
     - { source: EPUB Accessibility 1.1, version: null, date: "2026-11-01", url: https://www.w3.org/TR/epub-a11y-11/ }
@@ -263,15 +387,29 @@ templates:
   indesign: { path: templates/indesign/base.indt }
 ```
 
-**The house grammar.** The base grammar (`grammar/base.rnc`) includes `house.rnc`, the include point where a house adds the XHTML elements its vocabulary names that the base grammar lacks: `bps.house.flow` for block elements and `bps.house.inline` for inline ones, each `notAllowed` in the base. A house that adds such elements writes its own `house.rnc` by hand, under `profiles/<house>/grammar/`, defining them with their class patterns from the house's generated `classes.rnc` (Book Production Press's adds `pre`, `code` and `dfn`), and names it in `grammar.house`. It adds XHTML elements there and `bps:` tokens in its vocabulary, never `bps:` elements (`docs/extensions.md` §10). The house's `classes.rnc` and `schematron/house.sch` are generated beside it for the resolved profile, the base's entries and rules included, and a validation under the house composes the base's `base.rnc`, `bps.rnc` and `package.rnc` with the house's `classes.rnc` and `house.rnc` and runs the house's Schematron in place of the base's. Like a stylesheet, the file is named by path and identified by its SHA-256, which is recorded beside the path in development and pinned at release; a released profile names it by hash. Under `extends`, `grammar.house` is the child's when set, else the parent's, and a layer may not carry it. The base names none.
+**The house grammar.** The base grammar (`grammar/base.rnc`) includes `house.rnc`, the include point where a house adds the XHTML elements its vocabulary names that the base grammar lacks: `bps.house.flow` for block elements and `bps.house.inline` for inline ones, each `notAllowed` in the base. A house that adds such elements writes its own `house.rnc` by hand, under `profiles/<house>/grammar/`, defining them with their class patterns from the house's `classes.rnc` (Book Production Press's adds `pre`, `code` and `dfn`), and names it in `grammar.house`. It adds XHTML elements there and `bps:` tokens in its vocabulary, never `bps:` elements (`docs/extensions.md` §10). The house's `classes.rnc` and `schematron/house.sch` follow from the resolved profile beside it, the base's entries and rules included, and a validation under the house composes the base's `base.rnc`, `bps.rnc` and `package.rnc` with the house's `classes.rnc` and `house.rnc` and runs the house's Schematron in place of the base's. Like a stylesheet, the file is named by path and identified by its SHA-256, which is recorded beside the path in development and pinned at release; a released profile names it by hash. Under `extends`, `grammar.house` is the child's when set, else the parent's, and a layer may not carry it. The base names none.
+
+**Namespaces.** Every prefix the grammar, the vocabulary and the assertions use is bound once, at the top level, in `namespaces`, prefix to URI. The base binds its six explicitly, and no profile may rebind them:
+
+```yaml
+namespaces:
+  h: http://www.w3.org/1999/xhtml
+  epub: http://www.idpf.org/2007/ops
+  bps: https://bookproductionschema.org/ns
+  math: http://www.w3.org/1998/Math/MathML
+  xs: http://www.w3.org/2001/XMLSchema
+  xml: http://www.w3.org/XML/1998/namespace
+```
+
+A house adds its own (`kp: https://koganpage.com/ns`), merged by prefix under `extends`, and may then use it in all three places: an entry's `element` or an attribute key (`kp:note`, `kp:source`), the house grammar, which declares the same prefix with the same URI and defines the elements and attributes, and an assertion's test. A house may add namespaced elements as well as attributes; the rule in `extensions.md` §9 that keeps new elements out of a house's hands applies to the standard's own `bps:` namespace, which is not a house's to extend, and not to a namespace the house owns. The grammar requires a document to declare every house namespace it uses on its root, as it does `epub` and `bps`; the Schematron declares an `<ns>` for every bound prefix; and the canonical JSON a profile's hash is taken from carries the bindings, so a house that adds one changes its hash as any other change does. A prefix used anywhere in the resolved profile and not bound, a base prefix bound to another URI, and a house grammar whose declaration disagrees with the profile's are each an error in the profile (§3.8). The control file's namespaces are the package grammar's and are not extended this way.
 
 **The profile bundle.** A tool that checks a book may have no copy of the standard's repository, so the files a profile names by hash travel with it: the profile bundle is one zip of `profile.json`, the resolved profile, and `files/<sha256>` for every file the profile names with a hash (the house grammar, and the house, fonts and vendor stylesheets). A reader of a bundle refuses a file whose bytes do not hash to its name, and a bundle that lacks a file the profile names.
 
-A Word template may carry **keyboard shortcuts** and **macros**. Shortcuts are stated per style in the profile; because Windows and Mac keys differ, a house that uses them gets two generated templates, one per platform, from the one manifest. A shortcut names a paragraph or character style of the manifest by its generated name, and its keys as modifiers then one key joined by `+`: `Ctrl`, `Alt` and `Shift` on either platform, `Opt` (or `Option`) and `Cmd` (or `Command`) on a Mac, and a letter, a digit or `F1` to `F24`; it needs `Ctrl`, `Alt` or `Cmd`, so that it never replaces typing, and no two shortcuts on a platform share their keys or their style. The manifest lists them, and the platform templates carry them as Word's key map customisations (the part `word/customizations.xml`, as Microsoft's MS-OI29500 and MS-OE376 specify it): `<house>-windows.dotx` and `<house>-mac.dotx`, beside the platform-neutral template `templates.word` names, which carries none. A check of a platform template against the profile reports a shortcut the template lacks (`word.shortcut.missing`) or binds to other keys (`word.shortcut.different`). Macros are listed by name and purpose so the editorial guide can teach them; the VBA itself lives in the macro-enabled template (`.dotm`), maintained by hand, and a check of the template against the profile reports a listed macro the template lacks. The base carries none until a working editor asks for one.
+A Word template may carry **keyboard shortcuts** and **macros**. Shortcuts are stated per style in the profile; because Windows and Mac keys differ, a house that uses them has two templates, one per platform, from the one manifest. The base states two, which every house inherits: `Ctrl+B` and `Ctrl+I` on Windows, `Cmd+B` and `Cmd+I` on a Mac, bound to the `Strong` and `Emphasis` character styles, so that the keys every writer presses for bold and italic apply a style the conversion keeps rather than direct formatting it must guess at. A shortcut names a paragraph or character style of the manifest by its composed name, and its keys as modifiers then one key joined by `+`: `Ctrl`, `Alt` and `Shift` on either platform, `Opt` (or `Option`) and `Cmd` (or `Command`) on a Mac, and a letter, a digit or `F1` to `F24`; it needs `Ctrl`, `Alt` or `Cmd`, so that it never replaces typing, and no two shortcuts on a platform share their keys or their style. The manifest lists them, and the platform templates carry them as Word's key map customisations (the part `word/customizations.xml`, as Microsoft's MS-OI29500 and MS-OE376 specify it): `<house>-windows.dotx` and `<house>-mac.dotx`, beside the platform-neutral template `templates.word` names, which carries none. A check of a platform template against the profile reports a shortcut the template lacks (`word.shortcut.missing`) or binds to other keys (`word.shortcut.different`). Macros are listed by name and purpose so the editorial guide can teach them; the VBA itself lives in the macro-enabled template (`.dotm`), maintained by hand, and a check of the template against the profile reports a listed macro the template lacks. The base carries none until a working editor asks for one.
 
-A stylesheet is identified by its SHA-256 and the version comment inside the file; the audit's stylesheet check compares the hash in the profile with the file in the package. **No one types a hash.** A profile in development references everything by path: the parent, the layers, the stylesheets, the templates. At release, tooling computes and writes the hashes (each stylesheet's, template's and house grammar's SHA-256, and `extends` and `layers` pinned by the content address of what the path resolved to), and the released profile is what the archive stores and the audit reads. A house editor edits paths; the hashes are the tool's record of what those paths meant on the day. A title may carry a stylesheet of its own that overrides the house's; that needs no permission in the profile, and the audit reports it and checks its selectors against the vocabulary like any other. The base and house stylesheets are authored in SCSS and compiled to plain CSS by a Sass compiler (`css/README.md`); the hash is taken over the compiled file, which is what the package carries. A vendor stylesheet and a per-title stylesheet are plain CSS. A template manifest names the file, its hash when pinned, and any style names the template must define beyond those generated from the vocabulary (`extra_styles`). The Word styles a profile implies are generated from the vocabulary's style names, so the template is checked against the profile rather than maintained beside it.
+A stylesheet is identified by its SHA-256 and the version comment inside the file; the audit's stylesheet check compares the hash in the profile with the file in the package. **No one types a hash.** A profile in development references everything by path: the parent, the layers, the stylesheets, the templates. At release, the hashes are computed and written (each stylesheet's, template's and house grammar's SHA-256, and `extends` and `layers` pinned by the content address of what the path resolved to), and the released profile is what the archive stores and the audit reads. A house editor edits paths; the hashes are the tool's record of what those paths meant on the day. A title may carry a stylesheet of its own that overrides the house's; that needs no permission in the profile, and the audit reports it and checks its selectors against the vocabulary like any other. The base and house stylesheets are authored in SCSS and compiled to plain CSS by a Sass compiler (`css/README.md`); the hash is taken over the compiled file, which is what the package carries. A vendor stylesheet and a per-title stylesheet are plain CSS. A template manifest names the file, its hash when pinned, and any style names the template must define beyond those the vocabulary implies (`extra_styles`). The Word styles a profile implies follow from the vocabulary's style names, so the template is checked against the profile rather than maintained beside it.
 
-## 6. Targets and conditions
+## 6. Targets, conditions and value sets
 
 ```yaml
 targets:
@@ -279,9 +417,21 @@ targets:
 conditions:
   - { name: print,   kind: medium, description: Content that appears only in print. }
   - { name: digital, kind: medium, description: Content that appears only in digital renderings. }
+value_sets:
+  language:
+    citation: BCP 47 (RFC 5646), the well-formedness of a language tag
+    pattern: '[A-Za-z]{2,3}(-[A-Za-z0-9]{1,8})*'
+  epub-type:
+    citation: EPUB 3 Structural Semantics Vocabulary 1.1
+    values: [abstract, acknowledgments, afterword, answer, answers, appendix, …]
+  dpub-role:
+    citation: DPUB-ARIA 1.1
+    values: [doc-abstract, doc-acknowledgments, doc-afterword, …]
 ```
 
 A target is a vendor rendering target the house produces, pointing at the target's rule file in the standard repository. A condition is one token in the conditions vocabulary ([`extensions.md`](extensions.md) §3.1), matched whole and never as a substring; `kind` is `medium` (print against digital and the like), `edition` (an edition or translation) or `target` (a vendor rendering target). Both lists merge by name under `extends`.
+
+**Value sets.** A value set is a vocabulary of attribute values kept somewhere else, a language code, a structural semantic, an ARIA role, declared once by name so that an entry constrains an attribute to it (`lang: { set: language }`, §3.3) rather than copying the list. Each set carries the citation of the vocabulary it comes from and either its `values`, when the vocabulary is closed, or a `pattern`, a regular expression the whole value must match, when it is open and only its form can be checked. The base declares `language`, `epub-type` and `dpub-role`. `lang` is the reason for the form: a language attribute with a value that is not a language tag is wrong, and the set catches it with the same test the metadata policy applies to `dc:language` (§4). A profile's `conditions` are a value set under that name without being declared twice, so `bps:cond: { set: conditions }` holds every token to the conditions the profile defines. A set's name is unique in the resolved profile; a house adds a set or replaces one whole (§8); and an entry that names a set the resolved profile lacks is an error.
 
 ## 7. What is not in the profile
 
@@ -291,9 +441,9 @@ Three things a reader might look for here live elsewhere, each with the thing it
 |---|---|
 | Who may override a finding, whether overrides expire, what a vendor sees of them | `audit.overrides` (§9), beside the determination policy and the override vocabulary |
 | The unit of an EPUB content document (one per top-level section, by split rules, as authored), and every other rendering choice | the target's file: `targets` names `epub` and the vendor targets, and each target's choices are in its own file |
-| Whether heading levels inside boxed matter continue or restart | `structure.headings` on the entry (§3.3) |
+| The level of a heading, a list or an index entry | nowhere: it is the depth in the document (§3.4); a list's Word style for each depth is in `levels` (§3.5), and a heading's is its own entry's (§3.1) |
 
-A house with no parts disables `part` with a patch; the nav generator reads `structure.parents` for nesting. The profile states what things are, what the package must say, what the house ships with and how it composes; judgement about findings is the profile's `audit` section and rendering choices are the targets'.
+A house with no parts disables `part` with a patch; the navigation document nests chapters under the part that contains them. The profile states what things are, what the package must say, what the house ships with and how it composes; judgement about findings is the profile's `audit` section and rendering choices are the targets'.
 
 ## 8. `extends` and resolution
 
@@ -310,33 +460,37 @@ Resolution merges the child over the resolved parent, section by section:
 | Section | Merge rule |
 |---|---|
 | `vocabulary` | by `name`: a child entry replaces the parent's entry of the same name, whole; entries the child does not mention are kept; a new name is added |
-| `vocabulary_patches` | applied after `vocabulary`: each patch names a parent entry and changes only the fields it gives; `structure` replaces whole; `asserts` merge by id; `disabled: true` disables the entry (it is kept, never deleted); a patch naming an entry the parent lacks is an error |
+| `vocabulary_patches` | applied after `vocabulary`: each patch names a parent entry and changes only the fields it gives; `xhtml`, `style` and `structure` merge by field, and an attribute or field set to `null` is removed; `levels` merge by level number, field by field within a level, and a level set to `null` is removed, which only the deepest may be; `assertions` merge by id; `disabled: true` disables the entry (it is kept, never deleted); a patch naming an entry the parent lacks is an error |
 | `metadata_policy.required`, `.prohibited` | by `id`, as `vocabulary` |
 | `metadata_patches` | as `vocabulary_patches`, by `id`, over `required` and `prohibited` |
 | `audit.checks` | by `id`, as `vocabulary` |
 | `audit.tool_severity_map` | by tool and native word: a child mapping replaces the parent's, else is added |
-| `audit.determination.must_review`, `audit.override_vocabulary` | union of the parent's set and the child's, then less the ids the child names in `audit.determination.must_review_removed` and `audit.override_vocabulary_removed`; removing an id the parent's set lacks is an error, as is naming one id both in a set and in its removal list; the removal lists are consumed |
+| `audit.determination.must_review`, `audit.override_vocabulary` | union of the parent's set and the child's, then less the ids the child names in `audit.determination.must_review_disabled` and `audit.override_vocabulary_disabled`; disabling an id the parent's set lacks is an error, as is naming one id both in a set and in its disabled list; the resolved profile keeps the disabled ids listed, as it keeps a disabled entry, and a child enables one again by naming it in the set |
 | `audit.determination.isbn` | the child's when set, else the parent's; `required` is the default and counts as not set, so a child cannot make a parent's `optional` required again |
 | `audit.overrides` | the child's when set, else the parent's |
 | `check_patches` | as `vocabulary_patches`, by `id`, over `audit.checks` |
 | `metadata_policy.guidance` | appended |
 | `grammar.house` | the child's when set, else the parent's |
 | `stylesheets.house`, `.vendor` | the child's when set, else the parent's |
-| `templates.word`, `.indesign` | the child's when set, else the parent's |
+| `templates.word`, `.indesign` | the file (path and hash) is the child's when set, else the parent's; `shortcuts` merge by style and `macros` by name, the child's replacing the parent's of the same key, and `extra_styles` is the union, so a house keeps the base's shortcuts and adds its own |
 | `targets`, `conditions` | by `name`: a child entry replaces the parent's, else is added |
-| `asserts` (profile level) | by `id`, as vocabulary entries; an entry's assertions travel with the entry |
+| `assertions` (profile level) | by `id`, as vocabulary entries; an entry's assertions travel with the entry |
+| `value_sets` | by name; a child's set replaces the parent's whole, and a set named `null` is removed, which is an error while any entry still names it |
+| `namespaces` | by prefix; a child adds prefixes and may not rebind or remove one of the base's, nor remove one that anything in the resolved profile still uses |
 | `description` | the child's when set, else the parent's |
 | `layers` | applied in order after the parent and before the child's own sections, each with the rules above; consumed |
 | `name`, `version` | the child's |
 
-Replacement and patching are kept apart on purpose, the way `kustomize` keeps a resource apart from a patch. An entry in `vocabulary` is whole: it has its required fields, and it replaces the parent's entry of that name entirely, assertions included. A field-level change is asked for explicitly, by putting it in `vocabulary_patches`, where every field is optional and `name` is the key, so a partial entry is never mistaken for a whole one and the schema can say which fields an entry requires:
+Replacement and patching are kept apart on purpose. An entry in `vocabulary` is whole: it has its required fields, and it replaces the parent's entry of that name entirely, assertions included. A field-level change is asked for explicitly, by putting it in `vocabulary_patches`, where every field is optional and `name` is the key, so a partial entry is never mistaken for a whole one and the schema can say which fields an entry requires:
 
 ```yaml
 vocabulary_patches:
   - name: chapter
-    severity: warning          # one field changed; element, kind, style and assertions kept
+    severity: warning          # one field changed; xhtml, kind, style and assertions kept
+  - name: table
+    xhtml: { role: null }      # one attribute no longer required; the rest of xhtml kept
   - name: pagebreak
-    disabled: true             # the smallest patch there is
+    disabled: true             # disables pagebreak in the house profile
 metadata_patches:
   - id: language
     text: "en-GB"
@@ -351,11 +505,11 @@ extends: { path: ../book-production-press/book-production-press.yaml }
 audit:
   determination:
     must_review: [cover.dpi]                  # added to the parent's set
-    must_review_removed: [fig.image.pixels]   # taken out of it
-  override_vocabulary_removed: [vendor-limitation]
+    must_review_disabled: [fig.image.pixels]  # disabled from it
+  override_vocabulary_disabled: [vendor-limitation]
 ```
 
-resolves to `must_review: [cover.pixels.min, table.as-text, cover.dpi]` (the parent's ids in their order, then the child's additions, less the removals) and to the base's override vocabulary without `vendor-limitation`. A removal names only what the parent's resolved set holds, so a typo is an error rather than a removal that does nothing, and an id named in both lists is an error rather than a question of which list wins. A grandchild that wants the id back adds it again. The removal lists are consumed like patches: the resolved profile and its content address never carry them, so a profile that names none resolves to the hash it would have had if the format had never had them.
+resolves to `must_review: [cover.pixels.min, table.as-text, cover.dpi]` (the parent's ids in their order, then the child's additions, less the disabled) with `must_review_disabled: [fig.image.pixels]` beside it, and to the base's override vocabulary without `vendor-limitation`, which is listed as disabled. Disabling names only what the parent's resolved set holds, so a typo is an error rather than a line that does nothing, and an id named in both lists is an error rather than a question of which list wins. This is the one mechanism of `disabled: true` in the shape a set of bare ids allows: the resolved profile keeps what was turned off in view, a grandchild turns an id back on by naming it in the set, and a profile that disables nothing resolves to the hash it would have had if the lists did not exist.
 
 **Layers.** A profile may apply fragments between its parent and its own sections:
 
@@ -373,7 +527,7 @@ The content hash is taken over the resolved profile, so a house's hash changes w
 
 ## 9. The audit section
 
-The profile's rules so far are data the validator runs: metadata rules, assertions, structure. The rest of the audit is checks implemented in code, EPUBCheck, Ace and the audit's own checks on covers, navigation, images and tables, and how every finding, from either source, is judged. That is the `audit` section. It is part of the profile, so one content address covers everything a title was checked against, it merges under `extends` by id like everything else, it is patched with `check_patches`, and a layer may carry it, so a certifier's layer can raise a check's severity.
+The profile's rules so far are data that any validator runs as written: metadata rules, assertions, structure. The rest of the audit is checks implemented in code, EPUBCheck, Ace and the audit's own checks on covers, navigation, images and tables, and how every finding, from either source, is judged. That is the `audit` section. It is part of the profile, so one content address covers everything a title was checked against, it merges under `extends` by id like everything else, it is patched with `check_patches`, and a layer may carry it, so a certifier's layer can raise a check's severity.
 
 ```yaml
 audit:
@@ -400,17 +554,17 @@ check_patches:                          # a house changes one field of a base ch
     severity: failure
 ```
 
-Every check has a stable id, present on every finding it produces, a purpose, a public citation (a house check cites the house's style guide) and the pair of fixtures that must and must not produce the finding. For the base, each check is specified in the standard's `checks/<id>/` catalogue, with its fixtures, precisely enough for any implementation to implement it: conformance is defined by the catalogue, and any audit that runs the checks is one implementation of it. Assertion ids (§3.6) and check ids share one space. The base's audit section works with no house profile at all, because a publisher's first contact with the audit is on their existing files.
+Every check has a stable id, present on every finding it produces, a purpose, a public citation (a house check cites the house's style guide) and the pair of fixtures that must and must not produce the finding. For the base, each check is specified in the standard's `checks/<id>/` catalogue, with its fixtures, precisely enough for any implementation to implement it: conformance is defined by the catalogue, and any audit that runs the checks is one implementation of it. Assertion ids (§3.7) and check ids share one space. The base's audit section works with no house profile at all, because a publisher's first contact with the audit is on their existing files.
 
 The determination is a function of every finding of the audit (the validator's, EPUBCheck's, Ace's and the checks') and this section: `failed` when any finding is a failure; `conditional` when none is but a warning comes from a rule in `must_review`; `clean` otherwise; `error` when any part of the audit did not run, since then nothing is known. `isbn: required` makes a submission that names no ISBN `failed` (`det.isbn.missing`); with `optional` it may name none. Either way an ISBN the submission names must have a valid check digit (`det.isbn.invalid`) and must be one the package states when it states any (`det.isbn.mismatch`); a package that states none is a warning (`det.isbn.absent`). An override in force removes the findings it matches before the determination is made.
 
 ## 10. Reading and validating a profile
 
 - **The schema.** [`profiles/profile.schema.json`] (`../profiles/profile.schema.json` in the standard) is the JSON Schema of a profile document. An editor with JSON Schema support (VS Code with the YAML extension, for one) validates a profile as it is typed when the schema is associated with the file; the profiles in this repository associate it with a first line, `# yaml-language-server: $schema=../profile.schema.json`, which as a comment changes nothing in the profile.
-- **Reading a profile.** A tool that reads a profile loads it (YAML or JSON), validates it against the schema and the rules of §3.7, and resolves it through its parents and layers (§8); it reports every problem with its file, line and column, one per line, rather than stopping at the first. Its identity is the content address of §1.
+- **Reading a profile.** A tool that reads a profile loads it (YAML or JSON), validates it against the schema and the rules of §3.8, and resolves it through its parents and layers (§8); it reports every problem with its file, line and column, one per line, rather than stopping at the first. Its identity is the content address of §1.
 - **The examples.** `profiles/base/base.yaml` is the base; `profiles/book-production-press/book-production-press.yaml` is a house profile that extends it by path, adds four entries and one metadata rule, and sets its own stylesheet and template.
-- **The semantics query.** The profile answers, for an element and class, the entry's `meaning`, and for an element, every entry it may carry; the Word and InDesign style of an entry; and the metadata policy a package must meet.
-- **What is generated from a profile.** The grammar's class lists (`grammar/classes.rnc`) and Schematron (`grammar/schematron/base.sch`), the Word template's style manifest, and the documents marked generated in [`README.md`] (`README.md` in the standard); each names in its first line the profile it is generated from.
+- **The semantics query.** The profile answers, for an element in its context, the entry it is and the attributes it carries (§3.3), and for an element, every entry it may carry; the Word and InDesign style of an entry; and the metadata policy a package must meet.
+- **What follows from a profile.** The grammar's class lists (`grammar/classes.rnc`) and Schematron (`grammar/schematron/base.sch`), the Word template's style manifest, and the documents marked generated in [`README.md`] (`README.md` in the standard). In the standard's own repository these are produced by tool and each names in its first line the profile it follows from; a house may make its own by hand, provided they say what its profile says.
 
 ## 11. Field index
 
@@ -421,16 +575,20 @@ The determination is a function of every finding of the audit (the validator's, 
 | `extends.{path,hash}` | string | neither, either or both | §8 |
 | `description` | string | no | §2 |
 | `vocabulary[].name` | string | yes | §3 |
-| `vocabulary[].element` | string | yes | §3 |
-| `vocabulary[].class` | string | no | §3 |
 | `vocabulary[].kind` | enum | yes | §3.2 |
 | `vocabulary[].description` | string | no | §3 |
-| `vocabulary[].meaning.{epub_type,role}` | string | no | §3.5 |
-| `vocabulary[].style.{feature,role,modifier}` | string | `role` | §3.1 |
-| `vocabulary[].css.{selector,rule}` | string | `selector` | §3 |
-| `vocabulary[].structure.*` | see §3.3 (`parents`, `required_children`, `forbidden_children`, `allowed_children`, `heading_level`, `outline_level`, `labelled`, `list_membership`, `table_kind`, `headings`) | no | §3.3 |
-| `vocabulary[].severity` | enum | no | §3.4 |
-| `vocabulary[].asserts[].{id,test,parameters,message,severity,citation,disabled}` | see §3.6 | `id`, `test`, `message`, `severity`, `citation` | §3.6 |
+| `vocabulary[].within` | entry name | no | §3.1, §3.3 |
+| `vocabulary[].xhtml.element` | string | all but a `heading` | §3.3 |
+| `vocabulary[].xhtml.labelled` | boolean | no | §3.3 |
+| `vocabulary[].xhtml.<attribute>` | string (a regular expression), list of strings, `{ set }`, or `true` (`class` a literal) | no | §3.3 |
+| `value_sets.<name>.{citation,values,pattern}` | string, list of strings, string | `citation`, and one of `values` or `pattern` | §6 |
+| `namespaces.<prefix>` | URI | the base's six, in the base | §5 |
+| `vocabulary[].style.feature` | string | on a container that an entry is `within` | §3.1 |
+| `vocabulary[].style.{role,modifier,outline_level,word,indesign}` | string, string, integer, string, string | `role` on a member; `outline_level` on a `heading` | §3.1 |
+| `vocabulary[].structure.{allowed,required,heading,nav}` | see §3.4 | no | §3.4 |
+| `vocabulary[].levels.<1-9>.{number,text,style}` | see §3.5 | `style`, `text` | §3.5 |
+| `vocabulary[].severity` | enum | no | §3.6 |
+| `vocabulary[].assertions[].{id,test,parameters,message,severity,citation,disabled}` | see §3.7 | `id`, `test`, `message`, `severity`, `citation` | §3.7 |
 | `vocabulary[].disabled` | boolean | no | §8 |
 | `vocabulary_patches[].name` | string | yes | §8 |
 | `vocabulary_patches[].*` | every entry field, optional, plus `disabled` | no | §8 |
@@ -439,13 +597,13 @@ The determination is a function of every finding of the audit (the validator's, 
 | `audit.checks[].{id,purpose,citation,parameters,severity,fixtures,disabled}` | see §9 | `id`, `purpose`, `citation`, `severity` | §9 |
 | `audit.tool_severity_map[].{tool,from,to}` | string, string, enum | all | §9 |
 | `audit.determination.must_review` | list of ids | no | §9 |
-| `audit.determination.must_review_removed` | list of ids | no | §8 |
+| `audit.determination.must_review_disabled` | list of ids | no | §8 |
 | `audit.override_vocabulary` | list of strings | no | §9 |
-| `audit.override_vocabulary_removed` | list of strings | no | §8 |
+| `audit.override_vocabulary_disabled` | list of strings | no | §8 |
 | `audit.overrides.{roles,expires_after_days,vendor_visibility}` | list, integer, enum | no | §9 |
 | `check_patches[].{id,parameters,severity,disabled}` | see §8 | `id` | §8 |
-| `asserts[].{id,context,test,parameters,message,severity,citation,disabled}` | see §3.6 | `id`, `context`, `test`, `message`, `severity`, `citation` | §3.6 |
-| `metadata_policy.required[]`, `.prohibited[]` | rule: `id`, `element`, `attributes`, `text`, `citation`, `since`, `tool_conditions`, `severity`, `reason`, `disabled` | `id`, `element`, `citation` | §4.1 |
+| `assertions[].{id,context,test,parameters,message,severity,citation,disabled}` | see §3.7 | `id`, `context`, `test`, `message`, `severity`, `citation` | §3.7 |
+| `metadata_policy.required[]`, `.prohibited[]` | rule: `id`, `element`, `attributes`, `text`, `citation`, `tool_conditions`, `severity`, `reason`, `disabled` | `id`, `element`, `citation` | §4.1 |
 | `metadata_policy.guidance[].{source,version,date,url}` | string | `source`, `date` | §4.2 |
 | `grammar.house.{path,sha256}` | string | `path` | §5 |
 | `stylesheets.{house,fonts,vendor}.{path,sha256,version}` | string | `path` | §5 |

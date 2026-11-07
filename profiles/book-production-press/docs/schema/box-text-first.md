@@ -6,10 +6,10 @@ The first paragraph in a box, or after a heading in one.
 
 | | |
 |---|---|
-| Element and class | `p.text-first` |
+| Selector | `aside.box p.text-first` |
 | Kind | paragraph |
+| Within | [`box`](box.md) |
 | Word and InDesign style | `Box Text First` |
-| Feature | inside `.box` |
 
 ## CSS
 

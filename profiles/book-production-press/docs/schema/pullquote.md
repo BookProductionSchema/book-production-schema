@@ -6,24 +6,27 @@ A pull quote, repeating text from the page.
 
 | | |
 |---|---|
-| Element and class | `aside.pullquote` |
+| Selector | `aside.pullquote` |
 | Kind | section |
 | `epub:type` | `pullquote` |
 | `role` | `doc-pullquote` |
-| Word and InDesign style | `Pull Quote` (opens the section; its heading is `.pull-quote`) |
-| Section code | `<pullquote>` |
-| Outline level in a manuscript | 1 |
+| Labelled | `aria-label`, or `aria-labelledby` naming an id inside it |
+| Feature | `Pull Quote`: the first part of the style names of everything within it |
+| Code | `<pullquote>` |
+| In a manuscript | the code `<pullquote>`, or a break |
 
 ## Structure
 
-- carries `aria-label` or `aria-labelledby`
+- within it: [`pullquote-text`](pullquote-text.md)
 
 ## Rules
 
 | Rule | Severity | What it says | Citation |
 |---|---|---|---|
-| `vocab.pullquote.meaning` | failure | `pullquote` (aside.pullquote) carries epub:type `pullquote` and role `doc-pullquote`. | EPUB 3 Structural Semantics Vocabulary 1.1; DPUB-ARIA 1.1 §4; EPUB 3.3 Content Documents §2.4 |
+| `vocab.pullquote.attribute.epub-type` | failure | `pullquote` (aside.pullquote) carries epub:type `pullquote`. | EPUB 3 Structural Semantics Vocabulary 1.1; EPUB 3.3 Content Documents §2.4 |
+| `vocab.pullquote.attribute.role` | failure | `pullquote` (aside.pullquote) carries role `doc-pullquote`. | WAI-ARIA 1.2; DPUB-ARIA 1.1 §4 |
 | `vocab.pullquote.labelled` | failure | `pullquote` (aside.pullquote) carries aria-label, or an aria-labelledby that resolves inside it. | WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections |
+| `vocab.pullquote.heading` | failure | `pullquote` (aside.pullquote) has no heading. | Book Production Schema vocabulary (structure.heading) |
 
 ## CSS
 

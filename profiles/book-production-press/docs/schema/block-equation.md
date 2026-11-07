@@ -6,7 +6,7 @@ A display equation: a MathML math element, display block.
 
 | | |
 |---|---|
-| Element and class | `p.block-equation` |
+| Selector | `p.block-equation` |
 | Kind | paragraph |
 | Word and InDesign style | `Block Equation` |
 

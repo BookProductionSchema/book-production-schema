@@ -6,10 +6,10 @@ The paragraph that holds the figure's image.
 
 | | |
 |---|---|
-| Element and class | `p.media` |
+| Selector | `figure.figure p.media` |
 | Kind | paragraph |
+| Within | [`figure`](figure.md) |
 | Word and InDesign style | `Figure Media` |
-| Feature | inside `.figure` |
 
 ## CSS
 

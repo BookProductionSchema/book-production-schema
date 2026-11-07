@@ -9,9 +9,9 @@
     <title>Appendix A: This book's profile</title>
     <link rel="stylesheet" type="text/css" href="../css/fonts.css"/>
     <link rel="stylesheet" type="text/css" href="../css/house.css"/>
-    <meta name="bps:source" content="appendix-a profiles/book-production-press/book-production-press.yaml sha256:7fae77bce806928c75fd37f3a3f62eb9e87445a8c981a2e348c15bae18d96b76"/>
-    <meta name="bps:source" content="appendix-a profiles/book-production-press/README.md sha256:ddf2db5cf6559b43b9dfeb0d61ccc680d364f1796fa80f2db5e169d1c4fdb35b"/>
-    <meta name="bps:source" content="appendix-a docs/profile-format.md sha256:aaacd4573878daed47c9d4711fb7742e5af1c4ff5c44b722a1333ca50052b7f2"/>
+    <meta name="bps:source" content="appendix-a profiles/book-production-press/book-production-press.yaml sha256:10e7cc48f43ef3d9643fb3c2ff197febf6f77903bc8b327258ec5959c173b40f"/>
+    <meta name="bps:source" content="appendix-a profiles/book-production-press/README.md sha256:bf302e24bb4fa3be958f7a720a288b7b1140cdcca14af0112dd5b849831f085c"/>
+    <meta name="bps:source" content="appendix-a docs/profile-format.md sha256:e4fa6edba724531f28f17ac2cf09520704508d16c3493b91fe9695e0f05ee7a5"/>
   </head>
   <body>
     <section id="appendix-a" class="appendix" epub:type="appendix" role="doc-appendix" aria-labelledby="appendix-a-t">
@@ -26,7 +26,7 @@
       <section id="appendix-a-head" class="section" aria-labelledby="appendix-a-head-t">
         <h2 id="appendix-a-head-t" class="head-a">Who the house is</h2>
         <figure id="appendix-a-l1" class="listing">
-          <figcaption><p class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">A.1</span> The profile's opening comment, name, version, parent and description</p></figcaption>
+          <figcaption class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">A.1</span> The profile's opening comment, name, version, parent and description</figcaption>
           <pre class="code-listing" data-language="yaml"># Book Production Press: the standard's own demonstration imprint, and the house of its exemplar,
 # the documentation of the Book Production Schema as a book.
 #
@@ -49,7 +49,7 @@ description: The house profile of Book Production Press, the Book Production Sch
       <section id="appendix-a-code" class="section" aria-labelledby="appendix-a-code-t">
         <h2 id="appendix-a-code-t" class="head-a">Code</h2>
         <figure id="appendix-a-l2" class="listing">
-          <figcaption><p class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">A.2</span> The vocabulary: code</p></figcaption>
+          <figcaption class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">A.2</span> The vocabulary: code</figcaption>
           <pre class="code-listing" data-language="yaml">vocabulary:
   # ------------------------------------------------------------------ code (house)
   - name: code-listing
@@ -93,7 +93,7 @@ description: The house profile of Book Production Press, the Book Production Sch
       <section id="appendix-a-terms" class="section" aria-labelledby="appendix-a-terms-t">
         <h2 id="appendix-a-terms-t" class="head-a">Terms and excerpts</h2>
         <figure id="appendix-a-l3" class="listing">
-          <figcaption><p class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">A.3</span> The vocabulary: terms and excerpts</p></figcaption>
+          <figcaption class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">A.3</span> The vocabulary: terms and excerpts</figcaption>
           <pre class="code-listing" data-language="yaml">  # ------------------------------------------------------------------ terms and excerpts (house)
   - { name: term, element: dfn, kind: character, description: "The defining instance of a term, linked to its glossary entry where the glossary has one.", style: { role: Term } }
   - name: specification-excerpt
@@ -117,7 +117,7 @@ description: The house profile of Book Production Press, the Book Production Sch
       <section id="appendix-a-boxes" class="section" aria-labelledby="appendix-a-boxes-t">
         <h2 id="appendix-a-boxes-t" class="head-a">Boxed matter</h2>
         <figure id="appendix-a-l4" class="listing">
-          <figcaption><p class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">A.4</span> The vocabulary: boxed matter</p></figcaption>
+          <figcaption class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">A.4</span> The vocabulary: boxed matter</figcaption>
           <pre class="code-listing" data-language="yaml">  # ------------------------------------------------------------------ boxed matter (house)
   - { name: conformance, element: aside, class: conformance, kind: section, description: "What conformance to the standard requires, as numbered statements, each a unit of the house's reference scheme.", style: { feature: Conformance, role: Title }, structure: { labelled: true } }
   - { name: conformance-text, element: p, class: text, kind: paragraph, description: A paragraph of a conformance statement., style: { feature: Conformance, role: Text } }
@@ -133,14 +133,14 @@ description: The house profile of Book Production Press, the Book Production Sch
       <section id="appendix-a-grammar" class="section" aria-labelledby="appendix-a-grammar-t">
         <h2 id="appendix-a-grammar-t" class="head-a">The grammar, the stylesheets and the template</h2>
         <figure id="appendix-a-l5" class="listing">
-          <figcaption><p class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">A.5</span> The house grammar</p></figcaption>
+          <figcaption class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">A.5</span> The house grammar</figcaption>
           <pre class="code-listing" data-language="yaml">grammar:
   # The house's own elements (pre, code, dfn), written by hand in place of the base's empty
   # include point. Its SHA-256 is recorded beside its path, and pinned at release.
   house: { path: profiles/book-production-press/grammar/house.rnc, sha256: f76380635f58e07cf4e692e16d5bc9654db6c20ebce1c47e7081ab4b1bf77723 }</pre>
         </figure>
         <figure id="appendix-a-l6" class="listing">
-          <figcaption><p class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">A.6</span> The house stylesheets</p></figcaption>
+          <figcaption class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">A.6</span> The house stylesheets</figcaption>
           <pre class="code-listing" data-language="yaml">stylesheets:
   # The house's own, in place of the base's: house.css is complete, the base's rules
   # compiled under the house's settings with the house's entries (css/house.scss), so a book
@@ -150,7 +150,7 @@ description: The house profile of Book Production Press, the Book Production Sch
   fonts: { path: profiles/book-production-press/css/fonts.css, sha256: 4258f57d4c3fcdeadf51bedfc8c9a908b6599647abd075aa72e00af21af70d8a, version: "book-production-press-fonts.css 0.2.0 2026-11-03" }</pre>
         </figure>
         <figure id="appendix-a-l7" class="listing">
-          <figcaption><p class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">A.7</span> The house's Word template</p></figcaption>
+          <figcaption class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">A.7</span> The house's Word template</figcaption>
           <pre class="code-listing" data-language="yaml">templates:
   # The house's Word template, generated from the standard's saved skeleton with every style
   # of the resolved profile, the base's and the house's. Its shortcuts are written into one
@@ -175,7 +175,7 @@ description: The house profile of Book Production Press, the Book Production Sch
       <section id="appendix-a-metadata" class="section" aria-labelledby="appendix-a-metadata-t">
         <h2 id="appendix-a-metadata-t" class="head-a">Metadata</h2>
         <figure id="appendix-a-l8" class="listing">
-          <figcaption><p class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">A.8</span> The house's metadata rules</p></figcaption>
+          <figcaption class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">A.8</span> The house's metadata rules</figcaption>
           <pre class="code-listing" data-language="yaml">metadata_policy:
   required:
     - id: publisher
@@ -192,7 +192,7 @@ description: The house profile of Book Production Press, the Book Production Sch
     - { source: Book Production Press style guide, version: "0.2.0", date: "2026-11-04" }</pre>
         </figure>
         <figure id="appendix-a-l9" class="listing">
-          <figcaption><p class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">A.9</span> The house's changes to the base's metadata rules</p></figcaption>
+          <figcaption class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">A.9</span> The house's changes to the base's metadata rules</figcaption>
           <pre class="code-listing" data-language="yaml">metadata_patches:
   # The house's exact accessibility summary, which the pkg.metadata.summary check reads.
   - id: accessibility-summary
@@ -209,7 +209,7 @@ description: The house profile of Book Production Press, the Book Production Sch
       <section id="appendix-a-conditions" class="section" aria-labelledby="appendix-a-conditions-t">
         <h2 id="appendix-a-conditions-t" class="head-a">Conditions</h2>
         <figure id="appendix-a-l10" class="listing">
-          <figcaption><p class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">A.10</span> The house's condition</p></figcaption>
+          <figcaption class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">A.10</span> The house's condition</figcaption>
           <pre class="code-listing" data-language="yaml">conditions:
   # The edition facet, which the base leaves to a house: the first edition's statement on the
   # copyright page is conditional on it, so the exemplar uses conditional content by edition as
@@ -222,7 +222,7 @@ description: The house profile of Book Production Press, the Book Production Sch
       <section id="appendix-a-checks" class="section" aria-labelledby="appendix-a-checks-t">
         <h2 id="appendix-a-checks-t" class="head-a">Assertions and checks</h2>
         <figure id="appendix-a-l11" class="listing">
-          <figcaption><p class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">A.11</span> The house's assertions and its changes to the base's checks</p></figcaption>
+          <figcaption class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">A.11</span> The house's assertions and its changes to the base's checks</figcaption>
           <pre class="code-listing" data-language="yaml">asserts: []
 
 check_patches:
@@ -243,7 +243,7 @@ check_patches:
       <section id="appendix-a-audit" class="section" aria-labelledby="appendix-a-audit-t">
         <h2 id="appendix-a-audit-t" class="head-a">What must be reviewed</h2>
         <figure id="appendix-a-l12" class="listing">
-          <figcaption><p class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">A.12</span> The house's audit section</p></figcaption>
+          <figcaption class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">A.12</span> The house's audit section</figcaption>
           <pre class="code-listing" data-language="yaml">audit:
   determination:
     # A house sells where Apple Books' 5.6-million-pixel limit applies and where it does not:

@@ -6,14 +6,32 @@ A video with the reading system's controls, a poster and captions; its transcrip
 
 | | |
 |---|---|
-| Element and class | `video` |
+| Selector | `video` |
 | Kind | object |
+| Code | `<video>` |
+| In a manuscript | the code `<video>` |
 
 ## Rules
 
 | Rule | Severity | What it says | Citation |
 |---|---|---|---|
 | `av.video.captions` | failure | A video has controls and a captions track with its language and label, and its transcript follows it, named by aria-details. | WCAG 2.2 SC 1.2.2 (captions, prerecorded), SC 1.2.3 (audio description or media alternative) |
+
+## CSS
+
+```css
+audio,
+video {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin: 1.35em 0;
+}
+
+video {
+  height: auto;
+}
+```
 
 ## Content model
 

@@ -6,5 +6,5 @@ An empty marker where a numbered unit starts or ends, anywhere in flow content: 
 
 | | |
 |---|---|
-| Element and class | `bps:milestone` |
+| Selector | `bps:milestone` |
 | Kind | character |

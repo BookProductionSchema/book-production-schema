@@ -6,7 +6,7 @@ The base vocabulary names the parts of a book, gives each its meaning (`epub:typ
 
 ## 1. Principles
 
-1. **Heading element is outline depth; heading class is visual.** The element (`h1` to `h6`) is the depth of the enclosing `section`, `nav` and `aside` elements; the class names the visual style. A heading at a depth greater than six is a `p` with the heading class and `role="heading"` with `aria-level`.
+1. **Heading element is outline depth; heading class is the editor's choice.** The element (`h1` to `h6`) is the depth of the enclosing `section`, `nav` and `aside` elements, never stated; the class is the `heading` entry the editor chose (`title`, or one of `head-a` to `head-d`), which a section admits through its `structure.heading`. A heading at a depth greater than six is a `p` with the heading class and `role="heading"` with `aria-level`.
 2. **Ordered-token class patterns.** A composed class is a fixed-order group of tokens (`shade-even top left`), so that one class maps one to one to one Word style and one InDesign style, and the grammar can state it as a pattern.
 3. **`header` only when the section head has more than one element.** A lone title stands by itself; `header` wraps title plus subtitle, authors or a part contents list.
 4. **`nav` and `aside` are sections** for labelling: each carries an id, a class, and `aria-label` or `aria-labelledby`; headings inside count toward depth.
@@ -17,36 +17,31 @@ The base vocabulary names the parts of a book, gives each its meaning (`epub:typ
 9. **Neutral base names.** Base names are the domain's words or the public vocabulary's terms. House preferences (the kinds of box a house uses, its contents item classes, its visual table classes) are house classes layered by the profile.
 10. **A generic reference scheme** for numerically indexed content (§5) is part of the base vocabulary, with the Bible as one scheme.
 
-The principles that are properties of a profile are checked whenever a profile is validated (`profile-format.md` §3.7); those that are properties of a document are assertions in the base (`profile-format.md` §3.6) and run on every document.
+The principles that are properties of a profile are checked whenever a profile is validated (`profile-format.md` §3.8); those that are properties of a document are assertions in the base (`profile-format.md` §3.7) and run on every document.
 
 ## 2. Style names: feature, role and modifier
 
-A style name is three parts held as data in the profile:
+A style name is three parts held as data in the profile, and the three are not stated in one place (`profile-format.md` §3.1):
 
-| Part | Meaning | Examples |
-|---|---|---|
-| feature | the apparatus or section kind the paragraph belongs to | Chapter, Box, Figure, Note, Index, Table |
-| role | the paragraph's or run's role within the feature | Title, Subtitle, Text, Text First, Caption, Source, Entry 1 |
-| modifier | a variation that a pass adds or an editor chooses | First, Break, Sub, Sub Sub, Continued |
+| Part | Where it is stated | Meaning | Examples |
+|---|---|---|---|
+| feature | on the container entry, as `style.feature` | the apparatus or section kind the paragraph belongs to | Chapter, Box, Figure, Index, Table |
+| role | on the member entry, as `style.role` | the paragraph's or run's role within the feature | Title, Subtitle, Text, Caption, Source, Entry |
+| modifier | on the member entry, as `style.modifier` | a variation that a pass adds or an editor chooses | First, Break, Continued, `'2'` for a list's second level |
 
-The profile generates each carrier's spelling and parses it back:
+A member names its container by `within`, and each carrier's spelling is composed from the parts:
 
 | Carrier | Spelling | Example |
 |---|---|---|
-| Word style name | feature, role and modifier separated by spaces | `Box Text First` |
-| InDesign style name | identical to the Word name (style groups by the house's choice, encoded by the exporter) | `Box Text First` |
-| XHTML class | role and modifier hyphenated, lower case; the feature is the enclosing element's class, not repeated | `aside.box > p.text-first` |
-| CSS selector | nesting | `aside.box p.text-first` |
-| Section code (where a house uses codes) | the feature as the code name, the role implied by position | `<box Tip>` … `</box>` |
+| Word style name | the container's feature, then the member's role and modifier, separated by spaces | `Box Text First` |
+| InDesign style name | the same, unless the member's style states `indesign` as a whole name of its own (as `word` does for Word) | `Box Text First` |
+| XHTML class | role and modifier hyphenated, lower case; the feature is the container element itself, not repeated | `p.text-first` within `aside.box` |
+| CSS selector | the container's selector, then the member's | `aside.box p.text-first` |
+| Section code (where a house uses codes) | the container entry's name as the code name, the role implied by position | `<box Tip>` … `</box>` |
 
-The InDesign name of an inline style is its Word name too, so each entry has one style name; a house whose InDesign template says `Italic` for `Emphasis` patches the style rather than the profile.
+A container (a `section`, a `group` or an `object`) has no style of its own: a section is opened by its heading entry's style, its code or a break, and a caption is a paragraph entry within its object. Headings are `heading` entries with a paragraph style and an outline level; lists state a paragraph style per level in `levels`.
 
-**Marking sections.** Two approaches are primary and equal; the profile does not record which a house uses. An entry of kind `section` is marked in a manuscript by either, its opening paragraph's style or a code named by the entry's `name`, and the converter recognises both, and the fallback below, in any document:
-
-- **Composed section styles.** The first paragraph's style opens the section: `Chapter Title`, `Part Title`, `Box Title`, `Preface Title`. Every paragraph style is `{Feature} {Style}` with the identical name in Word and InDesign.
-- **Section codes.** A code in its own paragraph, styled `Section`, opens and closes each section and box: `<chapter 1>`, `<part One>`, `<box Case Study>` … `</box>`; figures and tables carry a numbered code at the start of the caption (`<Figure 3.2>`, `<Table 1>`). Unnested sections are not closed; nested ones are; end codes carry no attributes; the words "Part", "Chapter", "Figure" are generated; production notes in `[! !]` survive to the audit.
-
-**The fallback.** Word's own section breaks and outline levels (a paragraph's outline level, set by the heading styles), the only approach that works on an untemplated manuscript. The converter reads all three into the same canonical XML.
+**Marking a feature in a manuscript.** Two ways are primary and equal, and the profile does not record which a house uses (`profile-format.md` §3.2): by composed style names, where a feature opens with its first member's style and closes at the first paragraph not in its styles, or by codes around the feature in paragraphs of the `Section` style (`<chapter 1>`, `<box Case Study>` … `</box>`) with generic member styles inside. Figures and tables carry a numbered code at the start of the caption (`<Figure 3.2>`, `<Table 1>`); the words "Part", "Chapter", "Figure" are generated. Behind both is Word's own structure, section breaks and the outline levels of headings, the only way an untemplated manuscript is read; a code takes precedence over a composed style, and a composed style over a break. Sections nest by the outline levels of their headings in sequence (`profile-format.md` §3.1), and lists by their list levels, which are a system of their own.
 
 The style names, section codes and InDesign names of every entry are in the profile and in the generated [`conversion-spec.md`](conversion-spec.md).
 

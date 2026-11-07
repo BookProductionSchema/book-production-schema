@@ -6,5 +6,5 @@ A reference-addressed link: a range or list of addresses in one scheme, resolved
 
 | | |
 |---|---|
-| Element and class | `bps:ref` |
+| Selector | `bps:ref` |
 | Kind | character |

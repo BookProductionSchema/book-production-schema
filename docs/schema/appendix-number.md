@@ -6,10 +6,10 @@ The number line of an appendix.
 
 | | |
 |---|---|
-| Element and class | `p.number` |
+| Selector | `section.appendix p.number` |
 | Kind | paragraph |
+| Within | [`appendix`](appendix.md) |
 | Word and InDesign style | `Appendix Number` |
-| Feature | inside `.appendix` |
 
 ## CSS
 

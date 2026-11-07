@@ -6,10 +6,10 @@ A note under a table.
 
 | | |
 |---|---|
-| Element and class | `p.note` |
+| Selector | `figure.table p.note` |
 | Kind | paragraph |
+| Within | [`table-figure`](table-figure.md) |
 | Word and InDesign style | `Table Note` |
-| Feature | inside `.table` |
 
 ## CSS
 

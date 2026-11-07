@@ -6,42 +6,28 @@ A conclusion.
 
 | | |
 |---|---|
-| Element and class | `section.conclusion` |
+| Selector | `section.conclusion` |
 | Kind | section |
 | `epub:type` | `conclusion` |
 | `role` | `doc-conclusion` |
-| Word and InDesign style | `Conclusion Title` (opens the section; its heading is `.title`) |
-| Section code | `<conclusion>` |
-| Outline level in a manuscript | 1 |
+| Labelled | `aria-label`, or `aria-labelledby` naming an id inside it |
+| Feature | `Conclusion`: the first part of the style names of everything within it |
+| Code | `<conclusion>` |
+| In a manuscript | `Conclusion Title`, or the code `<conclusion>` |
 
 ## Structure
 
-- carries `aria-label` or `aria-labelledby`
+- opens with a heading, one of [`conclusion-title`](conclusion-title.md)
+- within it: [`conclusion-title`](conclusion-title.md)
 
 ## Rules
 
 | Rule | Severity | What it says | Citation |
 |---|---|---|---|
-| `vocab.conclusion.meaning` | failure | `conclusion` (section.conclusion) carries epub:type `conclusion` and role `doc-conclusion`. | EPUB 3 Structural Semantics Vocabulary 1.1; DPUB-ARIA 1.1 §4; EPUB 3.3 Content Documents §2.4 |
+| `vocab.conclusion.attribute.epub-type` | failure | `conclusion` (section.conclusion) carries epub:type `conclusion`. | EPUB 3 Structural Semantics Vocabulary 1.1; EPUB 3.3 Content Documents §2.4 |
+| `vocab.conclusion.attribute.role` | failure | `conclusion` (section.conclusion) carries role `doc-conclusion`. | WAI-ARIA 1.2; DPUB-ARIA 1.1 §4 |
 | `vocab.conclusion.labelled` | failure | `conclusion` (section.conclusion) carries aria-label, or an aria-labelledby that resolves inside it. | WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections |
-
-## CSS
-
-```css
-.title {
-  font-family: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
-  font-weight: bold;
-  font-size: 1.44em;
-  line-height: 1.2;
-  text-align: left;
-  text-indent: 0;
-  margin: 1.5em 0 0.5em 0;
-  page-break-after: avoid;
-  break-after: avoid;
-  -webkit-hyphens: manual;
-  hyphens: manual;
-}
-```
+| `vocab.conclusion.heading` | failure | `conclusion` (section.conclusion) opens with its heading, one of `conclusion-title`. | WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings |
 
 ## Content model
 

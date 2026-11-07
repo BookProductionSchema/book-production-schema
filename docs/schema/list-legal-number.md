@@ -6,7 +6,7 @@ A hand-set legal number, emitted by a renderer for a target without CSS counters
 
 | | |
 |---|---|
-| Element and class | `span.list-legal-number` |
+| Selector | `span.list-legal-number` |
 | Kind | character |
 
 ## Content model

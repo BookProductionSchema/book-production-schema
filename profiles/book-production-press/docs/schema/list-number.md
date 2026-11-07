@@ -6,20 +6,31 @@ A numbered list.
 
 | | |
 |---|---|
-| Element and class | `ol.list-number` |
+| Selector | `ol.list-number` |
 | Kind | list |
-| Word and InDesign style | `List Number` |
+| Word and InDesign style | `List Number` (the list style; its levels' paragraph styles are below) |
+
+## Levels
+
+| Level | Numbering | Number text | Word style | InDesign style |
+|---|---|---|---|---|
+| 1 | decimal | `%1.` | `List Number 1` | `List Number 1` |
+| 2 | lower-alpha | `%2.` | `List Number 2` | `List Number 2` |
+| 3 | lower-roman | `%3.` | `List Number 3` | `List Number 3` |
 
 ## CSS
 
 ```css
-ol.list-number,
-ol.list-number-sub,
-ol.list-number-sub-sub,
-ol.list-legal,
-ol.list-legal-sub,
-ol.list-legal-sub-sub {
+ol.list-number {
   list-style-type: decimal;
+}
+
+ol.list-number ol.list-number {
+  list-style-type: lower-alpha;
+}
+
+ol.list-number ol.list-number ol.list-number {
+  list-style-type: lower-roman;
 }
 ```
 

@@ -6,41 +6,26 @@ The list of illustrations, required when numbered figures exist.
 
 | | |
 |---|---|
-| Element and class | `nav.loi` |
+| Selector | `nav.loi` |
 | Kind | section |
 | `epub:type` | `loi` |
-| Word and InDesign style | `LOI Title` (opens the section; its heading is `.title`) |
-| Section code | `<loi>` |
-| Outline level in a manuscript | 1 |
+| Labelled | `aria-label`, or `aria-labelledby` naming an id inside it |
+| Feature | `LOI`: the first part of the style names of everything within it |
+| Code | `<loi>` |
+| In a manuscript | `LOI Title`, or the code `<loi>` |
 
 ## Structure
 
-- carries `aria-label` or `aria-labelledby`
+- opens with a heading, one of [`loi-title`](loi-title.md)
+- within it: [`loi-title`](loi-title.md)
 
 ## Rules
 
 | Rule | Severity | What it says | Citation |
 |---|---|---|---|
-| `vocab.loi.meaning` | failure | `loi` (nav.loi) carries epub:type `loi`. | EPUB 3 Structural Semantics Vocabulary 1.1; DPUB-ARIA 1.1 §4; EPUB 3.3 Content Documents §2.4 |
+| `vocab.loi.attribute.epub-type` | failure | `loi` (nav.loi) carries epub:type `loi`. | EPUB 3 Structural Semantics Vocabulary 1.1; EPUB 3.3 Content Documents §2.4 |
 | `vocab.loi.labelled` | failure | `loi` (nav.loi) carries aria-label, or an aria-labelledby that resolves inside it. | WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections |
-
-## CSS
-
-```css
-.title {
-  font-family: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
-  font-weight: bold;
-  font-size: 1.44em;
-  line-height: 1.2;
-  text-align: left;
-  text-indent: 0;
-  margin: 1.5em 0 0.5em 0;
-  page-break-after: avoid;
-  break-after: avoid;
-  -webkit-hyphens: manual;
-  hyphens: manual;
-}
-```
+| `vocab.loi.heading` | failure | `loi` (nav.loi) opens with its heading, one of `loi-title`. | WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings |
 
 ## Content model
 

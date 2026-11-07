@@ -6,7 +6,7 @@ A full-out paragraph after a space break.
 
 | | |
 |---|---|
-| Element and class | `p.text-break` |
+| Selector | `p.text-break` |
 | Kind | paragraph |
 | Word and InDesign style | `Text Break` |
 

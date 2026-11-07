@@ -6,23 +6,19 @@ The cataloguing-in-publication data, within the copyright page.
 
 | | |
 |---|---|
-| Element and class | `section.cip` |
+| Selector | `section.copyright section.cip` |
 | Kind | section |
-| Word and InDesign style | `Copyright CIP` (opens the section; its heading is `.cip`) |
-| Section code | `<cip>` |
-| Outline level in a manuscript | 2 |
-
-## Structure
-
-- sits directly inside [`copyright`](copyright.md)
-- carries `aria-label` or `aria-labelledby`
+| Within | [`copyright`](copyright.md) |
+| Labelled | `aria-label`, or `aria-labelledby` naming an id inside it |
+| Code | `<cip>` |
+| In a manuscript | the code `<cip>`, or a break |
 
 ## Rules
 
 | Rule | Severity | What it says | Citation |
 |---|---|---|---|
-| `vocab.cip.parents` | failure | `cip` (section.cip) sits directly inside `copyright`. | Book Production Schema base profile (structure) |
-| `vocab.cip.labelled` | failure | `cip` (section.cip) carries aria-label, or an aria-labelledby that resolves inside it. | WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections |
+| `vocab.cip.labelled` | failure | `cip` (section.copyright section.cip) carries aria-label, or an aria-labelledby that resolves inside it. | WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections |
+| `vocab.cip.heading` | failure | `cip` (section.copyright section.cip) has no heading. | Book Production Schema vocabulary (structure.heading) |
 
 ## Content model
 

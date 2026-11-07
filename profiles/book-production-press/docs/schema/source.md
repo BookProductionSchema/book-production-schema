@@ -6,7 +6,7 @@ A source line.
 
 | | |
 |---|---|
-| Element and class | `p.source` |
+| Selector | `p.source` |
 | Kind | paragraph |
 | `epub:type` | `credits` |
 | `role` | `doc-credits` |
@@ -16,7 +16,8 @@ A source line.
 
 | Rule | Severity | What it says | Citation |
 |---|---|---|---|
-| `vocab.source.meaning` | failure | `source` (p.source) carries epub:type `credits` and role `doc-credits`. | EPUB 3 Structural Semantics Vocabulary 1.1; DPUB-ARIA 1.1 §4; EPUB 3.3 Content Documents §2.4 |
+| `vocab.source.attribute.epub-type` | failure | `source` (p.source) carries epub:type `credits`. | EPUB 3 Structural Semantics Vocabulary 1.1; EPUB 3.3 Content Documents §2.4 |
+| `vocab.source.attribute.role` | failure | `source` (p.source) carries role `doc-credits`. | WAI-ARIA 1.2; DPUB-ARIA 1.1 §4 |
 
 ## CSS
 

@@ -6,11 +6,19 @@ A block quotation of one or more paragraphs, opened and closed in the manuscript
 
 | | |
 |---|---|
-| Element and class | `blockquote` |
-| Kind | section |
-| Word and InDesign style | `Quote` (opens the section; its heading is `.quote`) |
-| Section code | `<quote>` |
-| Outline level in a manuscript | 1 |
+| Selector | `blockquote` |
+| Kind | group |
+| Feature | `Quote`: the first part of the style names of everything within it |
+| Code | `<quote>` |
+| In a manuscript | the code `<quote>` |
+
+## CSS
+
+```css
+blockquote {
+  margin: 1.4em 1.5em;
+}
+```
 
 ## Content model
 

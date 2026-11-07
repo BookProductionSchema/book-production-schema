@@ -26,7 +26,7 @@
 default namespace h = "http://www.w3.org/1999/xhtml"
 namespace epub = "http://www.idpf.org/2007/ops"
 namespace bps = "https://bookproductionschema.org/ns"
-namespace m = "http://www.w3.org/1998/Math/MathML"
+namespace math = "http://www.w3.org/1998/Math/MathML"
 
 include "classes.rnc"
 include "house.rnc"
@@ -321,7 +321,7 @@ img.content = empty
 img = element img { img.attrs, attribute class { bps.class.img }?, img.content }
 
 # MathML is validated by its own schema at build; here any MathML element is allowed.
-m.math = element m:math { m.attributes, m.content* }
-m.any = element m:* { m.attributes, m.content* }
+m.math = element math:math { m.attributes, m.content* }
+m.any = element math:* { m.attributes, m.content* }
 m.attributes = attribute * - (bps:* | epub:*) { text }*
 m.content = text | m.any

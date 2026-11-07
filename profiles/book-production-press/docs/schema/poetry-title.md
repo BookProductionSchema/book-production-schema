@@ -6,9 +6,10 @@ The title of a poem.
 
 | | |
 |---|---|
-| Element and class | `p.poetry-title` |
+| Selector | `p.poetry-title` |
 | Kind | paragraph |
 | Word and InDesign style | `Poetry Title` |
+| Outline level | 8 |
 
 ## CSS
 

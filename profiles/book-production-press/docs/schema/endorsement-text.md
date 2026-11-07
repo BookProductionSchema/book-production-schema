@@ -6,10 +6,10 @@ One endorsement.
 
 | | |
 |---|---|
-| Element and class | `p.text` |
+| Selector | `section.endorsements p.text` |
 | Kind | paragraph |
+| Within | [`endorsements`](endorsements.md) |
 | Word and InDesign style | `Endorsements Text` |
-| Feature | inside `.endorsements` |
 
 ## CSS
 

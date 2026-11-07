@@ -1,0 +1,49 @@
+<!-- Generated from bps-base 0.4.0; the profile is the source, and the next release regenerates this file. -->
+
+# afterword-title
+
+The heading that opens afterword.
+
+| | |
+|---|---|
+| Selector | `section.afterword h*.title` |
+| Kind | heading |
+| Within | [`afterword`](afterword.md) |
+| Word and InDesign style | `Afterword Title` |
+| Outline level | 2 |
+
+## Structure
+
+- opens [`afterword`](afterword.md)
+
+## CSS
+
+```css
+.title {
+  font-family: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+  font-weight: bold;
+  font-size: 1.44em;
+  line-height: 1.2;
+  text-align: left;
+  text-indent: 0;
+  margin: 1.5em 0 0.5em 0;
+  page-break-after: avoid;
+  break-after: avoid;
+  -webkit-hyphens: manual;
+  hyphens: manual;
+}
+```
+
+## Content model
+
+From `grammar/base.rnc`; the classes it may carry are `bps.class.*` in `grammar/classes.rnc`.
+
+```rnc
+heading =
+  element h1 { heading.content }
+  | element h2 { heading.content }
+  | element h3 { heading.content }
+  | element h4 { heading.content }
+  | element h5 { heading.content }
+  | element h6 { heading.content }
+```

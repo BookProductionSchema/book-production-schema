@@ -6,21 +6,23 @@ The cover document, first in the spine and not linear; one image.
 
 | | |
 |---|---|
-| Element and class | `section.cover` |
+| Selector | `section.cover` |
 | Kind | section |
-| Section code | `<cover>` |
+| Labelled | `aria-label`, or `aria-labelledby` naming an id inside it |
+| Code | `<cover>` |
+| In a manuscript | the code `<cover>`, or a break |
 
 ## Structure
 
 - contains [`cover-image`](cover-image.md)
-- carries `aria-label` or `aria-labelledby`
 
 ## Rules
 
 | Rule | Severity | What it says | Citation |
 |---|---|---|---|
-| `vocab.cover.required-children` | failure | `cover` (section.cover) contains `cover-image`. | Book Production Schema base profile (structure) |
 | `vocab.cover.labelled` | failure | `cover` (section.cover) carries aria-label, or an aria-labelledby that resolves inside it. | WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections |
+| `vocab.cover.required` | failure | `cover` (section.cover) holds `cover-image`. | Book Production Schema vocabulary (structure.required) |
+| `vocab.cover.heading` | failure | `cover` (section.cover) has no heading. | Book Production Schema vocabulary (structure.heading) |
 
 ## Content model
 

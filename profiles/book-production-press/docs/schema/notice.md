@@ -6,44 +6,23 @@ The publisher's notice, within the copyright page.
 
 | | |
 |---|---|
-| Element and class | `section.notice` |
+| Selector | `section.copyright section.notice` |
 | Kind | section |
+| Within | [`copyright`](copyright.md) |
 | `epub:type` | `notice` |
 | `role` | `doc-notice` |
-| Word and InDesign style | `Copyright Notice` (opens the section; its heading is `.notice`) |
-| Section code | `<notice>` |
-| Outline level in a manuscript | 2 |
-
-## Structure
-
-- sits directly inside [`copyright`](copyright.md)
-- carries `aria-label` or `aria-labelledby`
+| Labelled | `aria-label`, or `aria-labelledby` naming an id inside it |
+| Code | `<notice>` |
+| In a manuscript | the code `<notice>`, or a break |
 
 ## Rules
 
 | Rule | Severity | What it says | Citation |
 |---|---|---|---|
-| `vocab.notice.meaning` | failure | `notice` (section.notice) carries epub:type `notice` and role `doc-notice`. | EPUB 3 Structural Semantics Vocabulary 1.1; DPUB-ARIA 1.1 §4; EPUB 3.3 Content Documents §2.4 |
-| `vocab.notice.parents` | failure | `notice` (section.notice) sits directly inside `copyright`. | Book Production Schema base profile (structure) |
-| `vocab.notice.labelled` | failure | `notice` (section.notice) carries aria-label, or an aria-labelledby that resolves inside it. | WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections |
-
-## CSS
-
-```css
-aside.box,
-aside.tip,
-aside.notice,
-aside.warning,
-aside.learning-objectives,
-aside.learning-outcomes,
-aside.practice,
-aside.case-study {
-  margin: 1.35em 0;
-  padding: 0.5em 0;
-  border-top: 1px solid currentColor;
-  border-bottom: 1px solid currentColor;
-}
-```
+| `vocab.notice.attribute.epub-type` | failure | `notice` (section.copyright section.notice) carries epub:type `notice`. | EPUB 3 Structural Semantics Vocabulary 1.1; EPUB 3.3 Content Documents §2.4 |
+| `vocab.notice.attribute.role` | failure | `notice` (section.copyright section.notice) carries role `doc-notice`. | WAI-ARIA 1.2; DPUB-ARIA 1.1 §4 |
+| `vocab.notice.labelled` | failure | `notice` (section.copyright section.notice) carries aria-label, or an aria-labelledby that resolves inside it. | WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections |
+| `vocab.notice.heading` | failure | `notice` (section.copyright section.notice) has no heading. | Book Production Schema vocabulary (structure.heading) |
 
 ## Content model
 

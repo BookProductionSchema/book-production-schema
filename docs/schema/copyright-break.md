@@ -6,10 +6,10 @@ A copyright paragraph after a space break, full out.
 
 | | |
 |---|---|
-| Element and class | `p.break` |
+| Selector | `section.copyright p.break` |
 | Kind | paragraph |
+| Within | [`copyright`](copyright.md) |
 | Word and InDesign style | `Copyright Break` |
-| Feature | inside `.copyright` |
 
 ## CSS
 

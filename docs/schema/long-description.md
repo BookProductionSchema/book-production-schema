@@ -6,9 +6,15 @@ A figure's long description, immediately after the figure, which points at it wi
 
 | | |
 |---|---|
-| Element and class | `details` |
+| Selector | `details` |
 | Kind | object |
-| Word and InDesign style | `Figure Alt Long` (the caption, `p.alt-long`) |
+| Feature | `Long Description`: the first part of the style names of everything within it |
+| Code | `<long-description>` |
+| In a manuscript | the code `<long-description>`, or its members' styles (`Long Description Text`) |
+
+## Structure
+
+- within it: [`long-description-text`](long-description-text.md)
 
 ## Rules
 
@@ -16,6 +22,14 @@ A figure's long description, immediately after the figure, which points at it wi
 |---|---|---|---|
 | `fig.details.pairing` | failure | A long description immediately follows the figure that points at it with aria-details, and has a summary. | WAI-ARIA 1.2 aria-details; DAISY Knowledge Base html/images |
 | `fig.details.no-table` | warning | A long description holds no data table; a table belongs in the body. | DAISY Knowledge Base html/tables, html/images (extended descriptions) |
+
+## CSS
+
+```css
+details {
+  margin: 0 0 1.4em 0;
+}
+```
 
 ## Content model
 

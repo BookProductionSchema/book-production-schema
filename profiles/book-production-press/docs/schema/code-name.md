@@ -6,7 +6,7 @@ The name of an element, attribute, class, field, check or style, in the running 
 
 | | |
 |---|---|
-| Element and class | `code.code-name` |
+| Selector | `code.code-name` |
 | Kind | character |
 | Word and InDesign style | `Code Name` |
 

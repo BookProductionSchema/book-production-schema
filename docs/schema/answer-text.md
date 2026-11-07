@@ -6,10 +6,10 @@ An answer.
 
 | | |
 |---|---|
-| Element and class | `p.text` |
+| Selector | `section.answers p.text` |
 | Kind | paragraph |
+| Within | [`answers`](answers.md) |
 | Word and InDesign style | `Answers Text` |
-| Feature | inside `.answers` |
 
 ## Content model
 

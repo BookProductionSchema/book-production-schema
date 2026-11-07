@@ -6,7 +6,7 @@ A signature at the end of a section, lines by br.
 
 | | |
 |---|---|
-| Element and class | `p.signature` |
+| Selector | `p.signature` |
 | Kind | paragraph |
 | Word and InDesign style | `Signature` |
 

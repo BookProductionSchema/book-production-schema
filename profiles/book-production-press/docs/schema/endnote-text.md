@@ -6,10 +6,10 @@ The text of an endnote.
 
 | | |
 |---|---|
-| Element and class | `p.text` |
+| Selector | `section.endnotes li.endnote p.text` |
 | Kind | paragraph |
+| Within | [`endnote`](endnote.md) |
 | Word and InDesign style | `Endnote Text` |
-| Feature | inside `.endnote` |
 
 ## Content model
 

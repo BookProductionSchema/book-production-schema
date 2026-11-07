@@ -6,7 +6,7 @@ An external URL's text, inside its link, so a long URL can break.
 
 | | |
 |---|---|
-| Element and class | `span.url` |
+| Selector | `span.url` |
 | Kind | character |
 | Word and InDesign style | `URL` |
 

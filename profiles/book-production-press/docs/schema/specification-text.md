@@ -6,10 +6,10 @@ A paragraph of a specification excerpt.
 
 | | |
 |---|---|
-| Element and class | `p.text` |
+| Selector | `blockquote.specification p.text` |
 | Kind | paragraph |
+| Within | [`specification-excerpt`](specification-excerpt.md) |
 | Word and InDesign style | `Specification Text` |
-| Feature | inside `.specification` |
 
 ## CSS
 

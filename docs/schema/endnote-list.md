@@ -6,10 +6,16 @@ The ordered list of endnotes.
 
 | | |
 |---|---|
-| Element and class | `ol.list` |
+| Selector | `section.endnotes ol.list` |
 | Kind | list |
-| Word and InDesign style | `Endnotes List` |
-| Feature | inside `.endnotes` |
+| Within | [`endnotes`](endnotes.md) |
+| Word and InDesign style | `Endnotes List` (the list style; its levels' paragraph styles are below) |
+
+## Levels
+
+| Level | Numbering | Number text | Word style | InDesign style |
+|---|---|---|---|---|
+| 1 | decimal | `%1.` | `Endnotes Note 1` | `Endnotes Note 1` |
 
 ## CSS
 

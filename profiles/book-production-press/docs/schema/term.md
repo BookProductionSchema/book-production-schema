@@ -6,9 +6,17 @@ The defining instance of a term, linked to its glossary entry where the glossary
 
 | | |
 |---|---|
-| Element and class | `dfn` |
+| Selector | `dfn` |
 | Kind | character |
 | Word and InDesign style | `Term` |
+
+## CSS
+
+```css
+dfn {
+  font-style: italic;
+}
+```
 
 ## Content model
 

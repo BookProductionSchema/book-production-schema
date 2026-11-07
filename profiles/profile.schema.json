@@ -2,14 +2,14 @@
   "$defs": {
     "Assertion": {
       "additionalProperties": false,
-      "description": "One Schematron assertion, carried in the profile so that every rule has its id, severity and\ncitation beside the rest of the house's knowledge. The grammar generator emits one rule per\nassertion; a finding carries the id.",
+      "description": "One Schematron assertion, carried in the profile so that every rule has its id, severity and\ncitation beside the rest of the house's knowledge. The Schematron carries one rule per\nassertion; a finding carries the id.",
       "properties": {
         "citation": {
           "description": "The public specification or guidance this assertion enforces, or the house's own style\nguide for a house assertion.",
           "type": "string"
         },
         "context": {
-          "description": "The rule context (XPath), required on a profile-level assertion and not allowed on an\nentry's, whose context is the entry's element and class.",
+          "description": "The rule context (XPath), required on a profile-level assertion and not allowed on an\nentry's, whose context is the entry's selector.",
           "type": [
             "string",
             "null"
@@ -50,6 +50,39 @@
       ],
       "type": "object"
     },
+    "AttributeValue": {
+      "anyOf": [
+        {
+          "description": "`true`: the attribute is present, with any value. (`false` is refused by the validator.)",
+          "type": "boolean"
+        },
+        {
+          "description": "A regular expression the whole value must match; a literal matches itself.",
+          "type": "string"
+        },
+        {
+          "description": "The value matches one of these.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        {
+          "description": "The value is in the named value set (`value_sets`, or `conditions`).",
+          "properties": {
+            "set": {
+              "description": "The value set's name.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "set"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "What an attribute must hold: a regular expression the whole value matches (a literal matches\nitself), one of a list of them, a value of a named value set, or any value at all (`true`).\nOn a token-list attribute (`class`, `epub:type`, `role`, `bps:cond`) each form is read per\ntoken."
+    },
     "Audit": {
       "additionalProperties": false,
       "description": "The audit section. Everything here is a delta over the parent's, like the rest of the profile;\na vendor target carries an audit delta the same way.",
@@ -72,8 +105,8 @@
           },
           "type": "array"
         },
-        "override_vocabulary_removed": {
-          "description": "Reasons in the parent's override vocabulary that this profile takes out, after the\nunion. Naming a reason the parent's vocabulary lacks, or one this profile also adds, is\nan error. Consumed by resolution: a resolved profile never carries it.",
+        "override_vocabulary_disabled": {
+          "description": "Reasons in the parent's override vocabulary that this profile disables, after the union.\nNaming a reason the parent's vocabulary lacks, or one this profile also adds, is an\nerror. A resolved profile keeps the disabled reasons listed, as it keeps a disabled entry;\na child enables one again by naming it in `override_vocabulary`.",
           "items": {
             "type": "string"
           },
@@ -254,27 +287,6 @@
       ],
       "type": "object"
     },
-    "CssRef": {
-      "additionalProperties": false,
-      "description": "A CSS selector with its rule block, or a reference into the master stylesheet.",
-      "properties": {
-        "rule": {
-          "description": "The rule block, when held here rather than in the master stylesheet.",
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "selector": {
-          "description": "The selector.",
-          "type": "string"
-        }
-      },
-      "required": [
-        "selector"
-      ],
-      "type": "object"
-    },
     "DeterminationPolicy": {
       "additionalProperties": false,
       "description": "How findings become a determination.",
@@ -290,8 +302,8 @@
           },
           "type": "array"
         },
-        "must_review_removed": {
-          "description": "Rules in the parent's `must_review` that this profile takes out, after the union.\nNaming a rule the parent's set lacks, or one this profile also adds, is an error.\nConsumed by resolution: a resolved profile never carries it.",
+        "must_review_disabled": {
+          "description": "Rules in the parent's `must_review` that this profile disables, after the union. Naming\na rule the parent's set lacks, or one this profile also adds, is an error. A resolved\nprofile keeps the disabled rules listed, as it keeps a disabled entry; a child enables one\nagain by naming it in `must_review`.",
           "items": {
             "type": "string"
           },
@@ -393,20 +405,23 @@
       ],
       "type": "object"
     },
-    "Headings": {
-      "description": "Heading behaviour inside a container.",
-      "oneOf": [
-        {
-          "const": "continue",
-          "description": "Heading levels continue from the surrounding section.",
-          "type": "string"
+    "Heading": {
+      "additionalProperties": false,
+      "description": "A section's heading: whether it is required, and the `heading` entries it may be.",
+      "properties": {
+        "allowed": {
+          "description": "The `heading` entries the heading may be.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
         },
-        {
-          "const": "restart",
-          "description": "Heading levels restart inside the container.",
-          "type": "string"
+        "required": {
+          "description": "Whether the section must open with a heading; `false` admits one without demanding it.",
+          "type": "boolean"
         }
-      ]
+      },
+      "type": "object"
     },
     "IsbnPolicy": {
       "description": "Whether a submission must name an ISBN.",
@@ -424,7 +439,7 @@
       ]
     },
     "Kind": {
-      "description": "What kind of thing a vocabulary entry is, named as editors and typesetters name it,\nindependent of the carrier. Each carrier's style type follows: Word has paragraph,\ncharacter, table and numbering styles; InDesign has paragraph, character, object, table and\ncell styles and named lists. A `section` is a container of paragraphs that Word has no\nelement for, so a manuscript marks it: by its opening paragraph's composed style, by a code\nin its own paragraph whose name is the entry's `name`, or by Word's own section breaks; the\nconverter recognises all three.",
+      "description": "What kind of thing a vocabulary entry is, named as editors and typesetters name it,\nindependent of the carrier. Each carrier's style type follows from it.",
       "oneOf": [
         {
           "const": "paragraph",
@@ -437,13 +452,23 @@
           "type": "string"
         },
         {
+          "const": "heading",
+          "description": "The heading of a section: a paragraph style with an outline level; `h1` to `h6` by\ndepth, so it states no element.",
+          "type": "string"
+        },
+        {
           "const": "section",
-          "description": "A container of paragraphs: its `style` is the paragraph style that opens it, and its\n`name` is its section code.",
+          "description": "A sectioning container: a part of the book with a place in the outline, which may have a\nheading and counts toward the depth of the headings inside it; `section`, `aside`, `nav`.\nNo style of its own: opened by its heading's style, a code named by `name`, or a break.",
+          "type": "string"
+        },
+        {
+          "const": "group",
+          "description": "A grouping container: paragraphs held together for what they are, with no heading and no\neffect on depth; `div`, `blockquote`, `li`. No style of its own.",
           "type": "string"
         },
         {
           "const": "list",
-          "description": "Numbering or bullets shared by paragraphs: a numbering style in Word; a named list that\nInDesign paragraph styles refer to; `ol` or `ul`.",
+          "description": "Numbering or bullets shared by paragraphs: a numbering style in Word; a named list that\nInDesign paragraph styles refer to; `ol` or `ul`, with a paragraph style per level.",
           "type": "string"
         },
         {
@@ -458,7 +483,7 @@
         },
         {
           "const": "object",
-          "description": "A frame, image or box as an object: no Word style; an object style in InDesign;\n`figure`, `aside` or `img`. Its `style` is the paragraph style of its caption.",
+          "description": "A frame, image or box as an object: no Word style; an object style in InDesign;\n`figure`, `img`. Its caption is a `paragraph` entry within it.",
           "type": "string"
         }
       ]
@@ -491,25 +516,63 @@
       ],
       "type": "object"
     },
-    "ListMembership": {
-      "description": "Generated lists an entry may belong to.",
-      "oneOf": [
-        {
-          "const": "loi",
-          "description": "List of illustrations.",
-          "type": "string"
+    "Level": {
+      "additionalProperties": false,
+      "description": "One level of a list: its numbering, its number text and its paragraph style.",
+      "properties": {
+        "number": {
+          "description": "The numbering, in CSS's `list-style-type` vocabulary (`decimal`, `lower-alpha`, …);\nabsent or `null`, the level is not numbered and its marker is `text`.",
+          "type": [
+            "string",
+            "null"
+          ]
         },
-        {
-          "const": "lot",
-          "description": "List of tables.",
-          "type": "string"
+        "style": {
+          "$ref": "#/$defs/StyleName",
+          "description": "The paragraph style of items at this level."
         },
-        {
-          "const": "none",
-          "description": "No generated list.",
+        "text": {
+          "description": "The number text, `%1` to `%9` standing for the number at each level (`%1.`, `%1.%2.`),\nor the bullet character.",
           "type": "string"
         }
-      ]
+      },
+      "required": [
+        "text",
+        "style"
+      ],
+      "type": "object"
+    },
+    "LevelPatch": {
+      "additionalProperties": false,
+      "description": "A change to one list level: a field given replaces the level's.",
+      "properties": {
+        "number": {
+          "description": "See [`Level::number`]; `null` removes it.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "style": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/StylePatch"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "See [`Level::style`], merged by part."
+        },
+        "text": {
+          "description": "See [`Level::text`].",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
     },
     "Macro": {
       "additionalProperties": false,
@@ -542,27 +605,6 @@
         "name",
         "description"
       ],
-      "type": "object"
-    },
-    "Meaning": {
-      "additionalProperties": false,
-      "description": "The semantic attributes an entry carries: the values processors write on the element and the\naudit expects to find there. Each is drawn from a published vocabulary.",
-      "properties": {
-        "epub_type": {
-          "description": "The `epub:type` value (EPUB 3 Structural Semantics Vocabulary), if any.",
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "role": {
-          "description": "The ARIA or DPUB-ARIA `role`, if any.",
-          "type": [
-            "string",
-            "null"
-          ]
-        }
-      },
       "type": "object"
     },
     "MetadataPatch": {
@@ -621,13 +663,6 @@
             }
           ],
           "description": "See [`MetadataRule::severity`]."
-        },
-        "since": {
-          "description": "See [`MetadataRule::since`].",
-          "type": [
-            "string",
-            "null"
-          ]
         },
         "text": {
           "description": "See [`MetadataRule::text`].",
@@ -724,13 +759,6 @@
             }
           ],
           "description": "The severity of a finding: `failure` when not set. A specification's SHOULD is a\n`warning`."
-        },
-        "since": {
-          "description": "The guidance version and date this rule was taken from.",
-          "type": [
-            "string",
-            "null"
-          ]
         },
         "text": {
           "description": "A regular expression the element's text must match in full.",
@@ -835,122 +863,198 @@
     },
     "Structure": {
       "additionalProperties": false,
-      "description": "Structural constraints on an entry.",
+      "description": "What is checked of an entry's contents. Every name is an entry name, never an element name.",
       "properties": {
-        "allowed_children": {
-          "description": "The only entries that may appear directly inside (the section head and a figure's\ncaption aside), stated in the grammar itself as the entry's own content model; not\nwith `forbidden_children`, and a superset of `required_children`.",
+        "allowed": {
+          "description": "The only entries that may appear directly inside; absent, the entry admits what the\nhand-written grammar admits for its element and kind. A superset of `required`.",
           "items": {
             "type": "string"
           },
           "type": "array"
         },
-        "forbidden_children": {
-          "description": "Entries that must not appear inside.",
-          "items": {
-            "type": "string"
-          },
-          "type": "array"
+        "heading": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Heading"
+            },
+            {
+              "const": "none",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "On a `section`: whether it has a heading and which `heading` entries it may be; absent\n(or `none`) admits none."
         },
-        "heading_level": {
-          "description": "Heading level, where the element is a heading: outline depth, not visual class.",
-          "format": "uint8",
-          "maximum": 255,
-          "minimum": 0,
+        "nav": {
+          "description": "The `nav` entry whose list points at this entry (`loi`, `lot`, `loa`, `lov`).",
           "type": [
-            "integer",
+            "string",
             "null"
           ]
         },
-        "headings": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/Headings"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "description": "For a container of paragraphs such as boxed matter: whether heading levels inside it\ncontinue from the surrounding section (the DAISY Knowledge Base's recommendation and the\ndefault) or restart."
-        },
-        "labelled": {
-          "description": "Whether the entry must carry a label (`aria-label` or `aria-labelledby`).",
-          "type": "boolean"
-        },
-        "list_membership": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/ListMembership"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "description": "Membership of a generated list."
-        },
-        "outline_level": {
-          "description": "The outline level of a section's opening style in a manuscript (1 for a chapter title,\n2 for the first interior head): what Word's navigation pane shows, what a template sets\non the style, and what the converter reads back as depth when nothing else marks the\nsection. When not set: `heading_level`, else 1 for a section with no parents, else one\nmore than its first parent's.",
-          "format": "uint8",
-          "maximum": 255,
-          "minimum": 0,
+        "required": {
+          "description": "Entries that must each appear directly inside.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "StructurePatch": {
+      "additionalProperties": false,
+      "description": "A change to an entry's `structure`: a field given replaces the entry's; `null` removes it.",
+      "properties": {
+        "allowed": {
+          "description": "See [`Structure::allowed`].",
+          "items": {
+            "type": "string"
+          },
           "type": [
-            "integer",
+            "array",
             "null"
           ]
         },
-        "parents": {
-          "description": "Allowed parent entries (by name); empty means unconstrained here.",
-          "items": {
-            "type": "string"
-          },
-          "type": "array"
-        },
-        "required_children": {
-          "description": "Entries that must appear inside.",
-          "items": {
-            "type": "string"
-          },
-          "type": "array"
-        },
-        "table_kind": {
+        "heading": {
           "anyOf": [
             {
-              "$ref": "#/$defs/TableKind"
+              "$ref": "#/$defs/Heading"
+            },
+            {
+              "const": "none",
+              "type": "string"
             },
             {
               "type": "null"
             }
           ],
-          "description": "Table kind, where the element is a table."
+          "description": "See [`Structure::heading`]; `none` or `null` removes it."
+        },
+        "nav": {
+          "description": "See [`Structure::nav`].",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "required": {
+          "description": "See [`Structure::required`].",
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
         }
       },
       "type": "object"
     },
     "StyleName": {
       "additionalProperties": false,
-      "description": "A style name held as three parts: feature, role and modifier.",
+      "description": "A style name as parts. On a container (`section`, `group`, `object`) only `feature`: the\napparatus name as Word and InDesign spell it, the prefix of every member's style name. On a\nmember: `role` and `modifier`, `outline_level` on a heading (or a paragraph whose style carries\none), and `word` or `indesign` where one carrier's whole name differs from the composed one.",
       "properties": {
         "feature": {
-          "description": "The feature (apparatus) the style belongs to, such as `Case Study`; empty for body text.",
+          "description": "On a container: the feature's name as the tools spell it, such as `Case Study`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "indesign": {
+          "description": "The whole InDesign style name, when it is not the composed one.",
           "type": [
             "string",
             "null"
           ]
         },
         "modifier": {
-          "description": "A modifier, such as `First` or `Continued`.",
+          "description": "On a member: a modifier, such as `First` or `Continued`, or a list level's `'2'`.",
           "type": [
             "string",
             "null"
           ]
         },
+        "outline_level": {
+          "description": "The outline level the Word template sets on the paragraph style, 1 to 9: required on a\n`heading`, allowed on a `paragraph`.",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
         "role": {
-          "description": "The role within the feature, such as `Title` or `Body`.",
-          "type": "string"
+          "description": "On a member: the role within its feature, such as `Title`, `Text` or `Caption`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "word": {
+          "description": "The whole Word style name, when it is not the composed one.",
+          "type": [
+            "string",
+            "null"
+          ]
         }
       },
-      "required": [
-        "role"
-      ],
+      "type": "object"
+    },
+    "StylePatch": {
+      "additionalProperties": false,
+      "description": "A change to a style name: a part given replaces the entry's; a part set to `null` is removed.",
+      "properties": {
+        "feature": {
+          "description": "See [`StyleName::feature`].",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "indesign": {
+          "description": "See [`StyleName::indesign`].",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "modifier": {
+          "description": "See [`StyleName::modifier`].",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "outline_level": {
+          "description": "See [`StyleName::outline_level`].",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "role": {
+          "description": "See [`StyleName::role`].",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "word": {
+          "description": "See [`StyleName::word`].",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
       "type": "object"
     },
     "StylesheetRef": {
@@ -1020,21 +1124,6 @@
         }
       },
       "type": "object"
-    },
-    "TableKind": {
-      "description": "Table kinds.",
-      "oneOf": [
-        {
-          "const": "data",
-          "description": "A data table with headers.",
-          "type": "string"
-        },
-        {
-          "const": "layout",
-          "description": "A layout table, which the audit flags.",
-          "type": "string"
-        }
-      ]
     },
     "TargetRef": {
       "additionalProperties": false,
@@ -1157,6 +1246,34 @@
       ],
       "type": "object"
     },
+    "ValueSet": {
+      "additionalProperties": false,
+      "description": "A named, cited vocabulary of attribute values: closed (`values`) or open (`pattern`).",
+      "properties": {
+        "citation": {
+          "description": "The public vocabulary the set comes from.",
+          "type": "string"
+        },
+        "pattern": {
+          "description": "A regular expression the whole value must match, when the vocabulary is open.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "values": {
+          "description": "The values, when the vocabulary is closed.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "citation"
+      ],
+      "type": "object"
+    },
     "VendorVisibility": {
       "description": "What a vendor sees of an override.",
       "oneOf": [
@@ -1179,32 +1296,14 @@
     },
     "VocabularyEntry": {
       "additionalProperties": false,
-      "description": "One meaning in the vocabulary: the element and class that carry it, and how each tool spells it.",
+      "description": "One entry of the vocabulary: one type of content element, with what is needed to carry it\nthrough every stage: its element and attributes in the canonical XHTML (`xhtml`), its style\nname parts in Word and InDesign (`style`), the container it occurs inside (`within`), and what\nis checked of its contents (`structure`).",
       "properties": {
-        "asserts": {
-          "description": "Assertions over this entry, each a Schematron rule with the entry's element and class as\nits context (no `context` of their own).",
+        "assertions": {
+          "description": "Assertions over this entry, each a Schematron rule with the entry's selector as its\ncontext (no `context` of their own).",
           "items": {
             "$ref": "#/$defs/Assertion"
           },
           "type": "array"
-        },
-        "class": {
-          "description": "The class, if the meaning needs one beyond the element.",
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "css": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/CssRef"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "description": "The CSS selector and rule block, or a reference into the master stylesheet."
         },
         "description": {
           "description": "Plain-language description of the entry.",
@@ -1214,24 +1313,25 @@
           ]
         },
         "disabled": {
-          "description": "Whether the entry is disabled (set by a parent's child through a patch); a disabled entry\nis kept, never deleted.",
+          "description": "Whether the entry is disabled (set by a child through a patch); a disabled entry is kept,\nnever deleted.",
           "type": "boolean"
-        },
-        "element": {
-          "description": "The XHTML element.",
-          "type": "string"
         },
         "kind": {
           "$ref": "#/$defs/Kind",
           "description": "What kind of thing the entry is; each carrier's style type and the Word marking follow from it."
         },
-        "meaning": {
-          "$ref": "#/$defs/Meaning",
-          "default": {},
-          "description": "The semantic attributes processors add to the element."
+        "levels": {
+          "additionalProperties": false,
+          "description": "A list's levels, keyed by level number (1 the outermost, 9 at most), each with its\nnumbering and paragraph style.",
+          "patternProperties": {
+            "^\\d+$": {
+              "$ref": "#/$defs/Level"
+            }
+          },
+          "type": "object"
         },
         "name": {
-          "description": "Stable name, the key for `extends` overrides (such as `chapter`, `case-study`, `note-ref`).",
+          "description": "Stable name, the key for `extends` overrides and the section code of a section.",
           "type": "string"
         },
         "severity": {
@@ -1243,12 +1343,11 @@
               "type": "null"
             }
           ],
-          "description": "How the audit treats a violation of this entry."
+          "description": "The severity of the findings of the rules that follow from `xhtml` and `structure`;\n`failure` when not set."
         },
         "structure": {
           "$ref": "#/$defs/Structure",
-          "default": {},
-          "description": "Structural constraints the audit checks and the grammar generator reads."
+          "description": "What is checked of the entry's contents."
         },
         "style": {
           "anyOf": [
@@ -1259,44 +1358,36 @@
               "type": "null"
             }
           ],
-          "description": "The style name as three parts; each carrier's spelling is generated from them."
+          "description": "The style name parts: `feature` on a container; `role`, `modifier` and the carrier\noverrides on a member; `outline_level` on a heading."
+        },
+        "within": {
+          "description": "The container entry (a `section`, `group` or `object`) this entry occurs inside, by name:\nthe selector's ancestor, and the entry whose `style.feature` prefixes this entry's style\nname. An entry with no `within` occurs anywhere and is the fallback for its element and class.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "xhtml": {
+          "$ref": "#/$defs/Xhtml",
+          "description": "The element and the attributes it carries in the canonical XHTML."
         }
       },
       "required": [
         "name",
-        "element",
         "kind"
       ],
       "type": "object"
     },
     "VocabularyPatch": {
       "additionalProperties": false,
-      "description": "A field-level change to a parent's vocabulary entry: every field optional, `name` the key.\nA field given replaces the parent's; `structure` replaces whole; `asserts` merge by id.",
+      "description": "A field-level change to a parent's vocabulary entry: every field optional, `name` the key.\n`xhtml`, `style` and `structure` merge by field and an attribute or field set to `null` is\nremoved; `levels` merge by level number, field by field, and a level set to `null` is removed;\n`assertions` merge by id.",
       "properties": {
-        "asserts": {
+        "assertions": {
           "description": "Assertions to add, override or disable, merged by id.",
           "items": {
             "$ref": "#/$defs/Assertion"
           },
           "type": "array"
-        },
-        "class": {
-          "description": "See [`VocabularyEntry::class`].",
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "css": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/CssRef"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "description": "See [`VocabularyEntry::css`]."
         },
         "description": {
           "description": "See [`VocabularyEntry::description`].",
@@ -1312,13 +1403,6 @@
             "null"
           ]
         },
-        "element": {
-          "description": "See [`VocabularyEntry::element`].",
-          "type": [
-            "string",
-            "null"
-          ]
-        },
         "kind": {
           "anyOf": [
             {
@@ -1330,16 +1414,22 @@
           ],
           "description": "See [`VocabularyEntry::kind`]."
         },
-        "meaning": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/Meaning"
-            },
-            {
-              "type": "null"
+        "levels": {
+          "additionalProperties": false,
+          "description": "See [`VocabularyEntry::levels`]; merged by level number, a level set to `null` removed.",
+          "patternProperties": {
+            "^\\d+$": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/LevelPatch"
+                },
+                {
+                  "type": "null"
+                }
+              ]
             }
-          ],
-          "description": "See [`VocabularyEntry::meaning`]."
+          },
+          "type": "object"
         },
         "name": {
           "description": "The parent entry to change.",
@@ -1359,29 +1449,97 @@
         "structure": {
           "anyOf": [
             {
-              "$ref": "#/$defs/Structure"
+              "$ref": "#/$defs/StructurePatch"
             },
             {
               "type": "null"
             }
           ],
-          "description": "See [`VocabularyEntry::structure`]; replaces the whole block."
+          "description": "See [`VocabularyEntry::structure`]; merged by field, a field set to `null` removed."
         },
         "style": {
           "anyOf": [
             {
-              "$ref": "#/$defs/StyleName"
+              "$ref": "#/$defs/StylePatch"
             },
             {
               "type": "null"
             }
           ],
-          "description": "See [`VocabularyEntry::style`]."
+          "description": "See [`VocabularyEntry::style`]; merged by field, a part set to `null` removed."
+        },
+        "within": {
+          "description": "See [`VocabularyEntry::within`]; `null` removes it.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "xhtml": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/XhtmlPatch"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "See [`VocabularyEntry::xhtml`]; merged by field, an attribute set to `null` removed."
         }
       },
       "required": [
         "name"
       ],
+      "type": "object"
+    },
+    "Xhtml": {
+      "additionalProperties": {
+        "$ref": "#/$defs/AttributeValue"
+      },
+      "description": "The XHTML form of an entry: the element, whether it must be labelled, and the attributes it\ncarries, each a requirement spelled as the attribute is written (`class`, `epub:type`, `role`,\n`scope`, `lang`), each the source of one generated rule.",
+      "properties": {
+        "element": {
+          "description": "The element in the canonical XHTML, with its prefix when not XHTML (`math:math`,\n`bps:milestone`); absent on a `heading` entry, whose element is its depth.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "labelled": {
+          "description": "Whether the element carries `aria-label` or `aria-labelledby` naming an id inside it.",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "XhtmlPatch": {
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/AttributeValue"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "description": "A change to an entry's `xhtml`: fields given replace the entry's; an attribute set to `null`\nis removed.",
+      "properties": {
+        "element": {
+          "description": "See [`Xhtml::element`].",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "labelled": {
+          "description": "See [`Xhtml::labelled`].",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
       "type": "object"
     }
   },
@@ -1389,7 +1547,7 @@
   "additionalProperties": false,
   "description": "A house profile as authored (before `extends` resolution).",
   "properties": {
-    "asserts": {
+    "assertions": {
       "description": "Assertions that belong to no one entry, each with its own `context`.",
       "items": {
         "$ref": "#/$defs/Assertion"
@@ -1460,6 +1618,13 @@
       "description": "The profile's name, such as `bps-base` or a house's slug.",
       "type": "string"
     },
+    "namespaces": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "Namespace prefixes, bound once for the grammar, the vocabulary and the assertions; the\nbase binds `h`, `epub`, `bps`, `math`, `xs` and `xml`, which no profile may rebind.",
+      "type": "object"
+    },
     "stylesheets": {
       "$ref": "#/$defs/Stylesheets",
       "default": {},
@@ -1477,6 +1642,20 @@
       "$ref": "#/$defs/Templates",
       "default": {},
       "description": "The Word and InDesign template manifests."
+    },
+    "value_sets": {
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ValueSet"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "description": "Named, cited vocabularies of attribute values (`{ set: language }` in an entry's `xhtml`);\na child adds or replaces a set whole, and removes one with `null`.",
+      "type": "object"
     },
     "version": {
       "description": "The profile's version string (semantic version for the base).",

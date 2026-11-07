@@ -6,41 +6,25 @@ A chapter summary.
 
 | | |
 |---|---|
-| Element and class | `section.summary` |
+| Selector | `section.chapter section.summary` |
 | Kind | section |
-| Word and InDesign style | `Summary Title` (opens the section; its heading is `.title`) |
-| Section code | `<summary>` |
-| Outline level in a manuscript | 2 |
+| Within | [`chapter`](chapter.md) |
+| Labelled | `aria-label`, or `aria-labelledby` naming an id inside it |
+| Feature | `Summary`: the first part of the style names of everything within it |
+| Code | `<summary>` |
+| In a manuscript | `Summary Title`, or the code `<summary>` |
 
 ## Structure
 
-- sits directly inside [`chapter`](chapter.md)
-- carries `aria-label` or `aria-labelledby`
+- opens with a heading, one of [`summary-title`](summary-title.md)
+- within it: [`summary-title`](summary-title.md)
 
 ## Rules
 
 | Rule | Severity | What it says | Citation |
 |---|---|---|---|
-| `vocab.summary.parents` | failure | `summary` (section.summary) sits directly inside `chapter`. | Book Production Schema base profile (structure) |
-| `vocab.summary.labelled` | failure | `summary` (section.summary) carries aria-label, or an aria-labelledby that resolves inside it. | WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections |
-
-## CSS
-
-```css
-.title {
-  font-family: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
-  font-weight: bold;
-  font-size: 1.44em;
-  line-height: 1.2;
-  text-align: left;
-  text-indent: 0;
-  margin: 1.5em 0 0.5em 0;
-  page-break-after: avoid;
-  break-after: avoid;
-  -webkit-hyphens: manual;
-  hyphens: manual;
-}
-```
+| `vocab.summary.labelled` | failure | `summary` (section.chapter section.summary) carries aria-label, or an aria-labelledby that resolves inside it. | WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections |
+| `vocab.summary.heading` | failure | `summary` (section.chapter section.summary) opens with its heading, one of `summary-title`. | WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings |
 
 ## Content model
 

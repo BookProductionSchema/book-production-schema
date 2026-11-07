@@ -6,10 +6,10 @@ A paragraph in a header cell.
 
 | | |
 |---|---|
-| Element and class | `p.head` |
+| Selector | `figure.table p.head` |
 | Kind | paragraph |
+| Within | [`table-figure`](table-figure.md) |
 | Word and InDesign style | `Table Head` |
-| Feature | inside `.table` |
 
 ## CSS
 

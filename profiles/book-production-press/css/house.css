@@ -257,7 +257,7 @@ section.appendix > header > p.number {
   font-style: italic;
 }
 
-section.half-title > p.half-title,
+section.half-title > p.text,
 section.title-page > h1.title {
   font-family: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
   font-weight: bold;
@@ -424,8 +424,8 @@ figure.table {
   page-break-inside: avoid;
   break-inside: avoid;
 }
-figure.figure > figcaption > p.caption,
-figure.table > figcaption > p.caption {
+figure.figure > figcaption.caption,
+figure.table > figcaption.caption {
   font-family: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
   font-size: 0.833em;
   line-height: 1.3;
@@ -569,60 +569,79 @@ ul {
   padding: 0 0 0 2em;
 }
 
-ol.list-number,
-ol.list-number-sub,
-ol.list-number-sub-sub,
-ol.list-legal,
-ol.list-legal-sub,
-ol.list-legal-sub-sub {
+li > ol,
+li > ul {
+  margin: 0.2em 0;
+}
+
+ol.list-number {
   list-style-type: decimal;
 }
-
-ol.list-alpha-upper,
-ol.list-alpha-upper-sub,
-ol.list-alpha-upper-sub-sub {
-  list-style-type: upper-alpha;
-}
-
-ol.list-alpha-lower,
-ol.list-alpha-lower-sub,
-ol.list-alpha-lower-sub-sub {
+ol.list-number ol.list-number {
   list-style-type: lower-alpha;
 }
-
-ol.list-roman-upper,
-ol.list-roman-upper-sub,
-ol.list-roman-upper-sub-sub {
-  list-style-type: upper-roman;
-}
-
-ol.list-roman-lower,
-ol.list-roman-lower-sub,
-ol.list-roman-lower-sub-sub {
+ol.list-number ol.list-number ol.list-number {
   list-style-type: lower-roman;
 }
 
+ol.list-legal {
+  list-style-type: decimal;
+}
+ol.list-legal ol.list-legal {
+  list-style-type: decimal;
+}
+
+ol.list-alpha-upper {
+  list-style-type: upper-alpha;
+}
+ol.list-alpha-upper ol.list-alpha-upper {
+  list-style-type: decimal;
+}
+ol.list-alpha-upper ol.list-alpha-upper ol.list-alpha-upper {
+  list-style-type: lower-roman;
+}
+
+ol.list-alpha-lower {
+  list-style-type: lower-alpha;
+}
+ol.list-alpha-lower ol.list-alpha-lower {
+  list-style-type: lower-roman;
+}
+ol.list-alpha-lower ol.list-alpha-lower ol.list-alpha-lower {
+  list-style-type: decimal;
+}
+
+ol.list-roman-upper {
+  list-style-type: upper-roman;
+}
+ol.list-roman-upper ol.list-roman-upper {
+  list-style-type: upper-alpha;
+}
+ol.list-roman-upper ol.list-roman-upper ol.list-roman-upper {
+  list-style-type: decimal;
+}
+
+ol.list-roman-lower {
+  list-style-type: lower-roman;
+}
+ol.list-roman-lower ol.list-roman-lower {
+  list-style-type: lower-alpha;
+}
+ol.list-roman-lower ol.list-roman-lower ol.list-roman-lower {
+  list-style-type: decimal;
+}
+
 ol.list-unnumbered,
-ol.list-unnumbered-sub,
-ol.list-unnumbered-sub-sub,
-ul.list,
-ul.list-sub,
-ul.list-sub-sub {
+ul.list {
   list-style-type: none;
 }
 
-ul.list-bullet,
-ul.list-bullet-sub,
-ul.list-bullet-sub-sub {
+ul.list-bullet {
   list-style-type: disc;
 }
 
 ul.list-dash,
-ul.list-dash-sub,
-ul.list-dash-sub-sub,
-ul.list-tick,
-ul.list-tick-sub,
-ul.list-tick-sub-sub {
+ul.list-tick {
   list-style-type: none;
 }
 
@@ -650,19 +669,29 @@ dl.list-term > dd {
 }
 
 nav.toc > ol.list,
+nav.part-toc > ol.list,
 nav.loi > ol.list,
-nav.lot > ol.list {
+nav.lot > ol.list,
+nav.loa > ol.list,
+nav.lov > ol.list {
   list-style-type: none;
   padding: 0;
 }
-nav.toc li.level-2,
-nav.loi li.level-2,
-nav.lot li.level-2 {
-  margin-left: 1.5em;
+nav.toc li > ol.list,
+nav.part-toc li > ol.list,
+nav.loi li > ol.list,
+nav.lot li > ol.list,
+nav.loa li > ol.list,
+nav.lov li > ol.list {
+  list-style-type: none;
+  padding: 0 0 0 1.5em;
 }
 nav.toc li.part,
+nav.part-toc li.part,
 nav.loi li.part,
-nav.lot li.part {
+nav.lot li.part,
+nav.loa li.part,
+nav.lov li.part {
   font-weight: bold;
   margin-top: 0.7em;
 }
@@ -682,29 +711,21 @@ section.index ul.list {
   margin: 0;
   padding: 0;
 }
-section.index li.entry-1 {
+section.index li.entry {
   margin-left: 1em;
   text-indent: -1em;
 }
-section.index li.entry-2 {
-  margin-left: 2em;
-  text-indent: -1em;
-}
-section.index li.entry-3 {
-  margin-left: 3em;
-  text-indent: -1em;
-}
-section.index li.entry-4 {
-  margin-left: 4em;
-  text-indent: -1em;
+section.index li.entry > ul.list {
+  margin-left: 0;
+  text-indent: 0;
 }
 
 section.index-group {
   margin-top: 1.35em;
 }
-section.index-group > h1.title,
-section.index-group > h2.title,
-section.index-group > h3.title {
+section.index-group > h1.letter,
+section.index-group > h2.letter,
+section.index-group > h3.letter {
   font-family: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
   font-weight: bold;
   font-size: 1em;
@@ -739,7 +760,7 @@ figure.listing {
 figure.listing > pre.code-listing {
   margin: 0;
 }
-figure.listing > figcaption > p.caption {
+figure.listing > figcaption.caption {
   font-family: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
   font-size: 0.833em;
   line-height: 1.3;

@@ -6,17 +6,17 @@ A glossary term.
 
 | | |
 |---|---|
-| Element and class | `dt.term` |
+| Selector | `section.glossary dt.term` |
 | Kind | paragraph |
+| Within | [`glossary`](glossary.md) |
 | `role` | `term` |
 | Word and InDesign style | `Glossary Term` |
-| Feature | inside `.glossary` |
 
 ## Rules
 
 | Rule | Severity | What it says | Citation |
 |---|---|---|---|
-| `vocab.glossary-term.meaning` | failure | `glossary-term` (dt.term) carries role `term`. | EPUB 3 Structural Semantics Vocabulary 1.1; DPUB-ARIA 1.1 §4; EPUB 3.3 Content Documents §2.4 |
+| `vocab.glossary-term.attribute.role` | failure | `glossary-term` (section.glossary dt.term) carries role `term`. | WAI-ARIA 1.2; DPUB-ARIA 1.1 §4 |
 
 ## CSS
 

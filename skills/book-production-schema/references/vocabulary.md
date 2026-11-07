@@ -2,147 +2,174 @@
 
 # The vocabulary of bps-base 0.4.0
 
-Every part of a book the profile names. **XHTML** is how it is written in a content document; **Meaning** is its `epub:type` and ARIA `role`; **Word** is the Word style that carries it ("generated" when tooling writes it and nobody types it); **Code** is the section code that opens it in a manuscript; **Inside** is where it may sit, when the profile restricts it.
+Every part of a book the profile names. **Selector** is how it is written in a content document: its container's element and class, then its own; a heading's element is its depth, `h1` to `h6`, written `h*`. **Meaning** is its `epub:type` and ARIA `role`. **Word** is the Word style that carries it, spelled under its container's feature (and the InDesign name when that differs); for a section, the heading style that opens it and its code; for a list, the list style and the paragraph style of each level; empty when nobody types it. **Code** is the code that opens a section, a group or an object in a manuscript. **Within** is the container it occurs inside; an entry with none occurs anywhere.
 
-## The frame
+## Other entries
 
-| Name | XHTML | Meaning | Word | Code | Inside | What it is |
+| Name | Selector | Meaning | Word | Code | Within | What it is |
 |---|---|---|---|---|---|---|
 | subtitle | `p.subtitle` | `subtitle` / `doc-subtitle` | `Subtitle` |  |  | A section subtitle, inside the section's header. |
 | authors | `p.authors` | `contributors` | `Authors` |  |  | One author line of a section or the title page. |
-| label | `span.label` | `label` | generated |  |  | The generated word of a title or caption: Chapter, Figure, Table. Generated, never typed. |
-| ordinal | `span.ordinal` | `ordinal` | generated |  |  | The generated number of a title or caption. Generated, never typed. |
-| number | `span.number` |  | generated |  |  | The label and ordinal together, inside a title. |
-| title-proper | `span.title` | `title` | generated |  |  | The title proper inside a numbered title, beside its number. |
-| pagebreak | `span.pagebreak` | `pagebreak` / `doc-pagebreak` | generated |  |  | The print page marker, empty, labelled with the bare folio. Produced by the return path, never typed. |
-| anchor | `span.anchor` |  | generated |  |  | A link target with no content: a Word bookmark, an InDesign hyperlink destination. |
-
-## Front matter
-
-| Name | XHTML | Meaning | Word | Code | Inside | What it is |
-|---|---|---|---|---|---|---|
-| cover | `section.cover` |  | generated | `<cover>` |  | The cover document, first in the spine and not linear; one image. |
-| cover-image | `img.cover` | `cover` / `doc-cover` | generated |  |  | The cover image, in a paragraph of the cover document. |
-| half-title | `section.half-title` | `halftitlepage` | `Half Title` | `<half-title>` |  | The half-title page. |
-| series-page | `section.series-page` | `seriespage` | `Series Page Title` | `<series-page>` |  | The list of the series the book belongs to; precedes the title page. |
-| title-page | `section.title-page` | `titlepage` | `Title Page Title` | `<title-page>` |  | The title page: title, subtitle, edition, authors, publisher. |
-| title-page-edition | `p.edition` |  | `Title Page Edition` |  |  | The edition line of the title page. |
-| title-page-publisher | `p.publisher` |  | `Title Page Publisher` |  |  | The publisher line of the title page. |
-| copyright | `section.copyright` | `copyright-page` | `Copyright Title` | `<copyright>` |  | The copyright page; front or back by the house's choice. |
-| copyright-text | `p.text` |  | `Copyright Text` |  |  | A paragraph of the copyright page. |
-| copyright-head | `p.head` |  | `Copyright Head` |  |  | A run-in head on the copyright page. |
-| copyright-break | `p.break` |  | `Copyright Break` |  |  | A copyright paragraph after a space break, full out. |
-| notice | `section.notice` | `notice` / `doc-notice` | `Copyright Notice` | `<notice>` | `copyright` | The publisher's notice, within the copyright page. |
-| cip | `section.cip` |  | `Copyright CIP` | `<cip>` | `copyright` | The cataloguing-in-publication data, within the copyright page. |
-| colophon | `section.colophon` | `colophon` / `doc-colophon` | `Copyright Colophon` | `<colophon>` | `copyright` | The colophon, within the copyright page. |
-| dedication | `section.dedication` | `dedication` / `doc-dedication` | `Dedication Text` | `<dedication>` |  | The dedication; follows the title page. |
-| epigraph | `section.epigraph` | `epigraph` / `doc-epigraph` | `Epigraph Text` | `<epigraph>` |  | A book epigraph. |
-| epigraph-credits | `p.credits` | `credits` / `doc-credits` | `Epigraph Credits` |  |  | The source of an epigraph. |
-| endorsements | `section.endorsements` | `frontmatter` | `Endorsements Title` | `<endorsements>` |  | The praise page. |
-| endorsement-text | `p.text` |  | `Endorsements Text` |  |  | One endorsement. |
-| endorsement-credits | `p.credits` | `credits` / `doc-credits` | `Endorsements Credits` |  |  | Who gave an endorsement. |
-| foreword | `section.foreword` | `foreword` / `doc-foreword` | `Foreword Title` | `<foreword>` |  | A foreword. |
-| preface | `section.preface` | `preface` / `doc-preface` | `Preface Title` | `<preface>` |  | A preface. |
-| acknowledgements | `section.acknowledgements` | `acknowledgments` / `doc-acknowledgments` | `Acknowledgements Title` | `<acknowledgements>` |  | The acknowledgements. |
-| introduction | `section.introduction` | `introduction` / `doc-introduction` | `Introduction Title` | `<introduction>` |  | An introduction. |
-| prologue | `section.prologue` | `prologue` / `doc-prologue` | `Prologue Title` | `<prologue>` |  | A prologue. |
-| contributors | `section.contributors` | `contributors` | `Contributors Title` | `<contributors>` |  | Notes on the contributors. |
-| about-the-author | `section.about-the-author` | `contributors` | `About the Author Title` | `<about-the-author>` |  | About the author. |
-| abbreviations | `section.abbreviations` | `glossary` / `doc-glossary` | `Abbreviations Title` | `<abbreviations>` |  | A list of abbreviations as a term list. |
-| chronology | `section.chronology` | `frontmatter` | `Chronology Title` | `<chronology>` |  | A chronology. |
-| front-matter | `section.front-matter` | `frontmatter` | `Front Matter Title` | `<front-matter>` |  | Any other front matter. |
-| toc | `nav.toc` | `toc` / `doc-toc` | `TOC Title` | `<toc>` |  | The contents. |
-| toc-list | `ol.list` |  | `TOC List` |  | `toc`, `part-toc` | The ordered list of contents items. |
-| toc-level-1 | `li.level-1` |  | `TOC Level 1` |  |  | A first-level contents item. |
-| toc-level-2 | `li.level-2` |  | `TOC Level 2` |  |  | A second-level contents item. |
-| toc-part | `li.part` |  | `TOC Part` |  |  | A part in the contents. |
-| toc-front | `li.front` |  | `TOC Front` |  |  | A front-matter item in the contents. |
-| toc-back | `li.back` |  | `TOC Back` |  |  | A back-matter item in the contents. |
-| toc-authors | `span.authors` |  | `TOC Authors` |  |  | A chapter's authors, inside a contents item. |
-| loi | `nav.loi` | `loi` | `LOI Title` | `<loi>` |  | The list of illustrations, required when numbered figures exist. |
-| lot | `nav.lot` | `lot` | `LOT Title` | `<lot>` |  | The list of tables, required when numbered tables exist. |
-| loa | `nav.loa` | `loa` | `LOA Title` | `<loa>` |  | The list of audio. |
-| lov | `nav.lov` | `lov` | `LOV Title` | `<lov>` |  | The list of video. |
-
-## Body sections
-
-| Name | XHTML | Meaning | Word | Code | Inside | What it is |
-|---|---|---|---|---|---|---|
-| part | `section.part` | `part` / `doc-part` | `Part Title` | `<part>` |  | A part. In the base, parts and chapters stand side by side at the top level and the nav nests chapters under parts (flat hierarchy). |
-| part-number | `p.number` |  | `Part Number` |  |  | The number line of a part opener. |
-| part-toc | `nav.part-toc` |  | `Part TOC Title` | `<part-toc>` | `part` | A part's own contents list, inside its header. |
-| chapter | `section.chapter` | `chapter` / `doc-chapter` | `Chapter Title` | `<chapter>` |  | A chapter; a numbered chapter's title carries the number group. |
-| chapter-number | `p.number` |  | `Chapter Number` |  |  | The number line of a chapter opener. |
-| conclusion | `section.conclusion` | `conclusion` / `doc-conclusion` | `Conclusion Title` | `<conclusion>` |  | A conclusion. |
-| epilogue | `section.epilogue` | `epilogue` / `doc-epilogue` | `Epilogue Title` | `<epilogue>` |  | An epilogue. |
-| afterword | `section.afterword` | `afterword` / `doc-afterword` | `Afterword Title` | `<afterword>` |  | An afterword. |
-| section-a | `section.section` |  | `Head A` | `<section-a>` |  | An interior section at the first level below a chapter; its heading element is its depth. |
-| section-b | `section.section` |  | `Head B` | `<section-b>` |  | An interior section at the second level. |
-| section-c | `section.section` |  | `Head C` | `<section-c>` |  | An interior section at the third level; its heading is not wholly italic. |
-| section-d | `section.section` |  | `Head D` | `<section-d>` |  | An interior section at the fourth level. |
-| chapter-endnotes | `section.chapter-endnotes` | `endnotes` / `doc-endnotes` | `Chapter Endnotes Title` | `<chapter-endnotes>` | `chapter` | A chapter's own notes, at its end. |
-| chapter-references | `section.chapter-references` | `bibliography` / `doc-bibliography` | `Chapter References Title` | `<chapter-references>` | `chapter` | A chapter's references. |
-| questions | `section.questions` | `assessments` | `Questions Title` | `<questions>` | `chapter` | Questions for review at the end of a chapter. |
-| review | `section.review` |  | `Review Title` | `<review>` | `chapter` | A chapter review. |
-| summary | `section.summary` |  | `Summary Title` | `<summary>` | `chapter` | A chapter summary. |
-| further-reading | `section.further-reading` |  | `Further Reading Title` | `<further-reading>` | `chapter` | Further reading for a chapter. |
-
-## Back matter
-
-| Name | XHTML | Meaning | Word | Code | Inside | What it is |
-|---|---|---|---|---|---|---|
-| appendix | `section.appendix` | `appendix` / `doc-appendix` | `Appendix Title` | `<appendix>` |  | An appendix. |
-| appendix-number | `p.number` |  | `Appendix Number` |  |  | The number line of an appendix. |
-| endnotes | `section.endnotes` | `endnotes` / `doc-endnotes` | `Endnotes Title` | `<endnotes>` |  | The collected notes. |
-| endnote-list | `ol.list` |  | `Endnotes List` |  |  | The ordered list of endnotes. |
-| endnote | `li.endnote` | `endnote` | generated | `<endnote>` |  | One endnote, generated from a Word endnote; its first link is a backlink. No role: DPUB-ARIA 1.1 deprecates doc-endnote, and the list's section carries doc-endnotes. |
-| endnote-text | `p.text` |  | `Endnote Text` |  |  | The text of an endnote. |
-| glossary | `section.glossary` | `glossary` / `doc-glossary` | `Glossary Title` | `<glossary>` |  | The glossary. |
-| glossary-term | `dt.term` | `term` | `Glossary Term` |  |  | A glossary term. |
-| glossary-definition | `dd.definition` | `definition` | `Glossary Definition` |  |  | A glossary term's definition. |
-| bibliography | `section.bibliography` | `bibliography` / `doc-bibliography` | `Bibliography Title` | `<bibliography>` |  | Works cited. |
-| bibliography-entry | `p.entry` | `biblioentry` | `Bibliography Entry` |  |  | One work cited. |
-| answers | `section.answers` | `answers` | `Answers Title` | `<answers>` |  | Answers to the questions, linked to them both ways. |
-| answer-text | `p.text` |  | `Answers Text` |  |  | An answer. |
-| index | `section.index` | `index` / `doc-index` | `Index Title` | `<index>` |  | The index. |
-| index-group | `section.index-group` | `index-group` | `Index Letter` | `<index-group>` | `index` | One letter of the index, labelled. |
-| index-list | `ul.list` |  | `Index List` |  |  | A list of index entries at one level. |
-| index-entry-1 | `li.entry-1` | `index-entry` | `Index Entry 1` |  |  | A main index entry. |
-| index-entry-2 | `li.entry-2` | `index-entry` | `Index Entry 2` |  |  | A subentry. |
-| index-entry-3 | `li.entry-3` | `index-entry` | `Index Entry 3` |  |  | A sub-subentry. |
-| index-entry-4 | `li.entry-4` | `index-entry` | `Index Entry 4` |  |  | A fourth-level entry. |
-| back-matter | `section.back-matter` | `backmatter` | `Back Matter Title` | `<back-matter>` |  | Any other back matter. |
-
-## Boxed matter
-
-| Name | XHTML | Meaning | Word | Code | Inside | What it is |
-|---|---|---|---|---|---|---|
-| box | `aside.box` |  | `Box Title` | `<box>` |  | Boxed matter set apart from the running text; labelled uniquely by the generator; heading levels inside continue by default. |
-| box-text | `p.text` |  | `Box Text` |  |  | A paragraph in a box. |
-| box-text-first | `p.text-first` |  | `Box Text First` |  |  | The first paragraph in a box, or after a heading in one. |
-| box-list | `ul.list` |  | `Box List` |  |  | A bulleted list in a box. |
-| tip | `aside.tip` | `tip` / `doc-tip` | `Tip Title` | `<tip>` |  | A tip. |
-| tip-text | `p.text` |  | `Tip Text` |  |  | A paragraph in a tip. |
-| notice-box | `aside.notice` | `notice` / `note` | `Notice Title` | `<notice-box>` |  | An advisory notice set apart from the text. Its role is note: ARIA in HTML allows no doc-notice on an aside. |
-| notice-text | `p.text` |  | `Notice Text` |  |  | A paragraph in a notice. |
-| warning | `aside.warning` | `warning` | `Warning Title` | `<warning>` |  | A warning. |
-| warning-text | `p.text` |  | `Warning Text` |  |  | A paragraph in a warning. |
-| learning-objectives | `aside.learning-objectives` | `learning-objectives` | `Learning Objectives Title` | `<learning-objectives>` |  | What a reader will be able to do after the chapter. |
-| learning-outcomes | `aside.learning-outcomes` | `learning-outcomes` | `Learning Outcomes Title` | `<learning-outcomes>` |  | The outcomes a chapter assesses. |
-| practice | `aside.practice` | `practice` | `Practice Title` | `<practice>` |  | A practice exercise. |
-| case-study | `aside.case-study` | `case-study` | `Case Study Title` | `<case-study>` |  | A case study (the Structural Semantics Vocabulary's term). |
-| footnote | `aside.footnote` | `footnote` / `doc-footnote` | `Footnote Text` | `<footnote>` |  | A note placed at the foot of the page in print and at the end of the section in EPUB. |
-| pullquote | `aside.pullquote` | `pullquote` / `doc-pullquote` | `Pull Quote` | `<pullquote>` |  | A pull quote, repeating text from the page. |
-
-## Block content
-
-| Name | XHTML | Meaning | Word | Code | Inside | What it is |
-|---|---|---|---|---|---|---|
+| label | `span.label` | `label` |  |  |  | The generated word of a title or caption: Chapter, Figure, Table. Generated, never typed. |
+| ordinal | `span.ordinal` | `ordinal` |  |  |  | The generated number of a title or caption. Generated, never typed. |
+| number | `span.number` |  |  |  |  | The label and ordinal together, inside a title. |
+| title-proper | `span.title` | `title` |  |  |  | The title proper inside a numbered title, beside its number. |
+| pagebreak | `span.pagebreak` | `pagebreak` / `doc-pagebreak` |  |  |  | The print page marker, empty, labelled with the bare folio. Produced by the return path, never typed. |
+| anchor | `span.anchor` |  |  |  |  | A link target with no content: a Word bookmark, an InDesign hyperlink destination. |
+| cover | `section.cover` |  | the code `<cover>`, or a break | `<cover>` |  | The cover document, first in the spine and not linear; one image. |
+| cover-image | `img.cover` | `cover` / `doc-cover` | the code `<cover-image>` | `<cover-image>` |  | The cover image, in a paragraph of the cover document. |
+| half-title | `section.half-title` | `halftitlepage` | the code `<half-title>`, or a break | `<half-title>` |  | The half-title page. |
+| half-title-text | `section.half-title p.text` |  | `Half Title Text` |  | `half-title` | A paragraph of half title text. |
+| series-page | `section.series-page` | `seriespage` | `Series Page Title`, or the code `<series-page>` | `<series-page>` |  | The list of the series the book belongs to; precedes the title page. |
+| series-page-title | `section.series-page h*.title` |  | `Series Page Title` |  | `series-page` | The heading that opens series page. |
+| title-page | `section.title-page` | `titlepage` | `Title Page Title`, or the code `<title-page>` | `<title-page>` |  | The title page: title, subtitle, edition, authors, publisher. |
+| title-page-title | `section.title-page h*.title` |  | `Title Page Title` |  | `title-page` | The heading that opens title page. |
+| title-page-edition | `section.title-page p.edition` |  | `Title Page Edition` |  | `title-page` | The edition line of the title page. |
+| title-page-publisher | `section.title-page p.publisher` |  | `Title Page Publisher` |  | `title-page` | The publisher line of the title page. |
+| copyright | `section.copyright` | `copyright-page` | `Copyright Title`, or the code `<copyright>` | `<copyright>` |  | The copyright page; front or back by the house's choice. |
+| copyright-colophon | `section.copyright p.colophon` |  | `Copyright Colophon` |  | `copyright` | A paragraph of the copyright page's colophon. |
+| copyright-cip | `section.copyright p.cip` |  | `Copyright CIP` |  | `copyright` | A paragraph of the copyright page's cataloguing-in-publication data. |
+| copyright-notice | `section.copyright p.notice` |  | `Copyright Notice` |  | `copyright` | A paragraph of the copyright page's notice. |
+| copyright-title | `section.copyright h*.title` |  | `Copyright Title` |  | `copyright` | The heading that opens copyright. |
+| copyright-text | `section.copyright p.text` |  | `Copyright Text` |  | `copyright` | A paragraph of the copyright page. |
+| copyright-head | `section.copyright p.head` |  | `Copyright Head` |  | `copyright` | A run-in head on the copyright page. |
+| copyright-break | `section.copyright p.break` |  | `Copyright Break` |  | `copyright` | A copyright paragraph after a space break, full out. |
+| notice | `section.copyright section.notice` | `notice` / `doc-notice` | the code `<notice>`, or a break | `<notice>` | `copyright` | The publisher's notice, within the copyright page. |
+| cip | `section.copyright section.cip` |  | the code `<cip>`, or a break | `<cip>` | `copyright` | The cataloguing-in-publication data, within the copyright page. |
+| colophon | `section.copyright section.colophon` | `colophon` / `doc-colophon` | the code `<colophon>`, or a break | `<colophon>` | `copyright` | The colophon, within the copyright page. |
+| dedication | `section.dedication` | `dedication` / `doc-dedication` | the code `<dedication>`, or a break | `<dedication>` |  | The dedication; follows the title page. |
+| dedication-text | `section.dedication p.text` |  | `Dedication Text` |  | `dedication` | A paragraph of dedication text. |
+| epigraph | `section.epigraph` | `epigraph` / `doc-epigraph` | the code `<epigraph>`, or a break | `<epigraph>` |  | A book epigraph. |
+| epigraph-text | `section.epigraph p.text` |  | `Epigraph Text` |  | `epigraph` | A paragraph of epigraph text. |
+| epigraph-credits | `section.epigraph p.credits` | `credits` / `doc-credits` | `Epigraph Credits` |  | `epigraph` | The source of an epigraph. |
+| endorsements | `section.endorsements` | `frontmatter` | `Endorsements Title`, or the code `<endorsements>` | `<endorsements>` |  | The praise page. |
+| endorsements-title | `section.endorsements h*.title` |  | `Endorsements Title` |  | `endorsements` | The heading that opens endorsements. |
+| endorsement-text | `section.endorsements p.text` |  | `Endorsements Text` |  | `endorsements` | One endorsement. |
+| endorsement-credits | `section.endorsements p.credits` | `credits` / `doc-credits` | `Endorsements Credits` |  | `endorsements` | Who gave an endorsement. |
+| foreword | `section.foreword` | `foreword` / `doc-foreword` | `Foreword Title`, or the code `<foreword>` | `<foreword>` |  | A foreword. |
+| foreword-title | `section.foreword h*.title` |  | `Foreword Title` |  | `foreword` | The heading that opens foreword. |
+| preface | `section.preface` | `preface` / `doc-preface` | `Preface Title`, or the code `<preface>` | `<preface>` |  | A preface. |
+| preface-title | `section.preface h*.title` |  | `Preface Title` |  | `preface` | The heading that opens preface. |
+| acknowledgements | `section.acknowledgements` | `acknowledgments` / `doc-acknowledgments` | `Acknowledgements Title`, or the code `<acknowledgements>` | `<acknowledgements>` |  | The acknowledgements. |
+| acknowledgements-title | `section.acknowledgements h*.title` |  | `Acknowledgements Title` |  | `acknowledgements` | The heading that opens acknowledgements. |
+| introduction | `section.introduction` | `introduction` / `doc-introduction` | `Introduction Title`, or the code `<introduction>` | `<introduction>` |  | An introduction. |
+| introduction-title | `section.introduction h*.title` |  | `Introduction Title` |  | `introduction` | The heading that opens introduction. |
+| prologue | `section.prologue` | `prologue` / `doc-prologue` | `Prologue Title`, or the code `<prologue>` | `<prologue>` |  | A prologue. |
+| prologue-title | `section.prologue h*.title` |  | `Prologue Title` |  | `prologue` | The heading that opens prologue. |
+| contributors | `section.contributors` | `contributors` | `Contributors Title`, or the code `<contributors>` | `<contributors>` |  | Notes on the contributors. |
+| contributors-title | `section.contributors h*.title` |  | `Contributors Title` |  | `contributors` | The heading that opens contributors. |
+| about-the-author | `section.about-the-author` | `contributors` | `About the Author Title`, or the code `<about-the-author>` | `<about-the-author>` |  | About the author. |
+| about-the-author-title | `section.about-the-author h*.title` |  | `About the Author Title` |  | `about-the-author` | The heading that opens about the author. |
+| abbreviations | `section.abbreviations` | `glossary` / `doc-glossary` | `Abbreviations Title`, or the code `<abbreviations>` | `<abbreviations>` |  | A list of abbreviations as a term list. |
+| abbreviations-title | `section.abbreviations h*.title` |  | `Abbreviations Title` |  | `abbreviations` | The heading that opens abbreviations. |
+| chronology | `section.chronology` | `frontmatter` | `Chronology Title`, or the code `<chronology>` | `<chronology>` |  | A chronology. |
+| chronology-title | `section.chronology h*.title` |  | `Chronology Title` |  | `chronology` | The heading that opens chronology. |
+| front-matter | `section.front-matter` | `frontmatter` | `Front Matter Title`, or the code `<front-matter>` | `<front-matter>` |  | Any other front matter. |
+| front-matter-title | `section.front-matter h*.title` |  | `Front Matter Title` |  | `front-matter` | The heading that opens front matter. |
+| toc | `nav.toc` | `toc` / `doc-toc` | `TOC Title`, or the code `<toc>` | `<toc>` |  | The contents. |
+| toc-title | `nav.toc h*.title` |  | `TOC Title` |  | `toc` | The heading that opens toc. |
+| toc-list | `nav.toc ol.list` |  | `TOC List`: `TOC Level 1`, `TOC Level 2` |  | `toc` | The ordered list of contents items. |
+| part-toc-list | `section.part nav.part-toc ol.list` |  | `Part TOC List`: `Part TOC Level 1` |  | `part-toc` | The list of a part's contents. |
+| toc-part | `nav.toc li.part` |  | `TOC Part` |  | `toc` | A part in the contents. |
+| toc-front | `nav.toc li.front` |  | `TOC Front` |  | `toc` | A front-matter item in the contents. |
+| toc-back | `nav.toc li.back` |  | `TOC Back` |  | `toc` | A back-matter item in the contents. |
+| toc-authors | `nav.toc span.authors` |  | `TOC Authors` |  | `toc` | A chapter's authors, inside a contents item. |
+| loi | `nav.loi` | `loi` | `LOI Title`, or the code `<loi>` | `<loi>` |  | The list of illustrations, required when numbered figures exist. |
+| loi-title | `nav.loi h*.title` |  | `LOI Title` |  | `loi` | The heading that opens loi. |
+| lot | `nav.lot` | `lot` | `LOT Title`, or the code `<lot>` | `<lot>` |  | The list of tables, required when numbered tables exist. |
+| lot-title | `nav.lot h*.title` |  | `LOT Title` |  | `lot` | The heading that opens lot. |
+| loa | `nav.loa` | `loa` | `LOA Title`, or the code `<loa>` | `<loa>` |  | The list of audio. |
+| loa-title | `nav.loa h*.title` |  | `LOA Title` |  | `loa` | The heading that opens loa. |
+| lov | `nav.lov` | `lov` | `LOV Title`, or the code `<lov>` | `<lov>` |  | The list of video. |
+| lov-title | `nav.lov h*.title` |  | `LOV Title` |  | `lov` | The heading that opens lov. |
+| part | `section.part` | `part` / `doc-part` | `Part Title`, or the code `<part>` | `<part>` |  | A part. In the base, parts and chapters stand side by side at the top level and the nav nests chapters under parts (flat hierarchy). |
+| part-title | `section.part h*.title` |  | `Part Title` |  | `part` | The heading that opens part. |
+| part-number | `section.part p.number` |  | `Part Number` |  | `part` | The number line of a part opener. |
+| part-toc | `section.part nav.part-toc` |  | `Part TOC Title`, or the code `<part-toc>` | `<part-toc>` | `part` | A part's own contents list, inside its header. |
+| part-toc-title | `section.part nav.part-toc h*.title` |  | `Part TOC Title` |  | `part-toc` | The heading that opens part toc. |
+| chapter | `section.chapter` | `chapter` / `doc-chapter` | `Chapter Title`, or the code `<chapter>` | `<chapter>` |  | A chapter; a numbered chapter's title carries the number group. |
+| chapter-title | `section.chapter h*.title` |  | `Chapter Title` |  | `chapter` | The heading that opens chapter. |
+| chapter-number | `section.chapter p.number` |  | `Chapter Number` |  | `chapter` | The number line of a chapter opener. |
+| conclusion | `section.conclusion` | `conclusion` / `doc-conclusion` | `Conclusion Title`, or the code `<conclusion>` | `<conclusion>` |  | A conclusion. |
+| conclusion-title | `section.conclusion h*.title` |  | `Conclusion Title` |  | `conclusion` | The heading that opens conclusion. |
+| epilogue | `section.epilogue` | `epilogue` / `doc-epilogue` | `Epilogue Title`, or the code `<epilogue>` | `<epilogue>` |  | An epilogue. |
+| epilogue-title | `section.epilogue h*.title` |  | `Epilogue Title` |  | `epilogue` | The heading that opens epilogue. |
+| afterword | `section.afterword` | `afterword` / `doc-afterword` | `Afterword Title`, or the code `<afterword>` | `<afterword>` |  | An afterword. |
+| afterword-title | `section.afterword h*.title` |  | `Afterword Title` |  | `afterword` | The heading that opens afterword. |
+| section | `section.section` |  | `Head A`, `Head B`, `Head C` or `Head D`, or the code `<section>` | `<section>` |  | An interior section below a chapter, at any depth; its heading is one of the heads, by the editor's choice. |
+| head-a | `h*.head-a` |  | `Head A` |  |  | An interior head of rank A; which rank a section takes is the editor's choice, and its depth is its nesting. |
+| head-b | `h*.head-b` |  | `Head B` |  |  | An interior head of rank B; which rank a section takes is the editor's choice, and its depth is its nesting. |
+| head-c | `h*.head-c` |  | `Head C` |  |  | An interior head of rank C; which rank a section takes is the editor's choice, and its depth is its nesting. |
+| head-d | `h*.head-d` |  | `Head D` |  |  | An interior head of rank D; which rank a section takes is the editor's choice, and its depth is its nesting. |
+| chapter-endnotes | `section.chapter section.chapter-endnotes` | `endnotes` / `doc-endnotes` | `Chapter Endnotes Title`, or the code `<chapter-endnotes>` | `<chapter-endnotes>` | `chapter` | A chapter's own notes, at its end. |
+| chapter-endnotes-title | `section.chapter section.chapter-endnotes h*.title` |  | `Chapter Endnotes Title` |  | `chapter-endnotes` | The heading that opens chapter endnotes. |
+| chapter-references | `section.chapter section.chapter-references` | `bibliography` / `doc-bibliography` | `Chapter References Title`, or the code `<chapter-references>` | `<chapter-references>` | `chapter` | A chapter's references. |
+| chapter-references-title | `section.chapter section.chapter-references h*.title` |  | `Chapter References Title` |  | `chapter-references` | The heading that opens chapter references. |
+| questions | `section.chapter section.questions` | `assessments` | `Questions Title`, or the code `<questions>` | `<questions>` | `chapter` | Questions for review at the end of a chapter. |
+| questions-title | `section.chapter section.questions h*.title` |  | `Questions Title` |  | `questions` | The heading that opens questions. |
+| review | `section.chapter section.review` |  | `Review Title`, or the code `<review>` | `<review>` | `chapter` | A chapter review. |
+| review-title | `section.chapter section.review h*.title` |  | `Review Title` |  | `review` | The heading that opens review. |
+| summary | `section.chapter section.summary` |  | `Summary Title`, or the code `<summary>` | `<summary>` | `chapter` | A chapter summary. |
+| summary-title | `section.chapter section.summary h*.title` |  | `Summary Title` |  | `summary` | The heading that opens summary. |
+| further-reading | `section.chapter section.further-reading` |  | `Further Reading Title`, or the code `<further-reading>` | `<further-reading>` | `chapter` | Further reading for a chapter. |
+| further-reading-title | `section.chapter section.further-reading h*.title` |  | `Further Reading Title` |  | `further-reading` | The heading that opens further reading. |
+| appendix | `section.appendix` | `appendix` / `doc-appendix` | `Appendix Title`, or the code `<appendix>` | `<appendix>` |  | An appendix. |
+| appendix-title | `section.appendix h*.title` |  | `Appendix Title` |  | `appendix` | The heading that opens appendix. |
+| appendix-number | `section.appendix p.number` |  | `Appendix Number` |  | `appendix` | The number line of an appendix. |
+| endnotes | `section.endnotes` | `endnotes` / `doc-endnotes` | `Endnotes Title`, or the code `<endnotes>` | `<endnotes>` |  | The collected notes. |
+| endnotes-title | `section.endnotes h*.title` |  | `Endnotes Title` |  | `endnotes` | The heading that opens endnotes. |
+| endnote-list | `section.endnotes ol.list` |  | `Endnotes List`: `Endnotes Note 1` |  | `endnotes` | The ordered list of endnotes. |
+| endnote | `section.endnotes li.endnote` | `endnote` | the code `<endnote>`, or its members' styles (`Endnote Text`) | `<endnote>` | `endnotes` | One endnote, generated from a Word endnote; its first link is a backlink. No role: DPUB-ARIA 1.1 deprecates doc-endnote, and the list's section carries doc-endnotes. |
+| endnote-text | `section.endnotes li.endnote p.text` |  | `Endnote Text` |  | `endnote` | The text of an endnote. |
+| glossary | `section.glossary` | `glossary` / `doc-glossary` | `Glossary Title`, or the code `<glossary>` | `<glossary>` |  | The glossary. |
+| glossary-title | `section.glossary h*.title` |  | `Glossary Title` |  | `glossary` | The heading that opens glossary. |
+| glossary-term | `section.glossary dt.term` | `term` | `Glossary Term` |  | `glossary` | A glossary term. |
+| glossary-definition | `section.glossary dd.definition` | `definition` | `Glossary Definition` |  | `glossary` | A glossary term's definition. |
+| bibliography | `section.bibliography` | `bibliography` / `doc-bibliography` | `Bibliography Title`, or the code `<bibliography>` | `<bibliography>` |  | Works cited. |
+| bibliography-title | `section.bibliography h*.title` |  | `Bibliography Title` |  | `bibliography` | The heading that opens bibliography. |
+| bibliography-entry | `section.bibliography p.entry` | `biblioentry` | `Bibliography Entry` |  | `bibliography` | One work cited. |
+| answers | `section.answers` | `answers` | `Answers Title`, or the code `<answers>` | `<answers>` |  | Answers to the questions, linked to them both ways. |
+| answers-title | `section.answers h*.title` |  | `Answers Title` |  | `answers` | The heading that opens answers. |
+| answer-text | `section.answers p.text` |  | `Answers Text` |  | `answers` | An answer. |
+| index | `section.index` | `index` / `doc-index` | `Index Title`, or the code `<index>` | `<index>` |  | The index. |
+| index-title | `section.index h*.title` |  | `Index Title` |  | `index` | The heading that opens index. |
+| index-group | `section.index section.index-group` | `index-group` | `Index Letter`, or the code `<index-group>` | `<index-group>` | `index` | One letter of the index, labelled. |
+| index-letter | `section.index h*.letter` |  | `Index Letter` |  | `index` | The heading that opens index group. |
+| index-list | `section.index ul.list` |  | `Index List`: `Index Entry 1`, `Index Entry 2`, `Index Entry 3`, `Index Entry 4` |  | `index` | A list of index entries at one level. |
+| index-entry | `section.index li.entry` | `index-entry` | the code `<index-entry>` | `<index-entry>` | `index` | An index entry: its text, its locators, and the subentries nested in it as a list. |
+| back-matter | `section.back-matter` | `backmatter` | `Back Matter Title`, or the code `<back-matter>` | `<back-matter>` |  | Any other back matter. |
+| back-matter-title | `section.back-matter h*.title` |  | `Back Matter Title` |  | `back-matter` | The heading that opens back matter. |
+| box | `aside.box` |  | `Box Title`, or the code `<box>` | `<box>` |  | Boxed matter set apart from the running text; labelled uniquely by the generator; heading levels inside continue by default. |
+| box-title | `aside.box h*.title` |  | `Box Title` |  | `box` | The heading that opens box. |
+| box-text | `aside.box p.text` |  | `Box Text` |  | `box` | A paragraph in a box. |
+| box-text-first | `aside.box p.text-first` |  | `Box Text First` |  | `box` | The first paragraph in a box, or after a heading in one. |
+| box-list | `aside.box ul.list` |  | `Box List`: `Box List 1` |  | `box` | A bulleted list in a box. |
+| tip | `aside.tip` | `tip` / `doc-tip` | `Tip Title`, or the code `<tip>` | `<tip>` |  | A tip. |
+| tip-title | `aside.tip h*.title` |  | `Tip Title` |  | `tip` | The heading that opens tip. |
+| tip-text | `aside.tip p.text` |  | `Tip Text` |  | `tip` | A paragraph in a tip. |
+| notice-box | `aside.notice` | `notice` / `note` | `Notice Title`, or the code `<notice-box>` | `<notice-box>` |  | An advisory notice set apart from the text. Its role is note: ARIA in HTML allows no doc-notice on an aside. |
+| notice-box-title | `aside.notice h*.title` |  | `Notice Title` |  | `notice-box` | The heading that opens notice box. |
+| notice-text | `aside.notice p.text` |  | `Notice Text` |  | `notice-box` | A paragraph in a notice. |
+| warning | `aside.warning` | `warning` | `Warning Title`, or the code `<warning>` | `<warning>` |  | A warning. |
+| warning-title | `aside.warning h*.title` |  | `Warning Title` |  | `warning` | The heading that opens warning. |
+| warning-text | `aside.warning p.text` |  | `Warning Text` |  | `warning` | A paragraph in a warning. |
+| learning-objectives | `aside.learning-objectives` | `learning-objectives` | `Learning Objectives Title`, or the code `<learning-objectives>` | `<learning-objectives>` |  | What a reader will be able to do after the chapter. |
+| learning-objectives-title | `aside.learning-objectives h*.title` |  | `Learning Objectives Title` |  | `learning-objectives` | The heading that opens learning objectives. |
+| learning-outcomes | `aside.learning-outcomes` | `learning-outcomes` | `Learning Outcomes Title`, or the code `<learning-outcomes>` | `<learning-outcomes>` |  | The outcomes a chapter assesses. |
+| learning-outcomes-title | `aside.learning-outcomes h*.title` |  | `Learning Outcomes Title` |  | `learning-outcomes` | The heading that opens learning outcomes. |
+| practice | `aside.practice` | `practice` | `Practice Title`, or the code `<practice>` | `<practice>` |  | A practice exercise. |
+| practice-title | `aside.practice h*.title` |  | `Practice Title` |  | `practice` | The heading that opens practice. |
+| case-study | `aside.case-study` | `case-study` | `Case Study Title`, or the code `<case-study>` | `<case-study>` |  | A case study (the Structural Semantics Vocabulary's term). |
+| case-study-title | `aside.case-study h*.title` |  | `Case Study Title` |  | `case-study` | The heading that opens case study. |
+| footnote | `aside.footnote` | `footnote` / `doc-footnote` | the code `<footnote>`, or a break | `<footnote>` |  | A note placed at the foot of the page in print and at the end of the section in EPUB. |
+| footnote-text | `aside.footnote p.text` |  | `Footnote Text` |  | `footnote` | A paragraph of footnote text. |
+| pullquote | `aside.pullquote` | `pullquote` / `doc-pullquote` | the code `<pullquote>`, or a break | `<pullquote>` |  | A pull quote, repeating text from the page. |
+| pullquote-text | `aside.pullquote p.text` |  | `Pull Quote Text` |  | `pullquote` | A paragraph of pullquote text. |
 | text | `p.text` |  | `Text` |  |  | An indented body paragraph. |
 | text-first | `p.text-first` |  | `Text First` |  |  | The first paragraph after a heading or a block, set full out. |
 | text-break | `p.text-break` |  | `Text Break` |  |  | A full-out paragraph after a space break. |
 | block | `p.block` |  | `Block` |  |  | An indented block. |
-| quote | `blockquote` |  | `Quote` | `<quote>` |  | A block quotation of one or more paragraphs, opened and closed in the manuscript. |
+| quote | `blockquote` |  | the code `<quote>` | `<quote>` |  | A block quotation of one or more paragraphs, opened and closed in the manuscript. |
 | block-quote | `p.block-quote` |  | `Block Quote` |  |  | A paragraph of a block quotation. |
 | block-equation | `p.block-equation` |  | `Block Equation` |  |  | A display equation: a MathML math element, display block. |
 | poetry-title | `p.poetry-title` |  | `Poetry Title` |  |  | The title of a poem. |
@@ -157,75 +184,46 @@ Every part of a book the profile names. **XHTML** is how it is written in a cont
 | dialogue-break | `p.dialogue-break` |  | `Dialogue Break` |  |  | A speech after a break. |
 | signature | `p.signature` |  | `Signature` |  |  | A signature at the end of a section, lines by br. |
 | source | `p.source` | `credits` / `doc-credits` | `Source` |  |  | A source line. |
-| columns | `div.columns` |  | `Columns` | `<columns>` |  | A multi-column block, such as addresses on a copyright page. |
-| column | `div.column` |  | `Column` | `<column>` | `columns` | One column of a multi-column block. |
-| list-number | `ol.list-number` |  | `List Number` |  |  | A numbered list. |
-| list-number-sub | `ol.list-number-sub` |  | `List Number Sub` |  |  | A numbered list nested once. |
-| list-number-sub-sub | `ol.list-number-sub-sub` |  | `List Number Sub Sub` |  |  | A numbered list nested twice. |
-| list-alpha-upper | `ol.list-alpha-upper` |  | `List Alpha Upper` |  |  | A list lettered A, B, C. |
-| list-alpha-upper-sub | `ol.list-alpha-upper-sub` |  | `List Alpha Upper Sub` |  |  | An upper-alpha list nested once. |
-| list-alpha-upper-sub-sub | `ol.list-alpha-upper-sub-sub` |  | `List Alpha Upper Sub Sub` |  |  | An upper-alpha list nested twice. |
-| list-alpha-lower | `ol.list-alpha-lower` |  | `List Alpha Lower` |  |  | A list lettered a, b, c. |
-| list-alpha-lower-sub | `ol.list-alpha-lower-sub` |  | `List Alpha Lower Sub` |  |  | A lower-alpha list nested once. |
-| list-alpha-lower-sub-sub | `ol.list-alpha-lower-sub-sub` |  | `List Alpha Lower Sub Sub` |  |  | A lower-alpha list nested twice. |
-| list-roman-upper | `ol.list-roman-upper` |  | `List Roman Upper` |  |  | A list numbered I, II, III. |
-| list-roman-upper-sub | `ol.list-roman-upper-sub` |  | `List Roman Upper Sub` |  |  | An upper-roman list nested once. |
-| list-roman-upper-sub-sub | `ol.list-roman-upper-sub-sub` |  | `List Roman Upper Sub Sub` |  |  | An upper-roman list nested twice. |
-| list-roman-lower | `ol.list-roman-lower` |  | `List Roman Lower` |  |  | A list numbered i, ii, iii. |
-| list-roman-lower-sub | `ol.list-roman-lower-sub` |  | `List Roman Lower Sub` |  |  | A lower-roman list nested once. |
-| list-roman-lower-sub-sub | `ol.list-roman-lower-sub-sub` |  | `List Roman Lower Sub Sub` |  |  | A lower-roman list nested twice. |
-| list-legal | `ol.list-legal` |  | `List Legal` |  |  | A list numbered 1, 1.1, 1.1.1. |
-| list-legal-sub | `ol.list-legal-sub` |  | `List Legal Sub` |  |  | A legal list nested once. |
-| list-legal-sub-sub | `ol.list-legal-sub-sub` |  | `List Legal Sub Sub` |  |  | A legal list nested twice. |
-| list-unnumbered | `ol.list-unnumbered` |  | `List Unnumbered` |  |  | An ordered list whose numbers are not shown. |
-| list-unnumbered-sub | `ol.list-unnumbered-sub` |  | `List Unnumbered Sub` |  |  | An unnumbered list nested once. |
-| list-unnumbered-sub-sub | `ol.list-unnumbered-sub-sub` |  | `List Unnumbered Sub Sub` |  |  | An unnumbered list nested twice. |
-| list | `ul.list` |  | `List` |  |  | An unordered list with no marker. |
-| list-sub | `ul.list-sub` |  | `List Sub` |  |  | An unmarked list nested once. |
-| list-sub-sub | `ul.list-sub-sub` |  | `List Sub Sub` |  |  | An unmarked list nested twice. |
-| list-bullet | `ul.list-bullet` |  | `List Bullet` |  |  | A bulleted list. |
-| list-bullet-sub | `ul.list-bullet-sub` |  | `List Bullet Sub` |  |  | A bulleted list nested once. |
-| list-bullet-sub-sub | `ul.list-bullet-sub-sub` |  | `List Bullet Sub Sub` |  |  | A bulleted list nested twice. |
-| list-dash | `ul.list-dash` |  | `List Dash` |  |  | A list marked with dashes. |
-| list-dash-sub | `ul.list-dash-sub` |  | `List Dash Sub` |  |  | A dashed list nested once. |
-| list-dash-sub-sub | `ul.list-dash-sub-sub` |  | `List Dash Sub Sub` |  |  | A dashed list nested twice. |
-| list-tick | `ul.list-tick` |  | `List Tick` |  |  | A list marked with ticks. |
-| list-tick-sub | `ul.list-tick-sub` |  | `List Tick Sub` |  |  | A ticked list nested once. |
-| list-tick-sub-sub | `ul.list-tick-sub-sub` |  | `List Tick Sub Sub` |  |  | A ticked list nested twice. |
-| list-legal-number | `span.list-legal-number` |  | generated |  |  | A hand-set legal number, emitted by a renderer for a target without CSS counters. Generated, never typed. |
+| columns | `div.columns` |  | the code `<columns>` | `<columns>` |  | A multi-column block, such as addresses on a copyright page. |
+| column | `div.columns div.column` |  | the code `<column>` | `<column>` | `columns` | One column of a multi-column block. |
+| list-number | `ol.list-number` |  | `List Number`: `List Number 1`, `List Number 2`, `List Number 3` |  |  | A numbered list. |
+| list-alpha-upper | `ol.list-alpha-upper` |  | `List Alpha Upper`: `List Alpha Upper 1`, `List Alpha Upper 2`, `List Alpha Upper 3` |  |  | A list lettered A, B, C. |
+| list-alpha-lower | `ol.list-alpha-lower` |  | `List Alpha Lower`: `List Alpha Lower 1`, `List Alpha Lower 2`, `List Alpha Lower 3` |  |  | A list lettered a, b, c. |
+| list-roman-upper | `ol.list-roman-upper` |  | `List Roman Upper`: `List Roman Upper 1`, `List Roman Upper 2`, `List Roman Upper 3` |  |  | A list numbered I, II, III. |
+| list-roman-lower | `ol.list-roman-lower` |  | `List Roman Lower`: `List Roman Lower 1`, `List Roman Lower 2`, `List Roman Lower 3` |  |  | A list numbered i, ii, iii. |
+| list-legal | `ol.list-legal` |  | `List Legal`: `List Legal 1`, `List Legal 2`, `List Legal 3` |  |  | A list numbered 1, 1.1, 1.1.1. |
+| list-unnumbered | `ol.list-unnumbered` |  | `List Unnumbered`: `List Unnumbered 1`, `List Unnumbered 2`, `List Unnumbered 3` |  |  | An ordered list whose numbers are not shown. |
+| list | `ul.list` |  | `List`: `List 1`, `List 2`, `List 3` |  |  | An unordered list with no marker. |
+| list-bullet | `ul.list-bullet` |  | `List Bullet`: `List Bullet 1`, `List Bullet 2`, `List Bullet 3` |  |  | A bulleted list. |
+| list-dash | `ul.list-dash` |  | `List Dash`: `List Dash 1`, `List Dash 2`, `List Dash 3` |  |  | A list marked with dashes. |
+| list-tick | `ul.list-tick` |  | `List Tick`: `List Tick 1`, `List Tick 2`, `List Tick 3` |  |  | A list marked with ticks. |
+| list-legal-number | `span.list-legal-number` |  |  |  |  | A hand-set legal number, emitted by a renderer for a target without CSS counters. Generated, never typed. |
 | list-definition | `dl.list-definition` |  | `List Definition` |  |  | A stacked term list. |
 | list-term | `dl.list-term` |  | `List Term` |  |  | A two-column term list. |
-| figure | `figure.figure` |  | `Figure Caption` |  |  | A figure: one image and its caption; never a table. |
-| figure-media | `p.media` |  | `Figure Media` |  |  | The paragraph that holds the figure's image. |
-| figure-credits | `p.credits` | `credits` / `doc-credits` | `Figure Credits` |  |  | The credit line of a figure. |
-| figure-note | `p.note` |  | `Figure Note` |  |  | A note under a figure. |
-| figure-alt | `p.alt` |  | `Figure Alt` |  |  | The alternative text, as typed in the manuscript; the converter moves it to the image's alt. |
-| long-description | `details` |  | `Figure Alt Long` |  |  | A figure's long description, immediately after the figure, which points at it with aria-details. |
-| table-figure | `figure.table` |  | `Table Caption` |  |  | A table with its caption. |
-| table-credits | `p.credits` | `credits` / `doc-credits` | `Table Credits` |  |  | The credit line of a table. |
-| table-note | `p.note` |  | `Table Note` |  |  | A note under a table. |
-| table-head | `p.head` |  | `Table Head` |  |  | A paragraph in a header cell. |
-| table-subhead | `p.subhead` |  | `Table Subhead` |  |  | A subheading paragraph in a cell. |
-| table-text | `p.text` |  | `Table Text` |  |  | A paragraph in a data cell. |
-| table-skip | `p.table-skip` |  | generated |  |  | The skip link before a table, to an id after it. Generated. |
-| table-wrapper | `div.table` |  | generated |  |  | The scrollable wrapper around a data table, focusable so it scrolls from the keyboard. |
-| table | `table` | `table` | `Table` |  | `table-wrapper` | A data table, in its wrapper; thead and tbody as row groups; header cells scoped. |
-| header-cell | `th` |  | generated |  |  | A header cell, scoped by the algorithm: colgroup, rowgroup, row or col. |
-| data-cell | `td` |  | generated |  |  | A data cell. |
-
-## Audio and video
-
-| Name | XHTML | Meaning | Word | Code | Inside | What it is |
-|---|---|---|---|---|---|---|
-| audio | `audio` |  | generated |  |  | A sound recording with the reading system's controls; its transcript follows it, named by aria-details, and the list of audio links it. |
-| video | `video` |  | generated |  |  | A video with the reading system's controls, a poster and captions; its transcript follows it, named by aria-details, and the list of video links it. |
-| media-track | `track` |  | generated |  |  | A video's timed text track: WebVTT, kind captions, with srclang and label. |
-| transcript | `details.transcript` |  | generated |  |  | The transcript of an audio or video item, immediately after it, which names it with aria-details; its summary says what it transcribes. |
-
-## Inline content
-
-| Name | XHTML | Meaning | Word | Code | Inside | What it is |
-|---|---|---|---|---|---|---|
+| figure | `figure.figure` |  | the code `<figure>`, or its members' styles (`Figure Caption`, `Figure Media`, `Figure Credits`, `Figure Note`, `Figure Alt`) | `<figure>` |  | A figure: one image and its caption; never a table. |
+| figure-caption | `figure.figure figcaption.caption` |  | `Figure Caption` |  | `figure` | The caption of a figure, with its label and number. |
+| figure-media | `figure.figure p.media` |  | `Figure Media` |  | `figure` | The paragraph that holds the figure's image. |
+| figure-credits | `figure.figure p.credits` | `credits` / `doc-credits` | `Figure Credits` |  | `figure` | The credit line of a figure. |
+| figure-note | `figure.figure p.note` |  | `Figure Note` |  | `figure` | A note under a figure. |
+| figure-alt | `figure.figure p.alt` |  | `Figure Alt` |  | `figure` | The alternative text, as typed in the manuscript; the converter moves it to the image's alt. |
+| long-description | `details` |  | the code `<long-description>`, or its members' styles (`Long Description Text`) | `<long-description>` |  | A figure's long description, immediately after the figure, which points at it with aria-details. |
+| long-description-text | `details p.text` |  | `Long Description Text` |  | `long-description` | A paragraph of a long description. |
+| table-figure | `figure.table` |  | the code `<table-figure>`, or its members' styles (`Table Caption`, `Table Credits`, `Table Note`, `Table Head`, `Table Subhead`, `Table Text`) | `<table-figure>` |  | A table with its caption. |
+| table-caption | `figure.table figcaption.caption` |  | `Table Caption` |  | `table-figure` | The caption of a table, with its label and number. |
+| table-credits | `figure.table p.credits` | `credits` / `doc-credits` | `Table Credits` |  | `table-figure` | The credit line of a table. |
+| table-note | `figure.table p.note` |  | `Table Note` |  | `table-figure` | A note under a table. |
+| table-head | `figure.table p.head` |  | `Table Head` |  | `table-figure` | A paragraph in a header cell. |
+| table-subhead | `figure.table p.subhead` |  | `Table Subhead` |  | `table-figure` | A subheading paragraph in a cell. |
+| table-text | `figure.table p.text` |  | `Table Text` |  | `table-figure` | A paragraph in a data cell. |
+| table-skip | `p.table-skip` |  |  |  |  | The skip link before a table, to an id after it. Generated. |
+| table-wrapper | `figure.table div.table` |  | the code `<table-wrapper>` | `<table-wrapper>` | `table-figure` | The scrollable wrapper around a data table, focusable so it scrolls from the keyboard. |
+| table | `table` | `table` | `Table` |  |  | A data table, in its wrapper; thead and tbody as row groups; header cells scoped. |
+| header-cell | `th` |  |  |  |  | A header cell, scoped by the algorithm: colgroup, rowgroup, row or col. |
+| data-cell | `td` |  |  |  |  | A data cell. |
+| audio | `audio` |  | the code `<audio>` | `<audio>` |  | A sound recording with the reading system's controls; its transcript follows it, named by aria-details, and the list of audio links it. |
+| video | `video` |  | the code `<video>` | `<video>` |  | A video with the reading system's controls, a poster and captions; its transcript follows it, named by aria-details, and the list of video links it. |
+| media-track | `track` |  | the code `<media-track>` | `<media-track>` |  | A video's timed text track: WebVTT, kind captions, with srclang and label. |
+| transcript | `details.transcript` |  | the code `<transcript>` | `<transcript>` |  | The transcript of an audio or video item, immediately after it, which names it with aria-details; its summary says what it transcribes. |
 | emphasis | `i` |  | `Emphasis` |  |  | Emphasis (italic). |
 | strong | `b` |  | `Strong` |  |  | Strong (bold). |
 | superscript | `sup` |  | `Superscript` |  |  | Superscript. |
@@ -236,21 +234,16 @@ Every part of a book the profile names. **XHTML** is how it is written in a cont
 | url-no-link | `span.url-no-link` |  | `URL No Link` |  |  | A URL left unlinked. |
 | note-ref | `span.note-reference` |  | `Note Reference` |  |  | The in-text note reference, holding the link to the note. |
 | equation-inline | `span.equation-inline` |  | `Equation Inline` |  |  | An inline equation: a MathML math element, display inline. |
-| default | `span.default` |  | generated |  |  | A plain run inside a styled item. |
+| default | `span.default` |  |  |  |  | A plain run inside a styled item. |
 | language | `span.lang` |  | `Lang` |  |  | A run in another language than its surroundings. |
 | right-to-left | `span.rtl` |  | `RTL` |  |  | A right-to-left run, followed by a left-to-right mark where needed. |
-| link | `a` |  | generated |  |  | A link; internal links are fragment-only within a file and resolve. No class: a link's look is its context's. |
-| image-inline | `img.image-inline` |  | generated |  |  | An image in the line of text. |
-| image-left | `img.image-left` |  | generated |  |  | An image floated left. |
-| image-right | `img.image-right` |  | generated |  |  | An image floated right. |
-| image | `img` |  | generated |  |  | An image: alt always; empty alt only when presentational; no title. |
-| equation | `m:math` |  | generated |  |  | An equation in MathML, display block or inline, with alttext; the source of every rendering. |
-
-## The reference scheme
-
-| Name | XHTML | Meaning | Word | Code | Inside | What it is |
-|---|---|---|---|---|---|---|
-| milestone | `bps:milestone` |  | generated |  |  | An empty marker where a numbered unit starts or ends, anywhere in flow content: its canonical address as ref, its role start, end or number-only. |
-| reference-unit | `bps:unit` |  | generated | `<reference-unit>` |  | A container for a numbered unit that never crosses structure; equivalent to a start and end milestone pair. |
-| reference | `bps:ref` |  | generated |  |  | A reference-addressed link: a range or list of addresses in one scheme, resolved per text and edition at build. |
+| link | `a` |  |  |  |  | A link; internal links are fragment-only within a file and resolve. No class: a link's look is its context's. |
+| image-inline | `img.image-inline` |  | the code `<image-inline>` | `<image-inline>` |  | An image in the line of text. |
+| image-left | `img.image-left` |  | the code `<image-left>` | `<image-left>` |  | An image floated left. |
+| image-right | `img.image-right` |  | the code `<image-right>` | `<image-right>` |  | An image floated right. |
+| image | `img` |  | the code `<image>` | `<image>` |  | An image: alt always; empty alt only when presentational; no title. |
+| equation | `math:math` |  | the code `<equation>` | `<equation>` |  | An equation in MathML, display block or inline, with alttext; the source of every rendering. |
+| milestone | `bps:milestone` |  |  |  |  | An empty marker where a numbered unit starts or ends, anywhere in flow content: its canonical address as ref, its role start, end or number-only. |
+| reference-unit | `bps:unit` |  | the code `<reference-unit>` | `<reference-unit>` |  | A container for a numbered unit that never crosses structure; equivalent to a start and end milestone pair. |
+| reference | `bps:ref` |  |  |  |  | A reference-addressed link: a range or list of addresses in one scheme, resolved per text and edition at build. |
 

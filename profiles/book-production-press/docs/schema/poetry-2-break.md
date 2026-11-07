@@ -6,7 +6,7 @@ The first indented line of a stanza.
 
 | | |
 |---|---|
-| Element and class | `p.poetry-2-break` |
+| Selector | `p.poetry-2-break` |
 | Kind | paragraph |
 | Word and InDesign style | `Poetry 2 Break` |
 

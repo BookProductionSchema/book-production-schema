@@ -6,7 +6,7 @@ Program text or markup, set as it is written, line for line; its language in dat
 
 | | |
 |---|---|
-| Element and class | `pre.code-listing` |
+| Selector | `pre.code-listing` |
 | Kind | paragraph |
 | Word and InDesign style | `Code Listing` |
 

@@ -16,19 +16,19 @@
     <meta name="bps:source" content="ch06 css/base.scss sha256:79d2692b0b747326188b008c68d8ebb4a36e229662ca5f25feb40a9d6c51ef3b"/>
     <meta name="bps:source" content="ch06 css/base/_settings.scss sha256:ef0d688008b72906432bd932ce610f5aa31284fa2351c5209f99ca448827b1e4"/>
     <meta name="bps:source" content="ch06 css/base/_box.scss sha256:6163710a4ce775d4da42a4500aeb4d11c00394f50b2bd6aba3f624bdb8e9795c"/>
-    <meta name="bps:source" content="ch06 css/base/_headings.scss sha256:e7a9acd2c1ba42baeec82991e36ab379f45bf2378d65f8911e576075b0d98849"/>
+    <meta name="bps:source" content="ch06 css/base/_headings.scss sha256:814b0a1560ff23285da4681e68f5ba99bc87822baa463b524c28936fb38c5112"/>
     <meta name="bps:source" content="ch06 css/base/_mixins.scss sha256:3b568e57fdcd3dcbf5742d61ef518eaf7fd35cdd5422657384548bb37baf6adf"/>
-    <meta name="bps:source" content="ch06 css/base.css sha256:7ed8665c70617c6bcc334dc441c8180d29e5b2cbfb3d63481d1d7f689a539d44"/>
+    <meta name="bps:source" content="ch06 css/base.css sha256:e562be56d42a045c525fd8d3b599e99b23ddd0f98fd18935adeceb235d445a3b"/>
     <meta name="bps:source" content="ch06 css/fonts.css sha256:835c71336fe90495ab9d524929d1599e033c0df9928eed66a2ce71c5601aef84"/>
-    <meta name="bps:source" content="ch06 profiles/base/base.yaml sha256:884285674310e8744849d41c0a955f58b6e45a7f6c4087b33d8e302133ecf4b9"/>
-    <meta name="bps:source" content="ch06 checks/css.inline/check.md sha256:7c8a9293da46c91d03dac4f80dabd6231d2499ea8b35659a53651c5ed857437b"/>
-    <meta name="bps:source" content="ch06 checks/css.identity/check.md sha256:e4509875f701b819ae8c578f124cf5c63c6b4238f78d9d33b5e1ae84e548c328"/>
-    <meta name="bps:source" content="ch06 checks/css.version-comment/check.md sha256:b7718abaab55f96fde307e37826761b9b869afd92ff68bb75ccc5e0e7fd2d724"/>
-    <meta name="bps:source" content="ch06 checks/css.per-title/check.md sha256:875e52360a33ecc16d8f1ef53a1f74d70af609bd55bdc75e6198a6b93c6c8af3"/>
-    <meta name="bps:source" content="ch06 checks/cover.pixels.min/check.md sha256:80c4cb2bf92d024e93fbd59e4727316689f35cb4bcb699af6ef918f89c885c7a"/>
-    <meta name="bps:source" content="ch06 checks/cover.pixels.max/check.md sha256:64c2ac6c0bd506c351d0aca0ef08038b652e37354a0d07c603f80b9a0b7ded1f"/>
-    <meta name="bps:source" content="ch06 grammar/schematron/base.sch sha256:091244954dc98873fbd662fa76e43138746861a1909334e20d7a30dbc078b014"/>
-    <meta name="bps:source" content="ch06 docs/extensions.md sha256:a3dcd21bebbf85ac64f389480cdfcbca6f7ceaf60e90d73daedeb7d6269b8f35"/>
+    <meta name="bps:source" content="ch06 profiles/base/base.yaml sha256:b0c9301c960572ab127e9d9613550a0243e0744a7d7d5515277366141617ad9c"/>
+    <meta name="bps:source" content="ch06 checks/css.inline/check.md sha256:5d3d1914f0fc5b450471973cca68c435439efa00c0e087fd31ed7c0828b4b001"/>
+    <meta name="bps:source" content="ch06 checks/css.identity/check.md sha256:f9ee6f440ddb17d079a24a4c7043ff9c2beb5afe8055b199a89e5b5f40a44e4b"/>
+    <meta name="bps:source" content="ch06 checks/css.version-comment/check.md sha256:4ef478978d5994bc067d1a2dc279aab0833fec2fd16717b12de3b5726cc98cce"/>
+    <meta name="bps:source" content="ch06 checks/css.per-title/check.md sha256:047e96a7ebbec03db14640e6b1c603d94b7e926a13638bdf40e3ad7fee6ef61c"/>
+    <meta name="bps:source" content="ch06 checks/cover.pixels.min/check.md sha256:e7b275da90f62fb143b4c353c3688401de842313f8e32556666a446848ccffc1"/>
+    <meta name="bps:source" content="ch06 checks/cover.pixels.max/check.md sha256:06507bbc1b1f45ddd27d9ad0b70a4d46cc5290555221f0ede4053dbb6b99cdbe"/>
+    <meta name="bps:source" content="ch06 grammar/schematron/base.sch sha256:742523ac95d468048e93860aad2810eeedf732b4178a9b9da6fe23dac2c9c92b"/>
+    <meta name="bps:source" content="ch06 docs/extensions.md sha256:69a1b32a7795b871813593d4041f067cff3324ffecfd69cd4ec7737b3ed4057a"/>
   </head>
   <body>
 <section id="ch06" class="chapter" epub:type="chapter" role="doc-chapter" aria-labelledby="ch06-t">
@@ -66,7 +66,7 @@
     <p class="text-first" id="ix-selector">A rule of a stylesheet has two halves: which parts it applies to, and what it does to them. The first half is its <dfn id="ix-selector-term">selector</dfn>, the address of the rule, written in CSS, the language of stylesheets on the web and in every EPUB. A selector such as <code>p.text-first</code> means "every <code class="code-name">p</code> whose class is <code>text-first</code>"; <code>aside.box &gt; p.text-first</code> means "every such paragraph that sits directly inside an <code class="code-name">aside</code> whose class is <code>box</code>".</p>
     <p class="text">If that second selector looks familiar, it should. In chapter 1 we saw that a paragraph styled <code class="code-name">Box Text First</code> in Word becomes a <code>text-first</code> paragraph inside a <code>box</code>. The base stylesheet's selectors nest in exactly that way, so the rule that styles a style is spelt the way the style's name is built: the feature is the enclosing element's class, the role and modifier are the paragraph's. <a href="#ch06-l1">Listing 6.1</a> is the base's boxed matter, as it is written.</p>
     <figure id="ch06-l1" class="listing">
-      <figcaption><p class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">6.1</span> Boxed matter, from <code class="code-path">css/base/_box.scss</code> (the list of boxes shortened)</p></figcaption>
+      <figcaption class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">6.1</span> Boxed matter, from <code class="code-path">css/base/_box.scss</code> (the list of boxes shortened)</figcaption>
       <pre class="code-listing" data-language="css">aside.box,
 aside.tip,
 aside.notice,
@@ -84,7 +84,7 @@ aside.warning {
     </figure>
     <p class="text">This is not quite CSS. It is SCSS, a language that adds a few conveniences to CSS and is compiled down to it: rules nested inside rules, named values such as <code class="code-name">$indent</code>, and named bundles of declarations, called mixins, such as <code class="code-name">set-apart</code>, which rules a box above and below. The standard writes its stylesheet in SCSS because people maintain it, and compiles it to plain CSS because reading systems read it. The compiled rule for the first paragraph in a box comes out like this:</p>
     <figure id="ch06-l2" class="listing">
-      <figcaption><p class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">6.2</span> The same rule, compiled, in <code class="code-path">css/base.css</code> (the list of boxes shortened)</p></figcaption>
+      <figcaption class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">6.2</span> The same rule, compiled, in <code class="code-path">css/base.css</code> (the list of boxes shortened)</figcaption>
       <pre class="code-listing" data-language="css">aside.box &gt; p.text-first,
 aside.tip &gt; p.text-first,
 aside.notice &gt; p.text-first,
@@ -127,7 +127,7 @@ aside.warning &gt; p.text-first {
     <h2 id="ch06-scale-t" class="head-a">The type scale and the measure</h2>
     <p class="text-first" id="ix-type-scale">The values the base's rules share live in one partial, <code class="code-path">_settings.scss</code>. A house changes its look mostly by writing its own settings; the selectors stay the base's. <a href="#ch06-l3">Listing 6.3</a> is the heart of it.</p>
     <figure id="ch06-l3" class="listing">
-      <figcaption><p class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">6.3</span> The type scale, from <code class="code-path">css/base/_settings.scss</code></p></figcaption>
+      <figcaption class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">6.3</span> The type scale, from <code class="code-path">css/base/_settings.scss</code></figcaption>
       <pre class="code-listing" data-language="css">// The body text: the root size is the reading system's (1em); the line is 1.4 of it.
 $line: 1.4;
 $indent: 1.5em;
@@ -152,7 +152,7 @@ $measure: 30em;</pre>
     <p class="text-first" id="ix-fonts">The base uses two families from Adobe, Source Serif 4 for the text and Source Sans 3 for headings, captions and notes, each in regular, italic, bold and bold italic. They are published under the SIL Open Font License 1.1, which allows them to be embedded in a book and redistributed with it, and the standard keeps them in <code class="code-path">css/fonts/</code> as WOFF2 files, with their licence files beside them.</p>
     <p class="text">The <code class="code-name">@font-face</code> declarations that tell a reading system where to find each file are in a stylesheet of their own, <code class="code-path">fonts.css</code>, "separate so a house may drop them and use its own". One of the eight is enough to see the pattern:</p>
     <figure id="ch06-l4" class="listing">
-      <figcaption><p class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">6.4</span> One face, from <code class="code-path">css/fonts.css</code></p></figcaption>
+      <figcaption class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">6.4</span> One face, from <code class="code-path">css/fonts.css</code></figcaption>
       <pre class="code-listing" data-language="css">@font-face {
   font-family: "Source Serif 4";
   font-style: italic;
@@ -168,7 +168,7 @@ $measure: 30em;</pre>
     <p class="text-first" id="ix-css-build"><code class="code-path">base.scss</code> is compiled to <code class="code-path">base.css</code> by a Sass compiler, dart-sass or one that tracks it, in the expanded style, and the source's version comment is kept as the compiled file's first line: <code>/* bps-base.css 0.4.0 2026-11-04 */</code>, the name, the version and the date. With dart-sass the command is <code>sass --no-source-map --style=expanded base.scss base.css</code>. The compiled file is committed to the standard and is complete as it stands; compiling it is how it is maintained, and a fork could maintain the CSS by hand.</p>
     <p class="text" id="ix-css-hash">Then the compiled file's SHA-256 and its version comment are recorded in the profile, in its <code class="code-name">stylesheets</code> block. A SHA-256 is a sixty-four-character fingerprint of a file's exact bytes: change one character and the fingerprint is entirely different. <code>sha256sum base.css</code> (or <code>shasum -a 256</code>) prints it, so you can check the record yourself. <a href="#ch06-l5">Listing 6.5</a> is the base profile's block as it stands.</p>
     <figure id="ch06-l5" class="listing">
-      <figcaption><p class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">6.5</span> The stylesheets block of <code class="code-path">profiles/base/base.yaml</code></p></figcaption>
+      <figcaption class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">6.5</span> The stylesheets block of <code class="code-path">profiles/base/base.yaml</code></figcaption>
       <pre class="code-listing" data-language="yaml">stylesheets:
   # Each stylesheet's SHA-256 and version comment, recorded whenever the stylesheet is built.
   house: { path: css/base.css, sha256: 7ed8665c70617c6bcc334dc441c8180d29e5b2cbfb3d63481d1d7f689a539d44, version: "bps-base.css 0.4.0 2026-11-04" }
@@ -196,7 +196,7 @@ $measure: 30em;</pre>
     <h2 id="ch06-example-t" class="head-a">Styling the bridges</h2>
     <p class="text-first" id="ix-ch06-worked-example">Chapter 2 copied the base stylesheet into <cite>A Small Book of Bridges</cite> as <code class="code-path">css/base.css</code>, listed it in the manifest and linked it from each chapter, without a word of explanation. Here is the explanation. <a href="#ch06-l6">Listing 6.6</a> is the head of the second chapter, as chapter 2 wrote it.</p>
     <figure id="ch06-l6" class="listing">
-      <figcaption><p class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">6.6</span> The head of <code class="code-path">text/ch02.xhtml</code>, linking the stylesheet</p></figcaption>
+      <figcaption class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">6.6</span> The head of <code class="code-path">text/ch02.xhtml</code>, linking the stylesheet</figcaption>
       <pre class="code-listing" data-language="xml">&lt;head&gt;
   &lt;meta charset="UTF-8"/&gt;
   &lt;title&gt;Arches&lt;/title&gt;
@@ -206,12 +206,12 @@ $measure: 30em;</pre>
     <p class="text">The <code class="code-name">link</code> is the only way the grammar lets a document reach a stylesheet: <code class="code-name">rel</code> is always <code>stylesheet</code> and <code class="code-name">href</code> is the path from the document. The stylesheet is the base's, unedited, so its hash is the one the base profile records for it, which is what the <code class="code-name">css.identity</code> check we met above wants to see. Open the chapter in a reading system now and the keystone has a bold sans heading and a first paragraph set full out. The sans is whichever of the stack the device has; for the base's own fonts, copy <code class="code-path">fonts.css</code> and its <code class="code-path">fonts/</code> folder into <code class="code-path">css/</code> as well, list them, and link <code class="code-path">fonts.css</code> beside <code class="code-path">base.css</code>.</p>
     <p class="text">Ada Example looks at it and decides that the paragraph about the keystone, being the moral of the chapter, ought to be in italics. She knows a little HTML, so she does the obvious thing.</p>
     <figure id="ch06-l7" class="listing">
-      <figcaption><p class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">6.7</span> The obvious thing (the paragraph shortened)</p></figcaption>
+      <figcaption class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">6.7</span> The obvious thing (the paragraph shortened)</figcaption>
       <pre class="code-listing" data-language="xml">&lt;p class="text-first" style="font-style: italic"&gt;The stone at the crown, set last, is the keystone. …&lt;/p&gt;</pre>
     </figure>
     <p class="text">Validation refuses it twice, once from each side of chapter 5:</p>
     <figure id="ch06-l8" class="listing">
-      <figcaption><p class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">6.8</span> Two refusals of one attribute, from <code class="code-path">validate.sh</code> (the paths and the grammar's list of attributes shortened)</p></figcaption>
+      <figcaption class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">6.8</span> Two refusals of one attribute, from <code class="code-path">validate.sh</code> (the paths and the grammar's list of attributes shortened)</figcaption>
       <pre class="code-listing" data-language="text">…/bridges/text/ch02.xhtml:17:58: error: attribute "style" not allowed here; expected attribute "aria-level", "dir", "epub:type", "id", "lang", … "role" or "xml:lang" (with xmlns:ns="https://bookproductionschema.org/ns")
 …/bridges/text/ch02.xhtml: struct.attributes.prohibited (failure) at /html[1]/body[1]/section[1]/section[1]/p[1]: No style element or attribute and no title attribute in the body.</pre>
     </figure>

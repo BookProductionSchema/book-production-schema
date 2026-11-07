@@ -3,7 +3,7 @@
 #
 # Validate a Book Production Schema package with the grammar and Schematron in this skill's
 # assets/grammar/: every XHTML content document (each file whose root is html), with its
-# XIncludes expanded, against base.rnc; the control file book.xml against package.rnc; and
+# XIncludes expanded, against base.rnc; the control file package.xml against package.rnc; and
 # every content document against the Schematron. Prints every finding, from Jing as
 # "file:line:column: error: what" and from the Schematron as "file: rule (severity) at where: what";
 # exits 0 when there is none and 1 when there are findings.
@@ -38,8 +38,8 @@ if [ -s "$tmp/docs" ]; then
     { for (x in name) if (index($0, x) == 1) { $0 = name[x] substr($0, length(x) + 1) } print }' \
     "$tmp/map" "$tmp/jing"
 fi
-if [ -f "$pkg/book.xml" ]; then
-  $JING -c "$g/package.rnc" "$pkg/book.xml" || status=1
+if [ -f "$pkg/package.xml" ]; then
+  $JING -c "$g/package.rnc" "$pkg/package.xml" || status=1
 fi
 
 if [ -s "$tmp/docs" ]; then

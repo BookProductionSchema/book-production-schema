@@ -6,41 +6,26 @@ The list of the series the book belongs to; precedes the title page.
 
 | | |
 |---|---|
-| Element and class | `section.series-page` |
+| Selector | `section.series-page` |
 | Kind | section |
 | `epub:type` | `seriespage` |
-| Word and InDesign style | `Series Page Title` (opens the section; its heading is `.title`) |
-| Section code | `<series-page>` |
-| Outline level in a manuscript | 1 |
+| Labelled | `aria-label`, or `aria-labelledby` naming an id inside it |
+| Feature | `Series Page`: the first part of the style names of everything within it |
+| Code | `<series-page>` |
+| In a manuscript | `Series Page Title`, or the code `<series-page>` |
 
 ## Structure
 
-- carries `aria-label` or `aria-labelledby`
+- opens with a heading, one of [`series-page-title`](series-page-title.md)
+- within it: [`series-page-title`](series-page-title.md)
 
 ## Rules
 
 | Rule | Severity | What it says | Citation |
 |---|---|---|---|
-| `vocab.series-page.meaning` | failure | `series-page` (section.series-page) carries epub:type `seriespage`. | EPUB 3 Structural Semantics Vocabulary 1.1; DPUB-ARIA 1.1 §4; EPUB 3.3 Content Documents §2.4 |
+| `vocab.series-page.attribute.epub-type` | failure | `series-page` (section.series-page) carries epub:type `seriespage`. | EPUB 3 Structural Semantics Vocabulary 1.1; EPUB 3.3 Content Documents §2.4 |
 | `vocab.series-page.labelled` | failure | `series-page` (section.series-page) carries aria-label, or an aria-labelledby that resolves inside it. | WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections |
-
-## CSS
-
-```css
-.title {
-  font-family: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
-  font-weight: bold;
-  font-size: 1.44em;
-  line-height: 1.2;
-  text-align: left;
-  text-indent: 0;
-  margin: 1.5em 0 0.5em 0;
-  page-break-after: avoid;
-  break-after: avoid;
-  -webkit-hyphens: manual;
-  hyphens: manual;
-}
-```
+| `vocab.series-page.heading` | failure | `series-page` (section.series-page) opens with its heading, one of `series-page-title`. | WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings |
 
 ## Content model
 

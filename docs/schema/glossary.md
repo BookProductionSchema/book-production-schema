@@ -6,42 +6,28 @@ The glossary.
 
 | | |
 |---|---|
-| Element and class | `section.glossary` |
+| Selector | `section.glossary` |
 | Kind | section |
 | `epub:type` | `glossary` |
 | `role` | `doc-glossary` |
-| Word and InDesign style | `Glossary Title` (opens the section; its heading is `.title`) |
-| Section code | `<glossary>` |
-| Outline level in a manuscript | 1 |
+| Labelled | `aria-label`, or `aria-labelledby` naming an id inside it |
+| Feature | `Glossary`: the first part of the style names of everything within it |
+| Code | `<glossary>` |
+| In a manuscript | `Glossary Title`, or the code `<glossary>` |
 
 ## Structure
 
-- carries `aria-label` or `aria-labelledby`
+- opens with a heading, one of [`glossary-title`](glossary-title.md)
+- within it: [`glossary-title`](glossary-title.md) or [`glossary-term`](glossary-term.md) or [`glossary-definition`](glossary-definition.md)
 
 ## Rules
 
 | Rule | Severity | What it says | Citation |
 |---|---|---|---|
-| `vocab.glossary.meaning` | failure | `glossary` (section.glossary) carries epub:type `glossary` and role `doc-glossary`. | EPUB 3 Structural Semantics Vocabulary 1.1; DPUB-ARIA 1.1 §4; EPUB 3.3 Content Documents §2.4 |
+| `vocab.glossary.attribute.epub-type` | failure | `glossary` (section.glossary) carries epub:type `glossary`. | EPUB 3 Structural Semantics Vocabulary 1.1; EPUB 3.3 Content Documents §2.4 |
+| `vocab.glossary.attribute.role` | failure | `glossary` (section.glossary) carries role `doc-glossary`. | WAI-ARIA 1.2; DPUB-ARIA 1.1 §4 |
 | `vocab.glossary.labelled` | failure | `glossary` (section.glossary) carries aria-label, or an aria-labelledby that resolves inside it. | WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections |
-
-## CSS
-
-```css
-.title {
-  font-family: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
-  font-weight: bold;
-  font-size: 1.44em;
-  line-height: 1.2;
-  text-align: left;
-  text-indent: 0;
-  margin: 1.5em 0 0.5em 0;
-  page-break-after: avoid;
-  break-after: avoid;
-  -webkit-hyphens: manual;
-  hyphens: manual;
-}
-```
+| `vocab.glossary.heading` | failure | `glossary` (section.glossary) opens with its heading, one of `glossary-title`. | WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings |
 
 ## Content model
 

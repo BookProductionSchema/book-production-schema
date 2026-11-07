@@ -6,39 +6,27 @@ A book epigraph.
 
 | | |
 |---|---|
-| Element and class | `section.epigraph` |
+| Selector | `section.epigraph` |
 | Kind | section |
 | `epub:type` | `epigraph` |
 | `role` | `doc-epigraph` |
-| Word and InDesign style | `Epigraph Text` (opens the section; its heading is `.text`) |
-| Section code | `<epigraph>` |
-| Outline level in a manuscript | 1 |
+| Labelled | `aria-label`, or `aria-labelledby` naming an id inside it |
+| Feature | `Epigraph`: the first part of the style names of everything within it |
+| Code | `<epigraph>` |
+| In a manuscript | the code `<epigraph>`, or a break |
 
 ## Structure
 
-- carries `aria-label` or `aria-labelledby`
+- within it: [`epigraph-text`](epigraph-text.md) or [`epigraph-credits`](epigraph-credits.md)
 
 ## Rules
 
 | Rule | Severity | What it says | Citation |
 |---|---|---|---|
-| `vocab.epigraph.meaning` | failure | `epigraph` (section.epigraph) carries epub:type `epigraph` and role `doc-epigraph`. | EPUB 3 Structural Semantics Vocabulary 1.1; DPUB-ARIA 1.1 §4; EPUB 3.3 Content Documents §2.4 |
+| `vocab.epigraph.attribute.epub-type` | failure | `epigraph` (section.epigraph) carries epub:type `epigraph`. | EPUB 3 Structural Semantics Vocabulary 1.1; EPUB 3.3 Content Documents §2.4 |
+| `vocab.epigraph.attribute.role` | failure | `epigraph` (section.epigraph) carries role `doc-epigraph`. | WAI-ARIA 1.2; DPUB-ARIA 1.1 §4 |
 | `vocab.epigraph.labelled` | failure | `epigraph` (section.epigraph) carries aria-label, or an aria-labelledby that resolves inside it. | WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections |
-
-## CSS
-
-```css
-p.text {
-  text-indent: 1.5em;
-}
-
-section.dedication > p.text,
-section.epigraph > p.text {
-  font-style: italic;
-  text-align: center;
-  margin: 3em 1.5em 0 1.5em;
-}
-```
+| `vocab.epigraph.heading` | failure | `epigraph` (section.epigraph) has no heading. | Book Production Schema vocabulary (structure.heading) |
 
 ## Content model
 

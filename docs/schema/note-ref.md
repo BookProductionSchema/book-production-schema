@@ -6,7 +6,7 @@ The in-text note reference, holding the link to the note.
 
 | | |
 |---|---|
-| Element and class | `span.note-reference` |
+| Selector | `span.note-reference` |
 | Kind | character |
 | Word and InDesign style | `Note Reference` |
 

@@ -6,16 +6,22 @@ A bulleted list.
 
 | | |
 |---|---|
-| Element and class | `ul.list-bullet` |
+| Selector | `ul.list-bullet` |
 | Kind | list |
-| Word and InDesign style | `List Bullet` |
+| Word and InDesign style | `List Bullet` (the list style; its levels' paragraph styles are below) |
+
+## Levels
+
+| Level | Numbering | Number text | Word style | InDesign style |
+|---|---|---|---|---|
+| 1 | none | `•` | `List Bullet 1` | `List Bullet 1` |
+| 2 | none | `•` | `List Bullet 2` | `List Bullet 2` |
+| 3 | none | `•` | `List Bullet 3` | `List Bullet 3` |
 
 ## CSS
 
 ```css
-ul.list-bullet,
-ul.list-bullet-sub,
-ul.list-bullet-sub-sub {
+ul.list-bullet {
   list-style-type: disc;
 }
 ```

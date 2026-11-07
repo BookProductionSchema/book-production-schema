@@ -6,9 +6,9 @@ A two-column term list.
 
 | | |
 |---|---|
-| Element and class | `dl.list-term` |
+| Selector | `dl.list-term` |
 | Kind | list |
-| Word and InDesign style | `List Term` |
+| Word and InDesign style | `List Term` (the list style; its levels' paragraph styles are below) |
 
 ## CSS
 

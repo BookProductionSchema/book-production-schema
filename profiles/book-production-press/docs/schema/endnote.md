@@ -6,16 +6,23 @@ One endnote, generated from a Word endnote; its first link is a backlink. No rol
 
 | | |
 |---|---|
-| Element and class | `li.endnote` |
-| Kind | section |
+| Selector | `section.endnotes li.endnote` |
+| Kind | group |
+| Within | [`endnotes`](endnotes.md) |
 | `epub:type` | `endnote` |
-| Section code | `<endnote>` |
+| Feature | `Endnote`: the first part of the style names of everything within it |
+| Code | `<endnote>` |
+| In a manuscript | the code `<endnote>`, or its members' styles (`Endnote Text`) |
+
+## Structure
+
+- within it: [`endnote-text`](endnote-text.md)
 
 ## Rules
 
 | Rule | Severity | What it says | Citation |
 |---|---|---|---|
-| `vocab.endnote.meaning` | failure | `endnote` (li.endnote) carries epub:type `endnote`. | EPUB 3 Structural Semantics Vocabulary 1.1; DPUB-ARIA 1.1 §4; EPUB 3.3 Content Documents §2.4 |
+| `vocab.endnote.attribute.epub-type` | failure | `endnote` (section.endnotes li.endnote) carries epub:type `endnote`. | EPUB 3 Structural Semantics Vocabulary 1.1; EPUB 3.3 Content Documents §2.4 |
 
 ## CSS
 

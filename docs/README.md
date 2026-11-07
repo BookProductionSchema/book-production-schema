@@ -7,7 +7,7 @@
 | [`package.md`](package.md) | by hand | the package: the control file, includes, the package hash |
 | [`vocabulary-principles.md`](vocabulary-principles.md) | by hand | the principles of the base vocabulary: style names, why entries are shaped as they are, what the base prohibits, the reference scheme |
 | [`extensions.md`](extensions.md) | by hand | the `bps:` production extensions: each one's purpose, its renderings in EPUB and InDesign, its carrier in ICML, and the rules for all of them |
-| [`schema/`](schema/README.md) | generated | one page per vocabulary entry: meaning, style names, section code, structure, rules, CSS, content model |
+| [`schema/`](schema/README.md) | generated | one page per vocabulary entry: selector and attributes, style names, section code, structure, levels, rules, content model |
 | [`vocabulary-reference.md`](vocabulary-reference.md) | generated | the plain-language reference of the vocabulary, for vendors, editors and the course |
 | [`conversion-spec.md`](conversion-spec.md) | generated | what a converter must produce for each Word style and section code |
 | [`editorial-guide.md`](editorial-guide.md) | generated skeleton | which style for what, Word's own features, what not to type; completed by a working editor |

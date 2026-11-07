@@ -6,7 +6,7 @@ The skip link before a table, to an id after it. Generated.
 
 | | |
 |---|---|
-| Element and class | `p.table-skip` |
+| Selector | `p.table-skip` |
 | Kind | paragraph |
 
 ## CSS

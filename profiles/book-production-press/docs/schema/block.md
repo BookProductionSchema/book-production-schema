@@ -6,7 +6,7 @@ An indented block.
 
 | | |
 |---|---|
-| Element and class | `p.block` |
+| Selector | `p.block` |
 | Kind | paragraph |
 | Word and InDesign style | `Block` |
 

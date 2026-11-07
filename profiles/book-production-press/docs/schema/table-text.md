@@ -6,10 +6,10 @@ A paragraph in a data cell.
 
 | | |
 |---|---|
-| Element and class | `p.text` |
+| Selector | `figure.table p.text` |
 | Kind | paragraph |
+| Within | [`table-figure`](table-figure.md) |
 | Word and InDesign style | `Table Text` |
-| Feature | inside `.table` |
 
 ## Content model
 

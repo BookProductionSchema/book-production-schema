@@ -8,8 +8,8 @@
     <title>Chapter 3 The profile</title>
     <link rel="stylesheet" type="text/css" href="../css/fonts.css"/>
     <link rel="stylesheet" type="text/css" href="../css/house.css"/>
-    <meta name="bps:source" content="ch03 docs/profile-format.md sha256:aaacd4573878daed47c9d4711fb7742e5af1c4ff5c44b722a1333ca50052b7f2"/>
-    <meta name="bps:source" content="ch03 docs/profile-fields.md sha256:f97bf152af71e26c38eff25b96c347b86a264da19320887d849841b37c3e1e97"/>
+    <meta name="bps:source" content="ch03 docs/profile-format.md sha256:e4fa6edba724531f28f17ac2cf09520704508d16c3493b91fe9695e0f05ee7a5"/>
+    <meta name="bps:source" content="ch03 docs/profile-fields.md sha256:c4305a52a57bd77dadefc9eac8c628242971156bac9acbb1bc6ab1963bf257dd"/>
   </head>
   <body>
 <section id="ch03" class="chapter" epub:type="chapter" role="doc-chapter" aria-labelledby="ch03-t">
@@ -63,7 +63,7 @@
   weight: null                               # weight in measurement
   asserts: [ ]                               # Schematron assertions with this entry as their context (§3.6)
   disabled: false                            # set through a patch (§8); a disabled entry is kept, never deleted</pre>
-      <figcaption><p class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">3.1</span> A vocabulary entry with every field, from the standard's <code class="code-path">docs/profile-format.md</code> §3</p></figcaption>
+      <figcaption class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">3.1</span> A vocabulary entry with every field, from the standard's <code class="code-path">docs/profile-format.md</code> §3</figcaption>
     </figure>
     <p class="text">Only three fields are required: <code class="code-name">name</code>, <code class="code-name">element</code> and <code class="code-name">kind</code>. The name is the entry's key, the thing a house refers to it by. The element and class are how the canonical XML carries it. The kind says what sort of thing it is. Everything else is there when it is needed.</p>
 
@@ -72,7 +72,7 @@
       <p class="text-first" id="ix-ch03-style-name">The same paragraph used to be spelt four ways in four tools: <code class="code-name">Box Text First</code> in Word, something else in InDesign, a third thing in the CSS and a fourth in the converter's tables. So the standard holds a <dfn id="ix-ch03-style-name-term">style name</dfn> as three parts, <i>feature</i>, <i>role</i> and <i>modifier</i>, and generates each tool's spelling from them (<a href="#ch03-t1">table 3.1</a>).</p>
       <p class="table-skip"><a href="#ch03-t1-end">Skip the table</a></p>
       <figure id="ch03-t1" class="table">
-        <figcaption><p class="caption"><span class="label" epub:type="label">Table</span> <span class="ordinal" epub:type="ordinal">3.1</span> One style name, three spellings</p></figcaption>
+        <figcaption class="caption"><span class="label" epub:type="label">Table</span> <span class="ordinal" epub:type="ordinal">3.1</span> One style name, three spellings</figcaption>
         <div class="table" tabindex="0">
           <table role="table">
             <thead><tr><th scope="col"><p class="head">Parts</p></th><th scope="col"><p class="head">Word and InDesign</p></th><th scope="col"><p class="head">XHTML class</p></th><th scope="col"><p class="head">Enclosing element's class</p></th></tr></thead>
@@ -98,7 +98,7 @@
       <p class="text" id="ix-ch03-severity">The <code class="code-name">severity</code> is how the audit treats a violation, and it is drawn from the one vocabulary the whole system uses, which is short enough to learn by heart (<a href="#ch03-t2">table 3.2</a>).</p>
       <p class="table-skip"><a href="#ch03-t2-end">Skip the table</a></p>
       <figure id="ch03-t2" class="table">
-        <figcaption><p class="caption"><span class="label" epub:type="label">Table</span> <span class="ordinal" epub:type="ordinal">3.2</span> The three severities</p></figcaption>
+        <figcaption class="caption"><span class="label" epub:type="label">Table</span> <span class="ordinal" epub:type="ordinal">3.2</span> The three severities</figcaption>
         <div class="table" tabindex="0">
           <table role="table">
             <thead><tr><th scope="col"><p class="head">Severity</p></th><th scope="col"><p class="head">Effect</p></th></tr></thead>
@@ -158,11 +158,11 @@
       <p class="text"><a href="#ch03-f1">Figure 3.1</a> shows the whole stack.</p>
       <figure id="ch03-f1" class="figure" aria-details="ch03-f1-desc">
         <p class="media"><img src="../images/ch03-f1.svg" alt="Profiles layer from the base up: the base, then any layers, then the house, then any imprint; resolution merges them into one resolved profile, whose canonical JSON is hashed to give its content address."/></p>
-        <figcaption><p class="caption"><span class="label" epub:type="label">Figure</span> <span class="ordinal" epub:type="ordinal">3.1</span> How profiles layer</p></figcaption>
+        <figcaption class="caption"><span class="label" epub:type="label">Figure</span> <span class="ordinal" epub:type="ordinal">3.1</span> How profiles layer</figcaption>
       </figure>
       <details id="ch03-f1-desc">
         <summary>Description of figure 3.1</summary>
-        <p>On the left, four boxes are stacked from the bottom up. At the bottom is the base, <code class="code-name">bps-base</code>. Above it, drawn dashed because it is optional, is a layer, a certifier's rules. Above that is the house, which <code class="code-name">extends</code> the base and holds its own entries and patches. At the top, also dashed, is an imprint, which extends the house. An arrow labelled "resolve" runs from the stack to a single box on the right, the resolved profile, noted as having no <code class="code-name">extends</code>, no patches and a lineage from the base to the top. A second arrow runs from the resolved profile through "RFC 8785 canonical JSON" and "SHA-256" to "the content address".</p>
+        <p class="text">On the left, four boxes are stacked from the bottom up. At the bottom is the base, <code class="code-name">bps-base</code>. Above it, drawn dashed because it is optional, is a layer, a certifier's rules. Above that is the house, which <code class="code-name">extends</code> the base and holds its own entries and patches. At the top, also dashed, is an imprint, which extends the house. An arrow labelled "resolve" runs from the stack to a single box on the right, the resolved profile, noted as having no <code class="code-name">extends</code>, no patches and a lineage from the base to the top. A second arrow runs from the resolved profile through "RFC 8785 canonical JSON" and "SHA-256" to "the content address".</p>
       </details>
       <p class="text" id="ix-ch03-resolved-profile">What comes out is the <dfn id="ix-ch03-resolved-profile-term">resolved profile</dfn>: one profile with every ancestor merged in. It has no <code class="code-name">extends</code> and no patches, which have been used up, and it records its <dfn id="ix-ch03-lineage">lineage</dfn>, the chain of names from the base to the house, and the layers applied, by name and version.</p>
       <aside id="ch03-adv" class="advanced" aria-labelledby="ch03-adv-t">
@@ -196,18 +196,18 @@ description: The house profile of Example House, whose short books have no parts
 vocabulary_patches:
   - name: part
     disabled: true             # the house's books have chapters and no parts</pre>
-      <figcaption><p class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">3.2</span> <code class="code-path">example-house.yaml</code></p></figcaption>
+      <figcaption class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">3.2</span> <code class="code-path">example-house.yaml</code></figcaption>
     </figure>
     <p class="text">That is all. The house inherits every other entry of the base, its metadata policy, its stylesheet and its audit section, and gets every improvement to them without rewriting a line. The patch is a patch, not a replacement, so <code class="code-name">part</code> keeps its element, kind, style and meaning in the resolved profile, marked disabled. Because the path is relative to the house's file, <code class="code-path">../base/base.yaml</code> finds the base one directory up.</p>
     <p class="text">The bridges' control file now names its new profile (<a href="#ch03-l3">listing 3.3</a>, replacing the <code class="code-name">profile</code> line of listing 2.2). The stylesheet stays <code class="code-path">css/base.css</code>, since the house sets none of its own and so inherits the base's.</p>
     <figure id="ch03-l3" class="listing">
       <pre class="code-listing" data-language="xml">  &lt;profile name="example-house" version="0.1.0"/&gt;</pre>
-      <figcaption><p class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">3.3</span> The bridges under Example House</p></figcaption>
+      <figcaption class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">3.3</span> The bridges under Example House</figcaption>
     </figure>
     <p class="text">The standard ships the profile's JSON Schema beside the profiles, as <code class="code-path">profiles/profile.schema.json</code>, so any JSON Schema validator can check a profile's shape: every field one the format knows, every value of the right type. <a href="#ch03-l4">Listing 3.4</a> uses <code>check-jsonschema</code>, a public one that reads YAML as happily as JSON. When the file is well formed it prints <code>ok -- validation done</code>; when it is not, it names each field that is wrong and where.</p>
     <figure id="ch03-l4" class="listing">
       <pre class="code-listing" data-language="shell">$ check-jsonschema --schemafile profiles/profile.schema.json profiles/example-house/example-house.yaml</pre>
-      <figcaption><p class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">3.4</span> Checking Example House</p></figcaption>
+      <figcaption class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">3.4</span> Checking Example House</figcaption>
     </figure>
     <p class="text">The schema sees one file. Resolving it is the next step, and any tool that reads a profile takes it: load the house, load its parent by path, merge the house over the base by the rules above, and report every problem with its file, line and column. The lineage is the base and then Example House, with no layers. The content address of the result is not the base's, though the house changed one field, because the resolved profile differs by that field and so does its canonical JSON. Chapter 4's audit names the profile by that address.</p>
   </section>
@@ -219,7 +219,7 @@ vocabulary_patches:
       <li>a metadata patch saying that every book's language is British English, <code>en-GB</code> (the base's rule for <code class="code-name">dc:language</code> has the id <code class="code-name">language</code>);</li>
       <li>a vocabulary patch giving <code class="code-name">chapter</code> a weight of <code>3.0</code>, because a broken chapter costs the house more than most things.</li>
     </ol>
-    <p class="text">Run listing 3.4 on your file. Now misspell a field in your second patch, <code>weigth</code>, and run it again: what does the validator say? Put it right, and misspell the entry's name instead, <code>chaptre</code>. The schema passes it, since <code>chaptre</code> is a perfectly good string. What refuses it, and why is that better than nothing? Finally, ask yourself what the bridges' <code class="code-path">book.xml</code> would need to change if they moved to your profile. (The metadata policy is applied to the control file, and <code>en</code> is not <code>en-GB</code>.)</p>
+    <p class="text">Run listing 3.4 on your file. Now misspell a field in your second patch, <code>weigth</code>, and run it again: what does the validator say? Put it right, and misspell the entry's name instead, <code>chaptre</code>. The schema passes it, since <code>chaptre</code> is a perfectly good string. What refuses it, and why is that better than nothing? Finally, ask yourself what the bridges' <code class="code-path">package.xml</code> would need to change if they moved to your profile. (The metadata policy is applied to the control file, and <code>en</code> is not <code>en-GB</code>.)</p>
   </aside>
 
   <section id="ch03-summary" class="summary" aria-labelledby="ch03-summary-t">

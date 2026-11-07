@@ -6,7 +6,7 @@ The title proper inside a numbered title, beside its number.
 
 | | |
 |---|---|
-| Element and class | `span.title` |
+| Selector | `span.title` |
 | Kind | character |
 | `epub:type` | `title` |
 
@@ -14,7 +14,7 @@ The title proper inside a numbered title, beside its number.
 
 | Rule | Severity | What it says | Citation |
 |---|---|---|---|
-| `vocab.title-proper.meaning` | failure | `title-proper` (span.title) carries epub:type `title`. | EPUB 3 Structural Semantics Vocabulary 1.1; DPUB-ARIA 1.1 §4; EPUB 3.3 Content Documents §2.4 |
+| `vocab.title-proper.attribute.epub-type` | failure | `title-proper` (span.title) carries epub:type `title`. | EPUB 3 Structural Semantics Vocabulary 1.1; EPUB 3.3 Content Documents §2.4 |
 
 ## Content model
 

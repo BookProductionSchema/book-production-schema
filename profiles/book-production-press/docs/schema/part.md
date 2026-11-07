@@ -6,64 +6,35 @@ A part. In the base, parts and chapters stand side by side at the top level and 
 
 | | |
 |---|---|
-| Element and class | `section.part` |
+| Selector | `section.part` |
 | Kind | section |
 | `epub:type` | `part` |
 | `role` | `doc-part` |
-| Word and InDesign style | `Part Title` (opens the section; its heading is `.title`) |
-| Section code | `<part>` |
-| Outline level in a manuscript | 1 |
+| Labelled | `aria-label`, or `aria-labelledby` naming an id inside it |
+| Feature | `Part`: the first part of the style names of everything within it |
+| Code | `<part>` |
+| In a manuscript | `Part Title`, or the code `<part>` |
 | Severity | failure |
 
 ## Structure
 
-- its heading is an `h1`
-- carries `aria-label` or `aria-labelledby`
+- opens with a heading, one of [`part-title`](part-title.md)
+- within it: [`part-title`](part-title.md) or [`part-number`](part-number.md) or [`part-toc`](part-toc.md)
 
 ## Rules
 
 | Rule | Severity | What it says | Citation |
 |---|---|---|---|
-| `vocab.part.meaning` | failure | `part` (section.part) carries epub:type `part` and role `doc-part`. | EPUB 3 Structural Semantics Vocabulary 1.1; DPUB-ARIA 1.1 §4; EPUB 3.3 Content Documents §2.4 |
-| `vocab.part.heading-level` | failure | `part` (section.part) has an h1 heading. | WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings |
+| `vocab.part.attribute.epub-type` | failure | `part` (section.part) carries epub:type `part`. | EPUB 3 Structural Semantics Vocabulary 1.1; EPUB 3.3 Content Documents §2.4 |
+| `vocab.part.attribute.role` | failure | `part` (section.part) carries role `doc-part`. | WAI-ARIA 1.2; DPUB-ARIA 1.1 §4 |
 | `vocab.part.labelled` | failure | `part` (section.part) carries aria-label, or an aria-labelledby that resolves inside it. | WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections |
+| `vocab.part.heading` | failure | `part` (section.part) opens with its heading, one of `part-title`. | WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings |
 
 ## CSS
 
 ```css
-.title {
-  font-family: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
-  font-weight: bold;
-  font-size: 1.44em;
-  line-height: 1.2;
-  text-align: left;
-  text-indent: 0;
-  margin: 1.5em 0 0.5em 0;
-  page-break-after: avoid;
-  break-after: avoid;
-  -webkit-hyphens: manual;
-  hyphens: manual;
-}
-
 section.part {
   text-align: center;
-}
-
-section.part > h1.title,
-section.part > header > h1.title {
-  font-family: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
-  font-weight: bold;
-  font-size: 1.728em;
-  line-height: 1.2;
-  text-align: left;
-  text-indent: 0;
-  margin: 1.5em 0 0.5em 0;
-  page-break-after: avoid;
-  break-after: avoid;
-  -webkit-hyphens: manual;
-  hyphens: manual;
-  text-align: center;
-  margin-top: 3em;
 }
 ```
 

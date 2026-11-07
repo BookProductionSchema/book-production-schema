@@ -27,7 +27,7 @@ figure.listing {
     margin: 0;
   }
 
-  > figcaption > p.caption {
+  > figcaption.caption {
     @include caption;
   }
 }

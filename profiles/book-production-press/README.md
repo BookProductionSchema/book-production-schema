@@ -9,17 +9,18 @@ A book about a schema is full of things a novel never has. The house adds them t
 | Entry | XHTML | Word style | What it is for |
 |---|---|---|---|
 | `code-listing` | `pre.code-listing` | `Code Listing` | program text or markup, line for line, its language in `data-language` |
-| `listing` | `figure.listing` | `Listing Caption` | a numbered, captioned code listing, listed with the figures |
+| `listing` | `figure.listing` | (none: an object) | a numbered, captioned code listing, listed with the figures |
+| `listing-caption` | `figcaption.caption` within the listing | `Listing Caption` | the listing's caption, with its label and number |
 | `code-inline` | `code` | `Code` | a value, an expression or a command in the running text |
 | `code-name` | `code.code-name` | `Code Name` | the name of an element, attribute, class, field, check or style |
 | `code-path` | `code.code-path` | `Code Path` | a file or directory path |
 | `term` | `dfn` | `Term` | the defining instance of a term |
-| `specification-excerpt` | `blockquote.specification` | `Specification Excerpt` | words quoted from a public specification |
-| `conformance` | `aside.conformance` | `Conformance Title` | what conformance requires, as numbered statements |
-| `advanced` | `aside.advanced` | `Advanced Title` | a passage a first reading may skip |
-| `specimen` | `aside.specimen` | `Specimen Title` | a vocabulary entry shown in use |
+| `specification-excerpt` | `blockquote.specification` | (none: a group, opened by its `Specification Text` or by codes) | words quoted from a public specification, their address in `cite` |
+| `conformance` | `aside.conformance` | (none: a section, opened by `Conformance Title` or by codes) | what conformance requires, as numbered statements |
+| `advanced` | `aside.advanced` | (none: a section, opened by `Advanced Title` or by codes) | a passage a first reading may skip |
+| `specimen` | `aside.specimen` | (none: a section, opened by `Specimen Title` or by codes) | a vocabulary entry shown in use |
 
-The paragraphs inside the excerpts and the boxes are `Specification Text`, `Conformance Text` and `Advanced Text`. The house's own XHTML elements, `pre`, `code` and `dfn`, are defined in its grammar, `grammar/house.rnc`, which the base's grammar includes in place of its own empty include point.
+The headings of the boxes are the heading entries `conformance-title`, `advanced-title` and `specimen-title` (`Conformance Title`, `Advanced Title`, `Specimen Title`, each optional); the paragraphs inside the excerpts and the boxes are `Specification Text`, `Conformance Text` and `Advanced Text`. The house's own XHTML elements, `pre`, `code` and `dfn`, are defined in its grammar, `grammar/house.rnc`, which the base's grammar includes in place of its own empty include point.
 
 ## The house's rules
 

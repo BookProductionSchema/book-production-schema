@@ -58,7 +58,7 @@ section.appendix {
   font-style: italic;
 }
 
-section.half-title > p.half-title,
+section.half-title > p.text,
 section.title-page > h1.title {
   @include heading($scale-3);
   text-align: center;

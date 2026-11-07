@@ -6,41 +6,26 @@ Any other back matter.
 
 | | |
 |---|---|
-| Element and class | `section.back-matter` |
+| Selector | `section.back-matter` |
 | Kind | section |
 | `epub:type` | `backmatter` |
-| Word and InDesign style | `Back Matter Title` (opens the section; its heading is `.title`) |
-| Section code | `<back-matter>` |
-| Outline level in a manuscript | 1 |
+| Labelled | `aria-label`, or `aria-labelledby` naming an id inside it |
+| Feature | `Back Matter`: the first part of the style names of everything within it |
+| Code | `<back-matter>` |
+| In a manuscript | `Back Matter Title`, or the code `<back-matter>` |
 
 ## Structure
 
-- carries `aria-label` or `aria-labelledby`
+- opens with a heading, one of [`back-matter-title`](back-matter-title.md)
+- within it: [`back-matter-title`](back-matter-title.md)
 
 ## Rules
 
 | Rule | Severity | What it says | Citation |
 |---|---|---|---|
-| `vocab.back-matter.meaning` | failure | `back-matter` (section.back-matter) carries epub:type `backmatter`. | EPUB 3 Structural Semantics Vocabulary 1.1; DPUB-ARIA 1.1 §4; EPUB 3.3 Content Documents §2.4 |
+| `vocab.back-matter.attribute.epub-type` | failure | `back-matter` (section.back-matter) carries epub:type `backmatter`. | EPUB 3 Structural Semantics Vocabulary 1.1; EPUB 3.3 Content Documents §2.4 |
 | `vocab.back-matter.labelled` | failure | `back-matter` (section.back-matter) carries aria-label, or an aria-labelledby that resolves inside it. | WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections |
-
-## CSS
-
-```css
-.title {
-  font-family: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
-  font-weight: bold;
-  font-size: 1.44em;
-  line-height: 1.2;
-  text-align: left;
-  text-indent: 0;
-  margin: 1.5em 0 0.5em 0;
-  page-break-after: avoid;
-  break-after: avoid;
-  -webkit-hyphens: manual;
-  hyphens: manual;
-}
-```
+| `vocab.back-matter.heading` | failure | `back-matter` (section.back-matter) opens with its heading, one of `back-matter-title`. | WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings |
 
 ## Content model
 

@@ -6,17 +6,20 @@ A part in the contents.
 
 | | |
 |---|---|
-| Element and class | `li.part` |
+| Selector | `nav.toc li.part` |
 | Kind | paragraph |
+| Within | [`toc`](toc.md) |
 | Word and InDesign style | `TOC Part` |
-| Feature | inside `.toc` |
 
 ## CSS
 
 ```css
 nav.toc li.part,
+nav.part-toc li.part,
 nav.loi li.part,
-nav.lot li.part {
+nav.lot li.part,
+nav.loa li.part,
+nav.lov li.part {
   font-weight: bold;
   margin-top: 0.7em;
 }

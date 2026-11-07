@@ -6,64 +6,33 @@ What conformance to the standard requires, as numbered statements, each a unit o
 
 | | |
 |---|---|
-| Element and class | `aside.conformance` |
+| Selector | `aside.conformance` |
 | Kind | section |
-| Word and InDesign style | `Conformance Title` (opens the section; its heading is `.title`) |
-| Section code | `<conformance>` |
-| Outline level in a manuscript | 1 |
+| Labelled | `aria-label`, or `aria-labelledby` naming an id inside it |
+| Feature | `Conformance`: the first part of the style names of everything within it |
+| Code | `<conformance>` |
+| In a manuscript | `Conformance Title`, or the code `<conformance>` |
 
 ## Structure
 
-- carries `aria-label` or `aria-labelledby`
+- may open with a heading, one of [`conformance-title`](conformance-title.md)
+- within it: [`conformance-title`](conformance-title.md) or [`conformance-text`](conformance-text.md)
 
 ## Rules
 
 | Rule | Severity | What it says | Citation |
 |---|---|---|---|
 | `vocab.conformance.labelled` | failure | `conformance` (aside.conformance) carries aria-label, or an aria-labelledby that resolves inside it. | WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections |
+| `vocab.conformance.heading` | failure | `conformance` (aside.conformance) opens with its heading, one of `conformance-title`, when it has one. | WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings |
 
 ## CSS
 
 ```css
-.title {
-  font-family: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
-  font-weight: bold;
-  font-size: 1.44em;
-  line-height: 1.2;
-  text-align: left;
-  text-indent: 0;
-  margin: 1.5em 0 0.5em 0;
-  page-break-after: avoid;
-  break-after: avoid;
-  -webkit-hyphens: manual;
-  hyphens: manual;
-}
-
 aside.conformance {
   margin: 1.35em 0;
   padding: 0.5em 0;
   border-top: 1px solid currentColor;
   border-bottom: 1px solid currentColor;
-}
-
-aside.conformance > h1.title,
-aside.conformance > h2.title,
-aside.conformance > h3.title,
-aside.conformance > h4.title,
-aside.conformance > h5.title,
-aside.conformance > h6.title {
-  font-family: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
-  font-weight: bold;
-  font-size: 1.2em;
-  line-height: 1.2;
-  text-align: left;
-  text-indent: 0;
-  margin: 1.5em 0 0.5em 0;
-  page-break-after: avoid;
-  break-after: avoid;
-  -webkit-hyphens: manual;
-  hyphens: manual;
-  margin-top: 0;
 }
 ```
 

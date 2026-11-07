@@ -12,15 +12,15 @@
     <title>Chapter 4 The audit and the check catalogue</title>
     <link rel="stylesheet" type="text/css" href="../css/fonts.css"/>
     <link rel="stylesheet" type="text/css" href="../css/house.css"/>
-    <meta name="bps:source" content="ch04 docs/profile-format.md sha256:aaacd4573878daed47c9d4711fb7742e5af1c4ff5c44b722a1333ca50052b7f2"/>
+    <meta name="bps:source" content="ch04 docs/profile-format.md sha256:e4fa6edba724531f28f17ac2cf09520704508d16c3493b91fe9695e0f05ee7a5"/>
     <meta name="bps:source" content="ch04 checks/README.md sha256:3967a9d5a4dd17baed093ff58b2831aad60878ba51775e7acbba456d7c3c61cb"/>
-    <meta name="bps:source" content="ch04 checks/nav.toc.present/check.md sha256:d93808e7af749256d1779a1a23ac635370a678f25efbfb67c1f9f5adee91ce5e"/>
-    <meta name="bps:source" content="ch04 checks/cover.alt/check.md sha256:b2ad7610f216617702597c79fae7623772e9a483a6c7e71485ae5204e6194ec2"/>
-    <meta name="bps:source" content="ch04 checks/cover.pixels.min/check.md sha256:80c4cb2bf92d024e93fbd59e4727316689f35cb4bcb699af6ef918f89c885c7a"/>
-    <meta name="bps:source" content="ch04 checks/cover.manifest/check.md sha256:ba18661488b131b927907167a48e580c391925589ee440a52078f5fde263ae97"/>
-    <meta name="bps:source" content="ch04 checks/cover.format/check.md sha256:c9dfd1967ae8646a5d94d4a66773e6c2ac916deec96f686520e7adc069915398"/>
-    <meta name="bps:source" content="ch04 checks/pkg.spine.cover-first/check.md sha256:05d57f7a3066dae68e1d0b2caa2e912af1bcde37b4fa0fc4e88596edcfdc6994"/>
-    <meta name="bps:source" content="ch04 checks/nav.backlinks/check.md sha256:a65a4a7a85e010761cbd49813d4ae80e1b135e1c5ce1b8686fa8aa4e4677e9b3"/>
+    <meta name="bps:source" content="ch04 checks/nav.toc.present/check.md sha256:3f0e65ca78c25f9aec28d0ffcd2fcf845a55e02a76813175d74feb8b0c4fce43"/>
+    <meta name="bps:source" content="ch04 checks/cover.alt/check.md sha256:177389e2361b11ea72a9fae824f4be10b764082d046a8451b9e0c2018f36cf57"/>
+    <meta name="bps:source" content="ch04 checks/cover.pixels.min/check.md sha256:e7b275da90f62fb143b4c353c3688401de842313f8e32556666a446848ccffc1"/>
+    <meta name="bps:source" content="ch04 checks/cover.manifest/check.md sha256:edadb5d73a3e2f7111902948129e7ccb14b67c367e52d0d6da09c87b36f7dbc8"/>
+    <meta name="bps:source" content="ch04 checks/cover.format/check.md sha256:eea794d9bc59ced0f3d40c5ed83f30ad050ff601093c85a4c5c175c56f77ed3d"/>
+    <meta name="bps:source" content="ch04 checks/pkg.spine.cover-first/check.md sha256:7f3034803eeebb6b00424e9808fa6d027aab920e132c0b9d3ac6fa7eb59b9526"/>
+    <meta name="bps:source" content="ch04 checks/nav.backlinks/check.md sha256:6f7a0227042fe0b5222ddb0a1b4f31c4d4c190d6b536d6f5c4a489f4f39ce0d6"/>
   </head>
   <body>
 <section id="ch04" class="chapter" epub:type="chapter" role="doc-chapter" aria-labelledby="ch04-t">
@@ -72,7 +72,7 @@
 check_patches:                          # a house changes one field of a base check
   - id: cover.pixels.min
     severity: failure</pre>
-      <figcaption><p class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">4.1</span> An audit section and a check patch, from the standard's <code class="code-path">docs/profile-format.md</code> §9</p></figcaption>
+      <figcaption class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">4.1</span> An audit section and a check patch, from the standard's <code class="code-path">docs/profile-format.md</code> §9</figcaption>
     </figure>
     <p class="text" id="ix-ch04-check">Each <dfn id="ix-ch04-check-term">check</dfn> has a stable id, present on every <dfn id="ix-ch04-finding">finding</dfn> it produces; a purpose, in a sentence; a public citation, the specification or guidance it comes from (a house's own check cites the house's style guide); its parameters, its severity and its weight; and the pair of fixtures that prove it, which we come to shortly. Check ids and assertion ids share one space, since both appear on findings, so <code class="code-name">nav.toc.present</code> means one thing wherever you meet it.</p>
     <p class="text" id="ix-ch04-tool-severity-map">EPUBCheck and Ace, the two public tools the audit runs, have their own words for how bad a thing is: EPUBCheck says <code>ERROR</code>, Ace says <code>serious</code>. The <code class="code-name">tool_severity_map</code> translates each tool's words into the one vocabulary of notice, warning and failure, so that every finding, whoever made it, is judged on the same scale.</p>
@@ -84,7 +84,7 @@ check_patches:                          # a house changes one field of a base ch
     <p class="text-first">The determination is a function of every finding of the audit and the profile's audit section. Nothing else goes in, which is why it comes out the same however often you ask. <a href="#ch04-t1">Table 4.1</a> gives the four possible answers.</p>
     <p class="table-skip"><a href="#ch04-t1-end">Skip the table</a></p>
     <figure id="ch04-t1" class="table">
-      <figcaption><p class="caption"><span class="label" epub:type="label">Table</span> <span class="ordinal" epub:type="ordinal">4.1</span> The determinations</p></figcaption>
+      <figcaption class="caption"><span class="label" epub:type="label">Table</span> <span class="ordinal" epub:type="ordinal">4.1</span> The determinations</figcaption>
       <div class="table" tabindex="0">
         <table role="table">
           <thead><tr><th scope="col"><p class="head">Determination</p></th><th scope="col"><p class="head">When</p></th></tr></thead>
@@ -177,11 +177,11 @@ check_patches:                          # a house changes one field of a base ch
     <p class="text">The first three are public tools you can run yourself, and the worked example below does. The parts do not depend on one another, so they can run side by side. Their findings meet at the determination, where the profile's <code class="code-name">tool_severity_map</code> has turned EPUBCheck's and Ace's own words into notice, warning and failure, and every finding, whoever made it, carries the id of the rule that made it.</p>
     <figure id="ch04-f1" class="figure" aria-details="ch04-f1-desc">
       <p class="media"><img src="../images/ch04-f1.svg" alt="The parts of an audit: EPUBCheck, Ace, the grammar and Schematron, and the check catalogue, side by side over the EPUB, then the determination."/></p>
-      <figcaption><p class="caption"><span class="label" epub:type="label">Figure</span> <span class="ordinal" epub:type="ordinal">4.1</span> The parts of an audit</p></figcaption>
+      <figcaption class="caption"><span class="label" epub:type="label">Figure</span> <span class="ordinal" epub:type="ordinal">4.1</span> The parts of an audit</figcaption>
     </figure>
     <details id="ch04-f1-desc">
       <summary>Description of figure 4.1</summary>
-      <p>Boxes joined by arrows, left to right. A dashed box, "the EPUB and the resolved profile", leads by four arrows to four boxes stacked one above another, which run side by side, each over the whole publication: "EPUBCheck", for EPUB 3.3; "Ace", for accessibility; "grammar and Schematron", with Jing, SchXslt2 and Saxon-HE; and "the check catalogue", each check as its check.md says. Four arrows from them join at "determination", made by the profile's audit section; a note under it says that it takes every finding of the four, and is error if any part did not run. From "determination" an arrow leads to the four possible answers: clean, conditional, failed, error.</p>
+      <p class="text">Boxes joined by arrows, left to right. A dashed box, "the EPUB and the resolved profile", leads by four arrows to four boxes stacked one above another, which run side by side, each over the whole publication: "EPUBCheck", for EPUB 3.3; "Ace", for accessibility; "grammar and Schematron", with Jing, SchXslt2 and Saxon-HE; and "the check catalogue", each check as its check.md says. Four arrows from them join at "determination", made by the profile's audit section; a note under it says that it takes every finding of the four, and is error if any part did not run. From "determination" an arrow leads to the four possible answers: clean, conditional, failed, error.</p>
     </details>
     <p class="text">A part that cannot run is not a part that passed. If Ace is not installed, or the file will not open, the determination is <code>error</code>, because nothing is known about what that part checks. Eve never leaves without a report, even when the report is "I could not open the file".</p>
     <p class="text"><a href="#ch04-v1">Video 4.1</a> shows the two public tools run over this book's own EPUB, in a terminal.</p>
@@ -234,7 +234,7 @@ check_patches:                          # a house changes one field of a base ch
       <pre class="code-listing" data-language="shell">$ java -jar epubcheck.jar bridges.epub
 $ ace -o out bridges.epub
 $ book-production-schema/skills/book-production-schema/scripts/validate.sh bridges</pre>
-      <figcaption><p class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">4.2</span> The public parts of the audit, over the bridges</p></figcaption>
+      <figcaption class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">4.2</span> The public parts of the audit, over the bridges</figcaption>
     </figure>
     <p class="text">The first round is <code>failed</code>, and the failure is one we walked into with our eyes open in chapter 1, when we listed what the book contains and left out the cover. Eve reports <code class="code-name">cover.manifest</code>, at the package document's manifest: no item declares the <code>cover-image</code> property. Its <code class="code-path">check.md</code> gives the severity as <code>failure</code>, weight 3, because every retailer and reading system finds the cover by that property; and its repair is to declare exactly one manifest item with <code>properties="cover-image"</code>, pointing at an image in the container with an image media type.</p>
     <p class="text">In a package we do not write that property ourselves. The packer finds the cover image by its meaning, an <code class="code-name">img</code> marked as the cover in a document of the spine, and writes the property into the EPUB it builds. So the fix is a cover document (<a href="#ch04-l3">listing 4.3</a>) and a cover image, <code class="code-path">images/cover.png</code>, at 1,600 by 2,560 pixels, comfortably over the minimum of the third specimen, and a PNG, which the base accepts. The image's text alternative is the one the second specimen's repair suggests, word for word, because it names exactly what the check compares it with: the title and the author.</p>
@@ -252,7 +252,7 @@ $ book-production-schema/skills/book-production-schema/scripts/validate.sh bridg
     &lt;/section&gt;
   &lt;/body&gt;
 &lt;/html&gt;</pre>
-      <figcaption><p class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">4.3</span> <code class="code-path">text/cover.xhtml</code></p></figcaption>
+      <figcaption class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">4.3</span> <code class="code-path">text/cover.xhtml</code></figcaption>
     </figure>
     <p class="text">The control file gains two manifest items and a first place in the spine (<a href="#ch04-l4">listing 4.4</a>, replacing the manifest and spine of listing 2.2). The cover comes first in the spine because the catalogue's <code class="code-name">pkg.spine.cover-first</code> asks for it there; a document holding the cover and nothing else is taken out of the linear reading order by the packer, so a reader who turns the page from the cover lands on chapter 1.</p>
     <figure id="ch04-l4" class="listing">
@@ -269,7 +269,7 @@ $ book-production-schema/skills/book-production-schema/scripts/validate.sh bridg
     &lt;itemref idref="ch01"/&gt;
     &lt;itemref idref="ch02"/&gt;
   &lt;/spine&gt;</pre>
-      <figcaption><p class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">4.4</span> The bridges' manifest and spine, with a cover</p></figcaption>
+      <figcaption class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">4.4</span> The bridges' manifest and spine, with a cover</figcaption>
     </figure>
     <p class="text">Hash the two new files with <code>sha256sum</code> and paste their hashes into the manifest, as in chapter 2; a package check would otherwise report them, correctly, with <code class="code-name">pkg.manifest.hash</code>. Pack the bridges again and run the audit again. The second round should determine <code>clean</code>. The book has a new package hash, since two files were added and the control file changed. The bridges are now a book you could send to a retailer, if any retailer wanted a book about bridges two chapters long.</p>
     <aside id="ch04-conformance" class="conformance" aria-labelledby="ch04-conformance-t">

@@ -6,7 +6,7 @@ A paragraph of a block quotation.
 
 | | |
 |---|---|
-| Element and class | `p.block-quote` |
+| Selector | `p.block-quote` |
 | Kind | paragraph |
 | Word and InDesign style | `Block Quote` |
 

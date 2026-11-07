@@ -6,7 +6,7 @@ The generated number of a title or caption. Generated, never typed.
 
 | | |
 |---|---|
-| Element and class | `span.ordinal` |
+| Selector | `span.ordinal` |
 | Kind | character |
 | `epub:type` | `ordinal` |
 
@@ -14,7 +14,7 @@ The generated number of a title or caption. Generated, never typed.
 
 | Rule | Severity | What it says | Citation |
 |---|---|---|---|
-| `vocab.ordinal.meaning` | failure | `ordinal` (span.ordinal) carries epub:type `ordinal`. | EPUB 3 Structural Semantics Vocabulary 1.1; DPUB-ARIA 1.1 §4; EPUB 3.3 Content Documents §2.4 |
+| `vocab.ordinal.attribute.epub-type` | failure | `ordinal` (span.ordinal) carries epub:type `ordinal`. | EPUB 3 Structural Semantics Vocabulary 1.1; EPUB 3.3 Content Documents §2.4 |
 
 ## Content model
 

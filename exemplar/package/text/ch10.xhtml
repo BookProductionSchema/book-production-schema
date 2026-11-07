@@ -9,9 +9,9 @@
     <title>Chapter 10 The profile's fields</title>
     <link rel="stylesheet" type="text/css" href="../css/fonts.css"/>
     <link rel="stylesheet" type="text/css" href="../css/house.css"/>
-    <meta name="bps:source" content="ch10 docs/profile-fields.md sha256:f97bf152af71e26c38eff25b96c347b86a264da19320887d849841b37c3e1e97"/>
-    <meta name="bps:source" content="ch10 profiles/base/base.yaml sha256:884285674310e8744849d41c0a955f58b6e45a7f6c4087b33d8e302133ecf4b9"/>
-    <meta name="bps:source" content="ch10 profiles/book-production-press/book-production-press.yaml sha256:7fae77bce806928c75fd37f3a3f62eb9e87445a8c981a2e348c15bae18d96b76"/>
+    <meta name="bps:source" content="ch10 docs/profile-fields.md sha256:c4305a52a57bd77dadefc9eac8c628242971156bac9acbb1bc6ab1963bf257dd"/>
+    <meta name="bps:source" content="ch10 profiles/base/base.yaml sha256:b0c9301c960572ab127e9d9613550a0243e0744a7d7d5515277366141617ad9c"/>
+    <meta name="bps:source" content="ch10 profiles/book-production-press/book-production-press.yaml sha256:10e7cc48f43ef3d9643fb3c2ff197febf6f77903bc8b327258ec5959c173b40f"/>
   </head>
   <body>
 <section id="ch10" class="chapter" epub:type="chapter" role="doc-chapter" aria-labelledby="ch10-t">
@@ -30,7 +30,7 @@
     <p class="text-first">A profile as it is written, before its parent is merged in, has seventeen fields at the top, in <a href="#ch10-t1">table 10.1</a>. Only two are required: the profile's <code class="code-name">name</code> and its <code class="code-name">version</code>. A house that says nothing else is a house that changes nothing, which is a short file and a dull one.</p>
     <p class="table-skip"><a href="#ch10-t1-end">Skip the table</a></p>
     <figure id="ch10-t1" class="table">
-      <figcaption><p class="caption"><span class="label" epub:type="label">Table</span> <span class="ordinal" epub:type="ordinal">10.1</span> A profile's top-level fields</p></figcaption>
+      <figcaption class="caption"><span class="label" epub:type="label">Table</span> <span class="ordinal" epub:type="ordinal">10.1</span> A profile's top-level fields</figcaption>
       <div class="table" tabindex="0">
         <table role="table">
           <thead><tr><th scope="col"><p class="head">Field</p></th><th scope="col"><p class="head">Type</p></th><th scope="col"><p class="head">Required</p></th><th scope="col"><p class="head">What it holds</p></th></tr></thead>
@@ -66,7 +66,7 @@
     <p class="text-first">The vocabulary is a list of entries, and an entry is one meaning: the element and class that carry it, and how each tool spells it. Chapter 9 listed every entry; <a href="#ch10-t2">table 10.2</a> lists what an entry may say. Three fields are required, the <code class="code-name">name</code>, the <code class="code-name">element</code> and the <code class="code-name">kind</code>, and <a href="#ch10-l1">listing 10.1</a> shows an entry that uses most of the rest.</p>
     <p class="table-skip"><a href="#ch10-t2-end">Skip the table</a></p>
     <figure id="ch10-t2" class="table">
-      <figcaption><p class="caption"><span class="label" epub:type="label">Table</span> <span class="ordinal" epub:type="ordinal">10.2</span> A vocabulary entry's fields</p></figcaption>
+      <figcaption class="caption"><span class="label" epub:type="label">Table</span> <span class="ordinal" epub:type="ordinal">10.2</span> A vocabulary entry's fields</figcaption>
       <div class="table" tabindex="0">
         <table role="table">
           <thead><tr><th scope="col"><p class="head">Field</p></th><th scope="col"><p class="head">Type</p></th><th scope="col"><p class="head">Required</p></th><th scope="col"><p class="head">What it holds</p></th></tr></thead>
@@ -91,7 +91,7 @@
     </figure>
     <span id="ch10-t2-end" class="anchor"/>
     <figure id="ch10-l1" class="listing">
-      <figcaption><p class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">10.1</span> The chapter entry, in <code class="code-path">profiles/base/base.yaml</code></p></figcaption>
+      <figcaption class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">10.1</span> The chapter entry, in <code class="code-path">profiles/base/base.yaml</code></figcaption>
       <pre class="code-listing" data-language="yaml">  - name: chapter
     element: section
     class: chapter
@@ -106,7 +106,7 @@
     <p class="text">The <code class="code-name">kind</code> is named as editors and typesetters name things, not as a program does, and each tool's style type follows from it. <a href="#ch10-t3">Table 10.3</a> gives the seven kinds. A section is the one with a story: Word has no element for a container of paragraphs, so a manuscript marks one by its opening paragraph's composed style, by a code in its own paragraph, or by Word's own section break, and the converter recognises all three.</p>
     <p class="table-skip"><a href="#ch10-t3-end">Skip the table</a></p>
     <figure id="ch10-t3" class="table">
-      <figcaption><p class="caption"><span class="label" epub:type="label">Table</span> <span class="ordinal" epub:type="ordinal">10.3</span> The kinds of entry</p></figcaption>
+      <figcaption class="caption"><span class="label" epub:type="label">Table</span> <span class="ordinal" epub:type="ordinal">10.3</span> The kinds of entry</figcaption>
       <div class="table" tabindex="0">
         <table role="table">
           <thead><tr><th scope="col"><p class="head">Value</p></th><th scope="col"><p class="head">Meaning</p></th></tr></thead>
@@ -128,7 +128,7 @@
     <p class="text" id="ix-ch10-structure">The fourth, <code class="code-name">Structure</code>, is the one the audit and the grammar generator read most. <a href="#ch10-t4">Table 10.4</a> has its ten fields. Three of them take an enumeration: <code class="code-name">list_membership</code> is <code>loi</code>, <code>lot</code> or <code>none</code>, the generated list of illustrations or of tables an entry belongs to; <code class="code-name">table_kind</code> is <code>data</code>, a data table with headers, or <code>layout</code>, which the audit flags; and <code class="code-name">headings</code> is <code>continue</code> or <code>restart</code>, whether heading levels inside a box go on from the section around it.</p>
     <p class="table-skip"><a href="#ch10-t4-end">Skip the table</a></p>
     <figure id="ch10-t4" class="table">
-      <figcaption><p class="caption"><span class="label" epub:type="label">Table</span> <span class="ordinal" epub:type="ordinal">10.4</span> An entry's structural constraints</p></figcaption>
+      <figcaption class="caption"><span class="label" epub:type="label">Table</span> <span class="ordinal" epub:type="ordinal">10.4</span> An entry's structural constraints</figcaption>
       <div class="table" tabindex="0">
         <table role="table">
           <thead><tr><th scope="col"><p class="head">Field</p></th><th scope="col"><p class="head">Type</p></th><th scope="col"><p class="head">Required</p></th><th scope="col"><p class="head">What it holds</p></th></tr></thead>
@@ -152,7 +152,7 @@
     <p class="text">An entry may also carry a <code class="code-name">severity</code> and a <code class="code-name">weight</code>. The severity is the one vocabulary every finding in the system uses, in <a href="#ch10-t5">table 10.5</a>: entries, assertions, metadata rules and checks all speak it. Note what is not in it. An <code>error</code> is not a severity; it is the outcome of a tool that did not run, which is a different thing from something being wrong.</p>
     <p class="table-skip"><a href="#ch10-t5-end">Skip the table</a></p>
     <figure id="ch10-t5" class="table">
-      <figcaption><p class="caption"><span class="label" epub:type="label">Table</span> <span class="ordinal" epub:type="ordinal">10.5</span> The severities</p></figcaption>
+      <figcaption class="caption"><span class="label" epub:type="label">Table</span> <span class="ordinal" epub:type="ordinal">10.5</span> The severities</figcaption>
       <div class="table" tabindex="0">
         <table role="table">
           <thead><tr><th scope="col"><p class="head">Value</p></th><th scope="col"><p class="head">Meaning</p></th></tr></thead>
@@ -173,7 +173,7 @@
     <p class="text-first">An assertion is one Schematron rule, carried in the profile so that every rule has its id, severity and citation beside the rest of the house's knowledge. The grammar generator writes one rule for each, and a finding from it carries its id. An assertion may sit on an entry, where its context is the entry's own element and class and it has no <code class="code-name">context</code> of its own, or at the top level, where it must say where it applies. <a href="#ch10-t6">Table 10.6</a> has its seven fields.</p>
     <p class="table-skip"><a href="#ch10-t6-end">Skip the table</a></p>
     <figure id="ch10-t6" class="table">
-      <figcaption><p class="caption"><span class="label" epub:type="label">Table</span> <span class="ordinal" epub:type="ordinal">10.6</span> An assertion's fields</p></figcaption>
+      <figcaption class="caption"><span class="label" epub:type="label">Table</span> <span class="ordinal" epub:type="ordinal">10.6</span> An assertion's fields</figcaption>
       <div class="table" tabindex="0">
         <table role="table">
           <thead><tr><th scope="col"><p class="head">Field</p></th><th scope="col"><p class="head">Type</p></th><th scope="col"><p class="head">Required</p></th><th scope="col"><p class="head">What it holds</p></th></tr></thead>
@@ -199,7 +199,7 @@
     <p class="text-first">The metadata policy is three lists: <code class="code-name">required</code>, the entries a package's metadata must have; <code class="code-name">prohibited</code>, the entries it must not; and <code class="code-name">guidance</code>, the public documents the policy follows. Each required or prohibited entry is a <code class="code-name">MetadataRule</code>, in <a href="#ch10-t7">table 10.7</a>: an element, with attribute predicates and, if it matters, a pattern for its text. Three of its fields are required, the <code class="code-name">id</code>, the <code class="code-name">element</code> and the <code class="code-name">citation</code>.</p>
     <p class="table-skip"><a href="#ch10-t7-end">Skip the table</a></p>
     <figure id="ch10-t7" class="table">
-      <figcaption><p class="caption"><span class="label" epub:type="label">Table</span> <span class="ordinal" epub:type="ordinal">10.7</span> A metadata rule's fields</p></figcaption>
+      <figcaption class="caption"><span class="label" epub:type="label">Table</span> <span class="ordinal" epub:type="ordinal">10.7</span> A metadata rule's fields</figcaption>
       <div class="table" tabindex="0">
         <table role="table">
           <thead><tr><th scope="col"><p class="head">Field</p></th><th scope="col"><p class="head">Type</p></th><th scope="col"><p class="head">Required</p></th><th scope="col"><p class="head">What it holds</p></th></tr></thead>
@@ -255,7 +255,7 @@
     <p class="text">The three patch lists change one field of something the parent has, by its key, and leave everything else alone. <a href="#ch10-t8">Table 10.8</a> sets them side by side.</p>
     <p class="table-skip"><a href="#ch10-t8-end">Skip the table</a></p>
     <figure id="ch10-t8" class="table">
-      <figcaption><p class="caption"><span class="label" epub:type="label">Table</span> <span class="ordinal" epub:type="ordinal">10.8</span> The three patches</p></figcaption>
+      <figcaption class="caption"><span class="label" epub:type="label">Table</span> <span class="ordinal" epub:type="ordinal">10.8</span> The three patches</figcaption>
       <div class="table" tabindex="0">
         <table role="table">
           <thead><tr><th scope="col"><p class="head">Patch list</p></th><th scope="col"><p class="head">Key</p></th><th scope="col"><p class="head">What it may change</p></th><th scope="col"><p class="head">Replaced whole</p></th></tr></thead>
@@ -278,7 +278,7 @@
     <p class="text">A <code class="code-name">Check</code>, in <a href="#ch10-t9">table 10.9</a>, has four required fields: its <code class="code-name">id</code>, present on every finding it produces, its <code class="code-name">purpose</code>, its <code class="code-name">citation</code> and its <code class="code-name">severity</code>. Its <code class="code-name">fixtures</code> are a pair of paths, <code class="code-name">failing</code> and <code class="code-name">passing</code>, both required: a fixture that must produce the finding, and one that must not. Chapter 11 lists every check the base has, and <a href="#ch10-l2">listing 10.2</a> shows one.</p>
     <p class="table-skip"><a href="#ch10-t9-end">Skip the table</a></p>
     <figure id="ch10-t9" class="table">
-      <figcaption><p class="caption"><span class="label" epub:type="label">Table</span> <span class="ordinal" epub:type="ordinal">10.9</span> A check's fields</p></figcaption>
+      <figcaption class="caption"><span class="label" epub:type="label">Table</span> <span class="ordinal" epub:type="ordinal">10.9</span> A check's fields</figcaption>
       <div class="table" tabindex="0">
         <table role="table">
           <thead><tr><th scope="col"><p class="head">Field</p></th><th scope="col"><p class="head">Type</p></th><th scope="col"><p class="head">Required</p></th><th scope="col"><p class="head">What it holds</p></th></tr></thead>
@@ -298,7 +298,7 @@
     </figure>
     <span id="ch10-t9-end" class="anchor"/>
     <figure id="ch10-l2" class="listing">
-      <figcaption><p class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">10.2</span> The <code class="code-name">cover.manifest</code> check, in <code class="code-path">profiles/base/base.yaml</code></p></figcaption>
+      <figcaption class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">10.2</span> The <code class="code-name">cover.manifest</code> check, in <code class="code-path">profiles/base/base.yaml</code></figcaption>
       <pre class="code-listing" data-language="yaml">    - id: cover.manifest
       purpose: One manifest item carries cover-image; it is an image the container holds.
       citation: EPUB 3.3 Appendix D.6.1 (the cover-image property)

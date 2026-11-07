@@ -6,10 +6,10 @@ A back-matter item in the contents.
 
 | | |
 |---|---|
-| Element and class | `li.back` |
+| Selector | `nav.toc li.back` |
 | Kind | paragraph |
+| Within | [`toc`](toc.md) |
 | Word and InDesign style | `TOC Back` |
-| Feature | inside `.toc` |
 
 ## Content model
 

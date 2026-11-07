@@ -6,44 +6,29 @@ A chapter's references.
 
 | | |
 |---|---|
-| Element and class | `section.chapter-references` |
+| Selector | `section.chapter section.chapter-references` |
 | Kind | section |
+| Within | [`chapter`](chapter.md) |
 | `epub:type` | `bibliography` |
 | `role` | `doc-bibliography` |
-| Word and InDesign style | `Chapter References Title` (opens the section; its heading is `.title`) |
-| Section code | `<chapter-references>` |
-| Outline level in a manuscript | 2 |
+| Labelled | `aria-label`, or `aria-labelledby` naming an id inside it |
+| Feature | `Chapter References`: the first part of the style names of everything within it |
+| Code | `<chapter-references>` |
+| In a manuscript | `Chapter References Title`, or the code `<chapter-references>` |
 
 ## Structure
 
-- sits directly inside [`chapter`](chapter.md)
-- carries `aria-label` or `aria-labelledby`
+- opens with a heading, one of [`chapter-references-title`](chapter-references-title.md)
+- within it: [`chapter-references-title`](chapter-references-title.md)
 
 ## Rules
 
 | Rule | Severity | What it says | Citation |
 |---|---|---|---|
-| `vocab.chapter-references.meaning` | failure | `chapter-references` (section.chapter-references) carries epub:type `bibliography` and role `doc-bibliography`. | EPUB 3 Structural Semantics Vocabulary 1.1; DPUB-ARIA 1.1 §4; EPUB 3.3 Content Documents §2.4 |
-| `vocab.chapter-references.parents` | failure | `chapter-references` (section.chapter-references) sits directly inside `chapter`. | Book Production Schema base profile (structure) |
-| `vocab.chapter-references.labelled` | failure | `chapter-references` (section.chapter-references) carries aria-label, or an aria-labelledby that resolves inside it. | WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections |
-
-## CSS
-
-```css
-.title {
-  font-family: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
-  font-weight: bold;
-  font-size: 1.44em;
-  line-height: 1.2;
-  text-align: left;
-  text-indent: 0;
-  margin: 1.5em 0 0.5em 0;
-  page-break-after: avoid;
-  break-after: avoid;
-  -webkit-hyphens: manual;
-  hyphens: manual;
-}
-```
+| `vocab.chapter-references.attribute.epub-type` | failure | `chapter-references` (section.chapter section.chapter-references) carries epub:type `bibliography`. | EPUB 3 Structural Semantics Vocabulary 1.1; EPUB 3.3 Content Documents §2.4 |
+| `vocab.chapter-references.attribute.role` | failure | `chapter-references` (section.chapter section.chapter-references) carries role `doc-bibliography`. | WAI-ARIA 1.2; DPUB-ARIA 1.1 §4 |
+| `vocab.chapter-references.labelled` | failure | `chapter-references` (section.chapter section.chapter-references) carries aria-label, or an aria-labelledby that resolves inside it. | WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections |
+| `vocab.chapter-references.heading` | failure | `chapter-references` (section.chapter section.chapter-references) opens with its heading, one of `chapter-references-title`. | WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings |
 
 ## Content model
 

@@ -6,7 +6,7 @@ An indented line of verse.
 
 | | |
 |---|---|
-| Element and class | `p.poetry-2` |
+| Selector | `p.poetry-2` |
 | Kind | paragraph |
 | Word and InDesign style | `Poetry 2` |
 

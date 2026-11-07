@@ -9,12 +9,12 @@
     <title>Chapter 7 The Word template and marking structure</title>
     <link rel="stylesheet" type="text/css" href="../css/fonts.css"/>
     <link rel="stylesheet" type="text/css" href="../css/house.css"/>
-    <meta name="bps:source" content="ch07 templates/word/README.md sha256:6b2dd2e92d00032fd2e7c6a6f1828b15074bfc1e71b3947a3ebc6f91f45ffa62"/>
-    <meta name="bps:source" content="ch07 templates/word/manifest.yaml sha256:b70736c7008a4316d07d3e5392b944d9d61c63523a9c33f48f138b4c531e258b"/>
-    <meta name="bps:source" content="ch07 docs/editorial-guide.md sha256:36bec638274193f5672d028a441f02b733abe50850f20111fb89d4c8ff8e0c5c"/>
-    <meta name="bps:source" content="ch07 docs/conversion-spec.md sha256:ccaa93d1ab4687b0d583992f814602b3fb13b1c7deac36692ab550a33e4e6b47"/>
-    <meta name="bps:source" content="ch07 docs/profile-format.md sha256:aaacd4573878daed47c9d4711fb7742e5af1c4ff5c44b722a1333ca50052b7f2"/>
-    <meta name="bps:source" content="ch07 profiles/book-production-press/README.md sha256:ddf2db5cf6559b43b9dfeb0d61ccc680d364f1796fa80f2db5e169d1c4fdb35b"/>
+    <meta name="bps:source" content="ch07 templates/word/README.md sha256:726961f4047503a9f723cdc3aeff65f2a0ad51699ef7176edad09b08597a1818"/>
+    <meta name="bps:source" content="ch07 templates/word/manifest.yaml sha256:5fe11265998c5356a52babb99f7c2d579c767479057f4aa3578828cca84927cb"/>
+    <meta name="bps:source" content="ch07 docs/editorial-guide.md sha256:bf8c00d3187623ec83162beab70d83200a13036102bf8f84671db79ce07efc36"/>
+    <meta name="bps:source" content="ch07 docs/conversion-spec.md sha256:b00e5dd458d41da60fcde02d9183bcec8bdb54b7507cc0027be1a7ac5c694d3b"/>
+    <meta name="bps:source" content="ch07 docs/profile-format.md sha256:e4fa6edba724531f28f17ac2cf09520704508d16c3493b91fe9695e0f05ee7a5"/>
+    <meta name="bps:source" content="ch07 profiles/book-production-press/README.md sha256:bf302e24bb4fa3be958f7a720a288b7b1140cdcca14af0112dd5b849831f085c"/>
   </head>
   <body>
 <section id="ch07" class="chapter" epub:type="chapter" role="doc-chapter" aria-labelledby="ch07-t">
@@ -49,7 +49,7 @@
     </ul>
     <p class="text"><a href="#ch07-l1">Listing 7.1</a> is one style from the manifest, the one that opens a chapter<ins bps:author="Book Production Press" bps:date="2026-11-03T00:00:00Z">, any chapter</ins>.<bps:comment id="ch07-c1" author="Book Production Press" date="2026-11-03T00:00:00Z">Should this say which manifest: the base's or the house's?</bps:comment></p>
     <figure id="ch07-l1" class="listing">
-      <figcaption><p class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">7.1</span> One style, from <code class="code-path">templates/word/manifest.yaml</code></p></figcaption>
+      <figcaption class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">7.1</span> One style, from <code class="code-path">templates/word/manifest.yaml</code></figcaption>
       <pre class="code-listing" data-language="yaml">- name: Chapter Title
   type: paragraph
   based_on: Normal
@@ -68,7 +68,7 @@
     <p class="text"><a href="#ch07-t1">Table 7.1</a> shows a few styles and what the conversion specification says each becomes.</p>
     <p class="table-skip"><a href="#ch07-t1-end">Skip the table</a></p>
     <figure id="ch07-t1" class="table">
-      <figcaption><p class="caption"><span class="label" epub:type="label">Table</span> <span class="ordinal" epub:type="ordinal">7.1</span> Some Word styles and what they become</p></figcaption>
+      <figcaption class="caption"><span class="label" epub:type="label">Table</span> <span class="ordinal" epub:type="ordinal">7.1</span> Some Word styles and what they become</figcaption>
       <div class="table" tabindex="0">
         <table role="table">
           <thead><tr><th scope="col"><p class="head">Word style</p></th><th scope="col"><p class="head">Kind</p></th><th scope="col"><p class="head">Becomes</p></th></tr></thead>
@@ -185,7 +185,7 @@
     <h2 id="ch07-example-t" class="head-a">The bridges, as a manuscript</h2>
     <p class="text-first" id="ix-ch07-worked-example">Until now we have built <cite>A Small Book of Bridges</cite> as XML, which is backwards: a real book would have started here. So let us write the manuscript that Ada Example would have handed in, in the base template, with the same text as the package of chapter 2 and one sentence more, and check it style by style. <a href="#ch07-l2">Listing 7.2</a> shows it a paragraph to a line, with each paragraph's style in square brackets before its text.</p>
     <figure id="ch07-l2" class="listing">
-      <figcaption><p class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">7.2</span> The bridges manuscript, paragraph by paragraph (long paragraphs shortened)</p></figcaption>
+      <figcaption class="caption"><span class="label" epub:type="label">Listing</span> <span class="ordinal" epub:type="ordinal">7.2</span> The bridges manuscript, paragraph by paragraph (long paragraphs shortened)</figcaption>
       <pre class="code-listing" data-language="text">[TOC Title]         Contents
                     (a TOC field)
 [Chapter Title]     Beams

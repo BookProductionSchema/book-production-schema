@@ -6,7 +6,7 @@ A speech after a break.
 
 | | |
 |---|---|
-| Element and class | `p.dialogue-break` |
+| Selector | `p.dialogue-break` |
 | Kind | paragraph |
 | Word and InDesign style | `Dialogue Break` |
 

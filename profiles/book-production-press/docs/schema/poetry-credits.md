@@ -6,7 +6,7 @@ The source of a poem.
 
 | | |
 |---|---|
-| Element and class | `p.poetry-credits` |
+| Selector | `p.poetry-credits` |
 | Kind | paragraph |
 | `epub:type` | `credits` |
 | `role` | `doc-credits` |
@@ -16,7 +16,8 @@ The source of a poem.
 
 | Rule | Severity | What it says | Citation |
 |---|---|---|---|
-| `vocab.poetry-credits.meaning` | failure | `poetry-credits` (p.poetry-credits) carries epub:type `credits` and role `doc-credits`. | EPUB 3 Structural Semantics Vocabulary 1.1; DPUB-ARIA 1.1 §4; EPUB 3.3 Content Documents §2.4 |
+| `vocab.poetry-credits.attribute.epub-type` | failure | `poetry-credits` (p.poetry-credits) carries epub:type `credits`. | EPUB 3 Structural Semantics Vocabulary 1.1; EPUB 3.3 Content Documents §2.4 |
+| `vocab.poetry-credits.attribute.role` | failure | `poetry-credits` (p.poetry-credits) carries role `doc-credits`. | WAI-ARIA 1.2; DPUB-ARIA 1.1 §4 |
 
 ## CSS
 

@@ -6,19 +6,23 @@ An ordered list whose numbers are not shown.
 
 | | |
 |---|---|
-| Element and class | `ol.list-unnumbered` |
+| Selector | `ol.list-unnumbered` |
 | Kind | list |
-| Word and InDesign style | `List Unnumbered` |
+| Word and InDesign style | `List Unnumbered` (the list style; its levels' paragraph styles are below) |
+
+## Levels
+
+| Level | Numbering | Number text | Word style | InDesign style |
+|---|---|---|---|---|
+| 1 | none | `` | `List Unnumbered 1` | `List Unnumbered 1` |
+| 2 | none | `` | `List Unnumbered 2` | `List Unnumbered 2` |
+| 3 | none | `` | `List Unnumbered 3` | `List Unnumbered 3` |
 
 ## CSS
 
 ```css
 ol.list-unnumbered,
-ol.list-unnumbered-sub,
-ol.list-unnumbered-sub-sub,
-ul.list,
-ul.list-sub,
-ul.list-sub-sub {
+ul.list {
   list-style-type: none;
 }
 ```

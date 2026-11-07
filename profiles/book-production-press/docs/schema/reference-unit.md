@@ -6,6 +6,7 @@ A container for a numbered unit that never crosses structure; equivalent to a st
 
 | | |
 |---|---|
-| Element and class | `bps:unit` |
-| Kind | section |
-| Section code | `<reference-unit>` |
+| Selector | `bps:unit` |
+| Kind | group |
+| Code | `<reference-unit>` |
+| In a manuscript | the code `<reference-unit>` |

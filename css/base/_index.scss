@@ -11,33 +11,24 @@ section.index {
     padding: 0;
   }
 
-  li.entry-1 {
+  // An entry hangs; a subentry is a list nested in its entry, one em further in per depth.
+  li.entry {
     margin-left: 1em;
     text-indent: -1em;
-  }
 
-  li.entry-2 {
-    margin-left: 2em;
-    text-indent: -1em;
-  }
-
-  li.entry-3 {
-    margin-left: 3em;
-    text-indent: -1em;
-  }
-
-  li.entry-4 {
-    margin-left: 4em;
-    text-indent: -1em;
+    > ul.list {
+      margin-left: 0;
+      text-indent: 0;
+    }
   }
 }
 
 section.index-group {
   margin-top: $space;
 
-  > h1.title,
-  > h2.title,
-  > h3.title {
+  > h1.letter,
+  > h2.letter,
+  > h3.letter {
     @include heading(1em);
   }
 }

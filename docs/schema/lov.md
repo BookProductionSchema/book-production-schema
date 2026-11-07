@@ -6,41 +6,26 @@ The list of video.
 
 | | |
 |---|---|
-| Element and class | `nav.lov` |
+| Selector | `nav.lov` |
 | Kind | section |
 | `epub:type` | `lov` |
-| Word and InDesign style | `LOV Title` (opens the section; its heading is `.title`) |
-| Section code | `<lov>` |
-| Outline level in a manuscript | 1 |
+| Labelled | `aria-label`, or `aria-labelledby` naming an id inside it |
+| Feature | `LOV`: the first part of the style names of everything within it |
+| Code | `<lov>` |
+| In a manuscript | `LOV Title`, or the code `<lov>` |
 
 ## Structure
 
-- carries `aria-label` or `aria-labelledby`
+- opens with a heading, one of [`lov-title`](lov-title.md)
+- within it: [`lov-title`](lov-title.md)
 
 ## Rules
 
 | Rule | Severity | What it says | Citation |
 |---|---|---|---|
-| `vocab.lov.meaning` | failure | `lov` (nav.lov) carries epub:type `lov`. | EPUB 3 Structural Semantics Vocabulary 1.1; DPUB-ARIA 1.1 §4; EPUB 3.3 Content Documents §2.4 |
+| `vocab.lov.attribute.epub-type` | failure | `lov` (nav.lov) carries epub:type `lov`. | EPUB 3 Structural Semantics Vocabulary 1.1; EPUB 3.3 Content Documents §2.4 |
 | `vocab.lov.labelled` | failure | `lov` (nav.lov) carries aria-label, or an aria-labelledby that resolves inside it. | WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections |
-
-## CSS
-
-```css
-.title {
-  font-family: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
-  font-weight: bold;
-  font-size: 1.44em;
-  line-height: 1.2;
-  text-align: left;
-  text-indent: 0;
-  margin: 1.5em 0 0.5em 0;
-  page-break-after: avoid;
-  break-after: avoid;
-  -webkit-hyphens: manual;
-  hyphens: manual;
-}
-```
+| `vocab.lov.heading` | failure | `lov` (nav.lov) opens with its heading, one of `lov-title`. | WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings |
 
 ## Content model
 

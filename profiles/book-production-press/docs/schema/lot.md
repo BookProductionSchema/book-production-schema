@@ -6,41 +6,26 @@ The list of tables, required when numbered tables exist.
 
 | | |
 |---|---|
-| Element and class | `nav.lot` |
+| Selector | `nav.lot` |
 | Kind | section |
 | `epub:type` | `lot` |
-| Word and InDesign style | `LOT Title` (opens the section; its heading is `.title`) |
-| Section code | `<lot>` |
-| Outline level in a manuscript | 1 |
+| Labelled | `aria-label`, or `aria-labelledby` naming an id inside it |
+| Feature | `LOT`: the first part of the style names of everything within it |
+| Code | `<lot>` |
+| In a manuscript | `LOT Title`, or the code `<lot>` |
 
 ## Structure
 
-- carries `aria-label` or `aria-labelledby`
+- opens with a heading, one of [`lot-title`](lot-title.md)
+- within it: [`lot-title`](lot-title.md)
 
 ## Rules
 
 | Rule | Severity | What it says | Citation |
 |---|---|---|---|
-| `vocab.lot.meaning` | failure | `lot` (nav.lot) carries epub:type `lot`. | EPUB 3 Structural Semantics Vocabulary 1.1; DPUB-ARIA 1.1 §4; EPUB 3.3 Content Documents §2.4 |
+| `vocab.lot.attribute.epub-type` | failure | `lot` (nav.lot) carries epub:type `lot`. | EPUB 3 Structural Semantics Vocabulary 1.1; EPUB 3.3 Content Documents §2.4 |
 | `vocab.lot.labelled` | failure | `lot` (nav.lot) carries aria-label, or an aria-labelledby that resolves inside it. | WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections |
-
-## CSS
-
-```css
-.title {
-  font-family: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
-  font-weight: bold;
-  font-size: 1.44em;
-  line-height: 1.2;
-  text-align: left;
-  text-indent: 0;
-  margin: 1.5em 0 0.5em 0;
-  page-break-after: avoid;
-  break-after: avoid;
-  -webkit-hyphens: manual;
-  hyphens: manual;
-}
-```
+| `vocab.lot.heading` | failure | `lot` (nav.lot) opens with its heading, one of `lot-title`. | WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings |
 
 ## Content model
 

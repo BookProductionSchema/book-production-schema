@@ -7,7 +7,7 @@
 ## 1. The parts
 
 ```
-book.xml                 the control file
+package.xml              the control file
 text/ch01.xhtml          content documents, XHTML in the base grammar
 text/ch01-s1.xhtml       a document included by another (XInclude)
 css/base.css             the stylesheets the documents link
@@ -18,7 +18,7 @@ A content document is XHTML with its document-level metadata in `head` (`title`,
 
 ## 2. The control file
 
-`book.xml` is in the Book Production Schema namespace and has the shape of the EPUB package document, so that the EPUB build derives the OPF from it:
+`package.xml` is in the Book Production Schema namespace and has the shape of the EPUB package document, so that the EPUB build derives the OPF from it:
 
 ```xml
 <package xmlns="https://bookproductionschema.org/ns" xmlns:dc="http://purl.org/dc/elements/1.1/"
@@ -53,11 +53,11 @@ The hashes are written by the tooling (the converter, the build), never by hand.
 
 ## 3. Includes
 
-A content document may include another with XInclude (`<xi:include href="ch01-s1.xhtml"/>`, namespace `http://www.w3.org/2001/XInclude`), the `href` relative to the including file. The included document's root element (a `section`, say) takes the include's place. Includes nest; a document that includes itself, directly or not, is an error. Validation sees the documents with their includes resolved, and an include that cannot be resolved is a failure (`pkg.xinclude.resolved`) naming the including file and line. Only `href` is supported.
+A content document may include another with XInclude (`<xi:include href="ch01-s1.xhtml"/>`, namespace `http://www.w3.org/2001/XInclude`), the `href` relative to the including file. The included document's root element (a `section`, say) takes the include's place. Includes nest; a document that includes itself, directly or not, is an error. An include is how a book is assembled from chapter files and how a story produced after typesetting, a figure or a sidebar, is pulled into the digital flow; an `xi:include` may carry `bps:cond` ([`extensions.md`](extensions.md) §3) like any element, so such a story is included under the conditions that want it. There is no include of the standard's own. Validation sees the documents with their includes resolved, and an include that cannot be resolved is a failure (`pkg.xinclude.resolved`) naming the including file and line. Only `href` is supported.
 
 ## 4. The package hash
 
-The package hash is the SHA-256 of the RFC 8785 canonical JSON of the list of `{ path, media_type, sha256 }` for every manifest item and for the control file itself (media type `application/vnd.bookproductionschema.book+xml`), in path order. Any change to any file, the control file's metadata included, changes the package hash, and the hash is reproducible from the files and their media types alone. A record names a package by this hash.
+The package hash is the SHA-256 of the RFC 8785 canonical JSON of the list of `{ path, media_type, sha256 }` for every manifest item and for the control file itself (media type `application/vnd.bookproductionschema.package+xml`), in path order. Any change to any file, the control file's metadata included, changes the package hash, and the hash is reproducible from the files and their media types alone. A record names a package by this hash.
 
 ## 5. What a package check finds
 
@@ -72,4 +72,4 @@ The package hash is the SHA-256 of the RFC 8785 canonical JSON of the list of `{
 | `pkg.metadata.required`, `pkg.metadata.prohibited` | the profile's metadata policy, rule by rule, with each rule's id and citation |
 | `struct.grammar` | the control file does not follow `grammar/package.rnc`, or a content document does not follow `grammar/base.rnc` |
 
-A package check that follows this document runs every rule above but `struct.grammar` and reports the package hash; a file's hash is its `sha256sum` (or `shasum -a 256`). The grammar is checked with Jing: `jing -c grammar/package.rnc book.xml` for the control file, and `jing -c grammar/base.rnc` over each content document in the spine, its XIncludes expanded first.
+A package check that follows this document runs every rule above but `struct.grammar` and reports the package hash; a file's hash is its `sha256sum` (or `shasum -a 256`). The grammar is checked with Jing: `jing -c grammar/package.rnc package.xml` for the control file, and `jing -c grammar/base.rnc` over each content document in the spine, its XIncludes expanded first.

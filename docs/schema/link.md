@@ -6,8 +6,16 @@ A link; internal links are fragment-only within a file and resolve. No class: a 
 
 | | |
 |---|---|
-| Element and class | `a` |
+| Selector | `a` |
 | Kind | character |
+
+## CSS
+
+```css
+a {
+  color: inherit;
+}
+```
 
 ## Content model
 

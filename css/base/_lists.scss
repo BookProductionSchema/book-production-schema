@@ -1,4 +1,6 @@
-// Lists: the marker by the list's kind, nested lists by -sub and -sub-sub.
+// Lists: the marker by the list's kind and its depth. A nested list carries the same class as
+// the list it sits in, so depth is nesting (profile-format.md §3.5), and each kind states its
+// markers by depth here in the order its profile entry's `levels` give them.
 @use "settings" as *;
 
 ol,
@@ -7,60 +9,91 @@ ul {
   padding: 0 0 0 2em;
 }
 
-ol.list-number,
-ol.list-number-sub,
-ol.list-number-sub-sub,
-ol.list-legal,
-ol.list-legal-sub,
-ol.list-legal-sub-sub {
+// A nested list of the same kind keeps its margin inside its item.
+li > ol,
+li > ul {
+  margin: 0.2em 0;
+}
+
+ol.list-number {
   list-style-type: decimal;
+
+  ol.list-number {
+    list-style-type: lower-alpha;
+
+    ol.list-number {
+      list-style-type: lower-roman;
+    }
+  }
 }
 
-ol.list-alpha-upper,
-ol.list-alpha-upper-sub,
-ol.list-alpha-upper-sub-sub {
+ol.list-legal {
+  list-style-type: decimal;
+
+  ol.list-legal {
+    list-style-type: decimal;
+  }
+}
+
+ol.list-alpha-upper {
   list-style-type: upper-alpha;
+
+  ol.list-alpha-upper {
+    list-style-type: decimal;
+
+    ol.list-alpha-upper {
+      list-style-type: lower-roman;
+    }
+  }
 }
 
-ol.list-alpha-lower,
-ol.list-alpha-lower-sub,
-ol.list-alpha-lower-sub-sub {
+ol.list-alpha-lower {
   list-style-type: lower-alpha;
+
+  ol.list-alpha-lower {
+    list-style-type: lower-roman;
+
+    ol.list-alpha-lower {
+      list-style-type: decimal;
+    }
+  }
 }
 
-ol.list-roman-upper,
-ol.list-roman-upper-sub,
-ol.list-roman-upper-sub-sub {
+ol.list-roman-upper {
   list-style-type: upper-roman;
+
+  ol.list-roman-upper {
+    list-style-type: upper-alpha;
+
+    ol.list-roman-upper {
+      list-style-type: decimal;
+    }
+  }
 }
 
-ol.list-roman-lower,
-ol.list-roman-lower-sub,
-ol.list-roman-lower-sub-sub {
+ol.list-roman-lower {
   list-style-type: lower-roman;
+
+  ol.list-roman-lower {
+    list-style-type: lower-alpha;
+
+    ol.list-roman-lower {
+      list-style-type: decimal;
+    }
+  }
 }
 
 ol.list-unnumbered,
-ol.list-unnumbered-sub,
-ol.list-unnumbered-sub-sub,
-ul.list,
-ul.list-sub,
-ul.list-sub-sub {
+ul.list {
   list-style-type: none;
 }
 
-ul.list-bullet,
-ul.list-bullet-sub,
-ul.list-bullet-sub-sub {
+ul.list-bullet {
   list-style-type: disc;
 }
 
 ul.list-dash,
-ul.list-dash-sub,
-ul.list-dash-sub-sub,
-ul.list-tick,
-ul.list-tick-sub,
-ul.list-tick-sub-sub {
+ul.list-tick {
   list-style-type: none;
 }
 
@@ -88,15 +121,20 @@ dl.list-term {
 }
 
 nav.toc,
+nav.part-toc,
 nav.loi,
-nav.lot {
+nav.lot,
+nav.loa,
+nav.lov {
   > ol.list {
     list-style-type: none;
     padding: 0;
   }
 
-  li.level-2 {
-    margin-left: $indent;
+  // A contents item at the second level is a list nested in the first level's item.
+  li > ol.list {
+    list-style-type: none;
+    padding: 0 0 0 $indent;
   }
 
   li.part {

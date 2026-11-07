@@ -6,41 +6,25 @@ Further reading for a chapter.
 
 | | |
 |---|---|
-| Element and class | `section.further-reading` |
+| Selector | `section.chapter section.further-reading` |
 | Kind | section |
-| Word and InDesign style | `Further Reading Title` (opens the section; its heading is `.title`) |
-| Section code | `<further-reading>` |
-| Outline level in a manuscript | 2 |
+| Within | [`chapter`](chapter.md) |
+| Labelled | `aria-label`, or `aria-labelledby` naming an id inside it |
+| Feature | `Further Reading`: the first part of the style names of everything within it |
+| Code | `<further-reading>` |
+| In a manuscript | `Further Reading Title`, or the code `<further-reading>` |
 
 ## Structure
 
-- sits directly inside [`chapter`](chapter.md)
-- carries `aria-label` or `aria-labelledby`
+- opens with a heading, one of [`further-reading-title`](further-reading-title.md)
+- within it: [`further-reading-title`](further-reading-title.md)
 
 ## Rules
 
 | Rule | Severity | What it says | Citation |
 |---|---|---|---|
-| `vocab.further-reading.parents` | failure | `further-reading` (section.further-reading) sits directly inside `chapter`. | Book Production Schema base profile (structure) |
-| `vocab.further-reading.labelled` | failure | `further-reading` (section.further-reading) carries aria-label, or an aria-labelledby that resolves inside it. | WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections |
-
-## CSS
-
-```css
-.title {
-  font-family: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
-  font-weight: bold;
-  font-size: 1.44em;
-  line-height: 1.2;
-  text-align: left;
-  text-indent: 0;
-  margin: 1.5em 0 0.5em 0;
-  page-break-after: avoid;
-  break-after: avoid;
-  -webkit-hyphens: manual;
-  hyphens: manual;
-}
-```
+| `vocab.further-reading.labelled` | failure | `further-reading` (section.chapter section.further-reading) carries aria-label, or an aria-labelledby that resolves inside it. | WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections |
+| `vocab.further-reading.heading` | failure | `further-reading` (section.chapter section.further-reading) opens with its heading, one of `further-reading-title`. | WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings |
 
 ## Content model
 

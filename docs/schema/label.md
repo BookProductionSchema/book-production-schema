@@ -6,7 +6,7 @@ The generated word of a title or caption: Chapter, Figure, Table. Generated, nev
 
 | | |
 |---|---|
-| Element and class | `span.label` |
+| Selector | `span.label` |
 | Kind | character |
 | `epub:type` | `label` |
 
@@ -14,7 +14,7 @@ The generated word of a title or caption: Chapter, Figure, Table. Generated, nev
 
 | Rule | Severity | What it says | Citation |
 |---|---|---|---|
-| `vocab.label.meaning` | failure | `label` (span.label) carries epub:type `label`. | EPUB 3 Structural Semantics Vocabulary 1.1; DPUB-ARIA 1.1 §4; EPUB 3.3 Content Documents §2.4 |
+| `vocab.label.attribute.epub-type` | failure | `label` (span.label) carries epub:type `label`. | EPUB 3 Structural Semantics Vocabulary 1.1; EPUB 3.3 Content Documents §2.4 |
 
 ## Content model
 

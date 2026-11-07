@@ -6,10 +6,16 @@ A bulleted list in a box.
 
 | | |
 |---|---|
-| Element and class | `ul.list` |
+| Selector | `aside.box ul.list` |
 | Kind | list |
-| Word and InDesign style | `Box List` |
-| Feature | inside `.box` |
+| Within | [`box`](box.md) |
+| Word and InDesign style | `Box List` (the list style; its levels' paragraph styles are below) |
+
+## Levels
+
+| Level | Numbering | Number text | Word style | InDesign style |
+|---|---|---|---|---|
+| 1 | none | `•` | `Box List 1` | `Box List 1` |
 
 ## Content model
 

@@ -6,25 +6,25 @@ One letter of the index, labelled.
 
 | | |
 |---|---|
-| Element and class | `section.index-group` |
+| Selector | `section.index section.index-group` |
 | Kind | section |
+| Within | [`index`](index.md) |
 | `epub:type` | `index-group` |
-| Word and InDesign style | `Index Letter` (opens the section; its heading is `.letter`) |
-| Section code | `<index-group>` |
-| Outline level in a manuscript | 2 |
+| Labelled | `aria-label`, or `aria-labelledby` naming an id inside it |
+| Code | `<index-group>` |
+| In a manuscript | `Index Letter`, or the code `<index-group>` |
 
 ## Structure
 
-- sits directly inside [`index`](index.md)
-- carries `aria-label` or `aria-labelledby`
+- opens with a heading, one of [`index-letter`](index-letter.md)
 
 ## Rules
 
 | Rule | Severity | What it says | Citation |
 |---|---|---|---|
-| `vocab.index-group.meaning` | failure | `index-group` (section.index-group) carries epub:type `index-group`. | EPUB 3 Structural Semantics Vocabulary 1.1; DPUB-ARIA 1.1 §4; EPUB 3.3 Content Documents §2.4 |
-| `vocab.index-group.parents` | failure | `index-group` (section.index-group) sits directly inside `index`. | Book Production Schema base profile (structure) |
-| `vocab.index-group.labelled` | failure | `index-group` (section.index-group) carries aria-label, or an aria-labelledby that resolves inside it. | WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections |
+| `vocab.index-group.attribute.epub-type` | failure | `index-group` (section.index section.index-group) carries epub:type `index-group`. | EPUB 3 Structural Semantics Vocabulary 1.1; EPUB 3.3 Content Documents §2.4 |
+| `vocab.index-group.labelled` | failure | `index-group` (section.index section.index-group) carries aria-label, or an aria-labelledby that resolves inside it. | WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections |
+| `vocab.index-group.heading` | failure | `index-group` (section.index section.index-group) opens with its heading, one of `index-letter`. | WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings |
 
 ## CSS
 

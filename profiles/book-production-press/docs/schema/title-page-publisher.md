@@ -6,10 +6,10 @@ The publisher line of the title page.
 
 | | |
 |---|---|
-| Element and class | `p.publisher` |
+| Selector | `section.title-page p.publisher` |
 | Kind | paragraph |
+| Within | [`title-page`](title-page.md) |
 | Word and InDesign style | `Title Page Publisher` |
-| Feature | inside `.title-page` |
 
 ## CSS
 

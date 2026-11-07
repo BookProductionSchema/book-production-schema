@@ -6,10 +6,10 @@ A paragraph in a warning.
 
 | | |
 |---|---|
-| Element and class | `p.text` |
+| Selector | `aside.warning p.text` |
 | Kind | paragraph |
+| Within | [`warning`](warning.md) |
 | Word and InDesign style | `Warning Text` |
-| Feature | inside `.warning` |
 
 ## CSS
 

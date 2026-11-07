@@ -6,10 +6,10 @@ A paragraph of the copyright page.
 
 | | |
 |---|---|
-| Element and class | `p.text` |
+| Selector | `section.copyright p.text` |
 | Kind | paragraph |
+| Within | [`copyright`](copyright.md) |
 | Word and InDesign style | `Copyright Text` |
-| Feature | inside `.copyright` |
 
 ## CSS
 

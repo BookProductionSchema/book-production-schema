@@ -6,21 +6,19 @@ The print page marker, empty, labelled with the bare folio. Produced by the retu
 
 | | |
 |---|---|
-| Element and class | `span.pagebreak` |
+| Selector | `span.pagebreak` |
 | Kind | character |
 | `epub:type` | `pagebreak` |
 | `role` | `doc-pagebreak` |
+| Labelled | `aria-label`, or `aria-labelledby` naming an id inside it |
 | Severity | warning |
-
-## Structure
-
-- carries `aria-label` or `aria-labelledby`
 
 ## Rules
 
 | Rule | Severity | What it says | Citation |
 |---|---|---|---|
-| `vocab.pagebreak.meaning` | warning | `pagebreak` (span.pagebreak) carries epub:type `pagebreak` and role `doc-pagebreak`. | EPUB 3 Structural Semantics Vocabulary 1.1; DPUB-ARIA 1.1 §4; EPUB 3.3 Content Documents §2.4 |
+| `vocab.pagebreak.attribute.epub-type` | warning | `pagebreak` (span.pagebreak) carries epub:type `pagebreak`. | EPUB 3 Structural Semantics Vocabulary 1.1; EPUB 3.3 Content Documents §2.4 |
+| `vocab.pagebreak.attribute.role` | warning | `pagebreak` (span.pagebreak) carries role `doc-pagebreak`. | WAI-ARIA 1.2; DPUB-ARIA 1.1 §4 |
 | `vocab.pagebreak.labelled` | warning | `pagebreak` (span.pagebreak) carries aria-label, or an aria-labelledby that resolves inside it. | WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections |
 
 ## Content model

@@ -6,7 +6,7 @@ The label and ordinal together, inside a title.
 
 | | |
 |---|---|
-| Element and class | `span.number` |
+| Selector | `span.number` |
 | Kind | character |
 
 ## Structure
@@ -17,7 +17,7 @@ The label and ordinal together, inside a title.
 
 | Rule | Severity | What it says | Citation |
 |---|---|---|---|
-| `vocab.number.required-children` | failure | `number` (span.number) contains `ordinal`. | Book Production Schema base profile (structure) |
+| `vocab.number.required` | failure | `number` (span.number) holds `ordinal`. | Book Production Schema vocabulary (structure.required) |
 
 ## Content model
 

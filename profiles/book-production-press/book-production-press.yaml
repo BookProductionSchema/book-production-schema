@@ -8,7 +8,8 @@
 # passages a first reading may skip. It keeps every base entry, and its one book uses them all. Its rules
 # are stated in plain sentences in README.md, its style guide, which its assertions cite.
 #
-# Style names follow the base's class rule (docs/profile-format.md §3.1).
+# Style names follow the base's composed-name rule (docs/profile-format.md §3.1): a container
+# states its feature, and its members' styles are spelled under it.
 name: book-production-press
 version: 0.2.0
 extends: { path: ../base/base.yaml }
@@ -17,108 +18,123 @@ description: The house profile of Book Production Press, the Book Production Sch
 vocabulary:
   # ------------------------------------------------------------------ code (house)
   - name: code-listing
-    element: pre
-    class: code-listing
     kind: paragraph
     description: "Program text or markup, set as it is written, line for line; its language in data-language."
+    xhtml: { element: pre, class: code-listing }
     style: { role: Code Listing }
-    asserts:
+    assertions:
       - id: bpp.listing.language
         test: "exists(@data-language) and normalize-space(@data-language) != ''"
         message: Every code listing names its language in data-language.
         severity: warning
         citation: Book Production Press style guide (README.md, Code)
   - name: listing
-    element: figure
-    class: listing
     kind: object
     description: "A numbered, captioned code listing: one code listing and its caption, listed with the figures."
-    style: { feature: Listing, role: Caption }
-    structure: { list_membership: loi }
-    asserts:
+    style: { feature: Listing }
+    xhtml: { element: figure, class: listing }
+    structure: { required: [listing-caption], nav: loi }
+    assertions:
       - id: bpp.listing.structure
         test: "count(h:pre[contains-token(@class, 'code-listing')]) = 1 and exists(h:figcaption) and empty(.//h:img)"
         message: A listing holds one code listing and a caption, and no image.
         severity: failure
         citation: Book Production Press style guide (README.md, Code); HTML figure element
+  - name: listing-caption
+    kind: paragraph
+    within: listing
+    description: The caption of a listing, with its label and number.
+    xhtml: { element: figcaption, class: caption }
+    style: { role: Caption, outline_level: 8 }
   - name: code-inline
-    element: code
     kind: character
     description: "Code in the running text: a value, an expression, a command."
+    xhtml: { element: code }
     style: { role: Code }
   - name: code-name
-    element: code
-    class: code-name
     kind: character
     description: "The name of an element, attribute, class, field, check or style, in the running text."
+    xhtml: { element: code, class: code-name }
     style: { role: Code Name }
   - name: code-path
-    element: code
-    class: code-path
     kind: character
     description: "A file or directory path, in the running text."
+    xhtml: { element: code, class: code-path }
     style: { role: Code Path }
 
   # ------------------------------------------------------------------ terms and excerpts (house)
   - name: term
-    element: dfn
     kind: character
     description: "The defining instance of a term, linked to its glossary entry where the glossary has one."
+    xhtml: { element: dfn }
     style: { role: Term }
   - name: specification-excerpt
-    element: blockquote
-    class: specification
-    kind: section
+    kind: group
     description: "Words quoted from a public specification, with its address in cite and a closing source paragraph naming it."
-    style: { feature: Specification, role: Excerpt }
-    structure: { labelled: true }
-    asserts:
+    style: { feature: Specification }
+    xhtml: { element: blockquote, class: specification, cite: true, labelled: true }
+    assertions:
       - id: bpp.specification.cited
-        test: "exists(@cite) and exists(h:p[contains-token(@class, 'source')][last()])"
-        message: A specification excerpt gives its address in cite and ends with a source paragraph naming it.
+        test: "exists(h:p[contains-token(@class, 'source')][last()])"
+        message: A specification excerpt ends with a source paragraph naming the specification, its version and its section.
         severity: failure
         citation: Book Production Press style guide (README.md, Quotation)
   - name: specification-text
-    element: p
-    class: text
     kind: paragraph
+    within: specification-excerpt
     description: A paragraph of a specification excerpt.
-    style: { feature: Specification, role: Text }
+    xhtml: { element: p, class: text }
+    style: { role: Text }
 
   # ------------------------------------------------------------------ boxed matter (house)
   - name: conformance
-    element: aside
-    class: conformance
     kind: section
     description: "What conformance to the standard requires, as numbered statements, each a unit of the house's reference scheme."
-    style: { feature: Conformance, role: Title }
-    structure: { labelled: true }
+    style: { feature: Conformance }
+    xhtml: { element: aside, class: conformance, labelled: true }
+    structure: { heading: { required: false, allowed: [conformance-title] } }
+  - name: conformance-title
+    kind: heading
+    within: conformance
+    description: The heading that opens a conformance statement, when it has one.
+    xhtml: { class: title }
+    style: { role: Title, outline_level: 3 }
   - name: conformance-text
-    element: p
-    class: text
     kind: paragraph
+    within: conformance
     description: A paragraph of a conformance statement.
-    style: { feature: Conformance, role: Text }
+    xhtml: { element: p, class: text }
+    style: { role: Text }
   - name: advanced
-    element: aside
-    class: advanced
     kind: section
     description: "A passage a first reading may skip, marked in the margin in print and by its label in the EPUB."
-    style: { feature: Advanced, role: Title }
-    structure: { labelled: true }
+    style: { feature: Advanced }
+    xhtml: { element: aside, class: advanced, labelled: true }
+    structure: { heading: { required: false, allowed: [advanced-title] } }
+  - name: advanced-title
+    kind: heading
+    within: advanced
+    description: The heading that opens a passage a first reading may skip.
+    xhtml: { class: title }
+    style: { role: Title, outline_level: 3 }
   - name: advanced-text
-    element: p
-    class: text
     kind: paragraph
+    within: advanced
     description: A paragraph of a passage a first reading may skip.
-    style: { feature: Advanced, role: Text }
+    xhtml: { element: p, class: text }
+    style: { role: Text }
   - name: specimen
-    element: aside
-    class: specimen
     kind: section
     description: "A vocabulary entry shown in use, in the reference part; it holds whatever flow the entry it shows may sit in."
-    style: { feature: Specimen, role: Title }
-    structure: { labelled: true }
+    style: { feature: Specimen }
+    xhtml: { element: aside, class: specimen, labelled: true }
+    structure: { heading: { required: false, allowed: [specimen-title] } }
+  - name: specimen-title
+    kind: heading
+    within: specimen
+    description: The heading that opens a specimen.
+    xhtml: { class: title }
+    style: { role: Title, outline_level: 3 }
 
 grammar:
   # The house's own elements (pre, code, dfn), written by hand in place of the base's empty
@@ -134,7 +150,7 @@ stylesheets:
   # stylesheet's SHA-256 and version comment, recorded whenever the stylesheet is built.
   house:
     path: profiles/book-production-press/css/house.css
-    sha256: 33d8e2e110a12aa6d070e250b737764f7015e5cf6be243e47bcc76132f480818
+    sha256: 8df5ec9837faa2c0c14093dff29b6a1e2051f1346abd37c21c91fcdfaa0db528
     version: "book-production-press.css 0.2.0 2026-11-03"
   fonts:
     path: profiles/book-production-press/css/fonts.css
@@ -143,11 +159,11 @@ stylesheets:
 
 templates:
   # The house's Word template, generated from the standard's saved skeleton with every style
-  # of the resolved profile, the base's and the house's. Its shortcuts are written into one
-  # template per platform beside it, book-production-press-windows.dotx and
-  # book-production-press-mac.dotx; this one carries none (templates/word/README.md). The keys
-  # are Ctrl+Alt+Shift on Windows and Command+Option+Shift on a Mac with one letter, which
-  # Word's own shortcuts leave free for these letters.
+  # of the resolved profile, the base's and the house's. Its shortcuts, the base's two and its
+  # own five, are written into one template per platform beside it,
+  # book-production-press-windows.dotx and book-production-press-mac.dotx; this one carries
+  # none (templates/word/README.md). The house's keys are Ctrl+Alt+Shift on Windows and
+  # Command+Option+Shift on a Mac with one letter, which Word's own shortcuts leave free.
   word:
     path: profiles/book-production-press/templates/word/book-production-press.dotx
     shortcuts:
@@ -155,7 +171,7 @@ templates:
       - { style: Code, windows: Ctrl+Alt+Shift+C, mac: Cmd+Option+Shift+C }
       - { style: Code Name, windows: Ctrl+Alt+Shift+N, mac: Cmd+Option+Shift+N }
       - { style: Term, windows: Ctrl+Alt+Shift+T, mac: Cmd+Option+Shift+T }
-      - { style: Specification Excerpt, windows: Ctrl+Alt+Shift+X, mac: Cmd+Option+Shift+X }
+      - { style: Specification Text, windows: Ctrl+Alt+Shift+X, mac: Cmd+Option+Shift+X }
 
 metadata_policy:
   required:
@@ -189,7 +205,7 @@ conditions:
     kind: edition
     description: "Content that appears only in the first edition."
 
-asserts: []
+assertions: []
 
 check_patches:
   # The house judges a cover with a poor text alternative a failure, not a warning: its books

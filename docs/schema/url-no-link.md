@@ -6,7 +6,7 @@ A URL left unlinked.
 
 | | |
 |---|---|
-| Element and class | `span.url-no-link` |
+| Selector | `span.url-no-link` |
 | Kind | character |
 | Word and InDesign style | `URL No Link` |
 

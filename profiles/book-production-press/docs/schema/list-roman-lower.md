@@ -6,17 +6,31 @@ A list numbered i, ii, iii.
 
 | | |
 |---|---|
-| Element and class | `ol.list-roman-lower` |
+| Selector | `ol.list-roman-lower` |
 | Kind | list |
-| Word and InDesign style | `List Roman Lower` |
+| Word and InDesign style | `List Roman Lower` (the list style; its levels' paragraph styles are below) |
+
+## Levels
+
+| Level | Numbering | Number text | Word style | InDesign style |
+|---|---|---|---|---|
+| 1 | lower-roman | `%1.` | `List Roman Lower 1` | `List Roman Lower 1` |
+| 2 | lower-alpha | `%2.` | `List Roman Lower 2` | `List Roman Lower 2` |
+| 3 | decimal | `%3.` | `List Roman Lower 3` | `List Roman Lower 3` |
 
 ## CSS
 
 ```css
-ol.list-roman-lower,
-ol.list-roman-lower-sub,
-ol.list-roman-lower-sub-sub {
+ol.list-roman-lower {
   list-style-type: lower-roman;
+}
+
+ol.list-roman-lower ol.list-roman-lower {
+  list-style-type: lower-alpha;
+}
+
+ol.list-roman-lower ol.list-roman-lower ol.list-roman-lower {
+  list-style-type: decimal;
 }
 ```
 

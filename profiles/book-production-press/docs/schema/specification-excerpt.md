@@ -6,22 +6,25 @@ Words quoted from a public specification, with its address in cite and a closing
 
 | | |
 |---|---|
-| Element and class | `blockquote.specification` |
-| Kind | section |
-| Word and InDesign style | `Specification Excerpt` (opens the section; its heading is `.excerpt`) |
-| Section code | `<specification-excerpt>` |
-| Outline level in a manuscript | 1 |
+| Selector | `blockquote.specification` |
+| Kind | group |
+| `cite` | present, any value |
+| Labelled | `aria-label`, or `aria-labelledby` naming an id inside it |
+| Feature | `Specification`: the first part of the style names of everything within it |
+| Code | `<specification-excerpt>` |
+| In a manuscript | the code `<specification-excerpt>`, or its members' styles (`Specification Text`) |
 
 ## Structure
 
-- carries `aria-label` or `aria-labelledby`
+- within it: [`specification-text`](specification-text.md)
 
 ## Rules
 
 | Rule | Severity | What it says | Citation |
 |---|---|---|---|
+| `vocab.specification-excerpt.attribute.cite` | failure | `specification-excerpt` (blockquote.specification) carries cite. | Book Production Schema vocabulary (attributes) |
 | `vocab.specification-excerpt.labelled` | failure | `specification-excerpt` (blockquote.specification) carries aria-label, or an aria-labelledby that resolves inside it. | WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections |
-| `bpp.specification.cited` | failure | A specification excerpt gives its address in cite and ends with a source paragraph naming it. | Book Production Press style guide (README.md, Quotation) |
+| `bpp.specification.cited` | failure | A specification excerpt ends with a source paragraph naming the specification, its version and its section. | Book Production Press style guide (README.md, Quotation) |
 
 ## CSS
 

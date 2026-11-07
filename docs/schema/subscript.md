@@ -6,7 +6,7 @@ Subscript.
 
 | | |
 |---|---|
-| Element and class | `sub` |
+| Selector | `sub` |
 | Kind | character |
 | Word and InDesign style | `Subscript` |
 

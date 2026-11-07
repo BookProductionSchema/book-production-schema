@@ -6,7 +6,7 @@ A file or directory path, in the running text.
 
 | | |
 |---|---|
-| Element and class | `code.code-path` |
+| Selector | `code.code-path` |
 | Kind | character |
 | Word and InDesign style | `Code Path` |
 

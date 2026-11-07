@@ -6,8 +6,21 @@ A data cell.
 
 | | |
 |---|---|
-| Element and class | `td` |
+| Selector | `td` |
 | Kind | cell |
+
+## CSS
+
+```css
+th,
+td {
+  border-top: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  padding: 0.3em 0.5em;
+  text-align: left;
+  vertical-align: top;
+}
+```
 
 ## Content model
 

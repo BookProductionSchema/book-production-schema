@@ -6,10 +6,10 @@ The number line of a chapter opener.
 
 | | |
 |---|---|
-| Element and class | `p.number` |
+| Selector | `section.chapter p.number` |
 | Kind | paragraph |
+| Within | [`chapter`](chapter.md) |
 | Word and InDesign style | `Chapter Number` |
-| Feature | inside `.chapter` |
 
 ## CSS
 

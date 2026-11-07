@@ -6,7 +6,7 @@ The first paragraph after a heading or a block, set full out.
 
 | | |
 |---|---|
-| Element and class | `p.text-first` |
+| Selector | `p.text-first` |
 | Kind | paragraph |
 | Word and InDesign style | `Text First` |
 

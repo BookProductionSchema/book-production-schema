@@ -6,22 +6,25 @@ A table with its caption.
 
 | | |
 |---|---|
-| Element and class | `figure.table` |
+| Selector | `figure.table` |
 | Kind | object |
-| Word and InDesign style | `Table Caption` (the caption, `p.caption`) |
+| Feature | `Table`: the first part of the style names of everything within it |
+| Code | `<table-figure>` |
+| In a manuscript | the code `<table-figure>`, or its members' styles (`Table Caption`, `Table Credits`, `Table Note`, `Table Head`, `Table Subhead`, `Table Text`) |
 | Severity | failure |
 
 ## Structure
 
-- a member of the generated list: tables
-- table kind: Data
+- contains [`table-caption`](table-caption.md)
+- listed in [`lot`](lot.md)
+- within it: [`table-caption`](table-caption.md) or [`table-credits`](table-credits.md) or [`table-note`](table-note.md) or [`table-head`](table-head.md) or [`table-subhead`](table-subhead.md) or [`table-text`](table-text.md) or [`table-wrapper`](table-wrapper.md)
 
 ## Rules
 
 | Rule | Severity | What it says | Citation |
 |---|---|---|---|
-| `vocab.table-figure.list-membership` | failure | `table-figure` (figure.table) carries an id, for the list of tables to point at. | EPUB 3 Structural Semantics Vocabulary loi, lot; DAISY Knowledge Base navigation/toc |
-| `vocab.table-figure.table-kind` | failure | `table-figure` (figure.table) is a data table, with header cells. | WCAG 2.2 1.3.1; DAISY Knowledge Base html/tables |
+| `vocab.table-figure.required` | failure | `table-figure` (figure.table) holds `table-caption`. | Book Production Schema vocabulary (structure.required) |
+| `vocab.table-figure.nav` | failure | `table-figure` (figure.table) carries an id, for the `lot` list to point at. | EPUB 3 Structural Semantics Vocabulary loi, lot; DAISY Knowledge Base navigation/toc |
 | `table.caption` | warning | A table figure carries a caption. | EPUB Structural Semantics Vocabulary lot; DAISY Knowledge Base navigation/toc |
 
 ## CSS
@@ -32,15 +35,6 @@ figure.table {
   margin: 1.4em 0;
   page-break-inside: avoid;
   break-inside: avoid;
-}
-
-figure.figure > figcaption > p.caption,
-figure.table > figcaption > p.caption {
-  font-family: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
-  font-size: 0.833em;
-  line-height: 1.3;
-  text-indent: 0;
-  margin: 0.5em 0 0 0;
 }
 ```
 
