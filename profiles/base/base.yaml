@@ -22,14 +22,57 @@ version: 0.4.0
 description: The base vocabulary of a book, its semantics, the metadata policy, the style names and the assertions every house builds on.
 vocabulary:
   # ------------------------------------------------------------------ the frame
-  - { name: subtitle, element: p, class: subtitle, kind: paragraph, meaning: { epub_type: subtitle, role: doc-subtitle }, description: "A section subtitle, inside the section's header.", style: { role: Subtitle } }
-  - { name: authors, element: p, class: authors, kind: paragraph, meaning: { epub_type: contributors }, description: "One author line of a section or the title page.", style: { role: Authors } }
-  - { name: label, element: span, class: label, kind: character, meaning: { epub_type: label }, description: "The generated word of a title or caption: Chapter, Figure, Table. Generated, never typed." }
-  - { name: ordinal, element: span, class: ordinal, kind: character, meaning: { epub_type: ordinal }, description: "The generated number of a title or caption. Generated, never typed." }
-  - { name: number, element: span, class: number, kind: character, description: "The label and ordinal together, inside a title.", structure: { required_children: [ordinal] } }
-  - { name: title-proper, element: span, class: title, kind: character, meaning: { epub_type: title }, description: "The title proper inside a numbered title, beside its number." }
-  - { name: pagebreak, element: span, class: pagebreak, kind: character, meaning: { epub_type: pagebreak, role: doc-pagebreak }, description: "The print page marker, empty, labelled with the bare folio. Produced by the return path, never typed.", structure: { labelled: true }, severity: warning }
-  - { name: anchor, element: span, class: anchor, kind: character, description: "A link target with no content: a Word bookmark, an InDesign hyperlink destination." }
+  - name: subtitle
+    element: p
+    class: subtitle
+    kind: paragraph
+    meaning: { epub_type: subtitle, role: doc-subtitle }
+    description: "A section subtitle, inside the section's header."
+    style: { role: Subtitle }
+  - name: authors
+    element: p
+    class: authors
+    kind: paragraph
+    meaning: { epub_type: contributors }
+    description: "One author line of a section or the title page."
+    style: { role: Authors }
+  - name: label
+    element: span
+    class: label
+    kind: character
+    meaning: { epub_type: label }
+    description: "The generated word of a title or caption: Chapter, Figure, Table. Generated, never typed."
+  - name: ordinal
+    element: span
+    class: ordinal
+    kind: character
+    meaning: { epub_type: ordinal }
+    description: "The generated number of a title or caption. Generated, never typed."
+  - name: number
+    element: span
+    class: number
+    kind: character
+    description: "The label and ordinal together, inside a title."
+    structure: { required_children: [ordinal] }
+  - name: title-proper
+    element: span
+    class: title
+    kind: character
+    meaning: { epub_type: title }
+    description: "The title proper inside a numbered title, beside its number."
+  - name: pagebreak
+    element: span
+    class: pagebreak
+    kind: character
+    meaning: { epub_type: pagebreak, role: doc-pagebreak }
+    description: "The print page marker, empty, labelled with the bare folio. Produced by the return path, never typed."
+    structure: { labelled: true }
+    severity: warning
+  - name: anchor
+    element: span
+    class: anchor
+    kind: character
+    description: "A link target with no content: a Word bookmark, an InDesign hyperlink destination."
 
   # ------------------------------------------------------------ front matter
   - name: cover
@@ -38,47 +81,314 @@ vocabulary:
     kind: section
     description: The cover document, first in the spine and not linear; one image.
     structure: { labelled: true, required_children: [cover-image] }
-  - { name: cover-image, element: img, class: cover, kind: object, meaning: { epub_type: cover, role: doc-cover }, description: "The cover image, in a paragraph of the cover document." }
-  - { name: half-title, element: section, class: half-title, kind: section, meaning: { epub_type: halftitlepage }, description: The half-title page., style: { role: Half Title }, structure: { labelled: true } }
-  - { name: series-page, element: section, class: series-page, kind: section, meaning: { epub_type: seriespage }, description: The list of the series the book belongs to; precedes the title page., style: { feature: Series Page, role: Title }, structure: { labelled: true } }
-  - { name: title-page, element: section, class: title-page, kind: section, meaning: { epub_type: titlepage }, description: "The title page: title, subtitle, edition, authors, publisher.", style: { feature: Title Page, role: Title }, structure: { labelled: true } }
-  - { name: title-page-edition, element: p, class: edition, kind: paragraph, description: The edition line of the title page., style: { feature: Title Page, role: Edition } }
-  - { name: title-page-publisher, element: p, class: publisher, kind: paragraph, description: The publisher line of the title page., style: { feature: Title Page, role: Publisher } }
-  - { name: copyright, element: section, class: copyright, kind: section, meaning: { epub_type: copyright-page }, description: "The copyright page; front or back by the house's choice.", style: { feature: Copyright, role: Title }, structure: { labelled: true, allowed_children: [copyright-text, copyright-head, copyright-break, notice, cip, colophon, columns, pagebreak] } }
-  - { name: copyright-text, element: p, class: text, kind: paragraph, description: A paragraph of the copyright page., style: { feature: Copyright, role: Text } }
-  - { name: copyright-head, element: p, class: head, kind: paragraph, description: A run-in head on the copyright page., style: { feature: Copyright, role: Head } }
-  - { name: copyright-break, element: p, class: break, kind: paragraph, description: "A copyright paragraph after a space break, full out.", style: { feature: Copyright, role: Break } }
-  - { name: notice, element: section, class: notice, kind: section, meaning: { epub_type: notice, role: doc-notice }, description: "The publisher's notice, within the copyright page.", style: { feature: Copyright, role: Notice }, structure: { labelled: true, parents: [copyright] } }
-  - { name: cip, element: section, class: cip, kind: section, description: "The cataloguing-in-publication data, within the copyright page.", style: { feature: Copyright, role: CIP }, structure: { labelled: true, parents: [copyright] } }
-  - { name: colophon, element: section, class: colophon, kind: section, meaning: { epub_type: colophon, role: doc-colophon }, description: "The colophon, within the copyright page.", style: { feature: Copyright, role: Colophon }, structure: { labelled: true, parents: [copyright] } }
-  - { name: dedication, element: section, class: dedication, kind: section, meaning: { epub_type: dedication, role: doc-dedication }, description: The dedication; follows the title page., style: { feature: Dedication, role: Text }, structure: { labelled: true } }
-  - { name: epigraph, element: section, class: epigraph, kind: section, meaning: { epub_type: epigraph, role: doc-epigraph }, description: A book epigraph., style: { feature: Epigraph, role: Text }, structure: { labelled: true } }
-  - { name: epigraph-credits, element: p, class: credits, kind: paragraph, meaning: { epub_type: credits, role: doc-credits }, description: "The source of an epigraph.", style: { feature: Epigraph, role: Credits } }
-  - { name: endorsements, element: section, class: endorsements, kind: section, meaning: { epub_type: frontmatter }, description: The praise page., style: { feature: Endorsements, role: Title }, structure: { labelled: true } }
-  - { name: endorsement-text, element: p, class: text, kind: paragraph, description: One endorsement., style: { feature: Endorsements, role: Text } }
-  - { name: endorsement-credits, element: p, class: credits, kind: paragraph, meaning: { epub_type: credits, role: doc-credits }, description: Who gave an endorsement., style: { feature: Endorsements, role: Credits } }
-  - { name: foreword, element: section, class: foreword, kind: section, meaning: { epub_type: foreword, role: doc-foreword }, description: A foreword., style: { feature: Foreword, role: Title }, structure: { labelled: true } }
-  - { name: preface, element: section, class: preface, kind: section, meaning: { epub_type: preface, role: doc-preface }, description: A preface., style: { feature: Preface, role: Title }, structure: { labelled: true } }
-  - { name: acknowledgements, element: section, class: acknowledgements, kind: section, meaning: { epub_type: acknowledgments, role: doc-acknowledgments }, description: The acknowledgements., style: { feature: Acknowledgements, role: Title }, structure: { labelled: true } }
-  - { name: introduction, element: section, class: introduction, kind: section, meaning: { epub_type: introduction, role: doc-introduction }, description: An introduction., style: { feature: Introduction, role: Title }, structure: { labelled: true } }
-  - { name: prologue, element: section, class: prologue, kind: section, meaning: { epub_type: prologue, role: doc-prologue }, description: A prologue., style: { feature: Prologue, role: Title }, structure: { labelled: true } }
-  - { name: contributors, element: section, class: contributors, kind: section, meaning: { epub_type: contributors }, description: Notes on the contributors., style: { feature: Contributors, role: Title }, structure: { labelled: true } }
-  - { name: about-the-author, element: section, class: about-the-author, kind: section, meaning: { epub_type: contributors }, description: About the author., style: { feature: About the Author, role: Title }, structure: { labelled: true } }
-  - { name: abbreviations, element: section, class: abbreviations, kind: section, meaning: { epub_type: glossary, role: doc-glossary }, description: A list of abbreviations as a term list., style: { feature: Abbreviations, role: Title }, structure: { labelled: true } }
-  - { name: chronology, element: section, class: chronology, kind: section, meaning: { epub_type: frontmatter }, description: A chronology., style: { feature: Chronology, role: Title }, structure: { labelled: true } }
-  - { name: front-matter, element: section, class: front-matter, kind: section, meaning: { epub_type: frontmatter }, description: Any other front matter., style: { feature: Front Matter, role: Title }, structure: { labelled: true } }
-  - { name: toc, element: nav, class: toc, kind: section, meaning: { epub_type: toc, role: doc-toc }, description: The contents., style: { feature: TOC, role: Title }, structure: { labelled: true, required_children: [toc-list], allowed_children: [toc-list] } }
-  - { name: toc-list, element: ol, class: list, kind: list, description: The ordered list of contents items., style: { feature: TOC, role: List }, structure: { parents: [toc, part-toc] } }
-  - { name: toc-level-1, element: li, class: level-1, kind: paragraph, description: A first-level contents item., style: { feature: TOC, role: Level 1 } }
-  - { name: toc-level-2, element: li, class: level-2, kind: paragraph, description: A second-level contents item., style: { feature: TOC, role: Level 2 } }
-  - { name: toc-part, element: li, class: part, kind: paragraph, description: A part in the contents., style: { feature: TOC, role: Part } }
-  - { name: toc-front, element: li, class: front, kind: paragraph, description: A front-matter item in the contents., style: { feature: TOC, role: Front } }
-  - { name: toc-back, element: li, class: back, kind: paragraph, description: A back-matter item in the contents., style: { feature: TOC, role: Back } }
-  - { name: toc-authors, element: span, class: authors, kind: character, description: "A chapter's authors, inside a contents item.", style: { feature: TOC, role: Authors } }
-  - { name: loi, element: nav, class: loi, kind: section, meaning: { epub_type: loi }, description: "The list of illustrations, required when numbered figures exist.", style: { feature: LOI, role: Title }, structure: { labelled: true } }
-  - { name: lot, element: nav, class: lot, kind: section, meaning: { epub_type: lot }, description: "The list of tables, required when numbered tables exist.", style: { feature: LOT, role: Title }, structure: { labelled: true } }
-  - { name: loa, element: nav, class: loa, kind: section, meaning: { epub_type: loa }, description: The list of audio., style: { feature: LOA, role: Title }, structure: { labelled: true } }
-  - { name: lov, element: nav, class: lov, kind: section, meaning: { epub_type: lov }, description: The list of video., style: { feature: LOV, role: Title }, structure: { labelled: true } }
+  - name: cover-image
+    element: img
+    class: cover
+    kind: object
+    meaning: { epub_type: cover, role: doc-cover }
+    description: "The cover image, in a paragraph of the cover document."
+  - name: half-title
+    element: section
+    class: half-title
+    kind: section
+    meaning: { epub_type: halftitlepage }
+    description: The half-title page.
+    style: { role: Half Title }
+    structure: { labelled: true }
+  - name: series-page
+    element: section
+    class: series-page
+    kind: section
+    meaning: { epub_type: seriespage }
+    description: The list of the series the book belongs to; precedes the title page.
+    style: { feature: Series Page, role: Title }
+    structure: { labelled: true }
+  - name: title-page
+    element: section
+    class: title-page
+    kind: section
+    meaning: { epub_type: titlepage }
+    description: "The title page: title, subtitle, edition, authors, publisher."
+    style: { feature: Title Page, role: Title }
+    structure: { labelled: true }
+  - name: title-page-edition
+    element: p
+    class: edition
+    kind: paragraph
+    description: The edition line of the title page.
+    style: { feature: Title Page, role: Edition }
+  - name: title-page-publisher
+    element: p
+    class: publisher
+    kind: paragraph
+    description: The publisher line of the title page.
+    style: { feature: Title Page, role: Publisher }
+  - name: copyright
+    element: section
+    class: copyright
+    kind: section
+    meaning: { epub_type: copyright-page }
+    description: "The copyright page; front or back by the house's choice."
+    style: { feature: Copyright, role: Title }
+    structure:
+      labelled: true
+      allowed_children:
+        - copyright-text
+        - copyright-head
+        - copyright-break
+        - notice
+        - cip
+        - colophon
+        - columns
+        - pagebreak
+  - name: copyright-text
+    element: p
+    class: text
+    kind: paragraph
+    description: A paragraph of the copyright page.
+    style: { feature: Copyright, role: Text }
+  - name: copyright-head
+    element: p
+    class: head
+    kind: paragraph
+    description: A run-in head on the copyright page.
+    style: { feature: Copyright, role: Head }
+  - name: copyright-break
+    element: p
+    class: break
+    kind: paragraph
+    description: "A copyright paragraph after a space break, full out."
+    style: { feature: Copyright, role: Break }
+  - name: notice
+    element: section
+    class: notice
+    kind: section
+    meaning: { epub_type: notice, role: doc-notice }
+    description: "The publisher's notice, within the copyright page."
+    style: { feature: Copyright, role: Notice }
+    structure: { labelled: true, parents: [copyright] }
+  - name: cip
+    element: section
+    class: cip
+    kind: section
+    description: "The cataloguing-in-publication data, within the copyright page."
+    style: { feature: Copyright, role: CIP }
+    structure: { labelled: true, parents: [copyright] }
+  - name: colophon
+    element: section
+    class: colophon
+    kind: section
+    meaning: { epub_type: colophon, role: doc-colophon }
+    description: "The colophon, within the copyright page."
+    style: { feature: Copyright, role: Colophon }
+    structure: { labelled: true, parents: [copyright] }
+  - name: dedication
+    element: section
+    class: dedication
+    kind: section
+    meaning: { epub_type: dedication, role: doc-dedication }
+    description: The dedication; follows the title page.
+    style: { feature: Dedication, role: Text }
+    structure: { labelled: true }
+  - name: epigraph
+    element: section
+    class: epigraph
+    kind: section
+    meaning: { epub_type: epigraph, role: doc-epigraph }
+    description: A book epigraph.
+    style: { feature: Epigraph, role: Text }
+    structure: { labelled: true }
+  - name: epigraph-credits
+    element: p
+    class: credits
+    kind: paragraph
+    meaning: { epub_type: credits, role: doc-credits }
+    description: "The source of an epigraph."
+    style: { feature: Epigraph, role: Credits }
+  - name: endorsements
+    element: section
+    class: endorsements
+    kind: section
+    meaning: { epub_type: frontmatter }
+    description: The praise page.
+    style: { feature: Endorsements, role: Title }
+    structure: { labelled: true }
+  - name: endorsement-text
+    element: p
+    class: text
+    kind: paragraph
+    description: One endorsement.
+    style: { feature: Endorsements, role: Text }
+  - name: endorsement-credits
+    element: p
+    class: credits
+    kind: paragraph
+    meaning: { epub_type: credits, role: doc-credits }
+    description: Who gave an endorsement.
+    style: { feature: Endorsements, role: Credits }
+  - name: foreword
+    element: section
+    class: foreword
+    kind: section
+    meaning: { epub_type: foreword, role: doc-foreword }
+    description: A foreword.
+    style: { feature: Foreword, role: Title }
+    structure: { labelled: true }
+  - name: preface
+    element: section
+    class: preface
+    kind: section
+    meaning: { epub_type: preface, role: doc-preface }
+    description: A preface.
+    style: { feature: Preface, role: Title }
+    structure: { labelled: true }
+  - name: acknowledgements
+    element: section
+    class: acknowledgements
+    kind: section
+    meaning: { epub_type: acknowledgments, role: doc-acknowledgments }
+    description: The acknowledgements.
+    style: { feature: Acknowledgements, role: Title }
+    structure: { labelled: true }
+  - name: introduction
+    element: section
+    class: introduction
+    kind: section
+    meaning: { epub_type: introduction, role: doc-introduction }
+    description: An introduction.
+    style: { feature: Introduction, role: Title }
+    structure: { labelled: true }
+  - name: prologue
+    element: section
+    class: prologue
+    kind: section
+    meaning: { epub_type: prologue, role: doc-prologue }
+    description: A prologue.
+    style: { feature: Prologue, role: Title }
+    structure: { labelled: true }
+  - name: contributors
+    element: section
+    class: contributors
+    kind: section
+    meaning: { epub_type: contributors }
+    description: Notes on the contributors.
+    style: { feature: Contributors, role: Title }
+    structure: { labelled: true }
+  - name: about-the-author
+    element: section
+    class: about-the-author
+    kind: section
+    meaning: { epub_type: contributors }
+    description: About the author.
+    style: { feature: About the Author, role: Title }
+    structure: { labelled: true }
+  - name: abbreviations
+    element: section
+    class: abbreviations
+    kind: section
+    meaning: { epub_type: glossary, role: doc-glossary }
+    description: A list of abbreviations as a term list.
+    style: { feature: Abbreviations, role: Title }
+    structure: { labelled: true }
+  - name: chronology
+    element: section
+    class: chronology
+    kind: section
+    meaning: { epub_type: frontmatter }
+    description: A chronology.
+    style: { feature: Chronology, role: Title }
+    structure: { labelled: true }
+  - name: front-matter
+    element: section
+    class: front-matter
+    kind: section
+    meaning: { epub_type: frontmatter }
+    description: Any other front matter.
+    style: { feature: Front Matter, role: Title }
+    structure: { labelled: true }
+  - name: toc
+    element: nav
+    class: toc
+    kind: section
+    meaning: { epub_type: toc, role: doc-toc }
+    description: The contents.
+    style: { feature: TOC, role: Title }
+    structure: { labelled: true, required_children: [toc-list], allowed_children: [toc-list] }
+  - name: toc-list
+    element: ol
+    class: list
+    kind: list
+    description: The ordered list of contents items.
+    style: { feature: TOC, role: List }
+    structure: { parents: [toc, part-toc] }
+  - name: toc-level-1
+    element: li
+    class: level-1
+    kind: paragraph
+    description: A first-level contents item.
+    style: { feature: TOC, role: Level 1 }
+  - name: toc-level-2
+    element: li
+    class: level-2
+    kind: paragraph
+    description: A second-level contents item.
+    style: { feature: TOC, role: Level 2 }
+  - name: toc-part
+    element: li
+    class: part
+    kind: paragraph
+    description: A part in the contents.
+    style: { feature: TOC, role: Part }
+  - name: toc-front
+    element: li
+    class: front
+    kind: paragraph
+    description: A front-matter item in the contents.
+    style: { feature: TOC, role: Front }
+  - name: toc-back
+    element: li
+    class: back
+    kind: paragraph
+    description: A back-matter item in the contents.
+    style: { feature: TOC, role: Back }
+  - name: toc-authors
+    element: span
+    class: authors
+    kind: character
+    description: "A chapter's authors, inside a contents item."
+    style: { feature: TOC, role: Authors }
+  - name: loi
+    element: nav
+    class: loi
+    kind: section
+    meaning: { epub_type: loi }
+    description: "The list of illustrations, required when numbered figures exist."
+    style: { feature: LOI, role: Title }
+    structure: { labelled: true }
+  - name: lot
+    element: nav
+    class: lot
+    kind: section
+    meaning: { epub_type: lot }
+    description: "The list of tables, required when numbered tables exist."
+    style: { feature: LOT, role: Title }
+    structure: { labelled: true }
+  - name: loa
+    element: nav
+    class: loa
+    kind: section
+    meaning: { epub_type: loa }
+    description: The list of audio.
+    style: { feature: LOA, role: Title }
+    structure: { labelled: true }
+  - name: lov
+    element: nav
+    class: lov
+    kind: section
+    meaning: { epub_type: lov }
+    description: The list of video.
+    style: { feature: LOV, role: Title }
+    structure: { labelled: true }
 
   # ------------------------------------------------------------- body sections
   - name: part
@@ -90,8 +400,19 @@ vocabulary:
     style: { feature: Part, role: Title }
     structure: { heading_level: 1, labelled: true }
     severity: failure
-  - { name: part-number, element: p, class: number, kind: paragraph, description: The number line of a part opener., style: { feature: Part, role: Number } }
-  - { name: part-toc, element: nav, class: part-toc, kind: section, description: "A part's own contents list, inside its header.", style: { feature: Part TOC, role: Title }, structure: { labelled: true, parents: [part], allowed_children: [toc-list] } }
+  - name: part-number
+    element: p
+    class: number
+    kind: paragraph
+    description: The number line of a part opener.
+    style: { feature: Part, role: Number }
+  - name: part-toc
+    element: nav
+    class: part-toc
+    kind: section
+    description: "A part's own contents list, inside its header."
+    style: { feature: Part TOC, role: Title }
+    structure: { labelled: true, parents: [part], allowed_children: [toc-list] }
   - name: chapter
     element: section
     class: chapter
@@ -102,43 +423,260 @@ vocabulary:
     structure: { heading_level: 1, labelled: true }
     severity: failure
     weight: 2
-  - { name: chapter-number, element: p, class: number, kind: paragraph, description: The number line of a chapter opener., style: { feature: Chapter, role: Number } }
-  - { name: conclusion, element: section, class: conclusion, kind: section, meaning: { epub_type: conclusion, role: doc-conclusion }, description: A conclusion., style: { feature: Conclusion, role: Title }, structure: { labelled: true } }
-  - { name: epilogue, element: section, class: epilogue, kind: section, meaning: { epub_type: epilogue, role: doc-epilogue }, description: An epilogue., style: { feature: Epilogue, role: Title }, structure: { labelled: true } }
-  - { name: afterword, element: section, class: afterword, kind: section, meaning: { epub_type: afterword, role: doc-afterword }, description: An afterword., style: { feature: Afterword, role: Title }, structure: { labelled: true } }
-  - { name: section-a, element: section, class: section, kind: section, description: "An interior section at the first level below a chapter; its heading element is its depth.", style: { role: Head A }, structure: { labelled: true, outline_level: 2 } }
-  - { name: section-b, element: section, class: section, kind: section, description: An interior section at the second level., style: { role: Head B }, structure: { labelled: true, outline_level: 3 } }
-  - { name: section-c, element: section, class: section, kind: section, description: "An interior section at the third level; its heading is not wholly italic.", style: { role: Head C }, structure: { labelled: true, outline_level: 4 } }
-  - { name: section-d, element: section, class: section, kind: section, description: An interior section at the fourth level., style: { role: Head D }, structure: { labelled: true, outline_level: 5 } }
-  - { name: chapter-endnotes, element: section, class: chapter-endnotes, kind: section, meaning: { epub_type: endnotes, role: doc-endnotes }, description: "A chapter's own notes, at its end.", style: { feature: Chapter Endnotes, role: Title }, structure: { labelled: true, parents: [chapter] } }
-  - { name: chapter-references, element: section, class: chapter-references, kind: section, meaning: { epub_type: bibliography, role: doc-bibliography }, description: "A chapter's references.", style: { feature: Chapter References, role: Title }, structure: { labelled: true, parents: [chapter] } }
-  - { name: questions, element: section, class: questions, kind: section, meaning: { epub_type: assessments }, description: Questions for review at the end of a chapter., style: { feature: Questions, role: Title }, structure: { labelled: true, parents: [chapter] } }
-  - { name: review, element: section, class: review, kind: section, description: A chapter review., style: { feature: Review, role: Title }, structure: { labelled: true, parents: [chapter] } }
-  - { name: summary, element: section, class: summary, kind: section, description: A chapter summary., style: { feature: Summary, role: Title }, structure: { labelled: true, parents: [chapter] } }
-  - { name: further-reading, element: section, class: further-reading, kind: section, description: Further reading for a chapter., style: { feature: Further Reading, role: Title }, structure: { labelled: true, parents: [chapter] } }
+  - name: chapter-number
+    element: p
+    class: number
+    kind: paragraph
+    description: The number line of a chapter opener.
+    style: { feature: Chapter, role: Number }
+  - name: conclusion
+    element: section
+    class: conclusion
+    kind: section
+    meaning: { epub_type: conclusion, role: doc-conclusion }
+    description: A conclusion.
+    style: { feature: Conclusion, role: Title }
+    structure: { labelled: true }
+  - name: epilogue
+    element: section
+    class: epilogue
+    kind: section
+    meaning: { epub_type: epilogue, role: doc-epilogue }
+    description: An epilogue.
+    style: { feature: Epilogue, role: Title }
+    structure: { labelled: true }
+  - name: afterword
+    element: section
+    class: afterword
+    kind: section
+    meaning: { epub_type: afterword, role: doc-afterword }
+    description: An afterword.
+    style: { feature: Afterword, role: Title }
+    structure: { labelled: true }
+  - name: section-a
+    element: section
+    class: section
+    kind: section
+    description: "An interior section at the first level below a chapter; its heading element is its depth."
+    style: { role: Head A }
+    structure: { labelled: true, outline_level: 2 }
+  - name: section-b
+    element: section
+    class: section
+    kind: section
+    description: An interior section at the second level.
+    style: { role: Head B }
+    structure: { labelled: true, outline_level: 3 }
+  - name: section-c
+    element: section
+    class: section
+    kind: section
+    description: "An interior section at the third level; its heading is not wholly italic."
+    style: { role: Head C }
+    structure: { labelled: true, outline_level: 4 }
+  - name: section-d
+    element: section
+    class: section
+    kind: section
+    description: An interior section at the fourth level.
+    style: { role: Head D }
+    structure: { labelled: true, outline_level: 5 }
+  - name: chapter-endnotes
+    element: section
+    class: chapter-endnotes
+    kind: section
+    meaning: { epub_type: endnotes, role: doc-endnotes }
+    description: "A chapter's own notes, at its end."
+    style: { feature: Chapter Endnotes, role: Title }
+    structure: { labelled: true, parents: [chapter] }
+  - name: chapter-references
+    element: section
+    class: chapter-references
+    kind: section
+    meaning: { epub_type: bibliography, role: doc-bibliography }
+    description: "A chapter's references."
+    style: { feature: Chapter References, role: Title }
+    structure: { labelled: true, parents: [chapter] }
+  - name: questions
+    element: section
+    class: questions
+    kind: section
+    meaning: { epub_type: assessments }
+    description: Questions for review at the end of a chapter.
+    style: { feature: Questions, role: Title }
+    structure: { labelled: true, parents: [chapter] }
+  - name: review
+    element: section
+    class: review
+    kind: section
+    description: A chapter review.
+    style: { feature: Review, role: Title }
+    structure: { labelled: true, parents: [chapter] }
+  - name: summary
+    element: section
+    class: summary
+    kind: section
+    description: A chapter summary.
+    style: { feature: Summary, role: Title }
+    structure: { labelled: true, parents: [chapter] }
+  - name: further-reading
+    element: section
+    class: further-reading
+    kind: section
+    description: Further reading for a chapter.
+    style: { feature: Further Reading, role: Title }
+    structure: { labelled: true, parents: [chapter] }
 
   # ------------------------------------------------------------- back matter
-  - { name: appendix, element: section, class: appendix, kind: section, meaning: { epub_type: appendix, role: doc-appendix }, description: An appendix., style: { feature: Appendix, role: Title }, structure: { labelled: true } }
-  - { name: appendix-number, element: p, class: number, kind: paragraph, description: The number line of an appendix., style: { feature: Appendix, role: Number } }
-  - { name: endnotes, element: section, class: endnotes, kind: section, meaning: { epub_type: endnotes, role: doc-endnotes }, description: The collected notes., style: { feature: Endnotes, role: Title }, structure: { labelled: true, required_children: [endnote-list] } }
-  - { name: endnote-list, element: ol, class: list, kind: list, description: The ordered list of endnotes., style: { feature: Endnotes, role: List } }
-  - { name: endnote, element: li, class: endnote, kind: section, meaning: { epub_type: endnote }, description: "One endnote, generated from a Word endnote; its first link is a backlink. No role: DPUB-ARIA 1.1 deprecates doc-endnote, and the list's section carries doc-endnotes." }
-  - { name: endnote-text, element: p, class: text, kind: paragraph, description: The text of an endnote., style: { feature: Endnote, role: Text } }
-  - { name: glossary, element: section, class: glossary, kind: section, meaning: { epub_type: glossary, role: doc-glossary }, description: The glossary., style: { feature: Glossary, role: Title }, structure: { labelled: true } }
-  - { name: glossary-term, element: dt, class: term, kind: paragraph, meaning: { role: term }, description: A glossary term., style: { feature: Glossary, role: Term } }
-  - { name: glossary-definition, element: dd, class: definition, kind: paragraph, meaning: { role: definition }, description: "A glossary term's definition.", style: { feature: Glossary, role: Definition } }
-  - { name: bibliography, element: section, class: bibliography, kind: section, meaning: { epub_type: bibliography, role: doc-bibliography }, description: Works cited., style: { feature: Bibliography, role: Title }, structure: { labelled: true } }
-  - { name: bibliography-entry, element: p, class: entry, kind: paragraph, meaning: { epub_type: biblioentry }, description: One work cited., style: { feature: Bibliography, role: Entry } }
-  - { name: answers, element: section, class: answers, kind: section, meaning: { epub_type: answers }, description: "Answers to the questions, linked to them both ways.", style: { feature: Answers, role: Title }, structure: { labelled: true } }
-  - { name: answer-text, element: p, class: text, kind: paragraph, description: An answer., style: { feature: Answers, role: Text } }
-  - { name: index, element: section, class: index, kind: section, meaning: { epub_type: index, role: doc-index }, description: The index., style: { feature: Index, role: Title }, structure: { labelled: true, allowed_children: [index-group, index-list, pagebreak] } }
-  - { name: index-group, element: section, class: index-group, kind: section, meaning: { epub_type: index-group }, description: "One letter of the index, labelled.", style: { feature: Index, role: Letter }, structure: { parents: [index], labelled: true } }
-  - { name: index-list, element: ul, class: list, kind: list, description: A list of index entries at one level., style: { feature: Index, role: List } }
-  - { name: index-entry-1, element: li, class: entry-1, kind: paragraph, meaning: { epub_type: index-entry }, description: A main index entry., style: { feature: Index, role: Entry 1 } }
-  - { name: index-entry-2, element: li, class: entry-2, kind: paragraph, meaning: { epub_type: index-entry }, description: A subentry., style: { feature: Index, role: Entry 2 } }
-  - { name: index-entry-3, element: li, class: entry-3, kind: paragraph, meaning: { epub_type: index-entry }, description: A sub-subentry., style: { feature: Index, role: Entry 3 } }
-  - { name: index-entry-4, element: li, class: entry-4, kind: paragraph, meaning: { epub_type: index-entry }, description: A fourth-level entry., style: { feature: Index, role: Entry 4 } }
-  - { name: back-matter, element: section, class: back-matter, kind: section, meaning: { epub_type: backmatter }, description: Any other back matter., style: { feature: Back Matter, role: Title }, structure: { labelled: true } }
+  - name: appendix
+    element: section
+    class: appendix
+    kind: section
+    meaning: { epub_type: appendix, role: doc-appendix }
+    description: An appendix.
+    style: { feature: Appendix, role: Title }
+    structure: { labelled: true }
+  - name: appendix-number
+    element: p
+    class: number
+    kind: paragraph
+    description: The number line of an appendix.
+    style: { feature: Appendix, role: Number }
+  - name: endnotes
+    element: section
+    class: endnotes
+    kind: section
+    meaning: { epub_type: endnotes, role: doc-endnotes }
+    description: The collected notes.
+    style: { feature: Endnotes, role: Title }
+    structure: { labelled: true, required_children: [endnote-list] }
+  - name: endnote-list
+    element: ol
+    class: list
+    kind: list
+    description: The ordered list of endnotes.
+    style: { feature: Endnotes, role: List }
+  - name: endnote
+    element: li
+    class: endnote
+    kind: section
+    meaning: { epub_type: endnote }
+    description: "One endnote, generated from a Word endnote; its first link is a backlink. No role: DPUB-ARIA 1.1 deprecates doc-endnote, and the list's section carries doc-endnotes."
+  - name: endnote-text
+    element: p
+    class: text
+    kind: paragraph
+    description: The text of an endnote.
+    style: { feature: Endnote, role: Text }
+  - name: glossary
+    element: section
+    class: glossary
+    kind: section
+    meaning: { epub_type: glossary, role: doc-glossary }
+    description: The glossary.
+    style: { feature: Glossary, role: Title }
+    structure: { labelled: true }
+  - name: glossary-term
+    element: dt
+    class: term
+    kind: paragraph
+    meaning: { role: term }
+    description: A glossary term.
+    style: { feature: Glossary, role: Term }
+  - name: glossary-definition
+    element: dd
+    class: definition
+    kind: paragraph
+    meaning: { role: definition }
+    description: "A glossary term's definition."
+    style: { feature: Glossary, role: Definition }
+  - name: bibliography
+    element: section
+    class: bibliography
+    kind: section
+    meaning: { epub_type: bibliography, role: doc-bibliography }
+    description: Works cited.
+    style: { feature: Bibliography, role: Title }
+    structure: { labelled: true }
+  - name: bibliography-entry
+    element: p
+    class: entry
+    kind: paragraph
+    meaning: { epub_type: biblioentry }
+    description: One work cited.
+    style: { feature: Bibliography, role: Entry }
+  - name: answers
+    element: section
+    class: answers
+    kind: section
+    meaning: { epub_type: answers }
+    description: "Answers to the questions, linked to them both ways."
+    style: { feature: Answers, role: Title }
+    structure: { labelled: true }
+  - name: answer-text
+    element: p
+    class: text
+    kind: paragraph
+    description: An answer.
+    style: { feature: Answers, role: Text }
+  - name: index
+    element: section
+    class: index
+    kind: section
+    meaning: { epub_type: index, role: doc-index }
+    description: The index.
+    style: { feature: Index, role: Title }
+    structure: { labelled: true, allowed_children: [index-group, index-list, pagebreak] }
+  - name: index-group
+    element: section
+    class: index-group
+    kind: section
+    meaning: { epub_type: index-group }
+    description: "One letter of the index, labelled."
+    style: { feature: Index, role: Letter }
+    structure: { parents: [index], labelled: true }
+  - name: index-list
+    element: ul
+    class: list
+    kind: list
+    description: A list of index entries at one level.
+    style: { feature: Index, role: List }
+  - name: index-entry-1
+    element: li
+    class: entry-1
+    kind: paragraph
+    meaning: { epub_type: index-entry }
+    description: A main index entry.
+    style: { feature: Index, role: Entry 1 }
+  - name: index-entry-2
+    element: li
+    class: entry-2
+    kind: paragraph
+    meaning: { epub_type: index-entry }
+    description: A subentry.
+    style: { feature: Index, role: Entry 2 }
+  - name: index-entry-3
+    element: li
+    class: entry-3
+    kind: paragraph
+    meaning: { epub_type: index-entry }
+    description: A sub-subentry.
+    style: { feature: Index, role: Entry 3 }
+  - name: index-entry-4
+    element: li
+    class: entry-4
+    kind: paragraph
+    meaning: { epub_type: index-entry }
+    description: A fourth-level entry.
+    style: { feature: Index, role: Entry 4 }
+  - name: back-matter
+    element: section
+    class: back-matter
+    kind: section
+    meaning: { epub_type: backmatter }
+    description: Any other back matter.
+    style: { feature: Back Matter, role: Title }
+    structure: { labelled: true }
 
   # ------------------------------------------------------------- boxed matter
   - name: box
@@ -149,19 +687,98 @@ vocabulary:
     style: { feature: Box, role: Title }
     structure: { labelled: true, headings: continue }
     severity: warning
-  - { name: box-text, element: p, class: text, kind: paragraph, description: A paragraph in a box., style: { feature: Box, role: Text } }
-  - { name: box-text-first, element: p, class: text-first, kind: paragraph, description: "The first paragraph in a box, or after a heading in one.", style: { feature: Box, role: Text, modifier: First } }
-  - { name: box-list, element: ul, class: list, kind: list, description: A bulleted list in a box., style: { feature: Box, role: List } }
-  - { name: tip, element: aside, class: tip, kind: section, meaning: { epub_type: tip, role: doc-tip }, description: A tip., style: { feature: Tip, role: Title }, structure: { labelled: true } }
-  - { name: tip-text, element: p, class: text, kind: paragraph, description: A paragraph in a tip., style: { feature: Tip, role: Text } }
-  - { name: notice-box, element: aside, class: notice, kind: section, meaning: { epub_type: notice, role: note }, description: "An advisory notice set apart from the text. Its role is note: ARIA in HTML allows no doc-notice on an aside.", style: { feature: Notice, role: Title }, structure: { labelled: true } }
-  - { name: notice-text, element: p, class: text, kind: paragraph, description: A paragraph in a notice., style: { feature: Notice, role: Text } }
-  - { name: warning, element: aside, class: warning, kind: section, meaning: { epub_type: warning }, description: A warning., style: { feature: Warning, role: Title }, structure: { labelled: true } }
-  - { name: warning-text, element: p, class: text, kind: paragraph, description: A paragraph in a warning., style: { feature: Warning, role: Text } }
-  - { name: learning-objectives, element: aside, class: learning-objectives, kind: section, meaning: { epub_type: learning-objectives }, description: What a reader will be able to do after the chapter., style: { feature: Learning Objectives, role: Title }, structure: { labelled: true } }
-  - { name: learning-outcomes, element: aside, class: learning-outcomes, kind: section, meaning: { epub_type: learning-outcomes }, description: The outcomes a chapter assesses., style: { feature: Learning Outcomes, role: Title }, structure: { labelled: true } }
-  - { name: practice, element: aside, class: practice, kind: section, meaning: { epub_type: practice }, description: A practice exercise., style: { feature: Practice, role: Title }, structure: { labelled: true } }
-  - { name: case-study, element: aside, class: case-study, kind: section, meaning: { epub_type: case-study }, description: "A case study (the Structural Semantics Vocabulary's term).", style: { feature: Case Study, role: Title }, structure: { labelled: true } }
+  - name: box-text
+    element: p
+    class: text
+    kind: paragraph
+    description: A paragraph in a box.
+    style: { feature: Box, role: Text }
+  - name: box-text-first
+    element: p
+    class: text-first
+    kind: paragraph
+    description: "The first paragraph in a box, or after a heading in one."
+    style: { feature: Box, role: Text, modifier: First }
+  - name: box-list
+    element: ul
+    class: list
+    kind: list
+    description: A bulleted list in a box.
+    style: { feature: Box, role: List }
+  - name: tip
+    element: aside
+    class: tip
+    kind: section
+    meaning: { epub_type: tip, role: doc-tip }
+    description: A tip.
+    style: { feature: Tip, role: Title }
+    structure: { labelled: true }
+  - name: tip-text
+    element: p
+    class: text
+    kind: paragraph
+    description: A paragraph in a tip.
+    style: { feature: Tip, role: Text }
+  - name: notice-box
+    element: aside
+    class: notice
+    kind: section
+    meaning: { epub_type: notice, role: note }
+    description: "An advisory notice set apart from the text. Its role is note: ARIA in HTML allows no doc-notice on an aside."
+    style: { feature: Notice, role: Title }
+    structure: { labelled: true }
+  - name: notice-text
+    element: p
+    class: text
+    kind: paragraph
+    description: A paragraph in a notice.
+    style: { feature: Notice, role: Text }
+  - name: warning
+    element: aside
+    class: warning
+    kind: section
+    meaning: { epub_type: warning }
+    description: A warning.
+    style: { feature: Warning, role: Title }
+    structure: { labelled: true }
+  - name: warning-text
+    element: p
+    class: text
+    kind: paragraph
+    description: A paragraph in a warning.
+    style: { feature: Warning, role: Text }
+  - name: learning-objectives
+    element: aside
+    class: learning-objectives
+    kind: section
+    meaning: { epub_type: learning-objectives }
+    description: What a reader will be able to do after the chapter.
+    style: { feature: Learning Objectives, role: Title }
+    structure: { labelled: true }
+  - name: learning-outcomes
+    element: aside
+    class: learning-outcomes
+    kind: section
+    meaning: { epub_type: learning-outcomes }
+    description: The outcomes a chapter assesses.
+    style: { feature: Learning Outcomes, role: Title }
+    structure: { labelled: true }
+  - name: practice
+    element: aside
+    class: practice
+    kind: section
+    meaning: { epub_type: practice }
+    description: A practice exercise.
+    style: { feature: Practice, role: Title }
+    structure: { labelled: true }
+  - name: case-study
+    element: aside
+    class: case-study
+    kind: section
+    meaning: { epub_type: case-study }
+    description: "A case study (the Structural Semantics Vocabulary's term)."
+    style: { feature: Case Study, role: Title }
+    structure: { labelled: true }
   - name: footnote
     element: aside
     class: footnote
@@ -175,68 +792,362 @@ vocabulary:
         message: A note's first link is a backlink to its reference.
         severity: failure
         citation: DPUB-ARIA 1.1 doc-backlink; DAISY Knowledge Base html/notes
-  - { name: pullquote, element: aside, class: pullquote, kind: section, meaning: { epub_type: pullquote, role: doc-pullquote }, description: "A pull quote, repeating text from the page.", style: { role: Pull Quote }, structure: { labelled: true } }
+  - name: pullquote
+    element: aside
+    class: pullquote
+    kind: section
+    meaning: { epub_type: pullquote, role: doc-pullquote }
+    description: "A pull quote, repeating text from the page."
+    style: { role: Pull Quote }
+    structure: { labelled: true }
 
   # ------------------------------------------------------------- block content
-  - { name: text, element: p, class: text, kind: paragraph, description: An indented body paragraph., style: { role: Text } }
-  - { name: text-first, element: p, class: text-first, kind: paragraph, description: "The first paragraph after a heading or a block, set full out.", style: { role: Text, modifier: First } }
-  - { name: text-break, element: p, class: text-break, kind: paragraph, description: A full-out paragraph after a space break., style: { role: Text, modifier: Break } }
-  - { name: block, element: p, class: block, kind: paragraph, description: An indented block., style: { role: Block } }
-  - { name: quote, element: blockquote, kind: section, description: "A block quotation of one or more paragraphs, opened and closed in the manuscript.", style: { role: Quote } }
-  - { name: block-quote, element: p, class: block-quote, kind: paragraph, description: A paragraph of a block quotation., style: { role: Block Quote } }
-  - { name: block-equation, element: p, class: block-equation, kind: paragraph, description: "A display equation: a MathML math element, display block.", style: { role: Block Equation } }
-  - { name: poetry-title, element: p, class: poetry-title, kind: paragraph, description: The title of a poem., style: { role: Poetry Title } }
-  - { name: poetry-1, element: p, class: poetry-1, kind: paragraph, description: A line of verse., style: { role: Poetry 1 } }
-  - { name: poetry-1-break, element: p, class: poetry-1-break, kind: paragraph, description: The first line of a stanza., style: { role: Poetry 1, modifier: Break } }
-  - { name: poetry-2, element: p, class: poetry-2, kind: paragraph, description: An indented line of verse., style: { role: Poetry 2 } }
-  - { name: poetry-2-break, element: p, class: poetry-2-break, kind: paragraph, description: The first indented line of a stanza., style: { role: Poetry 2, modifier: Break } }
-  - { name: poetry-credits, element: p, class: poetry-credits, kind: paragraph, meaning: { epub_type: credits, role: doc-credits }, description: The source of a poem., style: { role: Poetry Credits } }
-  - { name: dialogue-title, element: p, class: dialogue-title, kind: paragraph, description: The title of a dialogue., style: { role: Dialogue Title } }
-  - { name: dialogue-1, element: p, class: dialogue-1, kind: paragraph, description: A speech., style: { role: Dialogue 1 } }
-  - { name: dialogue-2, element: p, class: dialogue-2, kind: paragraph, description: An indented speech., style: { role: Dialogue 2 } }
-  - { name: dialogue-break, element: p, class: dialogue-break, kind: paragraph, description: A speech after a break., style: { role: Dialogue Break } }
-  - { name: signature, element: p, class: signature, kind: paragraph, description: "A signature at the end of a section, lines by br.", style: { role: Signature } }
-  - { name: source, element: p, class: source, kind: paragraph, meaning: { epub_type: credits, role: doc-credits }, description: A source line., style: { role: Source } }
-  - { name: columns, element: div, class: columns, kind: section, description: "A multi-column block, such as addresses on a copyright page.", style: { role: Columns }, structure: { allowed_children: [column] } }
-  - { name: column, element: div, class: column, kind: section, description: One column of a multi-column block., style: { role: Column }, structure: { parents: [columns] } }
+  - name: text
+    element: p
+    class: text
+    kind: paragraph
+    description: An indented body paragraph.
+    style: { role: Text }
+  - name: text-first
+    element: p
+    class: text-first
+    kind: paragraph
+    description: "The first paragraph after a heading or a block, set full out."
+    style: { role: Text, modifier: First }
+  - name: text-break
+    element: p
+    class: text-break
+    kind: paragraph
+    description: A full-out paragraph after a space break.
+    style: { role: Text, modifier: Break }
+  - name: block
+    element: p
+    class: block
+    kind: paragraph
+    description: An indented block.
+    style: { role: Block }
+  - name: quote
+    element: blockquote
+    kind: section
+    description: "A block quotation of one or more paragraphs, opened and closed in the manuscript."
+    style: { role: Quote }
+  - name: block-quote
+    element: p
+    class: block-quote
+    kind: paragraph
+    description: A paragraph of a block quotation.
+    style: { role: Block Quote }
+  - name: block-equation
+    element: p
+    class: block-equation
+    kind: paragraph
+    description: "A display equation: a MathML math element, display block."
+    style: { role: Block Equation }
+  - name: poetry-title
+    element: p
+    class: poetry-title
+    kind: paragraph
+    description: The title of a poem.
+    style: { role: Poetry Title }
+  - name: poetry-1
+    element: p
+    class: poetry-1
+    kind: paragraph
+    description: A line of verse.
+    style: { role: Poetry 1 }
+  - name: poetry-1-break
+    element: p
+    class: poetry-1-break
+    kind: paragraph
+    description: The first line of a stanza.
+    style: { role: Poetry 1, modifier: Break }
+  - name: poetry-2
+    element: p
+    class: poetry-2
+    kind: paragraph
+    description: An indented line of verse.
+    style: { role: Poetry 2 }
+  - name: poetry-2-break
+    element: p
+    class: poetry-2-break
+    kind: paragraph
+    description: The first indented line of a stanza.
+    style: { role: Poetry 2, modifier: Break }
+  - name: poetry-credits
+    element: p
+    class: poetry-credits
+    kind: paragraph
+    meaning: { epub_type: credits, role: doc-credits }
+    description: The source of a poem.
+    style: { role: Poetry Credits }
+  - name: dialogue-title
+    element: p
+    class: dialogue-title
+    kind: paragraph
+    description: The title of a dialogue.
+    style: { role: Dialogue Title }
+  - name: dialogue-1
+    element: p
+    class: dialogue-1
+    kind: paragraph
+    description: A speech.
+    style: { role: Dialogue 1 }
+  - name: dialogue-2
+    element: p
+    class: dialogue-2
+    kind: paragraph
+    description: An indented speech.
+    style: { role: Dialogue 2 }
+  - name: dialogue-break
+    element: p
+    class: dialogue-break
+    kind: paragraph
+    description: A speech after a break.
+    style: { role: Dialogue Break }
+  - name: signature
+    element: p
+    class: signature
+    kind: paragraph
+    description: "A signature at the end of a section, lines by br."
+    style: { role: Signature }
+  - name: source
+    element: p
+    class: source
+    kind: paragraph
+    meaning: { epub_type: credits, role: doc-credits }
+    description: A source line.
+    style: { role: Source }
+  - name: columns
+    element: div
+    class: columns
+    kind: section
+    description: "A multi-column block, such as addresses on a copyright page."
+    style: { role: Columns }
+    structure: { allowed_children: [column] }
+  - name: column
+    element: div
+    class: column
+    kind: section
+    description: One column of a multi-column block.
+    style: { role: Column }
+    structure: { parents: [columns] }
 
   # Lists: the composed pattern list-<kind>(-sub(-sub)?)?; each is a numbering style in Word and a named list in InDesign.
-  - { name: list-number, element: ol, class: list-number, kind: list, description: A numbered list., style: { role: List Number } }
-  - { name: list-number-sub, element: ol, class: list-number-sub, kind: list, description: A numbered list nested once., style: { role: List Number, modifier: Sub } }
-  - { name: list-number-sub-sub, element: ol, class: list-number-sub-sub, kind: list, description: A numbered list nested twice., style: { role: List Number, modifier: Sub Sub } }
-  - { name: list-alpha-upper, element: ol, class: list-alpha-upper, kind: list, description: "A list lettered A, B, C.", style: { role: List Alpha Upper } }
-  - { name: list-alpha-upper-sub, element: ol, class: list-alpha-upper-sub, kind: list, description: An upper-alpha list nested once., style: { role: List Alpha Upper, modifier: Sub } }
-  - { name: list-alpha-upper-sub-sub, element: ol, class: list-alpha-upper-sub-sub, kind: list, description: An upper-alpha list nested twice., style: { role: List Alpha Upper, modifier: Sub Sub } }
-  - { name: list-alpha-lower, element: ol, class: list-alpha-lower, kind: list, description: "A list lettered a, b, c.", style: { role: List Alpha Lower } }
-  - { name: list-alpha-lower-sub, element: ol, class: list-alpha-lower-sub, kind: list, description: A lower-alpha list nested once., style: { role: List Alpha Lower, modifier: Sub } }
-  - { name: list-alpha-lower-sub-sub, element: ol, class: list-alpha-lower-sub-sub, kind: list, description: A lower-alpha list nested twice., style: { role: List Alpha Lower, modifier: Sub Sub } }
-  - { name: list-roman-upper, element: ol, class: list-roman-upper, kind: list, description: "A list numbered I, II, III.", style: { role: List Roman Upper } }
-  - { name: list-roman-upper-sub, element: ol, class: list-roman-upper-sub, kind: list, description: An upper-roman list nested once., style: { role: List Roman Upper, modifier: Sub } }
-  - { name: list-roman-upper-sub-sub, element: ol, class: list-roman-upper-sub-sub, kind: list, description: An upper-roman list nested twice., style: { role: List Roman Upper, modifier: Sub Sub } }
-  - { name: list-roman-lower, element: ol, class: list-roman-lower, kind: list, description: "A list numbered i, ii, iii.", style: { role: List Roman Lower } }
-  - { name: list-roman-lower-sub, element: ol, class: list-roman-lower-sub, kind: list, description: A lower-roman list nested once., style: { role: List Roman Lower, modifier: Sub } }
-  - { name: list-roman-lower-sub-sub, element: ol, class: list-roman-lower-sub-sub, kind: list, description: A lower-roman list nested twice., style: { role: List Roman Lower, modifier: Sub Sub } }
-  - { name: list-legal, element: ol, class: list-legal, kind: list, description: "A list numbered 1, 1.1, 1.1.1.", style: { role: List Legal } }
-  - { name: list-legal-sub, element: ol, class: list-legal-sub, kind: list, description: A legal list nested once., style: { role: List Legal, modifier: Sub } }
-  - { name: list-legal-sub-sub, element: ol, class: list-legal-sub-sub, kind: list, description: A legal list nested twice., style: { role: List Legal, modifier: Sub Sub } }
-  - { name: list-unnumbered, element: ol, class: list-unnumbered, kind: list, description: "An ordered list whose numbers are not shown.", style: { role: List Unnumbered } }
-  - { name: list-unnumbered-sub, element: ol, class: list-unnumbered-sub, kind: list, description: An unnumbered list nested once., style: { role: List Unnumbered, modifier: Sub } }
-  - { name: list-unnumbered-sub-sub, element: ol, class: list-unnumbered-sub-sub, kind: list, description: An unnumbered list nested twice., style: { role: List Unnumbered, modifier: Sub Sub } }
-  - { name: list, element: ul, class: list, kind: list, description: An unordered list with no marker., style: { role: List } }
-  - { name: list-sub, element: ul, class: list-sub, kind: list, description: An unmarked list nested once., style: { role: List, modifier: Sub } }
-  - { name: list-sub-sub, element: ul, class: list-sub-sub, kind: list, description: An unmarked list nested twice., style: { role: List, modifier: Sub Sub } }
-  - { name: list-bullet, element: ul, class: list-bullet, kind: list, description: A bulleted list., style: { role: List Bullet } }
-  - { name: list-bullet-sub, element: ul, class: list-bullet-sub, kind: list, description: A bulleted list nested once., style: { role: List Bullet, modifier: Sub } }
-  - { name: list-bullet-sub-sub, element: ul, class: list-bullet-sub-sub, kind: list, description: A bulleted list nested twice., style: { role: List Bullet, modifier: Sub Sub } }
-  - { name: list-dash, element: ul, class: list-dash, kind: list, description: A list marked with dashes., style: { role: List Dash } }
-  - { name: list-dash-sub, element: ul, class: list-dash-sub, kind: list, description: A dashed list nested once., style: { role: List Dash, modifier: Sub } }
-  - { name: list-dash-sub-sub, element: ul, class: list-dash-sub-sub, kind: list, description: A dashed list nested twice., style: { role: List Dash, modifier: Sub Sub } }
-  - { name: list-tick, element: ul, class: list-tick, kind: list, description: A list marked with ticks., style: { role: List Tick } }
-  - { name: list-tick-sub, element: ul, class: list-tick-sub, kind: list, description: A ticked list nested once., style: { role: List Tick, modifier: Sub } }
-  - { name: list-tick-sub-sub, element: ul, class: list-tick-sub-sub, kind: list, description: A ticked list nested twice., style: { role: List Tick, modifier: Sub Sub } }
-  - { name: list-legal-number, element: span, class: list-legal-number, kind: character, description: "A hand-set legal number, emitted by a renderer for a target without CSS counters. Generated, never typed." }
-  - { name: list-definition, element: dl, class: list-definition, kind: list, description: A stacked term list., style: { role: List Definition } }
-  - { name: list-term, element: dl, class: list-term, kind: list, description: A two-column term list., style: { role: List Term } }
+  - name: list-number
+    element: ol
+    class: list-number
+    kind: list
+    description: A numbered list.
+    style: { role: List Number }
+  - name: list-number-sub
+    element: ol
+    class: list-number-sub
+    kind: list
+    description: A numbered list nested once.
+    style: { role: List Number, modifier: Sub }
+  - name: list-number-sub-sub
+    element: ol
+    class: list-number-sub-sub
+    kind: list
+    description: A numbered list nested twice.
+    style: { role: List Number, modifier: Sub Sub }
+  - name: list-alpha-upper
+    element: ol
+    class: list-alpha-upper
+    kind: list
+    description: "A list lettered A, B, C."
+    style: { role: List Alpha Upper }
+  - name: list-alpha-upper-sub
+    element: ol
+    class: list-alpha-upper-sub
+    kind: list
+    description: An upper-alpha list nested once.
+    style: { role: List Alpha Upper, modifier: Sub }
+  - name: list-alpha-upper-sub-sub
+    element: ol
+    class: list-alpha-upper-sub-sub
+    kind: list
+    description: An upper-alpha list nested twice.
+    style: { role: List Alpha Upper, modifier: Sub Sub }
+  - name: list-alpha-lower
+    element: ol
+    class: list-alpha-lower
+    kind: list
+    description: "A list lettered a, b, c."
+    style: { role: List Alpha Lower }
+  - name: list-alpha-lower-sub
+    element: ol
+    class: list-alpha-lower-sub
+    kind: list
+    description: A lower-alpha list nested once.
+    style: { role: List Alpha Lower, modifier: Sub }
+  - name: list-alpha-lower-sub-sub
+    element: ol
+    class: list-alpha-lower-sub-sub
+    kind: list
+    description: A lower-alpha list nested twice.
+    style: { role: List Alpha Lower, modifier: Sub Sub }
+  - name: list-roman-upper
+    element: ol
+    class: list-roman-upper
+    kind: list
+    description: "A list numbered I, II, III."
+    style: { role: List Roman Upper }
+  - name: list-roman-upper-sub
+    element: ol
+    class: list-roman-upper-sub
+    kind: list
+    description: An upper-roman list nested once.
+    style: { role: List Roman Upper, modifier: Sub }
+  - name: list-roman-upper-sub-sub
+    element: ol
+    class: list-roman-upper-sub-sub
+    kind: list
+    description: An upper-roman list nested twice.
+    style: { role: List Roman Upper, modifier: Sub Sub }
+  - name: list-roman-lower
+    element: ol
+    class: list-roman-lower
+    kind: list
+    description: "A list numbered i, ii, iii."
+    style: { role: List Roman Lower }
+  - name: list-roman-lower-sub
+    element: ol
+    class: list-roman-lower-sub
+    kind: list
+    description: A lower-roman list nested once.
+    style: { role: List Roman Lower, modifier: Sub }
+  - name: list-roman-lower-sub-sub
+    element: ol
+    class: list-roman-lower-sub-sub
+    kind: list
+    description: A lower-roman list nested twice.
+    style: { role: List Roman Lower, modifier: Sub Sub }
+  - name: list-legal
+    element: ol
+    class: list-legal
+    kind: list
+    description: "A list numbered 1, 1.1, 1.1.1."
+    style: { role: List Legal }
+  - name: list-legal-sub
+    element: ol
+    class: list-legal-sub
+    kind: list
+    description: A legal list nested once.
+    style: { role: List Legal, modifier: Sub }
+  - name: list-legal-sub-sub
+    element: ol
+    class: list-legal-sub-sub
+    kind: list
+    description: A legal list nested twice.
+    style: { role: List Legal, modifier: Sub Sub }
+  - name: list-unnumbered
+    element: ol
+    class: list-unnumbered
+    kind: list
+    description: "An ordered list whose numbers are not shown."
+    style: { role: List Unnumbered }
+  - name: list-unnumbered-sub
+    element: ol
+    class: list-unnumbered-sub
+    kind: list
+    description: An unnumbered list nested once.
+    style: { role: List Unnumbered, modifier: Sub }
+  - name: list-unnumbered-sub-sub
+    element: ol
+    class: list-unnumbered-sub-sub
+    kind: list
+    description: An unnumbered list nested twice.
+    style: { role: List Unnumbered, modifier: Sub Sub }
+  - name: list
+    element: ul
+    class: list
+    kind: list
+    description: An unordered list with no marker.
+    style: { role: List }
+  - name: list-sub
+    element: ul
+    class: list-sub
+    kind: list
+    description: An unmarked list nested once.
+    style: { role: List, modifier: Sub }
+  - name: list-sub-sub
+    element: ul
+    class: list-sub-sub
+    kind: list
+    description: An unmarked list nested twice.
+    style: { role: List, modifier: Sub Sub }
+  - name: list-bullet
+    element: ul
+    class: list-bullet
+    kind: list
+    description: A bulleted list.
+    style: { role: List Bullet }
+  - name: list-bullet-sub
+    element: ul
+    class: list-bullet-sub
+    kind: list
+    description: A bulleted list nested once.
+    style: { role: List Bullet, modifier: Sub }
+  - name: list-bullet-sub-sub
+    element: ul
+    class: list-bullet-sub-sub
+    kind: list
+    description: A bulleted list nested twice.
+    style: { role: List Bullet, modifier: Sub Sub }
+  - name: list-dash
+    element: ul
+    class: list-dash
+    kind: list
+    description: A list marked with dashes.
+    style: { role: List Dash }
+  - name: list-dash-sub
+    element: ul
+    class: list-dash-sub
+    kind: list
+    description: A dashed list nested once.
+    style: { role: List Dash, modifier: Sub }
+  - name: list-dash-sub-sub
+    element: ul
+    class: list-dash-sub-sub
+    kind: list
+    description: A dashed list nested twice.
+    style: { role: List Dash, modifier: Sub Sub }
+  - name: list-tick
+    element: ul
+    class: list-tick
+    kind: list
+    description: A list marked with ticks.
+    style: { role: List Tick }
+  - name: list-tick-sub
+    element: ul
+    class: list-tick-sub
+    kind: list
+    description: A ticked list nested once.
+    style: { role: List Tick, modifier: Sub }
+  - name: list-tick-sub-sub
+    element: ul
+    class: list-tick-sub-sub
+    kind: list
+    description: A ticked list nested twice.
+    style: { role: List Tick, modifier: Sub Sub }
+  - name: list-legal-number
+    element: span
+    class: list-legal-number
+    kind: character
+    description: "A hand-set legal number, emitted by a renderer for a target without CSS counters. Generated, never typed."
+  - name: list-definition
+    element: dl
+    class: list-definition
+    kind: list
+    description: A stacked term list.
+    style: { role: List Definition }
+  - name: list-term
+    element: dl
+    class: list-term
+    kind: list
+    description: A two-column term list.
+    style: { role: List Term }
 
   # Figures and tables
   - name: figure
@@ -253,10 +1164,31 @@ vocabulary:
         message: A figure holds one image and a caption, and never a table.
         severity: failure
         citation: DAISY Knowledge Base html/figures; HTML figure element
-  - { name: figure-media, element: p, class: media, kind: paragraph, description: The paragraph that holds the figure's image., style: { feature: Figure, role: Media } }
-  - { name: figure-credits, element: p, class: credits, kind: paragraph, meaning: { epub_type: credits, role: doc-credits }, description: The credit line of a figure., style: { feature: Figure, role: Credits } }
-  - { name: figure-note, element: p, class: note, kind: paragraph, description: A note under a figure., style: { feature: Figure, role: Note } }
-  - { name: figure-alt, element: p, class: alt, kind: paragraph, description: "The alternative text, as typed in the manuscript; the converter moves it to the image's alt.", style: { feature: Figure, role: Alt } }
+  - name: figure-media
+    element: p
+    class: media
+    kind: paragraph
+    description: The paragraph that holds the figure's image.
+    style: { feature: Figure, role: Media }
+  - name: figure-credits
+    element: p
+    class: credits
+    kind: paragraph
+    meaning: { epub_type: credits, role: doc-credits }
+    description: The credit line of a figure.
+    style: { feature: Figure, role: Credits }
+  - name: figure-note
+    element: p
+    class: note
+    kind: paragraph
+    description: A note under a figure.
+    style: { feature: Figure, role: Note }
+  - name: figure-alt
+    element: p
+    class: alt
+    kind: paragraph
+    description: "The alternative text, as typed in the manuscript; the converter moves it to the image's alt."
+    style: { feature: Figure, role: Alt }
   - name: long-description
     element: details
     kind: object
@@ -282,12 +1214,42 @@ vocabulary:
         message: A table figure carries a caption.
         severity: warning
         citation: EPUB Structural Semantics Vocabulary lot; DAISY Knowledge Base navigation/toc
-  - { name: table-credits, element: p, class: credits, kind: paragraph, meaning: { epub_type: credits, role: doc-credits }, description: The credit line of a table., style: { feature: Table, role: Credits } }
-  - { name: table-note, element: p, class: note, kind: paragraph, description: A note under a table., style: { feature: Table, role: Note } }
-  - { name: table-head, element: p, class: head, kind: paragraph, description: A paragraph in a header cell., style: { feature: Table, role: Head } }
-  - { name: table-subhead, element: p, class: subhead, kind: paragraph, description: A subheading paragraph in a cell., style: { feature: Table, role: Subhead } }
-  - { name: table-text, element: p, class: text, kind: paragraph, description: A paragraph in a data cell., style: { feature: Table, role: Text } }
-  - { name: table-skip, element: p, class: table-skip, kind: paragraph, description: "The skip link before a table, to an id after it. Generated." }
+  - name: table-credits
+    element: p
+    class: credits
+    kind: paragraph
+    meaning: { epub_type: credits, role: doc-credits }
+    description: The credit line of a table.
+    style: { feature: Table, role: Credits }
+  - name: table-note
+    element: p
+    class: note
+    kind: paragraph
+    description: A note under a table.
+    style: { feature: Table, role: Note }
+  - name: table-head
+    element: p
+    class: head
+    kind: paragraph
+    description: A paragraph in a header cell.
+    style: { feature: Table, role: Head }
+  - name: table-subhead
+    element: p
+    class: subhead
+    kind: paragraph
+    description: A subheading paragraph in a cell.
+    style: { feature: Table, role: Subhead }
+  - name: table-text
+    element: p
+    class: text
+    kind: paragraph
+    description: A paragraph in a data cell.
+    style: { feature: Table, role: Text }
+  - name: table-skip
+    element: p
+    class: table-skip
+    kind: paragraph
+    description: "The skip link before a table, to an id after it. Generated."
   - name: table-wrapper
     element: div
     class: table
@@ -306,7 +1268,10 @@ vocabulary:
     description: "A data table, in its wrapper; thead and tbody as row groups; header cells scoped."
     style: { role: Table }
     structure: { parents: [table-wrapper] }
-  - { name: header-cell, element: th, kind: cell, description: "A header cell, scoped by the algorithm: colgroup, rowgroup, row or col." }
+  - name: header-cell
+    element: th
+    kind: cell
+    description: "A header cell, scoped by the algorithm: colgroup, rowgroup, row or col."
   - { name: data-cell, element: td, kind: cell, description: A data cell. }
 
   # ------------------------------------------------------------- audio and video
@@ -334,7 +1299,10 @@ vocabulary:
         message: A video has controls and a captions track with its language and label, and its transcript follows it, named by aria-details.
         severity: failure
         citation: WCAG 2.2 SC 1.2.2 (captions, prerecorded), SC 1.2.3 (audio description or media alternative)
-  - { name: media-track, element: track, kind: object, description: "A video's timed text track: WebVTT, kind captions, with srclang and label." }
+  - name: media-track
+    element: track
+    kind: object
+    description: "A video's timed text track: WebVTT, kind captions, with srclang and label."
   - name: transcript
     element: details
     class: transcript
@@ -348,14 +1316,49 @@ vocabulary:
         citation: WCAG 2.2 SC 1.2.1, SC 1.2.3 (media alternative); WAI-ARIA 1.2 aria-details
 
   # ------------------------------------------------------------- inline content
-  - { name: emphasis, element: i, kind: character, description: Emphasis (italic)., style: { role: Emphasis } }
-  - { name: strong, element: b, kind: character, description: Strong (bold)., style: { role: Strong } }
-  - { name: superscript, element: sup, kind: character, description: Superscript., style: { role: Superscript } }
-  - { name: subscript, element: sub, kind: character, description: Subscript., style: { role: Subscript } }
-  - { name: citation, element: cite, kind: character, description: The title of a cited work., style: { role: Citation } }
-  - { name: small-caps, element: span, class: small-caps, kind: character, description: Small capitals., style: { role: Small Caps } }
-  - { name: url, element: span, class: url, kind: character, description: "An external URL's text, inside its link, so a long URL can break.", style: { role: URL } }
-  - { name: url-no-link, element: span, class: url-no-link, kind: character, description: A URL left unlinked., style: { role: URL No Link } }
+  - name: emphasis
+    element: i
+    kind: character
+    description: Emphasis (italic).
+    style: { role: Emphasis }
+  - name: strong
+    element: b
+    kind: character
+    description: Strong (bold).
+    style: { role: Strong }
+  - name: superscript
+    element: sup
+    kind: character
+    description: Superscript.
+    style: { role: Superscript }
+  - name: subscript
+    element: sub
+    kind: character
+    description: Subscript.
+    style: { role: Subscript }
+  - name: citation
+    element: cite
+    kind: character
+    description: The title of a cited work.
+    style: { role: Citation }
+  - name: small-caps
+    element: span
+    class: small-caps
+    kind: character
+    description: Small capitals.
+    style: { role: Small Caps }
+  - name: url
+    element: span
+    class: url
+    kind: character
+    description: "An external URL's text, inside its link, so a long URL can break."
+    style: { role: URL }
+  - name: url-no-link
+    element: span
+    class: url-no-link
+    kind: character
+    description: A URL left unlinked.
+    style: { role: URL No Link }
   - name: note-ref
     element: span
     class: note-reference
@@ -368,8 +1371,17 @@ vocabulary:
         message: A note reference holds a link with role doc-noteref to its note.
         severity: failure
         citation: DPUB-ARIA 1.1 doc-noteref; DAISY Knowledge Base html/notes
-  - { name: equation-inline, element: span, class: equation-inline, kind: character, description: "An inline equation: a MathML math element, display inline.", style: { role: Equation Inline } }
-  - { name: default, element: span, class: default, kind: character, description: A plain run inside a styled item. }
+  - name: equation-inline
+    element: span
+    class: equation-inline
+    kind: character
+    description: "An inline equation: a MathML math element, display inline."
+    style: { role: Equation Inline }
+  - name: default
+    element: span
+    class: default
+    kind: character
+    description: A plain run inside a styled item.
   - name: language
     element: span
     class: lang
@@ -394,20 +1406,50 @@ vocabulary:
         message: A right-to-left run carries dir="rtl".
         severity: warning
         citation: WCAG 2.2 1.3.2; DAISY Knowledge Base html/dir
-  - { name: link, element: a, kind: character, description: "A link; internal links are fragment-only within a file and resolve. No class: a link's look is its context's." }
-  - { name: image-inline, element: img, class: image-inline, kind: object, description: An image in the line of text. }
-  - { name: image-left, element: img, class: image-left, kind: object, description: An image floated left. }
-  - { name: image-right, element: img, class: image-right, kind: object, description: An image floated right. }
-  - { name: image, element: img, kind: object, description: "An image: alt always; empty alt only when presentational; no title." }
-  - { name: equation, element: "m:math", kind: object, description: "An equation in MathML, display block or inline, with alttext; the source of every rendering." }
+  - name: link
+    element: a
+    kind: character
+    description: "A link; internal links are fragment-only within a file and resolve. No class: a link's look is its context's."
+  - name: image-inline
+    element: img
+    class: image-inline
+    kind: object
+    description: An image in the line of text.
+  - name: image-left
+    element: img
+    class: image-left
+    kind: object
+    description: An image floated left.
+  - name: image-right
+    element: img
+    class: image-right
+    kind: object
+    description: An image floated right.
+  - name: image
+    element: img
+    kind: object
+    description: "An image: alt always; empty alt only when presentational; no title."
+  - name: equation
+    element: "m:math"
+    kind: object
+    description: "An equation in MathML, display block or inline, with alttext; the source of every rendering."
 
   # ------------------------------------------- the reference scheme (docs/vocabulary-principles.md §5)
   # One generic mechanism for numerically indexed content: Bible verses, Stephanus pages, Bekker
   # numbers, book and line, legal sections. A vertical profile names its scheme, levels and
   # alias tables; the base names none.
-  - { name: milestone, element: "bps:milestone", kind: character, description: "An empty marker where a numbered unit starts or ends, anywhere in flow content: its canonical address as ref, its role start, end or number-only." }
-  - { name: reference-unit, element: "bps:unit", kind: section, description: "A container for a numbered unit that never crosses structure; equivalent to a start and end milestone pair." }
-  - { name: reference, element: "bps:ref", kind: character, description: "A reference-addressed link: a range or list of addresses in one scheme, resolved per text and edition at build." }
+  - name: milestone
+    element: "bps:milestone"
+    kind: character
+    description: "An empty marker where a numbered unit starts or ends, anywhere in flow content: its canonical address as ref, its role start, end or number-only."
+  - name: reference-unit
+    element: "bps:unit"
+    kind: section
+    description: "A container for a numbered unit that never crosses structure; equivalent to a start and end milestone pair."
+  - name: reference
+    element: "bps:ref"
+    kind: character
+    description: "A reference-addressed link: a range or list of addresses in one scheme, resolved per text and edition at build."
 
 metadata_policy:
   # Package metadata the base requires (docs/profile-format.md §4). Every value is a regular
@@ -482,14 +1524,30 @@ metadata_policy:
   # layer adds prohibitions, each with its reason and date.
   prohibited: []
   guidance:
-    - { source: EPUB 3.3, version: W3C Recommendation 2026-01-13, date: "2026-11-02", url: https://www.w3.org/TR/epub-33/ }
-    - { source: EPUB Accessibility 1.1, version: W3C Recommendation 2024-10-17, date: "2026-11-02", url: https://www.w3.org/TR/epub-a11y-11/ }
-    - { source: schema.org accessibility properties, date: "2026-11-02", url: https://schema.org/accessibilitySummary }
-    - { source: DAISY Knowledge Base, date: "2026-11-02", url: https://kb.daisy.org/publishing/docs/metadata/schema.org/ }
+    - source: EPUB 3.3
+      version: W3C Recommendation 2026-01-13
+      date: "2026-11-02"
+      url: https://www.w3.org/TR/epub-33/
+    - source: EPUB Accessibility 1.1
+      version: W3C Recommendation 2024-10-17
+      date: "2026-11-02"
+      url: https://www.w3.org/TR/epub-a11y-11/
+    - source: schema.org accessibility properties
+      date: "2026-11-02"
+      url: https://schema.org/accessibilitySummary
+    - source: DAISY Knowledge Base
+      date: "2026-11-02"
+      url: https://kb.daisy.org/publishing/docs/metadata/schema.org/
 stylesheets:
   # Each stylesheet's SHA-256 and version comment, recorded whenever the stylesheet is built.
-  house: { path: css/base.css, sha256: 7ed8665c70617c6bcc334dc441c8180d29e5b2cbfb3d63481d1d7f689a539d44, version: "bps-base.css 0.4.0 2026-11-04" }
-  fonts: { path: css/fonts.css, sha256: 835c71336fe90495ab9d524929d1599e033c0df9928eed66a2ce71c5601aef84, version: "bps-fonts.css 0.2.0 2026-11-02" }
+  house:
+    path: css/base.css
+    sha256: 7ed8665c70617c6bcc334dc441c8180d29e5b2cbfb3d63481d1d7f689a539d44
+    version: "bps-base.css 0.4.0 2026-11-04"
+  fonts:
+    path: css/fonts.css
+    sha256: 835c71336fe90495ab9d524929d1599e033c0df9928eed66a2ce71c5601aef84
+    version: "bps-fonts.css 0.2.0 2026-11-02"
   vendor: null
 templates:
   # Shortcuts and macros are stated here when the base has them; a house that wants them on a
@@ -505,7 +1563,9 @@ conditions:
   - { name: digital, kind: medium, description: Content that appears only in digital renderings. }
   # The target facet: a rendering declares the targets it is; a house adds its own.
   - { name: kindle, kind: target, description: Content only the Kindle rendering carries. }
-  - { name: adobe, kind: target, description: Content only the Adobe Digital Editions rendering carries. }
+  - name: adobe
+    kind: target
+    description: Content only the Adobe Digital Editions rendering carries.
   - { name: nook, kind: target, description: Content only the Nook rendering carries. }
   - { name: kobo, kind: target, description: Content only the Kobo rendering carries. }
   - { name: app, kind: target, description: "Content only an app export carries." }
@@ -580,7 +1640,10 @@ asserts:
   - id: struct.semantics.prohibited
     context: "*[@role or @epub:type]"
     parameters:
-      roles: { section: [doc-tip, doc-noteref, doc-backlink, doc-pagebreak], aside: [doc-notice, complementary], li: [doc-endnote] }
+      roles:
+        section: [doc-tip, doc-noteref, doc-backlink, doc-pagebreak]
+        aside: [doc-notice, complementary]
+        li: [doc-endnote]
       types: { section: [noteref, pagebreak], aside: [noteref, pagebreak] }
     test: >-
       let $r := $roles(local-name()), $t := $types(local-name())
@@ -634,7 +1697,11 @@ asserts:
     citation: WCAG 2.2 2.4.2 (page titled); DAISY Knowledge Base html/title
   - id: struct.frontmatter.order
     context: "h:section"
-    parameters: { order: [series-page, title-page, dedication], copyright-page: copyright, copyright: front, body: [part, chapter, bodymatter] }
+    parameters:
+      order: [series-page, title-page, dedication]
+      copyright-page: copyright
+      copyright: front
+      body: [part, chapter, bodymatter]
     test: >-
       let $c := tokenize(@class), $k := ($c[. = $order])[1]
       return (empty($k) or (let $i := index-of($order, $k)[1]
@@ -755,81 +1822,111 @@ audit:
       citation: EPUB 3.3 §5.5; EPUB Accessibility 1.1 §2.2 (discovery metadata); schema.org accessibility properties
       severity: failure
       weight: 3
-      fixtures: { failing: checks/pkg.metadata.required/failing, passing: checks/pkg.metadata.required/passing }
+      fixtures:
+        failing: checks/pkg.metadata.required/failing
+        passing: checks/pkg.metadata.required/passing
     - id: pkg.metadata.identifier
       purpose: "package/@unique-identifier names a dc:identifier; an ISBN identifier is a urn:isbn: value or refined by identifier-type."
       citation: "EPUB 3.3 \u00a75.4 (the package element), \u00a75.5.3.1.1 (the dc:identifier element)"
       severity: failure
       weight: 3
-      fixtures: { failing: checks/pkg.metadata.identifier/failing, passing: checks/pkg.metadata.identifier/passing }
+      fixtures:
+        failing: checks/pkg.metadata.identifier/failing
+        passing: checks/pkg.metadata.identifier/passing
     - id: pkg.metadata.modified
       purpose: "One dcterms:modified, naming a real date and time (its presence and form are the metadata policy's)."
       citation: EPUB 3.3 §5.5.5 (last modified date)
       severity: failure
       weight: 2
-      fixtures: { failing: checks/pkg.metadata.modified/failing, passing: checks/pkg.metadata.modified/passing }
+      fixtures:
+        failing: checks/pkg.metadata.modified/failing
+        passing: checks/pkg.metadata.modified/passing
     - id: pkg.metadata.language
       purpose: "The package carries a well-formed xml:lang; every dc:language is a well-formed BCP 47 tag, and one the profile allows when it lists them."
       citation: "EPUB 3.3 \u00a75.5.3.1.3 (the dc:language element); BCP 47"
       severity: failure
       weight: 2
-      fixtures: { failing: checks/pkg.metadata.language/failing, passing: checks/pkg.metadata.language/passing }
+      fixtures:
+        failing: checks/pkg.metadata.language/failing
+        passing: checks/pkg.metadata.language/passing
     - id: pkg.metadata.date
       purpose: "One dc:date, a W3C-DTF date."
       citation: "EPUB 3.3 \u00a75.5.3.2 (the dc:date element)"
       severity: warning
       weight: 1
-      fixtures: { failing: checks/pkg.metadata.date/failing, passing: checks/pkg.metadata.date/passing }
+      fixtures:
+        failing: checks/pkg.metadata.date/failing
+        passing: checks/pkg.metadata.date/passing
     - id: pkg.metadata.meta-property
       purpose: An unprefixed meta property is reserved by EPUB 3.3; a prefixed one uses a reserved or declared prefix.
       citation: "EPUB 3.3 \u00a75.5.1 (vocabulary association), Appendix D.1 (reserved prefixes), D.3 (meta properties)"
       severity: failure
       weight: 2
-      fixtures: { failing: checks/pkg.metadata.meta-property/failing, passing: checks/pkg.metadata.meta-property/passing }
+      fixtures:
+        failing: checks/pkg.metadata.meta-property/failing
+        passing: checks/pkg.metadata.meta-property/passing
     - id: pkg.metadata.claims-vs-findings
       purpose: "The accessibility features claimed are borne out by the content: page break markers, MathML, an index, text alternatives."
       citation: "EPUB Accessibility 1.1 \u00a72.2 (discovery metadata); DAISY Knowledge Base, metadata/schema.org/accessibilityFeature"
       severity: failure
       weight: 2
-      fixtures: { failing: checks/pkg.metadata.claims-vs-findings/failing, passing: checks/pkg.metadata.claims-vs-findings/passing }
+      fixtures:
+        failing: checks/pkg.metadata.claims-vs-findings/failing
+        passing: checks/pkg.metadata.claims-vs-findings/passing
     - id: pkg.pagelist-source
       purpose: A page list exactly when the package declares the source of its pagination.
       citation: "EPUB 3.3 \u00a75.5.6 (source-of pagination); EPUB Accessibility 1.1 \u00a73.4.1 (page navigation); DAISY Knowledge Base, navigation/pagesrc"
       severity: failure
       weight: 2
-      fixtures: { failing: checks/pkg.pagelist-source/failing, passing: checks/pkg.pagelist-source/passing }
+      fixtures:
+        failing: checks/pkg.pagelist-source/failing
+        passing: checks/pkg.pagelist-source/passing
     - id: pkg.spine.cover-first
       purpose: "The cover's document is the first spine item, outside the linear order when it holds only the cover."
       citation: "EPUB 3.3 \u00a75.6.2 (the itemref element, linear); DAISY Knowledge Base, html/cover"
       severity: warning
       weight: 1
-      fixtures: { failing: checks/pkg.spine.cover-first/failing, passing: checks/pkg.spine.cover-first/passing }
+      fixtures:
+        failing: checks/pkg.spine.cover-first/failing
+        passing: checks/pkg.spine.cover-first/passing
     - id: pkg.metadata.conformsTo
       purpose: "Each EPUB Accessibility conformance claim is a string the specification defines; a certifier's credential or report refines the a11y:certifiedBy it names."
       citation: "EPUB Accessibility 1.1 \u00a73.5.2 (publication conformance), \u00a73.5.3 (evaluator information)"
-      parameters: { versions: ["1.1"], wcag: ["2.0", "2.1", "2.2"], allowed: [], require_certifier: false }
+      parameters:
+        versions: ["1.1"]
+        wcag: ["2.0", "2.1", "2.2"]
+        allowed: []
+        require_certifier: false
       severity: failure
       weight: 2
-      fixtures: { failing: checks/pkg.metadata.conformsTo/failing, passing: checks/pkg.metadata.conformsTo/passing }
+      fixtures:
+        failing: checks/pkg.metadata.conformsTo/failing
+        passing: checks/pkg.metadata.conformsTo/passing
     - id: pkg.metadata.summary
       purpose: "The accessibility summary is plain text, within the length limit, in the form the profile gives."
       citation: "EPUB Accessibility 1.1 \u00a72.2 (package metadata); DAISY Knowledge Base, metadata/schema.org/accessibilitySummary and ONIX code list 196 code 00 (often limited to 500 characters; read 2026-11-03)"
       parameters: { max_length: 500 }
       severity: warning
       weight: 1
-      fixtures: { failing: checks/pkg.metadata.summary/failing, passing: checks/pkg.metadata.summary/passing }
+      fixtures:
+        failing: checks/pkg.metadata.summary/failing
+        passing: checks/pkg.metadata.summary/passing
     - id: pkg.guide.consistent
       purpose: "A legacy guide or NCX, when a rendering carries one, agrees with the navigation document."
       citation: "EPUB 3.3 \u00a75.9.4 (the guide element), \u00a75.9.5 (NCX); a rendering for a target may carry them"
       severity: notice
       weight: 1
-      fixtures: { failing: checks/pkg.guide.consistent/failing, passing: checks/pkg.guide.consistent/passing }
+      fixtures:
+        failing: checks/pkg.guide.consistent/failing
+        passing: checks/pkg.guide.consistent/passing
     - id: pkg.manifest.fonts
       purpose: "Every font has a core font media type its bytes agree with, and a stylesheet refers to it."
       citation: "EPUB 3.3 \u00a73.2 (core media types: fonts)"
       severity: warning
       weight: 1
-      fixtures: { failing: checks/pkg.manifest.fonts/failing, passing: checks/pkg.manifest.fonts/passing }
+      fixtures:
+        failing: checks/pkg.manifest.fonts/failing
+        passing: checks/pkg.manifest.fonts/passing
     - id: cover.manifest
       purpose: One manifest item carries cover-image; it is an image the container holds.
       citation: EPUB 3.3 Appendix D.6.1 (the cover-image property)
@@ -861,14 +1958,18 @@ audit:
       parameters: { min_width: 625, min_height: 1000 }
       severity: warning
       weight: 1
-      fixtures: { failing: checks/cover.pixels.min/failing, passing: checks/cover.pixels.min/passing }
+      fixtures:
+        failing: checks/cover.pixels.min/failing
+        passing: checks/cover.pixels.min/passing
     - id: cover.pixels.max
       purpose: No side of the cover image exceeds the maximum, nor its pixel count the most a retailer takes inside the book.
       citation: "Kindle Direct Publishing help, cover image guidelines (no side over 10,000 pixels); Apple Books Asset Guide, Interior Image Requirements (no image within the EPUB, the interior cover included, over 5.6 million pixels); read 2026-11-03"
       parameters: { max_side: 10000, max_pixels: 5600000 }
       severity: warning
       weight: 1
-      fixtures: { failing: checks/cover.pixels.max/failing, passing: checks/cover.pixels.max/passing }
+      fixtures:
+        failing: checks/cover.pixels.max/failing
+        passing: checks/cover.pixels.max/passing
     - id: cover.dpi
       purpose: "The cover image states its density, at least 300 pixels per inch."
       citation: "Kindle Direct Publishing help, What criteria does my eBook's cover image need to meet? (a minimum resolution of 300 PPI); Amazon Kindle Publishing Guidelines 2026.3 \u00a74.1 (300 DPI/PPI minimum); read 2026-11-03"
@@ -887,13 +1988,17 @@ audit:
       citation: "EPUB Accessibility 1.1 \u00a72.4 (WCAG 2.4.5 multiple ways); DAISY Knowledge Base, navigation/toc"
       severity: failure
       weight: 2
-      fixtures: { failing: checks/nav.toc.complete/failing, passing: checks/nav.toc.complete/passing }
+      fixtures:
+        failing: checks/nav.toc.complete/failing
+        passing: checks/nav.toc.complete/passing
     - id: nav.toc.mirrors-interior
       purpose: "Where the content has its own contents section, the navigation document's contents holds every entry of it."
       citation: "DAISY Knowledge Base, navigation/toc"
       severity: warning
       weight: 2
-      fixtures: { failing: checks/nav.toc.mirrors-interior/failing, passing: checks/nav.toc.mirrors-interior/passing }
+      fixtures:
+        failing: checks/nav.toc.mirrors-interior/failing
+        passing: checks/nav.toc.mirrors-interior/passing
     - id: nav.toc.targets
       purpose: "Every navigation link names a file and fragment the publication has; a contents link names a section, nav or aside."
       citation: "EPUB 3.3 \u00a77.3 (navigation document content model); DAISY Knowledge Base, navigation/toc"
@@ -905,7 +2010,9 @@ audit:
       citation: "DAISY Knowledge Base, navigation/toc; EPUB 3.3 \u00a77.3 (nested lists)"
       severity: warning
       weight: 1
-      fixtures: { failing: checks/nav.toc.hierarchy/failing, passing: checks/nav.toc.hierarchy/passing }
+      fixtures:
+        failing: checks/nav.toc.hierarchy/failing
+        passing: checks/nav.toc.hierarchy/passing
     - id: nav.toc.hidden
       purpose: The contents nav is not hidden.
       citation: "EPUB 3.3 \u00a77.4.2 (the toc nav); DAISY Knowledge Base, navigation/toc"
@@ -918,31 +2025,41 @@ audit:
       parameters: { required: [bodymatter] }
       severity: failure
       weight: 2
-      fixtures: { failing: checks/nav.landmarks.present/failing, passing: checks/nav.landmarks.present/passing }
+      fixtures:
+        failing: checks/nav.landmarks.present/failing
+        passing: checks/nav.landmarks.present/passing
     - id: nav.pagelist.present
       purpose: "Where interior page breaks exist, a page-list nav exists and is complete."
       citation: EPUB Accessibility 1.1 §3.4.1 (page navigation); EPUB 3.3 §7.4.3 (the page-list nav)
       severity: failure
       weight: 2
-      fixtures: { failing: checks/nav.pagelist.present/failing, passing: checks/nav.pagelist.present/passing }
+      fixtures:
+        failing: checks/nav.pagelist.present/failing
+        passing: checks/nav.pagelist.present/passing
     - id: nav.pagelist.labels
       purpose: "Each page-list entry is labelled with its page break's bare page value."
       citation: "DAISY Knowledge Base, navigation/pagebreaks; EPUB Structural Semantics Vocabulary (pagebreak)"
       severity: failure
       weight: 1
-      fixtures: { failing: checks/nav.pagelist.labels/failing, passing: checks/nav.pagelist.labels/passing }
+      fixtures:
+        failing: checks/nav.pagelist.labels/failing
+        passing: checks/nav.pagelist.labels/passing
     - id: nav.pagelist.order
       purpose: "Page-list entries are in reading order, with page values rising."
       citation: "DAISY Knowledge Base, navigation/pagelist"
       severity: warning
       weight: 1
-      fixtures: { failing: checks/nav.pagelist.order/failing, passing: checks/nav.pagelist.order/passing }
+      fixtures:
+        failing: checks/nav.pagelist.order/failing
+        passing: checks/nav.pagelist.order/passing
     - id: nav.loi-lot.required
       purpose: Captioned figures and tables each have an entry in a loi or lot nav.
       citation: "EPUB Structural Semantics Vocabulary (loi, lot); DAISY Knowledge Base, navigation/toc (lists of figures and tables)"
       severity: failure
       weight: 2
-      fixtures: { failing: checks/nav.loi-lot.required/failing, passing: checks/nav.loi-lot.required/passing }
+      fixtures:
+        failing: checks/nav.loi-lot.required/failing
+        passing: checks/nav.loi-lot.required/passing
     - id: nav.backlinks
       purpose: No navigation link carries role doc-backlink.
       citation: DPUB-ARIA 1.1 (doc-backlink)
@@ -955,7 +2072,9 @@ audit:
       parameters: { formats: [jpeg, png, svg, gif] }
       severity: failure
       weight: 2
-      fixtures: { failing: checks/fig.image.format/failing, passing: checks/fig.image.format/passing }
+      fixtures:
+        failing: checks/fig.image.format/failing
+        passing: checks/fig.image.format/passing
     - id: fig.image.mode
       purpose: "Every raster image but the cover is RGB or greyscale; transparency is a notice."
       citation: "Amazon Kindle Publishing Guidelines 2026.3 \u00a711.4.1 (no image with a transparency; RGB, not CMYK); Apple Books Asset Guide, Interior Image Requirements (RGB); read 2026-11-03"
@@ -969,7 +2088,9 @@ audit:
       parameters: { max_pixels: 5600000 }
       severity: warning
       weight: 1
-      fixtures: { failing: checks/fig.image.pixels/failing, passing: checks/fig.image.pixels/passing }
+      fixtures:
+        failing: checks/fig.image.pixels/failing
+        passing: checks/fig.image.pixels/passing
     - id: fig.image.dpi
       purpose: "Every raster image's header can be read; one that cannot is a corrupt file."
       citation: "PNG (Third Edition) \u00a711.2.1 (IHDR); ITU-T T.81 \u00a7B.2.2 (frame header); GIF89a \u00a718 (logical screen descriptor)"
@@ -981,7 +2102,9 @@ audit:
       citation: "EPUB 3.3 \u00a76.2 (SVG content documents), \u00a73.2 (core media types: fonts); DAISY Knowledge Base, html/svg"
       severity: warning
       weight: 1
-      fixtures: { failing: checks/fig.image.svg-fonts/failing, passing: checks/fig.image.svg-fonts/passing }
+      fixtures:
+        failing: checks/fig.image.svg-fonts/failing
+        passing: checks/fig.image.svg-fonts/passing
     - id: css.identity
       purpose: "The linked house stylesheet is the one the profile hashes, after line-ending normalisation."
       citation: "The profile's stylesheets.house (the house stylesheet's identity)"
@@ -993,13 +2116,17 @@ audit:
       citation: "The profile's stylesheets.house (version)"
       severity: warning
       weight: 1
-      fixtures: { failing: checks/css.version-comment/failing, passing: checks/css.version-comment/passing }
+      fixtures:
+        failing: checks/css.version-comment/failing
+        passing: checks/css.version-comment/passing
     - id: css.vendor-extra
       purpose: A document links at most one stylesheet besides the house and fonts stylesheets.
       citation: "The profile's stylesheets.vendor (one additional stylesheet)"
       severity: failure
       weight: 1
-      fixtures: { failing: checks/css.vendor-extra/failing, passing: checks/css.vendor-extra/passing }
+      fixtures:
+        failing: checks/css.vendor-extra/failing
+        passing: checks/css.vendor-extra/passing
     - id: css.per-title
       purpose: "A title's own stylesheet is reported with its hash and the selectors the vocabulary does not reach."
       citation: "The profile's vocabulary (class lists)"
@@ -1015,7 +2142,10 @@ audit:
     - id: css.units
       purpose: "Font sizes are relative, rem only where the profile allows it, and media queries only for a medium a target allows."
       citation: "Amazon Kindle Publishing Guidelines 2026.3 \u00a711.3.4 (avoid fixed values such as points and pixels for font-size), Appendix D (the amzn-kf8 and amzn-mobi media types); WCAG 2.2 SC 1.4.4 (resize text); read 2026-11-03"
-      parameters: { absolute: [px, pt, pc, cm, mm, in, q], forbid_rem: false, media_queries: { kindle: [amzn-kf8, amzn-mobi] } }
+      parameters:
+        absolute: [px, pt, pc, cm, mm, in, q]
+        forbid_rem: false
+        media_queries: { kindle: [amzn-kf8, amzn-mobi] }
       severity: warning
       weight: 1
       fixtures: { failing: checks/css.units/failing, passing: checks/css.units/passing }
@@ -1030,7 +2160,9 @@ audit:
       citation: "XML 1.0 \u00a73.3.1 (validity constraint: ID); WAI-ARIA 1.2 (the ID reference list value type of aria-describedby, aria-details and aria-labelledby)"
       severity: failure
       weight: 2
-      fixtures: { failing: checks/struct.ids.unique/failing, passing: checks/struct.ids.unique/passing }
+      fixtures:
+        failing: checks/struct.ids.unique/failing
+        passing: checks/struct.ids.unique/passing
     - id: note.orphans
       purpose: "Every note has a note reference to it, and every note reference that resolves resolves to a note."
       citation: "DPUB-ARIA 1.1 (doc-noteref, doc-footnote); EPUB 3 Structural Semantics Vocabulary 1.1 (noteref, footnote, endnote); DAISY Knowledge Base, html/notes"
@@ -1042,7 +2174,9 @@ audit:
       citation: "EPUB 3.3 \u00a76.1 (XHTML content documents); WCAG 2.2 SC 2.4.4 (link purpose)"
       severity: failure
       weight: 2
-      fixtures: { failing: checks/link.internal.resolve/failing, passing: checks/link.internal.resolve/passing }
+      fixtures:
+        failing: checks/link.internal.resolve/failing
+        passing: checks/link.internal.resolve/passing
     - id: index.generated
       purpose: "Every index carries its generator's marker, and its text and locators are what the generator wrote."
       citation: "Book Production Schema indexing (an index is generated from its entries, never edited by hand); DPUB-ARIA 1.1 (doc-index)"

@@ -41,12 +41,30 @@ vocabulary:
         message: A listing holds one code listing and a caption, and no image.
         severity: failure
         citation: Book Production Press style guide (README.md, Code); HTML figure element
-  - { name: code-inline, element: code, kind: character, description: "Code in the running text: a value, an expression, a command.", style: { role: Code } }
-  - { name: code-name, element: code, class: code-name, kind: character, description: "The name of an element, attribute, class, field, check or style, in the running text.", style: { role: Code Name } }
-  - { name: code-path, element: code, class: code-path, kind: character, description: "A file or directory path, in the running text.", style: { role: Code Path } }
+  - name: code-inline
+    element: code
+    kind: character
+    description: "Code in the running text: a value, an expression, a command."
+    style: { role: Code }
+  - name: code-name
+    element: code
+    class: code-name
+    kind: character
+    description: "The name of an element, attribute, class, field, check or style, in the running text."
+    style: { role: Code Name }
+  - name: code-path
+    element: code
+    class: code-path
+    kind: character
+    description: "A file or directory path, in the running text."
+    style: { role: Code Path }
 
   # ------------------------------------------------------------------ terms and excerpts (house)
-  - { name: term, element: dfn, kind: character, description: "The defining instance of a term, linked to its glossary entry where the glossary has one.", style: { role: Term } }
+  - name: term
+    element: dfn
+    kind: character
+    description: "The defining instance of a term, linked to its glossary entry where the glossary has one."
+    style: { role: Term }
   - name: specification-excerpt
     element: blockquote
     class: specification
@@ -60,27 +78,68 @@ vocabulary:
         message: A specification excerpt gives its address in cite and ends with a source paragraph naming it.
         severity: failure
         citation: Book Production Press style guide (README.md, Quotation)
-  - { name: specification-text, element: p, class: text, kind: paragraph, description: A paragraph of a specification excerpt., style: { feature: Specification, role: Text } }
+  - name: specification-text
+    element: p
+    class: text
+    kind: paragraph
+    description: A paragraph of a specification excerpt.
+    style: { feature: Specification, role: Text }
 
   # ------------------------------------------------------------------ boxed matter (house)
-  - { name: conformance, element: aside, class: conformance, kind: section, description: "What conformance to the standard requires, as numbered statements, each a unit of the house's reference scheme.", style: { feature: Conformance, role: Title }, structure: { labelled: true } }
-  - { name: conformance-text, element: p, class: text, kind: paragraph, description: A paragraph of a conformance statement., style: { feature: Conformance, role: Text } }
-  - { name: advanced, element: aside, class: advanced, kind: section, description: "A passage a first reading may skip, marked in the margin in print and by its label in the EPUB.", style: { feature: Advanced, role: Title }, structure: { labelled: true } }
-  - { name: advanced-text, element: p, class: text, kind: paragraph, description: A paragraph of a passage a first reading may skip., style: { feature: Advanced, role: Text } }
-  - { name: specimen, element: aside, class: specimen, kind: section, description: "A vocabulary entry shown in use, in the reference part; it holds whatever flow the entry it shows may sit in.", style: { feature: Specimen, role: Title }, structure: { labelled: true } }
+  - name: conformance
+    element: aside
+    class: conformance
+    kind: section
+    description: "What conformance to the standard requires, as numbered statements, each a unit of the house's reference scheme."
+    style: { feature: Conformance, role: Title }
+    structure: { labelled: true }
+  - name: conformance-text
+    element: p
+    class: text
+    kind: paragraph
+    description: A paragraph of a conformance statement.
+    style: { feature: Conformance, role: Text }
+  - name: advanced
+    element: aside
+    class: advanced
+    kind: section
+    description: "A passage a first reading may skip, marked in the margin in print and by its label in the EPUB."
+    style: { feature: Advanced, role: Title }
+    structure: { labelled: true }
+  - name: advanced-text
+    element: p
+    class: text
+    kind: paragraph
+    description: A paragraph of a passage a first reading may skip.
+    style: { feature: Advanced, role: Text }
+  - name: specimen
+    element: aside
+    class: specimen
+    kind: section
+    description: "A vocabulary entry shown in use, in the reference part; it holds whatever flow the entry it shows may sit in."
+    style: { feature: Specimen, role: Title }
+    structure: { labelled: true }
 
 grammar:
   # The house's own elements (pre, code, dfn), written by hand in place of the base's empty
   # include point. Its SHA-256 is recorded beside its path, and pinned at release.
-  house: { path: profiles/book-production-press/grammar/house.rnc, sha256: f76380635f58e07cf4e692e16d5bc9654db6c20ebce1c47e7081ab4b1bf77723 }
+  house:
+    path: profiles/book-production-press/grammar/house.rnc
+    sha256: f76380635f58e07cf4e692e16d5bc9654db6c20ebce1c47e7081ab4b1bf77723
 
 stylesheets:
   # The house's own, in place of the base's: house.css is complete, the base's rules
   # compiled under the house's settings with the house's entries (css/house.scss), so a book
   # links it alone; fonts.css declares the base's two families and Source Code Pro. Each
   # stylesheet's SHA-256 and version comment, recorded whenever the stylesheet is built.
-  house: { path: profiles/book-production-press/css/house.css, sha256: 33d8e2e110a12aa6d070e250b737764f7015e5cf6be243e47bcc76132f480818, version: "book-production-press.css 0.2.0 2026-11-03" }
-  fonts: { path: profiles/book-production-press/css/fonts.css, sha256: 4258f57d4c3fcdeadf51bedfc8c9a908b6599647abd075aa72e00af21af70d8a, version: "book-production-press-fonts.css 0.2.0 2026-11-03" }
+  house:
+    path: profiles/book-production-press/css/house.css
+    sha256: 33d8e2e110a12aa6d070e250b737764f7015e5cf6be243e47bcc76132f480818
+    version: "book-production-press.css 0.2.0 2026-11-03"
+  fonts:
+    path: profiles/book-production-press/css/fonts.css
+    sha256: 4258f57d4c3fcdeadf51bedfc8c9a908b6599647abd075aa72e00af21af70d8a
+    version: "book-production-press-fonts.css 0.2.0 2026-11-03"
 
 templates:
   # The house's Word template, generated from the standard's saved skeleton with every style
@@ -126,7 +185,9 @@ conditions:
   # The edition facet, which the base leaves to a house: the first edition's statement on the
   # copyright page is conditional on it, so the exemplar uses conditional content by edition as
   # well as by medium.
-  - { name: edition-1, kind: edition, description: "Content that appears only in the first edition." }
+  - name: edition-1
+    kind: edition
+    description: "Content that appears only in the first edition."
 
 asserts: []
 
