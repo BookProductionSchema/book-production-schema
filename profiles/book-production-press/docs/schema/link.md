@@ -28,6 +28,7 @@ a =
     attr.semantic,
     attribute class { bps.class.a }?,
     attribute href { xsd:anyURI }?,
+    attribute aria-label { text }?,
     inline*
   }
 ```

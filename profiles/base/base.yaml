@@ -1878,8 +1878,8 @@ metadata_policy:
 stylesheets:
   house:
     path: css/base.css
-    sha256: e562be56d42a045c525fd8d3b599e99b23ddd0f98fd18935adeceb235d445a3b
-    version: "bps-base.css 0.4.0 2026-11-04"
+    sha256: ef45af049983e92a3feaf56d67f31bab440ad3d85d2bfefa6d871b346bb2e392
+    version: "bps-base.css 0.4.0 2026-11-08"
   fonts:
     path: css/fonts.css
     sha256: 835c71336fe90495ab9d524929d1599e033c0df9928eed66a2ce71c5601aef84

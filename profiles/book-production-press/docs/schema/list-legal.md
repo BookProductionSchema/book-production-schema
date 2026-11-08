@@ -22,11 +22,13 @@ A list numbered 1, 1.1, 1.1.1.
 
 ```css
 ol.list-legal {
-  list-style-type: decimal;
+  list-style-type: none;
+  padding-left: 0;
+  counter-reset: legal;
 }
 
 ol.list-legal ol.list-legal {
-  list-style-type: decimal;
+  padding-left: 1.5em;
 }
 ```
 

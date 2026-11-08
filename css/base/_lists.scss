@@ -27,11 +27,28 @@ ol.list-number {
   }
 }
 
+// A legal list numbers its items by their whole path (1, 1.1, 1.1.1), set as running text
+// before the item. Where CSS counters are drawn the hand-set number (span.list-legal-number,
+// for a target without counters) is not shown as well.
 ol.list-legal {
-  list-style-type: decimal;
+  list-style-type: none;
+  padding-left: 0;
+  counter-reset: legal;
+
+  > li {
+    counter-increment: legal;
+
+    &::before {
+      content: counters(legal, ".") " ";
+    }
+  }
 
   ol.list-legal {
-    list-style-type: decimal;
+    padding-left: 1.5em;
+  }
+
+  span.list-legal-number {
+    display: none;
   }
 }
 

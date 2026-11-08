@@ -23,6 +23,11 @@ figure.table > figcaption.caption {
   text-indent: 0;
   margin: 0.5em 0 0 0;
 }
+
+figure.figure > figcaption.caption:first-child,
+figure.table > figcaption.caption:first-child {
+  margin: 0 0 0.5em 0;
+}
 ```
 
 ## Content model

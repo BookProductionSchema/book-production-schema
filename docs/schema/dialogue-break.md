@@ -15,6 +15,8 @@ A speech after a break.
 ```css
 p.dialogue-break {
   margin-top: 0.7em;
+  margin-left: 2em;
+  text-indent: -2em;
 }
 ```
 

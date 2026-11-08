@@ -301,12 +301,14 @@ span = element span { span.attrs, attribute class { bps.class.span }?, span.cont
 # A page marker may stand between blocks as well as inside a paragraph.
 pagebreak.block = span
 
+# A link whose text is a symbol (a note's backlink, an arrow) names itself for a reader.
 a =
   element a {
     attr.common,
     attr.semantic,
     attribute class { bps.class.a }?,
     attribute href { xsd:anyURI }?,
+    attribute aria-label { text }?,
     inline*
   }
 

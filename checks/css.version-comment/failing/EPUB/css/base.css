@@ -107,6 +107,8 @@ p.dialogue-2 {
 
 p.dialogue-break {
   margin-top: 0.7em;
+  margin-left: 2em;
+  text-indent: -2em;
 }
 
 div.columns {
@@ -432,6 +434,10 @@ figure.table > figcaption.caption {
   text-indent: 0;
   margin: 0.5em 0 0 0;
 }
+figure.figure > figcaption.caption:first-child,
+figure.table > figcaption.caption:first-child {
+  margin: 0 0 0.5em 0;
+}
 figure.figure > p.credits,
 figure.figure > p.note,
 figure.table > p.credits,
@@ -585,10 +591,21 @@ ol.list-number ol.list-number ol.list-number {
 }
 
 ol.list-legal {
-  list-style-type: decimal;
+  list-style-type: none;
+  padding-left: 0;
+  counter-reset: legal;
+}
+ol.list-legal > li {
+  counter-increment: legal;
+}
+ol.list-legal > li::before {
+  content: counters(legal, ".") " ";
 }
 ol.list-legal ol.list-legal {
-  list-style-type: decimal;
+  padding-left: 1.5em;
+}
+ol.list-legal span.list-legal-number {
+  display: none;
 }
 
 ol.list-alpha-upper {

@@ -9,6 +9,14 @@ A hand-set legal number, emitted by a renderer for a target without CSS counters
 | Selector | `span.list-legal-number` |
 | Kind | character |
 
+## CSS
+
+```css
+ol.list-legal span.list-legal-number {
+  display: none;
+}
+```
+
 ## Content model
 
 From `grammar/base.rnc`; the classes it may carry are `bps.class.*` in `grammar/classes.rnc`.

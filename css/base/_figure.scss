@@ -12,6 +12,11 @@ figure.table {
     @include caption;
   }
 
+  // A caption that opens its figure stands above the image.
+  > figcaption.caption:first-child {
+    margin: 0 0 0.5em 0;
+  }
+
   > p.credits,
   > p.note {
     @include caption;
