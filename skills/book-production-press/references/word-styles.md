@@ -15,6 +15,7 @@ A section is opened in a manuscript by any of three marks, recognised in any doc
 | Code | Opening style (outline level) | Produces | Heading | Attributes | Within |
 |---|---|---|---|---|---|
 | `<cover>` | none: the code, or a break | `section.cover` |  | `aria-label` or `aria-labelledby` | anywhere sections may be |
+| `<endorsements>` | `Endorsements Title` (2) | `section.endorsements` | `h*.title` | `epub:type="frontmatter"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
 | `<half-title>` | none: the code, or a break | `section.half-title` |  | `epub:type="halftitlepage"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
 | `<series-page>` | `Series Page Title` (2) | `section.series-page` | `h*.title` | `epub:type="seriespage"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
 | `<title-page>` | `Title Page Title` (2) | `section.title-page` | `h*.title` | `epub:type="titlepage"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
@@ -24,43 +25,42 @@ A section is opened in a manuscript by any of three marks, recognised in any doc
 | `<colophon>` | none: the code, or a break | `section.colophon` |  | `epub:type="colophon"`, `role="doc-colophon"`, `aria-label` or `aria-labelledby` | `copyright` |
 | `<dedication>` | none: the code, or a break | `section.dedication` |  | `epub:type="dedication"`, `role="doc-dedication"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
 | `<epigraph>` | none: the code, or a break | `section.epigraph` |  | `epub:type="epigraph"`, `role="doc-epigraph"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
-| `<endorsements>` | `Endorsements Title` (2) | `section.endorsements` | `h*.title` | `epub:type="frontmatter"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
-| `<foreword>` | `Foreword Title` (2) | `section.foreword` | `h*.title` | `epub:type="foreword"`, `role="doc-foreword"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
-| `<preface>` | `Preface Title` (2) | `section.preface` | `h*.title` | `epub:type="preface"`, `role="doc-preface"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
-| `<acknowledgements>` | `Acknowledgements Title` (2) | `section.acknowledgements` | `h*.title` | `epub:type="acknowledgments"`, `role="doc-acknowledgments"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
-| `<introduction>` | `Introduction Title` (2) | `section.introduction` | `h*.title` | `epub:type="introduction"`, `role="doc-introduction"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
-| `<prologue>` | `Prologue Title` (2) | `section.prologue` | `h*.title` | `epub:type="prologue"`, `role="doc-prologue"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
-| `<contributors>` | `Contributors Title` (2) | `section.contributors` | `h*.title` | `epub:type="contributors"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
-| `<about-the-author>` | `About the Author Title` (2) | `section.about-the-author` | `h*.title` | `epub:type="contributors"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
-| `<abbreviations>` | `Abbreviations Title` (2) | `section.abbreviations` | `h*.title` | `epub:type="glossary"`, `role="doc-glossary"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
-| `<chronology>` | `Chronology Title` (2) | `section.chronology` | `h*.title` | `epub:type="frontmatter"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
-| `<front-matter>` | `Front Matter Title` (1) | `section.front-matter` | `h*.title` | `epub:type="frontmatter"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
 | `<toc>` | `TOC Title` (2) | `nav.toc` | `h*.title` | `epub:type="toc"`, `role="doc-toc"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
 | `<loi>` | `LOI Title` (2) | `nav.loi` | `h*.title` | `epub:type="loi"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
 | `<lot>` | `LOT Title` (2) | `nav.lot` | `h*.title` | `epub:type="lot"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
 | `<loa>` | `LOA Title` (2) | `nav.loa` | `h*.title` | `epub:type="loa"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
 | `<lov>` | `LOV Title` (2) | `nav.lov` | `h*.title` | `epub:type="lov"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
+| `<foreword>` | `Foreword Title` (2) | `section.foreword` | `h*.title` | `epub:type="foreword"`, `role="doc-foreword"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
+| `<preface>` | `Preface Title` (2) | `section.preface` | `h*.title` | `epub:type="preface"`, `role="doc-preface"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
+| `<acknowledgements>` | `Acknowledgements Title` (2) | `section.acknowledgements` | `h*.title` | `epub:type="acknowledgments"`, `role="doc-acknowledgments"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
+| `<introduction>` | `Introduction Title` (2) | `section.introduction` | `h*.title` | `epub:type="introduction"`, `role="doc-introduction"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
+| `<abbreviations>` | `Abbreviations Title` (2) | `section.abbreviations` | `h*.title` | `epub:type="glossary"`, `role="doc-glossary"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
+| `<chronology>` | `Chronology Title` (2) | `section.chronology` | `h*.title` | `epub:type="frontmatter"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
+| `<front-matter>` | `Front Matter Title` (1) | `section.front-matter` | `h*.title` | `epub:type="frontmatter"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
+| `<prologue>` | `Prologue Title` (2) | `section.prologue` | `h*.title` | `epub:type="prologue"`, `role="doc-prologue"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
 | `<part>` | `Part Title` (1) | `section.part` | `h*.title` | `epub:type="part"`, `role="doc-part"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
 | `<part-toc>` | `Part TOC Title` (3) | `nav.part-toc` | `h*.title` | `aria-label` or `aria-labelledby` | `part` |
 | `<chapter>` | `Chapter Title` (2) | `section.chapter` | `h*.title` | `epub:type="chapter"`, `role="doc-chapter"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
+| `<summary>` | `Summary Title` (3) | `section.summary` | `h*.title` | `aria-label` or `aria-labelledby` | `chapter` |
+| `<review>` | `Review Title` (3) | `section.review` | `h*.title` | `aria-label` or `aria-labelledby` | `chapter` |
+| `<questions>` | `Questions Title` (3) | `section.questions` | `h*.title` | `epub:type="assessments"`, `aria-label` or `aria-labelledby` | `chapter` |
+| `<further-reading>` | `Further Reading Title` (3) | `section.further-reading` | `h*.title` | `aria-label` or `aria-labelledby` | `chapter` |
+| `<chapter-endnotes>` | `Chapter Endnotes Title` (3) | `section.chapter-endnotes` | `h*.title` | `epub:type="endnotes"`, `role="doc-endnotes"`, `aria-label` or `aria-labelledby` | `chapter` |
+| `<chapter-references>` | `Chapter References Title` (3) | `section.chapter-references` | `h*.title` | `epub:type="bibliography"`, `role="doc-bibliography"`, `aria-label` or `aria-labelledby` | `chapter` |
 | `<conclusion>` | `Conclusion Title` (2) | `section.conclusion` | `h*.title` | `epub:type="conclusion"`, `role="doc-conclusion"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
 | `<epilogue>` | `Epilogue Title` (2) | `section.epilogue` | `h*.title` | `epub:type="epilogue"`, `role="doc-epilogue"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
 | `<afterword>` | `Afterword Title` (2) | `section.afterword` | `h*.title` | `epub:type="afterword"`, `role="doc-afterword"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
-| `<section>` | `Head A` (4), `Head B` (5), `Head C` (6) or `Head D` (7) | `section.section` | `h*.head-a`, `h*.head-b`, `h*.head-c`, `h*.head-d` | `aria-label` or `aria-labelledby` | anywhere sections may be |
-| `<chapter-endnotes>` | `Chapter Endnotes Title` (3) | `section.chapter-endnotes` | `h*.title` | `epub:type="endnotes"`, `role="doc-endnotes"`, `aria-label` or `aria-labelledby` | `chapter` |
-| `<chapter-references>` | `Chapter References Title` (3) | `section.chapter-references` | `h*.title` | `epub:type="bibliography"`, `role="doc-bibliography"`, `aria-label` or `aria-labelledby` | `chapter` |
-| `<questions>` | `Questions Title` (3) | `section.questions` | `h*.title` | `epub:type="assessments"`, `aria-label` or `aria-labelledby` | `chapter` |
-| `<review>` | `Review Title` (3) | `section.review` | `h*.title` | `aria-label` or `aria-labelledby` | `chapter` |
-| `<summary>` | `Summary Title` (3) | `section.summary` | `h*.title` | `aria-label` or `aria-labelledby` | `chapter` |
-| `<further-reading>` | `Further Reading Title` (3) | `section.further-reading` | `h*.title` | `aria-label` or `aria-labelledby` | `chapter` |
 | `<appendix>` | `Appendix Title` (2) | `section.appendix` | `h*.title` | `epub:type="appendix"`, `role="doc-appendix"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
+| `<answers>` | `Answers Title` (2) | `section.answers` | `h*.title` | `epub:type="answers"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
 | `<endnotes>` | `Endnotes Title` (2) | `section.endnotes` | `h*.title` | `epub:type="endnotes"`, `role="doc-endnotes"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
 | `<glossary>` | `Glossary Title` (2) | `section.glossary` | `h*.title` | `epub:type="glossary"`, `role="doc-glossary"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
 | `<bibliography>` | `Bibliography Title` (2) | `section.bibliography` | `h*.title` | `epub:type="bibliography"`, `role="doc-bibliography"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
-| `<answers>` | `Answers Title` (2) | `section.answers` | `h*.title` | `epub:type="answers"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
+| `<contributors>` | `Contributors Title` (2) | `section.contributors` | `h*.title` | `epub:type="contributors"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
 | `<index>` | `Index Title` (2) | `section.index` | `h*.title` | `epub:type="index"`, `role="doc-index"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
 | `<index-group>` | `Index Letter` (3) | `section.index-group` | `h*.letter` | `epub:type="index-group"`, `aria-label` or `aria-labelledby` | `index` |
+| `<about-the-author>` | `About the Author Title` (2) | `section.about-the-author` | `h*.title` | `epub:type="contributors"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
 | `<back-matter>` | `Back Matter Title` (1) | `section.back-matter` | `h*.title` | `epub:type="backmatter"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
+| `<section>` | `Head A` (4), `Head B` (5), `Head C` (6) or `Head D` (7) | `section.section` | `h*.head-a`, `h*.head-b`, `h*.head-c`, `h*.head-d` | `aria-label` or `aria-labelledby` | anywhere sections may be |
 | `<box>` | `Box Title` (3) | `aside.box` | `h*.title` | `aria-label` or `aria-labelledby` | anywhere sections may be |
 | `<tip>` | `Tip Title` (3) | `aside.tip` | `h*.title` | `epub:type="tip"`, `role="doc-tip"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
 | `<notice-box>` | `Notice Title` (3) | `aside.notice` | `h*.title` | `epub:type="notice"`, `role="note"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
@@ -69,8 +69,8 @@ A section is opened in a manuscript by any of three marks, recognised in any doc
 | `<learning-outcomes>` | `Learning Outcomes Title` (3) | `aside.learning-outcomes` | `h*.title` | `epub:type="learning-outcomes"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
 | `<practice>` | `Practice Title` (3) | `aside.practice` | `h*.title` | `epub:type="practice"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
 | `<case-study>` | `Case Study Title` (3) | `aside.case-study` | `h*.title` | `epub:type="case-study"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
-| `<footnote>` | none: the code, or a break | `aside.footnote` |  | `epub:type="footnote"`, `role="doc-footnote"` | anywhere sections may be |
 | `<pullquote>` | none: the code, or a break | `aside.pullquote` |  | `epub:type="pullquote"`, `role="doc-pullquote"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
+| `<footnote>` | none: the code, or a break | `aside.footnote` |  | `epub:type="footnote"`, `role="doc-footnote"` | anywhere sections may be |
 | `<conformance>` | `Conformance Title` (3) | `aside.conformance` | `h*.title` | `aria-label` or `aria-labelledby` | anywhere sections may be |
 | `<advanced>` | `Advanced Title` (3) | `aside.advanced` | `h*.title` | `aria-label` or `aria-labelledby` | anywhere sections may be |
 | `<specimen>` | `Specimen Title` (3) | `aside.specimen` | `h*.title` | `aria-label` or `aria-labelledby` | anywhere sections may be |
@@ -82,11 +82,11 @@ A group (paragraphs held together, with no place in the outline and no heading) 
 | Code | Produces | Members' styles | Attributes | Within |
 |---|---|---|---|---|
 | `<endnote>` | `li.endnote` | `Endnote Text` | `epub:type="endnote"` | `endnotes` |
-| `<quote>` | `blockquote` | none: the code |  | anywhere |
 | `<columns>` | `div.columns` | none: the code |  | anywhere |
-| `<figure>` | `figure.figure` | `Figure Caption`, `Figure Media`, `Figure Credits`, `Figure Note`, `Figure Alt` |  | anywhere |
+| `<quote>` | `blockquote` | none: the code |  | anywhere |
+| `<figure>` | `figure.figure` | `Figure Caption`, `Figure Media`, `Figure Alt`, `Figure Credits`, `Figure Note` |  | anywhere |
 | `<long-description>` | `details` | `Long Description Text` |  | anywhere |
-| `<table-figure>` | `figure.table` | `Table Caption`, `Table Credits`, `Table Note`, `Table Head`, `Table Subhead`, `Table Text` |  | anywhere |
+| `<table-figure>` | `figure.table` | `Table Caption`, `Table Head`, `Table Subhead`, `Table Text`, `Table Credits`, `Table Note` |  | anywhere |
 | `<listing>` | `figure.listing` | `Listing Caption` |  | anywhere |
 | `<specification-excerpt>` | `blockquote.specification` | `Specification Text` | `cite` (any value), `aria-label` or `aria-labelledby` | anywhere |
 
@@ -96,46 +96,47 @@ Each paragraph styled with one of these becomes the element and class given, ins
 
 | Word style | Produces | Within | Attributes |
 |---|---|---|---|
-| `Subtitle` | `p.subtitle` |  | `epub:type="subtitle"`, `role="doc-subtitle"` |
-| `Authors` | `p.authors` |  | `epub:type="contributors"` |
+| `Endorsements Text` | `p.text` | `section.endorsements` |  |
+| `Endorsements Credits` | `p.credits` | `section.endorsements` | `epub:type="credits"`, `role="doc-credits"` |
 | `Half Title Text` | `p.text` | `section.half-title` |  |
 | `Title Page Edition` | `p.edition` | `section.title-page` |  |
 | `Title Page Publisher` | `p.publisher` | `section.title-page` |  |
-| `Copyright Colophon` | `p.colophon` | `section.copyright` |  |
-| `Copyright CIP` | `p.cip` | `section.copyright` |  |
-| `Copyright Notice` | `p.notice` | `section.copyright` |  |
 | `Copyright Text` | `p.text` | `section.copyright` |  |
 | `Copyright Head` | `p.head` | `section.copyright` |  |
 | `Copyright Break` | `p.break` | `section.copyright` |  |
+| `Copyright Notice` | `p.notice` | `section.copyright` |  |
+| `Copyright CIP` | `p.cip` | `section.copyright` |  |
+| `Copyright Colophon` | `p.colophon` | `section.copyright` |  |
 | `Dedication Text` | `p.text` | `section.dedication` |  |
 | `Epigraph Text` | `p.text` | `section.epigraph` |  |
 | `Epigraph Credits` | `p.credits` | `section.epigraph` | `epub:type="credits"`, `role="doc-credits"` |
-| `Endorsements Text` | `p.text` | `section.endorsements` |  |
-| `Endorsements Credits` | `p.credits` | `section.endorsements` | `epub:type="credits"`, `role="doc-credits"` |
-| `TOC Part` | `li.part` | `nav.toc` |  |
 | `TOC Front` | `li.front` | `nav.toc` |  |
+| `TOC Part` | `li.part` | `nav.toc` |  |
 | `TOC Back` | `li.back` | `nav.toc` |  |
 | `Part Number` | `p.number` | `section.part` |  |
 | `Chapter Number` | `p.number` | `section.chapter` |  |
 | `Appendix Number` | `p.number` | `section.appendix` |  |
+| `Answers Text` | `p.text` | `section.answers` |  |
 | `Endnote Text` | `p.text` | `li.endnote` |  |
 | `Glossary Term` | `dt.term` | `section.glossary` | `role="term"` |
 | `Glossary Definition` | `dd.definition` | `section.glossary` | `role="definition"` |
 | `Bibliography Entry` | `p.entry` | `section.bibliography` | `epub:type="biblioentry"` |
-| `Answers Text` | `p.text` | `section.answers` |  |
-| `Box Text` | `p.text` | `aside.box` |  |
+| `Subtitle` | `p.subtitle` |  | `epub:type="subtitle"`, `role="doc-subtitle"` |
+| `Authors` | `p.authors` |  | `epub:type="contributors"` |
 | `Box Text First` | `p.text-first` | `aside.box` |  |
+| `Box Text` | `p.text` | `aside.box` |  |
 | `Tip Text` | `p.text` | `aside.tip` |  |
 | `Notice Text` | `p.text` | `aside.notice` |  |
 | `Warning Text` | `p.text` | `aside.warning` |  |
-| `Footnote Text` | `p.text` | `aside.footnote` |  |
 | `Pull Quote Text` | `p.text` | `aside.pullquote` |  |
-| `Text` | `p.text` |  |  |
+| `Footnote Text` | `p.text` | `aside.footnote` |  |
 | `Text First` | `p.text-first` |  |  |
+| `Text` | `p.text` |  |  |
 | `Text Break` | `p.text-break` |  |  |
 | `Block` | `p.block` |  |  |
+| `Signature` | `p.signature` |  |  |
+| `Source` | `p.source` |  | `epub:type="credits"`, `role="doc-credits"` |
 | `Block Quote` | `p.block-quote` |  |  |
-| `Block Equation` | `p.block-equation` |  |  |
 | `Poetry Title` | `p.poetry-title` |  |  |
 | `Poetry 1` | `p.poetry-1` |  |  |
 | `Poetry 1 Break` | `p.poetry-1-break` |  |  |
@@ -146,20 +147,19 @@ Each paragraph styled with one of these becomes the element and class given, ins
 | `Dialogue 1` | `p.dialogue-1` |  |  |
 | `Dialogue 2` | `p.dialogue-2` |  |  |
 | `Dialogue Break` | `p.dialogue-break` |  |  |
-| `Signature` | `p.signature` |  |  |
-| `Source` | `p.source` |  | `epub:type="credits"`, `role="doc-credits"` |
 | `Figure Caption` | `figcaption.caption` | `figure.figure` |  |
 | `Figure Media` | `p.media` | `figure.figure` |  |
+| `Figure Alt` | `p.alt` | `figure.figure` |  |
 | `Figure Credits` | `p.credits` | `figure.figure` | `epub:type="credits"`, `role="doc-credits"` |
 | `Figure Note` | `p.note` | `figure.figure` |  |
-| `Figure Alt` | `p.alt` | `figure.figure` |  |
 | `Long Description Text` | `p.text` | `details` |  |
 | `Table Caption` | `figcaption.caption` | `figure.table` |  |
-| `Table Credits` | `p.credits` | `figure.table` | `epub:type="credits"`, `role="doc-credits"` |
-| `Table Note` | `p.note` | `figure.table` |  |
 | `Table Head` | `p.head` | `figure.table` |  |
 | `Table Subhead` | `p.subhead` | `figure.table` |  |
 | `Table Text` | `p.text` | `figure.table` |  |
+| `Table Credits` | `p.credits` | `figure.table` | `epub:type="credits"`, `role="doc-credits"` |
+| `Table Note` | `p.note` | `figure.table` |  |
+| `Block Equation` | `p.block-equation` |  |  |
 | `Code Listing` | `pre.code-listing` |  |  |
 | `Listing Caption` | `figcaption.caption` | `figure.listing` |  |
 | `Specification Text` | `p.text` | `blockquote.specification` |  |
@@ -221,18 +221,18 @@ A list is a run of paragraphs in the list's level styles. Each paragraph is a `l
 |---|---|
 | `TOC Authors` | `nav.toc span.authors` |
 | `Table` | `table` |
+| `Equation Inline` | `span.equation-inline` |
 | `Emphasis` | `i` |
 | `Strong` | `b` |
 | `Superscript` | `sup` |
 | `Subscript` | `sub` |
-| `Citation` | `cite` |
 | `Small Caps` | `span.small-caps` |
+| `Citation` | `cite` |
+| `Lang` | `span.lang` |
+| `RTL` | `span.rtl` |
 | `URL` | `span.url` |
 | `URL No Link` | `span.url-no-link` |
 | `Note Reference` | `span.note-reference` |
-| `Equation Inline` | `span.equation-inline` |
-| `Lang` | `span.lang` |
-| `RTL` | `span.rtl` |
 | `Code` | `code` |
 | `Code Name` | `code.code-name` |
 | `Code Path` | `code.code-path` |

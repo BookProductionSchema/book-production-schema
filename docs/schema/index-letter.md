@@ -48,4 +48,6 @@ heading =
   | element h4 { heading.content }
   | element h5 { heading.content }
   | element h6 { heading.content }
+# A heading whose number is shown by a number line beside it keeps the number for a reader in
+# a hidden span, and names that span and its title proper (Benetech GCA Technical Bulletin 018).
 ```

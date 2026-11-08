@@ -17,7 +17,7 @@ Boxed matter set apart from the running text; labelled uniquely by the generator
 ## Structure
 
 - may open with a heading, one of [`box-title`](box-title.md)
-- within it: [`box-title`](box-title.md) or [`box-text`](box-text.md) or [`box-text-first`](box-text-first.md) or [`box-list`](box-list.md)
+- within it: [`box-title`](box-title.md) or [`box-text-first`](box-text-first.md) or [`box-text`](box-text.md) or [`box-list`](box-list.md)
 
 ## Rules
 

@@ -150,7 +150,7 @@ stylesheets:
   # stylesheet's SHA-256 and version comment, recorded whenever the stylesheet is built.
   house:
     path: profiles/book-production-press/css/house.css
-    sha256: 3f69a8f994e14d5130f78cf7b80c8402ce03d85ad1ef0a96ce2ed51cd8a19ba7
+    sha256: 593eab44b2dae77184e3c3fdd74c9433fc7ef1378f266bd7091d5830922d35cb
     version: "book-production-press.css 0.2.0 2026-11-08"
   fonts:
     path: profiles/book-production-press/css/fonts.css

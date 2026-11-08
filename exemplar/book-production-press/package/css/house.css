@@ -1,4 +1,8 @@
 /* book-production-press.css 0.2.0 2026-11-08 */
+span.number[hidden] {
+  display: none;
+}
+
 body {
   font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
   line-height: 1.35;

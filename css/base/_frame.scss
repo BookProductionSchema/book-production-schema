@@ -2,6 +2,12 @@
 @use "settings" as *;
 @use "mixins" as *;
 
+// A heading's number the markup hides, beside a number line, is not shown, whatever the
+// reading system's own stylesheet says.
+span.number[hidden] {
+  display: none;
+}
+
 body {
   font-family: $serif;
   line-height: $line;

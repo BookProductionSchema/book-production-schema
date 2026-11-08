@@ -94,7 +94,13 @@ heading =
   | element h4 { heading.content }
   | element h5 { heading.content }
   | element h6 { heading.content }
-heading.content = attr.common, attribute class { bps.class.heading }?, inline*
+# A heading whose number is shown by a number line beside it keeps the number for a reader in
+# a hidden span, and names that span and its title proper (Benetech GCA Technical Bulletin 018).
+heading.content =
+  attr.common,
+  attribute class { bps.class.heading }?,
+  attribute aria-labelledby { list { xsd:NCName+ } }?,
+  inline*
 
 header =
   element header {
@@ -144,7 +150,12 @@ flow =
   | m.math
   | bps.house.flow
 
-p.attrs = attr.common, attr.semantic, attribute aria-level { xsd:positiveInteger }?
+# A number line that shows what the heading beside it already says is not spoken as well.
+p.attrs =
+  attr.common,
+  attr.semantic,
+  attribute aria-level { xsd:positiveInteger }?,
+  attribute aria-hidden { "true" }?
 p.content = inline*
 p = element p { p.attrs, attribute class { bps.class.p }?, p.content }
 
@@ -294,7 +305,8 @@ inline.element =
   | bps.house.inline
 
 # The page marker's label is its folio.
-span.attrs = attr.common, attr.semantic, attribute aria-label { text }?
+# A span kept for a reader and not shown (a heading's number beside a number line).
+span.attrs = attr.common, attr.semantic, attribute aria-label { text }?, attribute hidden { "hidden" }?
 span.content = inline*
 span = element span { span.attrs, attribute class { bps.class.span }?, span.content }
 

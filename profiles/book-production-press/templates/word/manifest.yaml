@@ -5,14 +5,20 @@ styles:
 - name: Section
   type: paragraph
   based_on: Normal
-- name: Subtitle
+- name: Endorsements Title
   type: paragraph
   based_on: Normal
-  entry: subtitle
-- name: Authors
+  outline_level: 2
+  entry: endorsements-title
+  code: endorsements
+- name: Endorsements Text
   type: paragraph
   based_on: Normal
-  entry: authors
+  entry: endorsement-text
+- name: Endorsements Credits
+  type: paragraph
+  based_on: Normal
+  entry: endorsement-credits
 - name: Half Title Text
   type: paragraph
   based_on: Normal
@@ -37,18 +43,6 @@ styles:
   type: paragraph
   based_on: Normal
   entry: title-page-publisher
-- name: Copyright Colophon
-  type: paragraph
-  based_on: Normal
-  entry: copyright-colophon
-- name: Copyright CIP
-  type: paragraph
-  based_on: Normal
-  entry: copyright-cip
-- name: Copyright Notice
-  type: paragraph
-  based_on: Normal
-  entry: copyright-notice
 - name: Copyright Title
   type: paragraph
   based_on: Normal
@@ -67,6 +61,18 @@ styles:
   type: paragraph
   based_on: Normal
   entry: copyright-break
+- name: Copyright Notice
+  type: paragraph
+  based_on: Normal
+  entry: copyright-notice
+- name: Copyright CIP
+  type: paragraph
+  based_on: Normal
+  entry: copyright-cip
+- name: Copyright Colophon
+  type: paragraph
+  based_on: Normal
+  entry: copyright-colophon
 - name: Dedication Text
   type: paragraph
   based_on: Normal
@@ -79,80 +85,6 @@ styles:
   type: paragraph
   based_on: Normal
   entry: epigraph-credits
-- name: Endorsements Title
-  type: paragraph
-  based_on: Normal
-  outline_level: 2
-  entry: endorsements-title
-  code: endorsements
-- name: Endorsements Text
-  type: paragraph
-  based_on: Normal
-  entry: endorsement-text
-- name: Endorsements Credits
-  type: paragraph
-  based_on: Normal
-  entry: endorsement-credits
-- name: Foreword Title
-  type: paragraph
-  based_on: Normal
-  outline_level: 2
-  entry: foreword-title
-  code: foreword
-- name: Preface Title
-  type: paragraph
-  based_on: Normal
-  outline_level: 2
-  entry: preface-title
-  code: preface
-- name: Acknowledgements Title
-  type: paragraph
-  based_on: Normal
-  outline_level: 2
-  entry: acknowledgements-title
-  code: acknowledgements
-- name: Introduction Title
-  type: paragraph
-  based_on: Normal
-  outline_level: 2
-  entry: introduction-title
-  code: introduction
-- name: Prologue Title
-  type: paragraph
-  based_on: Normal
-  outline_level: 2
-  entry: prologue-title
-  code: prologue
-- name: Contributors Title
-  type: paragraph
-  based_on: Normal
-  outline_level: 2
-  entry: contributors-title
-  code: contributors
-- name: About the Author Title
-  type: paragraph
-  based_on: Normal
-  outline_level: 2
-  entry: about-the-author-title
-  code: about-the-author
-- name: Abbreviations Title
-  type: paragraph
-  based_on: Normal
-  outline_level: 2
-  entry: abbreviations-title
-  code: abbreviations
-- name: Chronology Title
-  type: paragraph
-  based_on: Normal
-  outline_level: 2
-  entry: chronology-title
-  code: chronology
-- name: Front Matter Title
-  type: paragraph
-  based_on: Normal
-  outline_level: 1
-  entry: front-matter-title
-  code: front-matter
 - name: TOC Title
   type: paragraph
   based_on: Normal
@@ -169,27 +101,22 @@ styles:
   based_on: Normal
   entry: toc-list
   level: 2
-- name: Part TOC Level 1
-  type: paragraph
-  based_on: Normal
-  entry: part-toc-list
-  level: 1
-- name: TOC Part
-  type: paragraph
-  based_on: Normal
-  entry: toc-part
 - name: TOC Front
   type: paragraph
   based_on: Normal
   entry: toc-front
-- name: TOC Back
+- name: TOC Part
   type: paragraph
   based_on: Normal
-  entry: toc-back
+  entry: toc-part
 - name: TOC Authors
   type: character
   based_on: DefaultParagraphFont
   entry: toc-authors
+- name: TOC Back
+  type: paragraph
+  based_on: Normal
+  entry: toc-back
 - name: LOI Title
   type: paragraph
   based_on: Normal
@@ -214,6 +141,54 @@ styles:
   outline_level: 2
   entry: lov-title
   code: lov
+- name: Foreword Title
+  type: paragraph
+  based_on: Normal
+  outline_level: 2
+  entry: foreword-title
+  code: foreword
+- name: Preface Title
+  type: paragraph
+  based_on: Normal
+  outline_level: 2
+  entry: preface-title
+  code: preface
+- name: Acknowledgements Title
+  type: paragraph
+  based_on: Normal
+  outline_level: 2
+  entry: acknowledgements-title
+  code: acknowledgements
+- name: Introduction Title
+  type: paragraph
+  based_on: Normal
+  outline_level: 2
+  entry: introduction-title
+  code: introduction
+- name: Abbreviations Title
+  type: paragraph
+  based_on: Normal
+  outline_level: 2
+  entry: abbreviations-title
+  code: abbreviations
+- name: Chronology Title
+  type: paragraph
+  based_on: Normal
+  outline_level: 2
+  entry: chronology-title
+  code: chronology
+- name: Front Matter Title
+  type: paragraph
+  based_on: Normal
+  outline_level: 1
+  entry: front-matter-title
+  code: front-matter
+- name: Prologue Title
+  type: paragraph
+  based_on: Normal
+  outline_level: 2
+  entry: prologue-title
+  code: prologue
 - name: Part Title
   type: paragraph
   based_on: Normal
@@ -230,6 +205,11 @@ styles:
   outline_level: 3
   entry: part-toc-title
   code: part-toc
+- name: Part TOC Level 1
+  type: paragraph
+  based_on: Normal
+  entry: part-toc-list
+  level: 1
 - name: Chapter Title
   type: paragraph
   based_on: Normal
@@ -240,6 +220,42 @@ styles:
   type: paragraph
   based_on: Normal
   entry: chapter-number
+- name: Summary Title
+  type: paragraph
+  based_on: Normal
+  outline_level: 3
+  entry: summary-title
+  code: summary
+- name: Review Title
+  type: paragraph
+  based_on: Normal
+  outline_level: 3
+  entry: review-title
+  code: review
+- name: Questions Title
+  type: paragraph
+  based_on: Normal
+  outline_level: 3
+  entry: questions-title
+  code: questions
+- name: Further Reading Title
+  type: paragraph
+  based_on: Normal
+  outline_level: 3
+  entry: further-reading-title
+  code: further-reading
+- name: Chapter Endnotes Title
+  type: paragraph
+  based_on: Normal
+  outline_level: 3
+  entry: chapter-endnotes-title
+  code: chapter-endnotes
+- name: Chapter References Title
+  type: paragraph
+  based_on: Normal
+  outline_level: 3
+  entry: chapter-references-title
+  code: chapter-references
 - name: Conclusion Title
   type: paragraph
   based_on: Normal
@@ -258,62 +274,6 @@ styles:
   outline_level: 2
   entry: afterword-title
   code: afterword
-- name: Head A
-  type: paragraph
-  based_on: Normal
-  outline_level: 4
-  entry: head-a
-- name: Head B
-  type: paragraph
-  based_on: Normal
-  outline_level: 5
-  entry: head-b
-- name: Head C
-  type: paragraph
-  based_on: Normal
-  outline_level: 6
-  entry: head-c
-- name: Head D
-  type: paragraph
-  based_on: Normal
-  outline_level: 7
-  entry: head-d
-- name: Chapter Endnotes Title
-  type: paragraph
-  based_on: Normal
-  outline_level: 3
-  entry: chapter-endnotes-title
-  code: chapter-endnotes
-- name: Chapter References Title
-  type: paragraph
-  based_on: Normal
-  outline_level: 3
-  entry: chapter-references-title
-  code: chapter-references
-- name: Questions Title
-  type: paragraph
-  based_on: Normal
-  outline_level: 3
-  entry: questions-title
-  code: questions
-- name: Review Title
-  type: paragraph
-  based_on: Normal
-  outline_level: 3
-  entry: review-title
-  code: review
-- name: Summary Title
-  type: paragraph
-  based_on: Normal
-  outline_level: 3
-  entry: summary-title
-  code: summary
-- name: Further Reading Title
-  type: paragraph
-  based_on: Normal
-  outline_level: 3
-  entry: further-reading-title
-  code: further-reading
 - name: Appendix Title
   type: paragraph
   based_on: Normal
@@ -324,6 +284,16 @@ styles:
   type: paragraph
   based_on: Normal
   entry: appendix-number
+- name: Answers Title
+  type: paragraph
+  based_on: Normal
+  outline_level: 2
+  entry: answers-title
+  code: answers
+- name: Answers Text
+  type: paragraph
+  based_on: Normal
+  entry: answer-text
 - name: Endnotes Title
   type: paragraph
   based_on: Normal
@@ -363,16 +333,12 @@ styles:
   type: paragraph
   based_on: Normal
   entry: bibliography-entry
-- name: Answers Title
+- name: Contributors Title
   type: paragraph
   based_on: Normal
   outline_level: 2
-  entry: answers-title
-  code: answers
-- name: Answers Text
-  type: paragraph
-  based_on: Normal
-  entry: answer-text
+  entry: contributors-title
+  code: contributors
 - name: Index Title
   type: paragraph
   based_on: Normal
@@ -405,26 +371,60 @@ styles:
   based_on: Normal
   entry: index-list
   level: 4
+- name: About the Author Title
+  type: paragraph
+  based_on: Normal
+  outline_level: 2
+  entry: about-the-author-title
+  code: about-the-author
 - name: Back Matter Title
   type: paragraph
   based_on: Normal
   outline_level: 1
   entry: back-matter-title
   code: back-matter
+- name: Head A
+  type: paragraph
+  based_on: Normal
+  outline_level: 4
+  entry: head-a
+- name: Head B
+  type: paragraph
+  based_on: Normal
+  outline_level: 5
+  entry: head-b
+- name: Head C
+  type: paragraph
+  based_on: Normal
+  outline_level: 6
+  entry: head-c
+- name: Head D
+  type: paragraph
+  based_on: Normal
+  outline_level: 7
+  entry: head-d
+- name: Subtitle
+  type: paragraph
+  based_on: Normal
+  entry: subtitle
+- name: Authors
+  type: paragraph
+  based_on: Normal
+  entry: authors
 - name: Box Title
   type: paragraph
   based_on: Normal
   outline_level: 3
   entry: box-title
   code: box
-- name: Box Text
-  type: paragraph
-  based_on: Normal
-  entry: box-text
 - name: Box Text First
   type: paragraph
   based_on: Normal
   entry: box-text-first
+- name: Box Text
+  type: paragraph
+  based_on: Normal
+  entry: box-text
 - name: Box List 1
   type: paragraph
   based_on: Normal
@@ -484,22 +484,22 @@ styles:
   outline_level: 3
   entry: case-study-title
   code: case-study
-- name: Footnote Text
-  type: paragraph
-  based_on: Normal
-  entry: footnote-text
 - name: Pull Quote Text
   type: paragraph
   based_on: Normal
   entry: pullquote-text
-- name: Text
+- name: Footnote Text
   type: paragraph
   based_on: Normal
-  entry: text
+  entry: footnote-text
 - name: Text First
   type: paragraph
   based_on: Normal
   entry: text-first
+- name: Text
+  type: paragraph
+  based_on: Normal
+  entry: text
 - name: Text Break
   type: paragraph
   based_on: Normal
@@ -508,14 +508,18 @@ styles:
   type: paragraph
   based_on: Normal
   entry: block
+- name: Signature
+  type: paragraph
+  based_on: Normal
+  entry: signature
+- name: Source
+  type: paragraph
+  based_on: Normal
+  entry: source
 - name: Block Quote
   type: paragraph
   based_on: Normal
   entry: block-quote
-- name: Block Equation
-  type: paragraph
-  based_on: Normal
-  entry: block-equation
 - name: Poetry Title
   type: paragraph
   based_on: Normal
@@ -558,14 +562,6 @@ styles:
   type: paragraph
   based_on: Normal
   entry: dialogue-break
-- name: Signature
-  type: paragraph
-  based_on: Normal
-  entry: signature
-- name: Source
-  type: paragraph
-  based_on: Normal
-  entry: source
 - name: List Number 1
   type: paragraph
   based_on: Normal
@@ -748,6 +744,10 @@ styles:
   type: paragraph
   based_on: Normal
   entry: figure-media
+- name: Figure Alt
+  type: paragraph
+  based_on: Normal
+  entry: figure-alt
 - name: Figure Credits
   type: paragraph
   based_on: Normal
@@ -756,10 +756,6 @@ styles:
   type: paragraph
   based_on: Normal
   entry: figure-note
-- name: Figure Alt
-  type: paragraph
-  based_on: Normal
-  entry: figure-alt
 - name: Long Description Text
   type: paragraph
   based_on: Normal
@@ -769,14 +765,10 @@ styles:
   based_on: Normal
   outline_level: 8
   entry: table-caption
-- name: Table Credits
-  type: paragraph
-  based_on: Normal
-  entry: table-credits
-- name: Table Note
-  type: paragraph
-  based_on: Normal
-  entry: table-note
+- name: Table
+  type: table
+  based_on: TableNormal
+  entry: table
 - name: Table Head
   type: paragraph
   based_on: Normal
@@ -789,10 +781,22 @@ styles:
   type: paragraph
   based_on: Normal
   entry: table-text
-- name: Table
-  type: table
-  based_on: TableNormal
-  entry: table
+- name: Table Credits
+  type: paragraph
+  based_on: Normal
+  entry: table-credits
+- name: Table Note
+  type: paragraph
+  based_on: Normal
+  entry: table-note
+- name: Block Equation
+  type: paragraph
+  based_on: Normal
+  entry: block-equation
+- name: Equation Inline
+  type: character
+  based_on: DefaultParagraphFont
+  entry: equation-inline
 - name: Emphasis
   type: character
   based_on: DefaultParagraphFont
@@ -809,14 +813,22 @@ styles:
   type: character
   based_on: DefaultParagraphFont
   entry: subscript
-- name: Citation
-  type: character
-  based_on: DefaultParagraphFont
-  entry: citation
 - name: Small Caps
   type: character
   based_on: DefaultParagraphFont
   entry: small-caps
+- name: Citation
+  type: character
+  based_on: DefaultParagraphFont
+  entry: citation
+- name: Lang
+  type: character
+  based_on: DefaultParagraphFont
+  entry: language
+- name: RTL
+  type: character
+  based_on: DefaultParagraphFont
+  entry: right-to-left
 - name: URL
   type: character
   based_on: DefaultParagraphFont
@@ -829,18 +841,6 @@ styles:
   type: character
   based_on: DefaultParagraphFont
   entry: note-ref
-- name: Equation Inline
-  type: character
-  based_on: DefaultParagraphFont
-  entry: equation-inline
-- name: Lang
-  type: character
-  based_on: DefaultParagraphFont
-  entry: language
-- name: RTL
-  type: character
-  based_on: DefaultParagraphFont
-  entry: right-to-left
 - name: Code Listing
   type: paragraph
   based_on: Normal
@@ -1116,6 +1116,11 @@ numbering:
 sections:
 - code: cover
   kind: section
+- code: endorsements
+  kind: section
+  feature: Endorsements
+  headings:
+  - Endorsements Title
 - code: half-title
   kind: section
   feature: Half Title
@@ -1146,61 +1151,6 @@ sections:
 - code: epigraph
   kind: section
   feature: Epigraph
-- code: endorsements
-  kind: section
-  feature: Endorsements
-  headings:
-  - Endorsements Title
-- code: foreword
-  kind: section
-  feature: Foreword
-  headings:
-  - Foreword Title
-- code: preface
-  kind: section
-  feature: Preface
-  headings:
-  - Preface Title
-- code: acknowledgements
-  kind: section
-  feature: Acknowledgements
-  headings:
-  - Acknowledgements Title
-- code: introduction
-  kind: section
-  feature: Introduction
-  headings:
-  - Introduction Title
-- code: prologue
-  kind: section
-  feature: Prologue
-  headings:
-  - Prologue Title
-- code: contributors
-  kind: section
-  feature: Contributors
-  headings:
-  - Contributors Title
-- code: about-the-author
-  kind: section
-  feature: About the Author
-  headings:
-  - About the Author Title
-- code: abbreviations
-  kind: section
-  feature: Abbreviations
-  headings:
-  - Abbreviations Title
-- code: chronology
-  kind: section
-  feature: Chronology
-  headings:
-  - Chronology Title
-- code: front-matter
-  kind: section
-  feature: Front Matter
-  headings:
-  - Front Matter Title
 - code: toc
   kind: section
   feature: TOC
@@ -1226,6 +1176,46 @@ sections:
   feature: LOV
   headings:
   - LOV Title
+- code: foreword
+  kind: section
+  feature: Foreword
+  headings:
+  - Foreword Title
+- code: preface
+  kind: section
+  feature: Preface
+  headings:
+  - Preface Title
+- code: acknowledgements
+  kind: section
+  feature: Acknowledgements
+  headings:
+  - Acknowledgements Title
+- code: introduction
+  kind: section
+  feature: Introduction
+  headings:
+  - Introduction Title
+- code: abbreviations
+  kind: section
+  feature: Abbreviations
+  headings:
+  - Abbreviations Title
+- code: chronology
+  kind: section
+  feature: Chronology
+  headings:
+  - Chronology Title
+- code: front-matter
+  kind: section
+  feature: Front Matter
+  headings:
+  - Front Matter Title
+- code: prologue
+  kind: section
+  feature: Prologue
+  headings:
+  - Prologue Title
 - code: part
   kind: section
   feature: Part
@@ -1241,6 +1231,36 @@ sections:
   feature: Chapter
   headings:
   - Chapter Title
+- code: summary
+  kind: section
+  feature: Summary
+  headings:
+  - Summary Title
+- code: review
+  kind: section
+  feature: Review
+  headings:
+  - Review Title
+- code: questions
+  kind: section
+  feature: Questions
+  headings:
+  - Questions Title
+- code: further-reading
+  kind: section
+  feature: Further Reading
+  headings:
+  - Further Reading Title
+- code: chapter-endnotes
+  kind: section
+  feature: Chapter Endnotes
+  headings:
+  - Chapter Endnotes Title
+- code: chapter-references
+  kind: section
+  feature: Chapter References
+  headings:
+  - Chapter References Title
 - code: conclusion
   kind: section
   feature: Conclusion
@@ -1256,48 +1276,16 @@ sections:
   feature: Afterword
   headings:
   - Afterword Title
-- code: section
-  kind: section
-  headings:
-  - Head A
-  - Head B
-  - Head C
-  - Head D
-- code: chapter-endnotes
-  kind: section
-  feature: Chapter Endnotes
-  headings:
-  - Chapter Endnotes Title
-- code: chapter-references
-  kind: section
-  feature: Chapter References
-  headings:
-  - Chapter References Title
-- code: questions
-  kind: section
-  feature: Questions
-  headings:
-  - Questions Title
-- code: review
-  kind: section
-  feature: Review
-  headings:
-  - Review Title
-- code: summary
-  kind: section
-  feature: Summary
-  headings:
-  - Summary Title
-- code: further-reading
-  kind: section
-  feature: Further Reading
-  headings:
-  - Further Reading Title
 - code: appendix
   kind: section
   feature: Appendix
   headings:
   - Appendix Title
+- code: answers
+  kind: section
+  feature: Answers
+  headings:
+  - Answers Title
 - code: endnotes
   kind: section
   feature: Endnotes
@@ -1316,11 +1304,11 @@ sections:
   feature: Bibliography
   headings:
   - Bibliography Title
-- code: answers
+- code: contributors
   kind: section
-  feature: Answers
+  feature: Contributors
   headings:
-  - Answers Title
+  - Contributors Title
 - code: index
   kind: section
   feature: Index
@@ -1332,11 +1320,23 @@ sections:
   - Index Letter
 - code: index-entry
   kind: group
+- code: about-the-author
+  kind: section
+  feature: About the Author
+  headings:
+  - About the Author Title
 - code: back-matter
   kind: section
   feature: Back Matter
   headings:
   - Back Matter Title
+- code: section
+  kind: section
+  headings:
+  - Head A
+  - Head B
+  - Head C
+  - Head D
 - code: box
   kind: section
   feature: Box
@@ -1377,20 +1377,20 @@ sections:
   feature: Case Study
   headings:
   - Case Study Title
-- code: footnote
-  kind: section
-  feature: Footnote
 - code: pullquote
   kind: section
   feature: Pull Quote
-- code: quote
-  kind: group
-  feature: Quote
+- code: footnote
+  kind: section
+  feature: Footnote
 - code: columns
   kind: group
   feature: Columns
 - code: column
   kind: group
+- code: quote
+  kind: group
+  feature: Quote
 - code: table-wrapper
   kind: group
 - code: reference-unit

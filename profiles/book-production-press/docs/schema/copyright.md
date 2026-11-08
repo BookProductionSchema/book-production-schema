@@ -18,7 +18,7 @@ The copyright page; front or back by the house's choice.
 
 - opens with a heading, one of [`copyright-title`](copyright-title.md)
 - holds only [`copyright-text`](copyright-text.md) or [`copyright-head`](copyright-head.md) or [`copyright-break`](copyright-break.md) or [`notice`](notice.md) or [`cip`](cip.md) or [`colophon`](colophon.md) or [`columns`](columns.md) or [`pagebreak`](pagebreak.md) (its own content model in the grammar)
-- within it: [`copyright-colophon`](copyright-colophon.md) or [`copyright-cip`](copyright-cip.md) or [`copyright-notice`](copyright-notice.md) or [`copyright-title`](copyright-title.md) or [`copyright-text`](copyright-text.md) or [`copyright-head`](copyright-head.md) or [`copyright-break`](copyright-break.md) or [`notice`](notice.md) or [`cip`](cip.md) or [`colophon`](colophon.md)
+- within it: [`copyright-title`](copyright-title.md) or [`copyright-text`](copyright-text.md) or [`copyright-head`](copyright-head.md) or [`copyright-break`](copyright-break.md) or [`notice`](notice.md) or [`copyright-notice`](copyright-notice.md) or [`cip`](cip.md) or [`copyright-cip`](copyright-cip.md) or [`colophon`](colophon.md) or [`copyright-colophon`](copyright-colophon.md)
 
 ## Rules
 

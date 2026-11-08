@@ -10,14 +10,14 @@ A figure: one image and its caption; never a table.
 | Kind | object |
 | Feature | `Figure`: the first part of the style names of everything within it |
 | Code | `<figure>` |
-| In a manuscript | the code `<figure>`, or its members' styles (`Figure Caption`, `Figure Media`, `Figure Credits`, `Figure Note`, `Figure Alt`) |
+| In a manuscript | the code `<figure>`, or its members' styles (`Figure Caption`, `Figure Media`, `Figure Alt`, `Figure Credits`, `Figure Note`) |
 | Severity | failure |
 
 ## Structure
 
 - contains [`figure-caption`](figure-caption.md)
 - listed in [`loi`](loi.md)
-- within it: [`figure-caption`](figure-caption.md) or [`figure-media`](figure-media.md) or [`figure-credits`](figure-credits.md) or [`figure-note`](figure-note.md) or [`figure-alt`](figure-alt.md)
+- within it: [`figure-caption`](figure-caption.md) or [`figure-media`](figure-media.md) or [`figure-alt`](figure-alt.md) or [`figure-credits`](figure-credits.md) or [`figure-note`](figure-note.md)
 
 ## Rules
 

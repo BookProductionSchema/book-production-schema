@@ -10,14 +10,14 @@ A table with its caption.
 | Kind | object |
 | Feature | `Table`: the first part of the style names of everything within it |
 | Code | `<table-figure>` |
-| In a manuscript | the code `<table-figure>`, or its members' styles (`Table Caption`, `Table Credits`, `Table Note`, `Table Head`, `Table Subhead`, `Table Text`) |
+| In a manuscript | the code `<table-figure>`, or its members' styles (`Table Caption`, `Table Head`, `Table Subhead`, `Table Text`, `Table Credits`, `Table Note`) |
 | Severity | failure |
 
 ## Structure
 
 - contains [`table-caption`](table-caption.md)
 - listed in [`lot`](lot.md)
-- within it: [`table-caption`](table-caption.md) or [`table-credits`](table-credits.md) or [`table-note`](table-note.md) or [`table-head`](table-head.md) or [`table-subhead`](table-subhead.md) or [`table-text`](table-text.md) or [`table-wrapper`](table-wrapper.md)
+- within it: [`table-caption`](table-caption.md) or [`table-wrapper`](table-wrapper.md) or [`table-head`](table-head.md) or [`table-subhead`](table-subhead.md) or [`table-text`](table-text.md) or [`table-credits`](table-credits.md) or [`table-note`](table-note.md)
 
 ## Rules
 

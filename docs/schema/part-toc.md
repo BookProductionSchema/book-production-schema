@@ -18,7 +18,7 @@ A part's own contents list, inside its header.
 
 - may open with a heading, one of [`part-toc-title`](part-toc-title.md)
 - holds only [`toc-list`](toc-list.md) (its own content model in the grammar)
-- within it: [`part-toc-list`](part-toc-list.md) or [`part-toc-title`](part-toc-title.md)
+- within it: [`part-toc-title`](part-toc-title.md) or [`part-toc-list`](part-toc-list.md)
 
 ## Rules
 
