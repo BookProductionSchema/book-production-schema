@@ -6,15 +6,16 @@ The title of a poem.
 
 | | |
 |---|---|
-| Selector | `p.poetry-title` |
+| Selector | `div.poetry p.title` |
 | Kind | paragraph |
+| Within | [`poetry`](poetry.md) |
 | Word and InDesign style | `Poetry Title` |
-| Outline level | 8 |
+| Outline level | 9 |
 
 ## CSS
 
 ```css
-p.poetry-title {
+div.poetry > p.title {
   font-weight: bold;
   margin-top: 1.4em;
 }

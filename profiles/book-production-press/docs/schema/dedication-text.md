@@ -15,7 +15,7 @@ A paragraph of dedication text.
 
 ```css
 section.dedication > p.text,
-section.epigraph > p.text {
+section.epigraph-page > p.text {
   font-style: italic;
   text-align: center;
   margin: 3em 1.5em 0 1.5em;

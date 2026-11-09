@@ -13,8 +13,7 @@ An external URL's text, inside its link, so a long URL can break.
 ## CSS
 
 ```css
-span.url,
-span.url-no-link {
+span.url {
   word-break: break-all;
 }
 ```

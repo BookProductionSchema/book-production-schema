@@ -95,16 +95,31 @@ section.copyright {
 }
 
 section.dedication > p.text,
-section.epigraph > p.text {
+section.epigraph-page > p.text {
   font-style: italic;
   text-align: center;
   margin: 3em $indent 0 $indent;
 }
 
-section.epigraph > p.credits,
+section.epigraph-page > p.credits,
 section.endorsements > p.credits {
   text-align: right;
   margin-bottom: $space;
+}
+
+// A chapter epigraph: a quotation under the chapter title, set in from the right.
+blockquote.epigraph {
+  margin: 0 0 $space $indent * 3;
+
+  > p.text,
+  > p.text + p.text {
+    font-style: italic;
+    text-indent: 0;
+  }
+
+  > p.credits {
+    text-align: right;
+  }
 }
 
 section.endorsements > p.text {

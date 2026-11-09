@@ -2,11 +2,11 @@
 
 # epigraph-credits
 
-The source of an epigraph.
+The source of a chapter epigraph.
 
 | | |
 |---|---|
-| Selector | `section.epigraph p.credits` |
+| Selector | `section.chapter blockquote.epigraph p.credits` |
 | Kind | paragraph |
 | Within | [`epigraph`](epigraph.md) |
 | `epub:type` | `credits` |
@@ -17,16 +17,14 @@ The source of an epigraph.
 
 | Rule | Severity | What it says | Citation |
 |---|---|---|---|
-| `vocab.epigraph-credits.attribute.epub-type` | failure | `epigraph-credits` (section.epigraph p.credits) carries epub:type `credits`. | EPUB 3 Structural Semantics Vocabulary 1.1; EPUB 3.3 Content Documents §2.4 |
-| `vocab.epigraph-credits.attribute.role` | failure | `epigraph-credits` (section.epigraph p.credits) carries role `doc-credits`. | WAI-ARIA 1.2; DPUB-ARIA 1.1 §4 |
+| `vocab.epigraph-credits.attribute.epub-type` | failure | `epigraph-credits` (section.chapter blockquote.epigraph p.credits) carries epub:type `credits`. | EPUB 3 Structural Semantics Vocabulary 1.1; EPUB 3.3 Content Documents §2.4 |
+| `vocab.epigraph-credits.attribute.role` | failure | `epigraph-credits` (section.chapter blockquote.epigraph p.credits) carries role `doc-credits`. | WAI-ARIA 1.2; DPUB-ARIA 1.1 §4 |
 
 ## CSS
 
 ```css
-section.epigraph > p.credits,
-section.endorsements > p.credits {
+blockquote.epigraph > p.credits {
   text-align: right;
-  margin-bottom: 1.4em;
 }
 ```
 

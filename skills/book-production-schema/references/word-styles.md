@@ -24,7 +24,7 @@ A section is opened in a manuscript by any of three marks, recognised in any doc
 | `<cip>` | none: the code, or a break | `section.cip` |  | `aria-label` or `aria-labelledby` | `copyright` |
 | `<colophon>` | none: the code, or a break | `section.colophon` |  | `epub:type="colophon"`, `role="doc-colophon"`, `aria-label` or `aria-labelledby` | `copyright` |
 | `<dedication>` | none: the code, or a break | `section.dedication` |  | `epub:type="dedication"`, `role="doc-dedication"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
-| `<epigraph>` | none: the code, or a break | `section.epigraph` |  | `epub:type="epigraph"`, `role="doc-epigraph"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
+| `<epigraph-page>` | none: the code, or a break | `section.epigraph-page` |  | `epub:type="epigraph"`, `role="doc-epigraph"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
 | `<toc>` | `TOC Title` (2) | `nav.toc` | `h*.title` | `epub:type="toc"`, `role="doc-toc"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
 | `<loi>` | `LOI Title` (2) | `nav.loi` | `h*.title` | `epub:type="loi"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
 | `<lot>` | `LOT Title` (2) | `nav.lot` | `h*.title` | `epub:type="lot"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
@@ -41,17 +41,12 @@ A section is opened in a manuscript by any of three marks, recognised in any doc
 | `<part>` | `Part Title` (1) | `section.part` | `h*.title` | `epub:type="part"`, `role="doc-part"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
 | `<part-toc>` | `Part TOC Title` (3) | `nav.part-toc` | `h*.title` | `aria-label` or `aria-labelledby` | `part` |
 | `<chapter>` | `Chapter Title` (2) | `section.chapter` | `h*.title` | `epub:type="chapter"`, `role="doc-chapter"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
-| `<summary>` | `Summary Title` (3) | `section.summary` | `h*.title` | `aria-label` or `aria-labelledby` | `chapter` |
-| `<review>` | `Review Title` (3) | `section.review` | `h*.title` | `aria-label` or `aria-labelledby` | `chapter` |
-| `<questions>` | `Questions Title` (3) | `section.questions` | `h*.title` | `epub:type="assessments"`, `aria-label` or `aria-labelledby` | `chapter` |
-| `<further-reading>` | `Further Reading Title` (3) | `section.further-reading` | `h*.title` | `aria-label` or `aria-labelledby` | `chapter` |
 | `<chapter-endnotes>` | `Chapter Endnotes Title` (3) | `section.chapter-endnotes` | `h*.title` | `epub:type="endnotes"`, `role="doc-endnotes"`, `aria-label` or `aria-labelledby` | `chapter` |
 | `<chapter-references>` | `Chapter References Title` (3) | `section.chapter-references` | `h*.title` | `epub:type="bibliography"`, `role="doc-bibliography"`, `aria-label` or `aria-labelledby` | `chapter` |
 | `<conclusion>` | `Conclusion Title` (2) | `section.conclusion` | `h*.title` | `epub:type="conclusion"`, `role="doc-conclusion"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
 | `<epilogue>` | `Epilogue Title` (2) | `section.epilogue` | `h*.title` | `epub:type="epilogue"`, `role="doc-epilogue"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
 | `<afterword>` | `Afterword Title` (2) | `section.afterword` | `h*.title` | `epub:type="afterword"`, `role="doc-afterword"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
 | `<appendix>` | `Appendix Title` (2) | `section.appendix` | `h*.title` | `epub:type="appendix"`, `role="doc-appendix"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
-| `<answers>` | `Answers Title` (2) | `section.answers` | `h*.title` | `epub:type="answers"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
 | `<endnotes>` | `Endnotes Title` (2) | `section.endnotes` | `h*.title` | `epub:type="endnotes"`, `role="doc-endnotes"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
 | `<glossary>` | `Glossary Title` (2) | `section.glossary` | `h*.title` | `epub:type="glossary"`, `role="doc-glossary"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
 | `<bibliography>` | `Bibliography Title` (2) | `section.bibliography` | `h*.title` | `epub:type="bibliography"`, `role="doc-bibliography"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
@@ -61,14 +56,7 @@ A section is opened in a manuscript by any of three marks, recognised in any doc
 | `<about-the-author>` | `About the Author Title` (2) | `section.about-the-author` | `h*.title` | `epub:type="contributors"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
 | `<back-matter>` | `Back Matter Title` (1) | `section.back-matter` | `h*.title` | `epub:type="backmatter"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
 | `<section>` | `Head A` (4), `Head B` (5), `Head C` (6) or `Head D` (7) | `section.section` | `h*.head-a`, `h*.head-b`, `h*.head-c`, `h*.head-d` | `aria-label` or `aria-labelledby` | anywhere sections may be |
-| `<box>` | `Box Title` (3) | `aside.box` | `h*.title` | `aria-label` or `aria-labelledby` | anywhere sections may be |
-| `<tip>` | `Tip Title` (3) | `aside.tip` | `h*.title` | `epub:type="tip"`, `role="doc-tip"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
-| `<notice-box>` | `Notice Title` (3) | `aside.notice` | `h*.title` | `epub:type="notice"`, `role="note"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
-| `<warning>` | `Warning Title` (3) | `aside.warning` | `h*.title` | `epub:type="warning"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
-| `<learning-objectives>` | `Learning Objectives Title` (3) | `aside.learning-objectives` | `h*.title` | `epub:type="learning-objectives"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
-| `<learning-outcomes>` | `Learning Outcomes Title` (3) | `aside.learning-outcomes` | `h*.title` | `epub:type="learning-outcomes"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
-| `<practice>` | `Practice Title` (3) | `aside.practice` | `h*.title` | `epub:type="practice"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
-| `<case-study>` | `Case Study Title` (3) | `aside.case-study` | `h*.title` | `epub:type="case-study"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
+| `<box>` | `Box Title` (8) | `aside.box` | `h*.title` | `aria-label` or `aria-labelledby` | anywhere sections may be |
 | `<pullquote>` | none: the code, or a break | `aside.pullquote` |  | `epub:type="pullquote"`, `role="doc-pullquote"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
 | `<footnote>` | none: the code, or a break | `aside.footnote` |  | `epub:type="footnote"`, `role="doc-footnote"` | anywhere sections may be |
 
@@ -78,9 +66,12 @@ A group (paragraphs held together, with no place in the outline and no heading) 
 
 | Code | Produces | Members' styles | Attributes | Within |
 |---|---|---|---|---|
-| `<endnote>` | `li.endnote` | `Endnote Text` | `epub:type="endnote"` | `endnotes` |
+| `<epigraph>` | `blockquote.epigraph` | `Epigraph Text`, `Epigraph Credits` | `epub:type="epigraph"`, `role="doc-epigraph"` | `chapter` |
+| `<endnote>` | `li.endnote` | `Endnote Text` | `epub:type="endnote"` | anywhere |
 | `<columns>` | `div.columns` | none: the code |  | anywhere |
-| `<quote>` | `blockquote` | none: the code |  | anywhere |
+| `<quote>` | `blockquote` | `Quote Text` |  | anywhere |
+| `<poetry>` | `div.poetry` | `Poetry Title`, `Poetry Line 1`, `Poetry Line 1 Break`, `Poetry Line 2`, `Poetry Line 2 Break`, `Poetry Credits` |  | anywhere |
+| `<dialogue>` | `div.dialogue` | `Dialogue Title`, `Dialogue Speech 1`, `Dialogue Speech 2`, `Dialogue Speech Break` |  | anywhere |
 | `<figure>` | `figure.figure` | `Figure Caption`, `Figure Media`, `Figure Alt`, `Figure Credits`, `Figure Note` |  | anywhere |
 | `<long-description>` | `details` | `Long Description Text` |  | anywhere |
 | `<table-figure>` | `figure.table` | `Table Caption`, `Table Head`, `Table Subhead`, `Table Text`, `Table Credits`, `Table Note` |  | anywhere |
@@ -103,15 +94,17 @@ Each paragraph styled with one of these becomes the element and class given, ins
 | `Copyright CIP` | `p.cip` | `section.copyright` |  |
 | `Copyright Colophon` | `p.colophon` | `section.copyright` |  |
 | `Dedication Text` | `p.text` | `section.dedication` |  |
-| `Epigraph Text` | `p.text` | `section.epigraph` |  |
-| `Epigraph Credits` | `p.credits` | `section.epigraph` | `epub:type="credits"`, `role="doc-credits"` |
+| `Epigraph Page Text` | `p.text` | `section.epigraph-page` |  |
+| `Epigraph Page Credits` | `p.credits` | `section.epigraph-page` | `epub:type="credits"`, `role="doc-credits"` |
 | `TOC Front` | `li.front` | `nav.toc` |  |
 | `TOC Part` | `li.part` | `nav.toc` |  |
 | `TOC Back` | `li.back` | `nav.toc` |  |
 | `Part Number` | `p.number` | `section.part` |  |
 | `Chapter Number` | `p.number` | `section.chapter` |  |
+| `Epigraph Text` | `p.text` | `blockquote.epigraph` |  |
+| `Epigraph Credits` | `p.credits` | `blockquote.epigraph` | `epub:type="credits"`, `role="doc-credits"` |
+| `Chapter References Entry` | `p.entry` | `section.chapter-references` | `epub:type="biblioentry"` |
 | `Appendix Number` | `p.number` | `section.appendix` |  |
-| `Answers Text` | `p.text` | `section.answers` |  |
 | `Endnote Text` | `p.text` | `li.endnote` |  |
 | `Glossary Term` | `dt.term` | `section.glossary` | `role="term"` |
 | `Glossary Definition` | `dd.definition` | `section.glossary` | `role="definition"` |
@@ -120,9 +113,6 @@ Each paragraph styled with one of these becomes the element and class given, ins
 | `Authors` | `p.authors` |  | `epub:type="contributors"` |
 | `Box Text First` | `p.text-first` | `aside.box` |  |
 | `Box Text` | `p.text` | `aside.box` |  |
-| `Tip Text` | `p.text` | `aside.tip` |  |
-| `Notice Text` | `p.text` | `aside.notice` |  |
-| `Warning Text` | `p.text` | `aside.warning` |  |
 | `Pull Quote Text` | `p.text` | `aside.pullquote` |  |
 | `Footnote Text` | `p.text` | `aside.footnote` |  |
 | `Text First` | `p.text-first` |  |  |
@@ -131,17 +121,17 @@ Each paragraph styled with one of these becomes the element and class given, ins
 | `Block` | `p.block` |  |  |
 | `Signature` | `p.signature` |  |  |
 | `Source` | `p.source` |  | `epub:type="credits"`, `role="doc-credits"` |
-| `Block Quote` | `p.block-quote` |  |  |
-| `Poetry Title` | `p.poetry-title` |  |  |
-| `Poetry 1` | `p.poetry-1` |  |  |
-| `Poetry 1 Break` | `p.poetry-1-break` |  |  |
-| `Poetry 2` | `p.poetry-2` |  |  |
-| `Poetry 2 Break` | `p.poetry-2-break` |  |  |
-| `Poetry Credits` | `p.poetry-credits` |  | `epub:type="credits"`, `role="doc-credits"` |
-| `Dialogue Title` | `p.dialogue-title` |  |  |
-| `Dialogue 1` | `p.dialogue-1` |  |  |
-| `Dialogue 2` | `p.dialogue-2` |  |  |
-| `Dialogue Break` | `p.dialogue-break` |  |  |
+| `Quote Text` | `p.text` | `blockquote` |  |
+| `Poetry Title` | `p.title` | `div.poetry` |  |
+| `Poetry Line 1` | `p.line-1` | `div.poetry` |  |
+| `Poetry Line 1 Break` | `p.line-1-break` | `div.poetry` |  |
+| `Poetry Line 2` | `p.line-2` | `div.poetry` |  |
+| `Poetry Line 2 Break` | `p.line-2-break` | `div.poetry` |  |
+| `Poetry Credits` | `p.credits` | `div.poetry` | `epub:type="credits"`, `role="doc-credits"` |
+| `Dialogue Title` | `p.title` | `div.dialogue` |  |
+| `Dialogue Speech 1` | `p.speech-1` | `div.dialogue` |  |
+| `Dialogue Speech 2` | `p.speech-2` | `div.dialogue` |  |
+| `Dialogue Speech Break` | `p.speech-break` | `div.dialogue` |  |
 | `Figure Caption` | `figcaption.caption` | `figure.figure` |  |
 | `Figure Media` | `p.media` | `figure.figure` |  |
 | `Figure Alt` | `p.alt` | `figure.figure` |  |
@@ -165,6 +155,7 @@ A list is a run of paragraphs in the list's level styles. Each paragraph is a `l
 | `TOC List` | 1 | `TOC Level 1` | none | none | a `li` of `nav.toc ol.list` |
 | `TOC List` | 2 | `TOC Level 2` | none | none | a `li` of `ol.list` inside the `li` at level 1 |
 | `Part TOC List` | 1 | `Part TOC Level 1` | none | none | a `li` of `section.part nav.part-toc ol.list` |
+| `Chapter Endnotes List` | 1 | `Chapter Endnotes Note 1` | decimal | `%1.` | a `li` of `section.chapter section.chapter-endnotes ol.list` |
 | `Endnotes List` | 1 | `Endnotes Note 1` | decimal | `%1.` | a `li` of `section.endnotes ol.list` |
 | `Index List` | 1 | `Index Entry 1` | none | none | a `li` of `section.index ul.list` |
 | `Index List` | 2 | `Index Entry 2` | none | none | a `li` of `ul.list` inside the `li` at level 1 |
@@ -198,12 +189,6 @@ A list is a run of paragraphs in the list's level styles. Each paragraph is a `l
 | `List Bullet` | 1 | `List Bullet 1` | none | `•` | a `li` of `ul.list-bullet` |
 | `List Bullet` | 2 | `List Bullet 2` | none | `•` | a `li` of `ul.list-bullet` inside the `li` at level 1 |
 | `List Bullet` | 3 | `List Bullet 3` | none | `•` | a `li` of `ul.list-bullet` inside the `li` at level 2 |
-| `List Dash` | 1 | `List Dash 1` | none | `–` | a `li` of `ul.list-dash` |
-| `List Dash` | 2 | `List Dash 2` | none | `–` | a `li` of `ul.list-dash` inside the `li` at level 1 |
-| `List Dash` | 3 | `List Dash 3` | none | `–` | a `li` of `ul.list-dash` inside the `li` at level 2 |
-| `List Tick` | 1 | `List Tick 1` | none | `✓` | a `li` of `ul.list-tick` |
-| `List Tick` | 2 | `List Tick 2` | none | `✓` | a `li` of `ul.list-tick` inside the `li` at level 1 |
-| `List Tick` | 3 | `List Tick 3` | none | `✓` | a `li` of `ul.list-tick` inside the `li` at level 2 |
 
 ## 5. Character and table styles
 
@@ -218,10 +203,7 @@ A list is a run of paragraphs in the list's level styles. Each paragraph is a `l
 | `Subscript` | `sub` |
 | `Small Caps` | `span.small-caps` |
 | `Citation` | `cite` |
-| `Lang` | `span.lang` |
-| `RTL` | `span.rtl` |
 | `URL` | `span.url` |
-| `URL No Link` | `span.url-no-link` |
 | `Note Reference` | `span.note-reference` |
 
 ## 6. Word's own features
@@ -230,8 +212,13 @@ A list is a run of paragraphs in the list's level styles. Each paragraph is a `l
 |---|---|
 | a footnote | `span.note-reference > a[role=doc-noteref]` at the reference, and `aside.footnote[epub:type=footnote][role=doc-footnote]` whose first link is a `doc-backlink` |
 | an endnote | the reference as above, and an `li.endnote` in the collected `section.endnotes` |
-| a bookmark | an `id` on the element it marks (a `span.anchor` where it marks no element) |
-| a cross-reference field (`REF`, `PAGEREF`) | `bps:ref` with its `target` and `format` |
+| a bookmark | an `id` on the element it marks (an empty `span.anchor` carrying the `id` where it marks no element) |
+| a run's proofing language | `lang` and `xml:lang` on the run's element (a `span.lang` where the run has no character style), only where it differs from the document's language |
+| a right-to-left run | `dir="rtl"` on the run's element (a `span.rtl` where the run has no character style) |
+| a cross-reference field (`REF`, `PAGEREF`) | `a[href]` to the bookmark's `id`, with `bps:format` (`text`, `number`, `page`) saying how its text is filled from the target |
+| a unit code around a block: `<unit scheme address>` and `</unit scheme address>`, each in its own paragraph of the `Section` style | `bps:unit` (the address) and `bps:scheme` on the element between them; the scheme is left out where the title has one, and an address has no spaces |
+| a unit code around a run, inline | the same attributes on the run's element (a `span` where no element holds exactly the run) |
+| a unit code at a point, inline: `<unit …>` where a unit starts, `</unit …>` where it ends, `<unit …/>` at a point | an empty `span.anchor` with an `id`, `bps:unit`, `bps:scheme`, and `bps:role` of `start` or `end` (none at a point); a unit that would cross into the next document ends at the end of the first and starts again in the next |
 | a hyperlink | `a[href]`; an external URL's text in `span.url` |
 | an index entry field (`XE`) | `bps:index-entry` with the field's switches as attributes |
 | a comment | `bps:comment` and its anchor range, counted and reported, never refused |

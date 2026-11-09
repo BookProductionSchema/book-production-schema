@@ -29,14 +29,7 @@ Boxed matter set apart from the running text; labelled uniquely by the generator
 ## CSS
 
 ```css
-aside.box,
-aside.tip,
-aside.notice,
-aside.warning,
-aside.learning-objectives,
-aside.learning-outcomes,
-aside.practice,
-aside.case-study {
+aside.box {
   margin: 1.4em 0;
   padding: 0.5em 0;
   border-top: 1px solid currentColor;

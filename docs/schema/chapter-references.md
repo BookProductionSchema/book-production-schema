@@ -19,7 +19,7 @@ A chapter's references.
 ## Structure
 
 - opens with a heading, one of [`chapter-references-title`](chapter-references-title.md)
-- within it: [`chapter-references-title`](chapter-references-title.md)
+- within it: [`chapter-references-title`](chapter-references-title.md) or [`chapter-references-entry`](chapter-references-entry.md)
 
 ## Rules
 

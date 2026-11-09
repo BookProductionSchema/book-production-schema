@@ -323,7 +323,7 @@ What is checked of an entry's contents. Every name is an entry name, never an el
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `allowed` | list of string |  | The only entries that may appear directly inside; absent, the entry admits what the hand-written grammar admits for its element and kind. A superset of `required`. |
+| `allowed` | list of string |  | The entries that may appear directly inside beside the `required` ones, which are admitted without being listed. Absent, the entry admits what the hand-written grammar admits for its element and kind; given, the required entries and exactly these; empty, the required entries and nothing else. |
 | `heading` | [Heading](#heading) or `none` |  | On a `section`: whether it has a heading and which `heading` entries it may be; absent (or `none`) admits none. |
 | `nav` | string |  | The `nav` entry whose list points at this entry (`loi`, `lot`, `loa`, `lov`). |
 | `required` | list of string |  | Entries that must each appear directly inside. |
@@ -488,7 +488,7 @@ The XHTML form of an entry: the element, whether it must be labelled, and the at
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `element` | string |  | The element in the canonical XHTML, with its prefix when not XHTML (`math:math`, `bps:milestone`); absent on a `heading` entry, whose element is its depth. |
+| `element` | string |  | The element in the canonical XHTML, with its prefix when not XHTML (`math:math`, `bps:comment`); absent on a `heading` entry, whose element is its depth. |
 | `labelled` | boolean |  | Whether the element carries `aria-label` or `aria-labelledby` naming an id inside it. |
 | *any other key* | [AttributeValue](#attributevalue) |  | A further field, keyed by its own name. |
 

@@ -2,7 +2,7 @@
 
 # quote
 
-A block quotation of one or more paragraphs, opened and closed in the manuscript.
+A block quotation of one or more paragraphs.
 
 | | |
 |---|---|
@@ -10,7 +10,11 @@ A block quotation of one or more paragraphs, opened and closed in the manuscript
 | Kind | group |
 | Feature | `Quote`: the first part of the style names of everything within it |
 | Code | `<quote>` |
-| In a manuscript | the code `<quote>` |
+| In a manuscript | the code `<quote>`, or its members' styles (`Quote Text`) |
+
+## Structure
+
+- within it: [`quote-text`](quote-text.md)
 
 ## CSS
 

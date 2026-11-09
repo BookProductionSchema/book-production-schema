@@ -23,7 +23,7 @@ Who gave an endorsement.
 ## CSS
 
 ```css
-section.epigraph > p.credits,
+section.epigraph-page > p.credits,
 section.endorsements > p.credits {
   text-align: right;
   margin-bottom: 1.35em;

@@ -85,7 +85,7 @@ body = element body { attr.common, sectioning+ }
 
 # ------------------------------------------------------------------ sections
 
-sectioning = section | aside | nav | bps.unit
+sectioning = section | aside | nav
 
 heading =
   element h1 { heading.content }
@@ -146,7 +146,6 @@ flow =
   | video
   | sectioning
   | pagebreak.block
-  | bps.milestone
   | m.math
   | bps.house.flow
 
@@ -160,7 +159,7 @@ p.content = inline*
 p = element p { p.attrs, attribute class { bps.class.p }?, p.content }
 
 # A quotation may be labelled, as a house's labelled excerpt is.
-blockquote.attrs = attr.common, attr.labelled, attribute cite { xsd:anyURI }?
+blockquote.attrs = attr.common, attr.semantic, attr.labelled, attribute cite { xsd:anyURI }?
 blockquote.content = flow+
 blockquote =
   element blockquote { blockquote.attrs, attribute class { bps.class.blockquote }?, blockquote.content }
@@ -296,8 +295,6 @@ inline.element =
   | element br { attr.common }
   | img
   | m.math
-  | bps.milestone
-  | bps.ref
   | bps.comment
   | bps.comment-ref
   | element ins { attr.common, bps.revision.attributes, inline* }
@@ -306,20 +303,27 @@ inline.element =
 
 # The page marker's label is its folio.
 # A span kept for a reader and not shown (a heading's number beside a number line).
-span.attrs = attr.common, attr.semantic, attribute aria-label { text }?, attribute hidden { "hidden" }?
+# An anchor may mark where a unit of the reference scheme starts or ends.
+span.attrs =
+  attr.common,
+  attr.semantic,
+  attribute aria-label { text }?,
+  attribute hidden { "hidden" }?,
+  bps.role?
 span.content = inline*
 span = element span { span.attrs, attribute class { bps.class.span }?, span.content }
 
 # A page marker may stand between blocks as well as inside a paragraph.
 pagebreak.block = span
 
-# A link whose text is a symbol (a note's backlink, an arrow) names itself for a reader.
+# A link whose text is a symbol (a note's backlink, an arrow) names itself for a reader. A
+# cross-reference is a link that says how its text is filled from its target.
 a =
   element a {
     attr.common,
     attr.semantic,
     attribute class { bps.class.a }?,
-    attribute href { xsd:anyURI }?,
+    (attribute href { xsd:anyURI }, bps.format?)?,
     attribute aria-label { text }?,
     inline*
   }

@@ -2,7 +2,7 @@
 
 # The schema of bps-base 0.4.0
 
-One page per entry of the vocabulary: its selector and attributes, how each tool spells its style, what it must contain, the rules that check it, its CSS and its content model. The profile's content address is `8e4a536901f15602787d2b3a9466a9f98da29118600303009503841275c61001`.
+One page per entry of the vocabulary: its selector and attributes, how each tool spells its style, what it must contain, the rules that check it, its CSS and its content model. The profile's content address is `d34d6327c75777c2b162064621c0023926bd1190c4f56fa397dc9efa64c7ee9d`.
 
 ## Cover
 
@@ -58,13 +58,23 @@ One page per entry of the vocabulary: its selector and attributes, how each tool
 | [copyright-cip](copyright-cip.md) | `section.copyright p.cip` | paragraph | `Copyright CIP` |
 | [colophon](colophon.md) | `section.copyright section.colophon` | section |  |
 | [copyright-colophon](copyright-colophon.md) | `section.copyright p.colophon` | paragraph | `Copyright Colophon` |
+
+## Dedication page
+
+| Entry | Selector | Kind | Style |
+|---|---|---|---|
 | [dedication](dedication.md) | `section.dedication` | section |  |
 | [dedication-text](dedication-text.md) | `section.dedication p.text` | paragraph | `Dedication Text` |
-| [epigraph](epigraph.md) | `section.epigraph` | section |  |
-| [epigraph-text](epigraph-text.md) | `section.epigraph p.text` | paragraph | `Epigraph Text` |
-| [epigraph-credits](epigraph-credits.md) | `section.epigraph p.credits` | paragraph | `Epigraph Credits` |
 
-## Contents and lists
+## Epigraph page
+
+| Entry | Selector | Kind | Style |
+|---|---|---|---|
+| [epigraph-page](epigraph-page.md) | `section.epigraph-page` | section |  |
+| [epigraph-page-text](epigraph-page-text.md) | `section.epigraph-page p.text` | paragraph | `Epigraph Page Text` |
+| [epigraph-page-credits](epigraph-page-credits.md) | `section.epigraph-page p.credits` | paragraph | `Epigraph Page Credits` |
+
+## Contents page
 
 | Entry | Selector | Kind | Style |
 |---|---|---|---|
@@ -75,6 +85,11 @@ One page per entry of the vocabulary: its selector and attributes, how each tool
 | [toc-part](toc-part.md) | `nav.toc li.part` | paragraph | `TOC Part` |
 | [toc-authors](toc-authors.md) | `nav.toc span.authors` | character | `TOC Authors` |
 | [toc-back](toc-back.md) | `nav.toc li.back` | paragraph | `TOC Back` |
+
+## Lists of illustrations, tables, audio, video
+
+| Entry | Selector | Kind | Style |
+|---|---|---|---|
 | [loi](loi.md) | `nav.loi` | section |  |
 | [loi-title](loi-title.md) | `nav.loi h*.title` | heading | `LOI Title` |
 | [lot](lot.md) | `nav.lot` | section |  |
@@ -84,101 +99,190 @@ One page per entry of the vocabulary: its selector and attributes, how each tool
 | [lov](lov.md) | `nav.lov` | section |  |
 | [lov-title](lov-title.md) | `nav.lov h*.title` | heading | `LOV Title` |
 
-## Prefatory matter
+## Foreword
 
 | Entry | Selector | Kind | Style |
 |---|---|---|---|
 | [foreword](foreword.md) | `section.foreword` | section |  |
 | [foreword-title](foreword-title.md) | `section.foreword h*.title` | heading | `Foreword Title` |
+
+## Preface
+
+| Entry | Selector | Kind | Style |
+|---|---|---|---|
 | [preface](preface.md) | `section.preface` | section |  |
 | [preface-title](preface-title.md) | `section.preface h*.title` | heading | `Preface Title` |
+
+## Acknowledgements
+
+| Entry | Selector | Kind | Style |
+|---|---|---|---|
 | [acknowledgements](acknowledgements.md) | `section.acknowledgements` | section |  |
 | [acknowledgements-title](acknowledgements-title.md) | `section.acknowledgements h*.title` | heading | `Acknowledgements Title` |
+
+## Introduction
+
+| Entry | Selector | Kind | Style |
+|---|---|---|---|
 | [introduction](introduction.md) | `section.introduction` | section |  |
 | [introduction-title](introduction-title.md) | `section.introduction h*.title` | heading | `Introduction Title` |
+
+## Abbreviations
+
+| Entry | Selector | Kind | Style |
+|---|---|---|---|
 | [abbreviations](abbreviations.md) | `section.abbreviations` | section |  |
 | [abbreviations-title](abbreviations-title.md) | `section.abbreviations h*.title` | heading | `Abbreviations Title` |
+
+## Chronology
+
+| Entry | Selector | Kind | Style |
+|---|---|---|---|
 | [chronology](chronology.md) | `section.chronology` | section |  |
 | [chronology-title](chronology-title.md) | `section.chronology h*.title` | heading | `Chronology Title` |
+
+## Other Front Matter
+
+| Entry | Selector | Kind | Style |
+|---|---|---|---|
 | [front-matter](front-matter.md) | `section.front-matter` | section |  |
 | [front-matter-title](front-matter-title.md) | `section.front-matter h*.title` | heading | `Front Matter Title` |
 
-## Body matter
+## Prologue
 
 | Entry | Selector | Kind | Style |
 |---|---|---|---|
 | [prologue](prologue.md) | `section.prologue` | section |  |
 | [prologue-title](prologue-title.md) | `section.prologue h*.title` | heading | `Prologue Title` |
+
+## Part
+
+| Entry | Selector | Kind | Style |
+|---|---|---|---|
 | [part](part.md) | `section.part` | section |  |
 | [part-title](part-title.md) | `section.part h*.title` | heading | `Part Title` |
 | [part-number](part-number.md) | `section.part p.number` | paragraph | `Part Number` |
 | [part-toc](part-toc.md) | `section.part nav.part-toc` | section |  |
 | [part-toc-title](part-toc-title.md) | `section.part nav.part-toc h*.title` | heading | `Part TOC Title` |
 | [part-toc-list](part-toc-list.md) | `section.part nav.part-toc ol.list` | list | `Part TOC List` |
+
+## Chapter
+
+| Entry | Selector | Kind | Style |
+|---|---|---|---|
 | [chapter](chapter.md) | `section.chapter` | section |  |
 | [chapter-title](chapter-title.md) | `section.chapter h*.title` | heading | `Chapter Title` |
 | [chapter-number](chapter-number.md) | `section.chapter p.number` | paragraph | `Chapter Number` |
 
-## Chapter ends
+## Chapter Epigraph
 
 | Entry | Selector | Kind | Style |
 |---|---|---|---|
-| [summary](summary.md) | `section.chapter section.summary` | section |  |
-| [summary-title](summary-title.md) | `section.chapter section.summary h*.title` | heading | `Summary Title` |
-| [review](review.md) | `section.chapter section.review` | section |  |
-| [review-title](review-title.md) | `section.chapter section.review h*.title` | heading | `Review Title` |
-| [questions](questions.md) | `section.chapter section.questions` | section |  |
-| [questions-title](questions-title.md) | `section.chapter section.questions h*.title` | heading | `Questions Title` |
-| [further-reading](further-reading.md) | `section.chapter section.further-reading` | section |  |
-| [further-reading-title](further-reading-title.md) | `section.chapter section.further-reading h*.title` | heading | `Further Reading Title` |
+| [epigraph](epigraph.md) | `section.chapter blockquote.epigraph` | group |  |
+| [epigraph-text](epigraph-text.md) | `section.chapter blockquote.epigraph p.text` | paragraph | `Epigraph Text` |
+| [epigraph-credits](epigraph-credits.md) | `section.chapter blockquote.epigraph p.credits` | paragraph | `Epigraph Credits` |
+
+## Chapter Endnotes
+
+| Entry | Selector | Kind | Style |
+|---|---|---|---|
 | [chapter-endnotes](chapter-endnotes.md) | `section.chapter section.chapter-endnotes` | section |  |
 | [chapter-endnotes-title](chapter-endnotes-title.md) | `section.chapter section.chapter-endnotes h*.title` | heading | `Chapter Endnotes Title` |
+| [chapter-endnotes-list](chapter-endnotes-list.md) | `section.chapter section.chapter-endnotes ol.list` | list | `Chapter Endnotes List` |
+
+## Chapter References
+
+| Entry | Selector | Kind | Style |
+|---|---|---|---|
 | [chapter-references](chapter-references.md) | `section.chapter section.chapter-references` | section |  |
 | [chapter-references-title](chapter-references-title.md) | `section.chapter section.chapter-references h*.title` | heading | `Chapter References Title` |
+| [chapter-references-entry](chapter-references-entry.md) | `section.chapter section.chapter-references p.entry` | paragraph | `Chapter References Entry` |
 
-## Closing matter
+## Conclusion
 
 | Entry | Selector | Kind | Style |
 |---|---|---|---|
 | [conclusion](conclusion.md) | `section.conclusion` | section |  |
 | [conclusion-title](conclusion-title.md) | `section.conclusion h*.title` | heading | `Conclusion Title` |
+
+## Epilogue
+
+| Entry | Selector | Kind | Style |
+|---|---|---|---|
 | [epilogue](epilogue.md) | `section.epilogue` | section |  |
 | [epilogue-title](epilogue-title.md) | `section.epilogue h*.title` | heading | `Epilogue Title` |
+
+## Afterword
+
+| Entry | Selector | Kind | Style |
+|---|---|---|---|
 | [afterword](afterword.md) | `section.afterword` | section |  |
 | [afterword-title](afterword-title.md) | `section.afterword h*.title` | heading | `Afterword Title` |
 
-## Back matter
+## Appendix
 
 | Entry | Selector | Kind | Style |
 |---|---|---|---|
 | [appendix](appendix.md) | `section.appendix` | section |  |
 | [appendix-title](appendix-title.md) | `section.appendix h*.title` | heading | `Appendix Title` |
 | [appendix-number](appendix-number.md) | `section.appendix p.number` | paragraph | `Appendix Number` |
-| [answers](answers.md) | `section.answers` | section |  |
-| [answers-title](answers-title.md) | `section.answers h*.title` | heading | `Answers Title` |
-| [answer-text](answer-text.md) | `section.answers p.text` | paragraph | `Answers Text` |
+
+## Endnotes
+
+| Entry | Selector | Kind | Style |
+|---|---|---|---|
 | [endnotes](endnotes.md) | `section.endnotes` | section |  |
 | [endnotes-title](endnotes-title.md) | `section.endnotes h*.title` | heading | `Endnotes Title` |
 | [endnote-list](endnote-list.md) | `section.endnotes ol.list` | list | `Endnotes List` |
-| [endnote](endnote.md) | `section.endnotes li.endnote` | group |  |
-| [endnote-text](endnote-text.md) | `section.endnotes li.endnote p.text` | paragraph | `Endnote Text` |
+| [endnote](endnote.md) | `li.endnote` | group |  |
+| [endnote-text](endnote-text.md) | `li.endnote p.text` | paragraph | `Endnote Text` |
+
+## Glossary
+
+| Entry | Selector | Kind | Style |
+|---|---|---|---|
 | [glossary](glossary.md) | `section.glossary` | section |  |
 | [glossary-title](glossary-title.md) | `section.glossary h*.title` | heading | `Glossary Title` |
 | [glossary-term](glossary-term.md) | `section.glossary dt.term` | paragraph | `Glossary Term` |
 | [glossary-definition](glossary-definition.md) | `section.glossary dd.definition` | paragraph | `Glossary Definition` |
+
+## Bibliography
+
+| Entry | Selector | Kind | Style |
+|---|---|---|---|
 | [bibliography](bibliography.md) | `section.bibliography` | section |  |
 | [bibliography-title](bibliography-title.md) | `section.bibliography h*.title` | heading | `Bibliography Title` |
 | [bibliography-entry](bibliography-entry.md) | `section.bibliography p.entry` | paragraph | `Bibliography Entry` |
+
+## Contributors
+
+| Entry | Selector | Kind | Style |
+|---|---|---|---|
 | [contributors](contributors.md) | `section.contributors` | section |  |
 | [contributors-title](contributors-title.md) | `section.contributors h*.title` | heading | `Contributors Title` |
+
+## Index
+
+| Entry | Selector | Kind | Style |
+|---|---|---|---|
 | [index](index.md) | `section.index` | section |  |
 | [index-title](index-title.md) | `section.index h*.title` | heading | `Index Title` |
 | [index-group](index-group.md) | `section.index section.index-group` | section |  |
 | [index-letter](index-letter.md) | `section.index h*.letter` | heading | `Index Letter` |
 | [index-list](index-list.md) | `section.index ul.list` | list | `Index List` |
 | [index-entry](index-entry.md) | `section.index li.entry` | group |  |
+
+## About the Author
+
+| Entry | Selector | Kind | Style |
+|---|---|---|---|
 | [about-the-author](about-the-author.md) | `section.about-the-author` | section |  |
 | [about-the-author-title](about-the-author-title.md) | `section.about-the-author h*.title` | heading | `About the Author Title` |
+
+## Other Back Matter
+
+| Entry | Selector | Kind | Style |
+|---|---|---|---|
 | [back-matter](back-matter.md) | `section.back-matter` | section |  |
 | [back-matter-title](back-matter-title.md) | `section.back-matter h*.title` | heading | `Back Matter Title` |
 
@@ -212,23 +316,11 @@ One page per entry of the vocabulary: its selector and attributes, how each tool
 | [box-text-first](box-text-first.md) | `aside.box p.text-first` | paragraph | `Box Text First` |
 | [box-text](box-text.md) | `aside.box p.text` | paragraph | `Box Text` |
 | [box-list](box-list.md) | `aside.box ul.list` | list | `Box List` |
-| [tip](tip.md) | `aside.tip` | section |  |
-| [tip-title](tip-title.md) | `aside.tip h*.title` | heading | `Tip Title` |
-| [tip-text](tip-text.md) | `aside.tip p.text` | paragraph | `Tip Text` |
-| [notice-box](notice-box.md) | `aside.notice` | section |  |
-| [notice-box-title](notice-box-title.md) | `aside.notice h*.title` | heading | `Notice Title` |
-| [notice-text](notice-text.md) | `aside.notice p.text` | paragraph | `Notice Text` |
-| [warning](warning.md) | `aside.warning` | section |  |
-| [warning-title](warning-title.md) | `aside.warning h*.title` | heading | `Warning Title` |
-| [warning-text](warning-text.md) | `aside.warning p.text` | paragraph | `Warning Text` |
-| [learning-objectives](learning-objectives.md) | `aside.learning-objectives` | section |  |
-| [learning-objectives-title](learning-objectives-title.md) | `aside.learning-objectives h*.title` | heading | `Learning Objectives Title` |
-| [learning-outcomes](learning-outcomes.md) | `aside.learning-outcomes` | section |  |
-| [learning-outcomes-title](learning-outcomes-title.md) | `aside.learning-outcomes h*.title` | heading | `Learning Outcomes Title` |
-| [practice](practice.md) | `aside.practice` | section |  |
-| [practice-title](practice-title.md) | `aside.practice h*.title` | heading | `Practice Title` |
-| [case-study](case-study.md) | `aside.case-study` | section |  |
-| [case-study-title](case-study-title.md) | `aside.case-study h*.title` | heading | `Case Study Title` |
+
+## Pull Quotes
+
+| Entry | Selector | Kind | Style |
+|---|---|---|---|
 | [pullquote](pullquote.md) | `aside.pullquote` | section |  |
 | [pullquote-text](pullquote-text.md) | `aside.pullquote p.text` | paragraph | `Pull Quote Text` |
 
@@ -252,22 +344,34 @@ One page per entry of the vocabulary: its selector and attributes, how each tool
 | [columns](columns.md) | `div.columns` | group |  |
 | [column](column.md) | `div.columns div.column` | group |  |
 
-## Quotations, verse and dialogue
+## Quotes
 
 | Entry | Selector | Kind | Style |
 |---|---|---|---|
 | [quote](quote.md) | `blockquote` | group |  |
-| [block-quote](block-quote.md) | `p.block-quote` | paragraph | `Block Quote` |
-| [poetry-title](poetry-title.md) | `p.poetry-title` | paragraph | `Poetry Title` |
-| [poetry-1](poetry-1.md) | `p.poetry-1` | paragraph | `Poetry 1` |
-| [poetry-1-break](poetry-1-break.md) | `p.poetry-1-break` | paragraph | `Poetry 1 Break` |
-| [poetry-2](poetry-2.md) | `p.poetry-2` | paragraph | `Poetry 2` |
-| [poetry-2-break](poetry-2-break.md) | `p.poetry-2-break` | paragraph | `Poetry 2 Break` |
-| [poetry-credits](poetry-credits.md) | `p.poetry-credits` | paragraph | `Poetry Credits` |
-| [dialogue-title](dialogue-title.md) | `p.dialogue-title` | paragraph | `Dialogue Title` |
-| [dialogue-1](dialogue-1.md) | `p.dialogue-1` | paragraph | `Dialogue 1` |
-| [dialogue-2](dialogue-2.md) | `p.dialogue-2` | paragraph | `Dialogue 2` |
-| [dialogue-break](dialogue-break.md) | `p.dialogue-break` | paragraph | `Dialogue Break` |
+| [quote-text](quote-text.md) | `blockquote p.text` | paragraph | `Quote Text` |
+
+## Poetry
+
+| Entry | Selector | Kind | Style |
+|---|---|---|---|
+| [poetry](poetry.md) | `div.poetry` | group |  |
+| [poetry-title](poetry-title.md) | `div.poetry p.title` | paragraph | `Poetry Title` |
+| [poetry-line-1](poetry-line-1.md) | `div.poetry p.line-1` | paragraph | `Poetry Line 1` |
+| [poetry-line-1-break](poetry-line-1-break.md) | `div.poetry p.line-1-break` | paragraph | `Poetry Line 1 Break` |
+| [poetry-line-2](poetry-line-2.md) | `div.poetry p.line-2` | paragraph | `Poetry Line 2` |
+| [poetry-line-2-break](poetry-line-2-break.md) | `div.poetry p.line-2-break` | paragraph | `Poetry Line 2 Break` |
+| [poetry-credits](poetry-credits.md) | `div.poetry p.credits` | paragraph | `Poetry Credits` |
+
+## Dialogue
+
+| Entry | Selector | Kind | Style |
+|---|---|---|---|
+| [dialogue](dialogue.md) | `div.dialogue` | group |  |
+| [dialogue-title](dialogue-title.md) | `div.dialogue p.title` | paragraph | `Dialogue Title` |
+| [dialogue-speech-1](dialogue-speech-1.md) | `div.dialogue p.speech-1` | paragraph | `Dialogue Speech 1` |
+| [dialogue-speech-2](dialogue-speech-2.md) | `div.dialogue p.speech-2` | paragraph | `Dialogue Speech 2` |
+| [dialogue-speech-break](dialogue-speech-break.md) | `div.dialogue p.speech-break` | paragraph | `Dialogue Speech Break` |
 
 ## Lists
 
@@ -283,12 +387,10 @@ One page per entry of the vocabulary: its selector and attributes, how each tool
 | [list-unnumbered](list-unnumbered.md) | `ol.list-unnumbered` | list | `List Unnumbered` |
 | [list](list.md) | `ul.list` | list | `List` |
 | [list-bullet](list-bullet.md) | `ul.list-bullet` | list | `List Bullet` |
-| [list-dash](list-dash.md) | `ul.list-dash` | list | `List Dash` |
-| [list-tick](list-tick.md) | `ul.list-tick` | list | `List Tick` |
 | [list-definition](list-definition.md) | `dl.list-definition` | list | `List Definition` |
 | [list-term](list-term.md) | `dl.list-term` | list | `List Term` |
 
-## Figures and images
+## Figures
 
 | Entry | Selector | Kind | Style |
 |---|---|---|---|
@@ -300,6 +402,11 @@ One page per entry of the vocabulary: its selector and attributes, how each tool
 | [figure-note](figure-note.md) | `figure.figure p.note` | paragraph | `Figure Note` |
 | [long-description](long-description.md) | `details` | object |  |
 | [long-description-text](long-description-text.md) | `details p.text` | paragraph | `Long Description Text` |
+
+## Images
+
+| Entry | Selector | Kind | Style |
+|---|---|---|---|
 | [image](image.md) | `img` | object |  |
 | [image-inline](image-inline.md) | `img.image-inline` | object |  |
 | [image-left](image-left.md) | `img.image-left` | object |  |
@@ -322,7 +429,7 @@ One page per entry of the vocabulary: its selector and attributes, how each tool
 | [table-credits](table-credits.md) | `figure.table p.credits` | paragraph | `Table Credits` |
 | [table-note](table-note.md) | `figure.table p.note` | paragraph | `Table Note` |
 
-## Audio and video
+## Audio and Video
 
 | Entry | Selector | Kind | Style |
 |---|---|---|---|
@@ -349,9 +456,8 @@ One page per entry of the vocabulary: its selector and attributes, how each tool
 | [subscript](subscript.md) | `sub` | character | `Subscript` |
 | [small-caps](small-caps.md) | `span.small-caps` | character | `Small Caps` |
 | [citation](citation.md) | `cite` | character | `Citation` |
-| [language](language.md) | `span.lang` | character | `Lang` |
-| [right-to-left](right-to-left.md) | `span.rtl` | character | `RTL` |
-| [default](default.md) | `span.default` | character |  |
+| [language](language.md) | `span.lang` | character |  |
+| [right-to-left](right-to-left.md) | `span.rtl` | character |  |
 
 ## Links and references
 
@@ -359,9 +465,7 @@ One page per entry of the vocabulary: its selector and attributes, how each tool
 |---|---|---|---|
 | [link](link.md) | `a` | character |  |
 | [url](url.md) | `span.url` | character | `URL` |
-| [url-no-link](url-no-link.md) | `span.url-no-link` | character | `URL No Link` |
 | [note-ref](note-ref.md) | `span.note-reference` | character | `Note Reference` |
-| [reference](reference.md) | `bps:ref` | character |  |
 
 ## Markers
 
@@ -369,6 +473,4 @@ One page per entry of the vocabulary: its selector and attributes, how each tool
 |---|---|---|---|
 | [anchor](anchor.md) | `span.anchor` | character |  |
 | [pagebreak](pagebreak.md) | `span.pagebreak` | character |  |
-| [milestone](milestone.md) | `bps:milestone` | character |  |
-| [reference-unit](reference-unit.md) | `bps:unit` | group |  |
 

@@ -2,21 +2,19 @@
 
 # language
 
-A run in another language than its surroundings.
+A run in another language than its surroundings that carries no character style; a styled run states its language on its own element. From a manuscript, a run's proofing language is kept only where it differs from the document's language.
 
 | | |
 |---|---|
 | Selector | `span.lang` |
 | Kind | character |
 | `lang` | a value of the `language` set |
-| Word and InDesign style | `Lang` |
 
 ## Rules
 
 | Rule | Severity | What it says | Citation |
 |---|---|---|---|
 | `vocab.language.attribute.lang` | failure | `language` (span.lang) carries lang with a value of the set `language`. | BCP 47; WCAG 2.2 3.1.2; EPUB 3.3 Content Documents §2.4.3 |
-| `struct.lang.spans` | warning | A language run carries lang and xml:lang, equal. | WCAG 2.2 3.1.2; DAISY Knowledge Base html/lang |
 
 ## Content model
 

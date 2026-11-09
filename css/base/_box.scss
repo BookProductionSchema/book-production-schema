@@ -2,14 +2,7 @@
 @use "settings" as *;
 @use "mixins" as *;
 
-aside.box,
-aside.tip,
-aside.notice,
-aside.warning,
-aside.learning-objectives,
-aside.learning-outcomes,
-aside.practice,
-aside.case-study {
+aside.box {
   @include set-apart;
 
   > h1.title,

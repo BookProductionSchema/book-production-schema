@@ -2,18 +2,18 @@
 
 # epigraph
 
-A book epigraph.
+A chapter epigraph, under the chapter title; a quotation of one or more paragraphs and its source.
 
 | | |
 |---|---|
-| Selector | `section.epigraph` |
-| Kind | section |
+| Selector | `section.chapter blockquote.epigraph` |
+| Kind | group |
+| Within | [`chapter`](chapter.md) |
 | `epub:type` | `epigraph` |
 | `role` | `doc-epigraph` |
-| Labelled | `aria-label`, or `aria-labelledby` naming an id inside it |
 | Feature | `Epigraph`: the first part of the style names of everything within it |
 | Code | `<epigraph>` |
-| In a manuscript | the code `<epigraph>`, or a break |
+| In a manuscript | the code `<epigraph>`, or its members' styles (`Epigraph Text`, `Epigraph Credits`) |
 
 ## Structure
 
@@ -23,16 +23,14 @@ A book epigraph.
 
 | Rule | Severity | What it says | Citation |
 |---|---|---|---|
-| `vocab.epigraph.attribute.epub-type` | failure | `epigraph` (section.epigraph) carries epub:type `epigraph`. | EPUB 3 Structural Semantics Vocabulary 1.1; EPUB 3.3 Content Documents §2.4 |
-| `vocab.epigraph.attribute.role` | failure | `epigraph` (section.epigraph) carries role `doc-epigraph`. | WAI-ARIA 1.2; DPUB-ARIA 1.1 §4 |
-| `vocab.epigraph.labelled` | failure | `epigraph` (section.epigraph) carries aria-label, or an aria-labelledby that resolves inside it. | WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections |
-| `vocab.epigraph.heading` | failure | `epigraph` (section.epigraph) has no heading. | Book Production Schema vocabulary (structure.heading) |
+| `vocab.epigraph.attribute.epub-type` | failure | `epigraph` (section.chapter blockquote.epigraph) carries epub:type `epigraph`. | EPUB 3 Structural Semantics Vocabulary 1.1; EPUB 3.3 Content Documents §2.4 |
+| `vocab.epigraph.attribute.role` | failure | `epigraph` (section.chapter blockquote.epigraph) carries role `doc-epigraph`. | WAI-ARIA 1.2; DPUB-ARIA 1.1 §4 |
 
 ## Content model
 
 From `grammar/base.rnc`; the classes it may carry are `bps.class.*` in `profiles/book-production-press/grammar/classes.rnc`.
 
 ```rnc
-section =
-  element section { section.attrs, attribute class { bps.class.section }?, section.content }
+blockquote =
+  element blockquote { blockquote.attrs, attribute class { bps.class.blockquote }?, blockquote.content }
 ```

@@ -34,10 +34,10 @@ p.block {
 blockquote {
   margin: 1.4em 1.5em;
 }
-blockquote > p.block-quote {
+blockquote > p.text {
   text-indent: 0;
 }
-blockquote > p.block-quote + p.block-quote {
+blockquote > p.text + p.text {
   text-indent: 1.5em;
 }
 
@@ -67,49 +67,42 @@ p.source {
   text-align: right;
 }
 
-p.poetry-title {
+div.poetry > p.title {
   font-weight: bold;
   margin-top: 1.4em;
 }
-
-p.poetry-1,
-p.poetry-1-break {
+div.poetry > p.line-1,
+div.poetry > p.line-1-break {
   margin-left: 2em;
   text-indent: -1em;
 }
-
-p.poetry-2,
-p.poetry-2-break {
+div.poetry > p.line-2,
+div.poetry > p.line-2-break {
   margin-left: 3em;
   text-indent: -1em;
 }
-
-p.poetry-1-break,
-p.poetry-2-break {
+div.poetry > p.line-1-break,
+div.poetry > p.line-2-break {
   margin-top: 0.7em;
 }
-
-p.poetry-credits {
+div.poetry > p.credits {
   font-size: 0.833em;
   text-align: right;
 }
 
-p.dialogue-title {
+div.dialogue > p.title {
   font-weight: bold;
   margin-top: 1.4em;
 }
-
-p.dialogue-1 {
+div.dialogue > p.speech-1 {
   margin-left: 2em;
   text-indent: -2em;
 }
-
-p.dialogue-2 {
+div.dialogue > p.speech-2 {
   margin-left: 4em;
   text-indent: -2em;
 }
-
-p.dialogue-break {
+div.dialogue > p.speech-break {
   margin-top: 0.7em;
   margin-left: 2em;
   text-indent: -2em;
@@ -127,8 +120,7 @@ span.small-caps {
   font-variant: small-caps;
 }
 
-span.url,
-span.url-no-link {
+span.url {
   word-break: break-all;
 }
 
@@ -306,30 +298,35 @@ section.copyright > p.break {
 }
 
 section.dedication > p.text,
-section.epigraph > p.text {
+section.epigraph-page > p.text {
   font-style: italic;
   text-align: center;
   margin: 3em 1.5em 0 1.5em;
 }
 
-section.epigraph > p.credits,
+section.epigraph-page > p.credits,
 section.endorsements > p.credits {
   text-align: right;
   margin-bottom: 1.4em;
+}
+
+blockquote.epigraph {
+  margin: 0 0 1.4em 4.5em;
+}
+blockquote.epigraph > p.text,
+blockquote.epigraph > p.text + p.text {
+  font-style: italic;
+  text-indent: 0;
+}
+blockquote.epigraph > p.credits {
+  text-align: right;
 }
 
 section.endorsements > p.text {
   margin-top: 1.4em;
 }
 
-aside.box,
-aside.tip,
-aside.notice,
-aside.warning,
-aside.learning-objectives,
-aside.learning-outcomes,
-aside.practice,
-aside.case-study {
+aside.box {
   margin: 1.4em 0;
   padding: 0.5em 0;
   border-top: 1px solid currentColor;
@@ -340,49 +337,7 @@ aside.box > h2.title,
 aside.box > h3.title,
 aside.box > h4.title,
 aside.box > h5.title,
-aside.box > h6.title,
-aside.tip > h1.title,
-aside.tip > h2.title,
-aside.tip > h3.title,
-aside.tip > h4.title,
-aside.tip > h5.title,
-aside.tip > h6.title,
-aside.notice > h1.title,
-aside.notice > h2.title,
-aside.notice > h3.title,
-aside.notice > h4.title,
-aside.notice > h5.title,
-aside.notice > h6.title,
-aside.warning > h1.title,
-aside.warning > h2.title,
-aside.warning > h3.title,
-aside.warning > h4.title,
-aside.warning > h5.title,
-aside.warning > h6.title,
-aside.learning-objectives > h1.title,
-aside.learning-objectives > h2.title,
-aside.learning-objectives > h3.title,
-aside.learning-objectives > h4.title,
-aside.learning-objectives > h5.title,
-aside.learning-objectives > h6.title,
-aside.learning-outcomes > h1.title,
-aside.learning-outcomes > h2.title,
-aside.learning-outcomes > h3.title,
-aside.learning-outcomes > h4.title,
-aside.learning-outcomes > h5.title,
-aside.learning-outcomes > h6.title,
-aside.practice > h1.title,
-aside.practice > h2.title,
-aside.practice > h3.title,
-aside.practice > h4.title,
-aside.practice > h5.title,
-aside.practice > h6.title,
-aside.case-study > h1.title,
-aside.case-study > h2.title,
-aside.case-study > h3.title,
-aside.case-study > h4.title,
-aside.case-study > h5.title,
-aside.case-study > h6.title {
+aside.box > h6.title {
   font-family: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
   font-weight: bold;
   font-size: 1.2em;
@@ -396,24 +351,10 @@ aside.case-study > h6.title {
   hyphens: manual;
   margin-top: 0;
 }
-aside.box > p.text,
-aside.tip > p.text,
-aside.notice > p.text,
-aside.warning > p.text,
-aside.learning-objectives > p.text,
-aside.learning-outcomes > p.text,
-aside.practice > p.text,
-aside.case-study > p.text {
+aside.box > p.text {
   text-indent: 1.5em;
 }
-aside.box > p.text-first,
-aside.tip > p.text-first,
-aside.notice > p.text-first,
-aside.warning > p.text-first,
-aside.learning-objectives > p.text-first,
-aside.learning-outcomes > p.text-first,
-aside.practice > p.text-first,
-aside.case-study > p.text-first {
+aside.box > p.text-first {
   text-indent: 0;
 }
 
@@ -659,21 +600,6 @@ ul.list {
 
 ul.list-bullet {
   list-style-type: disc;
-}
-
-ul.list-dash,
-ul.list-tick {
-  list-style-type: none;
-}
-
-ul.list-dash > li:before {
-  content: "– ";
-  margin-left: -1em;
-}
-
-ul.list-tick > li:before {
-  content: "✓ ";
-  margin-left: -1em;
 }
 
 dl.list-definition,

@@ -10,7 +10,7 @@ The heading that opens box.
 | Kind | heading |
 | Within | [`box`](box.md) |
 | Word and InDesign style | `Box Title` |
-| Outline level | 3 |
+| Outline level | 8 |
 
 ## Structure
 
@@ -38,49 +38,7 @@ aside.box > h2.title,
 aside.box > h3.title,
 aside.box > h4.title,
 aside.box > h5.title,
-aside.box > h6.title,
-aside.tip > h1.title,
-aside.tip > h2.title,
-aside.tip > h3.title,
-aside.tip > h4.title,
-aside.tip > h5.title,
-aside.tip > h6.title,
-aside.notice > h1.title,
-aside.notice > h2.title,
-aside.notice > h3.title,
-aside.notice > h4.title,
-aside.notice > h5.title,
-aside.notice > h6.title,
-aside.warning > h1.title,
-aside.warning > h2.title,
-aside.warning > h3.title,
-aside.warning > h4.title,
-aside.warning > h5.title,
-aside.warning > h6.title,
-aside.learning-objectives > h1.title,
-aside.learning-objectives > h2.title,
-aside.learning-objectives > h3.title,
-aside.learning-objectives > h4.title,
-aside.learning-objectives > h5.title,
-aside.learning-objectives > h6.title,
-aside.learning-outcomes > h1.title,
-aside.learning-outcomes > h2.title,
-aside.learning-outcomes > h3.title,
-aside.learning-outcomes > h4.title,
-aside.learning-outcomes > h5.title,
-aside.learning-outcomes > h6.title,
-aside.practice > h1.title,
-aside.practice > h2.title,
-aside.practice > h3.title,
-aside.practice > h4.title,
-aside.practice > h5.title,
-aside.practice > h6.title,
-aside.case-study > h1.title,
-aside.case-study > h2.title,
-aside.case-study > h3.title,
-aside.case-study > h4.title,
-aside.case-study > h5.title,
-aside.case-study > h6.title {
+aside.box > h6.title {
   font-family: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
   font-weight: bold;
   font-size: 1.2em;

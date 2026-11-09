@@ -14,14 +14,7 @@ A paragraph in a box.
 ## CSS
 
 ```css
-aside.box > p.text,
-aside.tip > p.text,
-aside.notice > p.text,
-aside.warning > p.text,
-aside.learning-objectives > p.text,
-aside.learning-outcomes > p.text,
-aside.practice > p.text,
-aside.case-study > p.text {
+aside.box > p.text {
   text-indent: 1.5em;
 }
 ```

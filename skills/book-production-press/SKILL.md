@@ -11,7 +11,7 @@ This is the skill of Book Production Press, a house of the Book Production Schem
 
 The Book Production Schema (BPS) is an open standard for producing books. It names every part of a book once - a chapter, a footnote, a figure's caption, an index entry - and says how each is carried: as an XHTML element and class in the canonical XML, as a Word style, and as an EPUB `epub:type` and ARIA role. A publisher's house states what it requires in a profile, which extends the base.
 
-This skill follows the profile `book-production-press 0.2.0` (hash `cf367205831374748b476a018e0dd13f4dbe395377af4c6183d4cad2b2835072`): 255 entries, 60 of them sections.
+This skill follows the profile `book-production-press 0.2.0` (hash `d8eb72f91c7fd7fe9d16d7fd23236c3a0f940ef9e2faa521b0550429880654c0`): 227 entries, 48 of them sections.
 
 ## The loop
 
@@ -85,6 +85,7 @@ The house's profile is `book-production-press 0.2.0`, and its lineage `bps-base 
 | `bpp.listing.language` | warning | Every code listing names its language in data-language. | Book Production Press style guide (README.md, Code) |
 | `bpp.listing.structure` | failure | A listing holds one code listing and a caption, and no image. | Book Production Press style guide (README.md, Code); HTML figure element |
 | `bpp.specification.cited` | failure | A specification excerpt ends with a source paragraph naming the specification, its version and its section. | Book Production Press style guide (README.md, Quotation) |
+| `struct.spans.nesting` | warning | Character styles do not nest: an element that carries one holds no other, so each run maps to one character style. | Book Production Schema vocabulary §1 (lossless round trip to character styles) |
 
 ### What it changes in the base
 
@@ -104,6 +105,9 @@ An editor works in `profiles/book-production-press/templates/word/book-productio
 |---|---|---|
 | `Strong` | Ctrl+B | Cmd+B |
 | `Emphasis` | Ctrl+I | Cmd+I |
+| `Small Caps` | Ctrl+Shift+K | Cmd+Shift+K |
+| `Superscript` | Ctrl+Shift+= | Cmd+Shift+= |
+| `Subscript` | Ctrl+= | Cmd+= |
 | `Code Listing` | Ctrl+Alt+Shift+P | Cmd+Option+Shift+P |
 | `Code` | Ctrl+Alt+Shift+C | Cmd+Option+Shift+C |
 | `Code Name` | Ctrl+Alt+Shift+N | Cmd+Option+Shift+N |
@@ -112,7 +116,7 @@ An editor works in `profiles/book-production-press/templates/word/book-productio
 
 ### Its conditions, its reference scheme and its style guide
 
-[Its conditions](references/conditions.md) say which content belongs in one medium, edition or target, and how a Word manuscript marks it with condition codes (`<cond print>` ... `</cond>`). [Its style guide](references/style-guide.md) states its rules in sentences, gives the reason for its look, and declares its reference scheme, the form of the addresses `bps:unit` and `bps:ref` carry.
+[Its conditions](references/conditions.md) say which content belongs in one medium, edition or target, and how a Word manuscript marks it with condition codes (`<cond print>` ... `</cond>`). [Its style guide](references/style-guide.md) states its rules in sentences, gives the reason for its look, and declares its reference scheme, the form of the addresses `bps:unit` carries.
 
 ## The licence
 

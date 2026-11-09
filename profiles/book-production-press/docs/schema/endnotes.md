@@ -19,7 +19,7 @@ The collected notes.
 
 - opens with a heading, one of [`endnotes-title`](endnotes-title.md)
 - contains [`endnote-list`](endnote-list.md)
-- within it: [`endnotes-title`](endnotes-title.md) or [`endnote-list`](endnote-list.md) or [`endnote`](endnote.md)
+- within it: [`endnotes-title`](endnotes-title.md) or [`endnote-list`](endnote-list.md)
 
 ## Rules
 

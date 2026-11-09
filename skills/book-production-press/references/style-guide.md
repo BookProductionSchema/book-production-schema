@@ -88,7 +88,7 @@ The settings follow the key rules of Matthew Butterick's *Butterick's Practical 
 
 ## The reference scheme
 
-The house names one reference scheme, `bps-conformance`, for the standard's conformance statements. An address is a chapter and a statement, `3.4`, its levels separated by a full stop. Each statement is a `bps:unit` with its address as `ref`; a statement that runs from a paragraph into its list is marked by `bps:milestone` start and end. Other parts of the book cite statements by `bps:ref` with `scheme="bps-conformance"`, as a range (`3.2-3.5`) or a list. The scheme is declared here rather than in the profile: a profile field would be read by a check that every address resolves, or by a pass that recognises references in prose, and the standard has neither yet.
+The house names one reference scheme, `bps-conformance`, for the standard's conformance statements. An address is a chapter and a statement, `3.4`, its levels separated by a full stop. Each statement carries its address in `bps:unit`, with `bps:scheme="bps-conformance"`, on the element that is the statement; a statement that runs from a paragraph into its list is marked by a start and an end anchor carrying the same address. Other parts of the book cite a statement by a cross-reference, a link to the statement whose text is filled from it; a range (`3.2-3.5`) or a list is a cross-reference to each statement it names. The scheme is declared here rather than in the profile: a profile field would be read by a check that every address resolves, or by a pass that recognises references in prose, and the standard has neither yet.
 
 ## How the house's files are made
 

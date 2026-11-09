@@ -2,13 +2,12 @@
 
 # endnote
 
-One endnote, generated from a Word endnote; its first link is a backlink. No role: DPUB-ARIA 1.1 deprecates doc-endnote, and the list's section carries doc-endnotes.
+One endnote, generated from a Word endnote, in the collected notes or a chapter's own; its first link is a backlink. No role: DPUB-ARIA 1.1 deprecates doc-endnote, and the list's section carries doc-endnotes.
 
 | | |
 |---|---|
-| Selector | `section.endnotes li.endnote` |
+| Selector | `li.endnote` |
 | Kind | group |
-| Within | [`endnotes`](endnotes.md) |
 | `epub:type` | `endnote` |
 | Feature | `Endnote`: the first part of the style names of everything within it |
 | Code | `<endnote>` |
@@ -22,7 +21,7 @@ One endnote, generated from a Word endnote; its first link is a backlink. No rol
 
 | Rule | Severity | What it says | Citation |
 |---|---|---|---|
-| `vocab.endnote.attribute.epub-type` | failure | `endnote` (section.endnotes li.endnote) carries epub:type `endnote`. | EPUB 3 Structural Semantics Vocabulary 1.1; EPUB 3.3 Content Documents §2.4 |
+| `vocab.endnote.attribute.epub-type` | failure | `endnote` (li.endnote) carries epub:type `endnote`. | EPUB 3 Structural Semantics Vocabulary 1.1; EPUB 3.3 Content Documents §2.4 |
 
 ## CSS
 

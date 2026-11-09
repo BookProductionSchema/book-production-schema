@@ -10,7 +10,7 @@ The caption of a figure, with its label and number.
 | Kind | paragraph |
 | Within | [`figure`](figure.md) |
 | Word and InDesign style | `Figure Caption` |
-| Outline level | 8 |
+| Outline level | 9 |
 
 ## CSS
 

@@ -6,8 +6,9 @@ The source of a poem.
 
 | | |
 |---|---|
-| Selector | `p.poetry-credits` |
+| Selector | `div.poetry p.credits` |
 | Kind | paragraph |
+| Within | [`poetry`](poetry.md) |
 | `epub:type` | `credits` |
 | `role` | `doc-credits` |
 | Word and InDesign style | `Poetry Credits` |
@@ -16,13 +17,13 @@ The source of a poem.
 
 | Rule | Severity | What it says | Citation |
 |---|---|---|---|
-| `vocab.poetry-credits.attribute.epub-type` | failure | `poetry-credits` (p.poetry-credits) carries epub:type `credits`. | EPUB 3 Structural Semantics Vocabulary 1.1; EPUB 3.3 Content Documents §2.4 |
-| `vocab.poetry-credits.attribute.role` | failure | `poetry-credits` (p.poetry-credits) carries role `doc-credits`. | WAI-ARIA 1.2; DPUB-ARIA 1.1 §4 |
+| `vocab.poetry-credits.attribute.epub-type` | failure | `poetry-credits` (div.poetry p.credits) carries epub:type `credits`. | EPUB 3 Structural Semantics Vocabulary 1.1; EPUB 3.3 Content Documents §2.4 |
+| `vocab.poetry-credits.attribute.role` | failure | `poetry-credits` (div.poetry p.credits) carries role `doc-credits`. | WAI-ARIA 1.2; DPUB-ARIA 1.1 §4 |
 
 ## CSS
 
 ```css
-p.poetry-credits {
+div.poetry > p.credits {
   font-size: 0.833em;
   text-align: right;
 }

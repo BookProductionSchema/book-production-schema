@@ -2,11 +2,11 @@
 
 # epigraph-text
 
-A paragraph of epigraph text.
+A paragraph of a chapter epigraph.
 
 | | |
 |---|---|
-| Selector | `section.epigraph p.text` |
+| Selector | `section.chapter blockquote.epigraph p.text` |
 | Kind | paragraph |
 | Within | [`epigraph`](epigraph.md) |
 | Word and InDesign style | `Epigraph Text` |
@@ -14,11 +14,10 @@ A paragraph of epigraph text.
 ## CSS
 
 ```css
-section.dedication > p.text,
-section.epigraph > p.text {
+blockquote.epigraph > p.text,
+blockquote.epigraph > p.text + p.text {
   font-style: italic;
-  text-align: center;
-  margin: 3em 1.5em 0 1.5em;
+  text-indent: 0;
 }
 ```
 

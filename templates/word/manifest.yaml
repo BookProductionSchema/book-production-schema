@@ -77,14 +77,14 @@ styles:
   type: paragraph
   based_on: Normal
   entry: dedication-text
-- name: Epigraph Text
+- name: Epigraph Page Text
   type: paragraph
   based_on: Normal
-  entry: epigraph-text
-- name: Epigraph Credits
+  entry: epigraph-page-text
+- name: Epigraph Page Credits
   type: paragraph
   based_on: Normal
-  entry: epigraph-credits
+  entry: epigraph-page-credits
 - name: TOC Title
   type: paragraph
   based_on: Normal
@@ -220,42 +220,35 @@ styles:
   type: paragraph
   based_on: Normal
   entry: chapter-number
-- name: Summary Title
+- name: Epigraph Text
   type: paragraph
   based_on: Normal
-  outline_level: 3
-  entry: summary-title
-  code: summary
-- name: Review Title
+  entry: epigraph-text
+- name: Epigraph Credits
   type: paragraph
   based_on: Normal
-  outline_level: 3
-  entry: review-title
-  code: review
-- name: Questions Title
-  type: paragraph
-  based_on: Normal
-  outline_level: 3
-  entry: questions-title
-  code: questions
-- name: Further Reading Title
-  type: paragraph
-  based_on: Normal
-  outline_level: 3
-  entry: further-reading-title
-  code: further-reading
+  entry: epigraph-credits
 - name: Chapter Endnotes Title
   type: paragraph
   based_on: Normal
   outline_level: 3
   entry: chapter-endnotes-title
   code: chapter-endnotes
+- name: Chapter Endnotes Note 1
+  type: paragraph
+  based_on: Normal
+  entry: chapter-endnotes-list
+  level: 1
 - name: Chapter References Title
   type: paragraph
   based_on: Normal
   outline_level: 3
   entry: chapter-references-title
   code: chapter-references
+- name: Chapter References Entry
+  type: paragraph
+  based_on: Normal
+  entry: chapter-references-entry
 - name: Conclusion Title
   type: paragraph
   based_on: Normal
@@ -284,16 +277,6 @@ styles:
   type: paragraph
   based_on: Normal
   entry: appendix-number
-- name: Answers Title
-  type: paragraph
-  based_on: Normal
-  outline_level: 2
-  entry: answers-title
-  code: answers
-- name: Answers Text
-  type: paragraph
-  based_on: Normal
-  entry: answer-text
 - name: Endnotes Title
   type: paragraph
   based_on: Normal
@@ -414,7 +397,7 @@ styles:
 - name: Box Title
   type: paragraph
   based_on: Normal
-  outline_level: 3
+  outline_level: 8
   entry: box-title
   code: box
 - name: Box Text First
@@ -430,60 +413,6 @@ styles:
   based_on: Normal
   entry: box-list
   level: 1
-- name: Tip Title
-  type: paragraph
-  based_on: Normal
-  outline_level: 3
-  entry: tip-title
-  code: tip
-- name: Tip Text
-  type: paragraph
-  based_on: Normal
-  entry: tip-text
-- name: Notice Title
-  type: paragraph
-  based_on: Normal
-  outline_level: 3
-  entry: notice-box-title
-  code: notice-box
-- name: Notice Text
-  type: paragraph
-  based_on: Normal
-  entry: notice-text
-- name: Warning Title
-  type: paragraph
-  based_on: Normal
-  outline_level: 3
-  entry: warning-title
-  code: warning
-- name: Warning Text
-  type: paragraph
-  based_on: Normal
-  entry: warning-text
-- name: Learning Objectives Title
-  type: paragraph
-  based_on: Normal
-  outline_level: 3
-  entry: learning-objectives-title
-  code: learning-objectives
-- name: Learning Outcomes Title
-  type: paragraph
-  based_on: Normal
-  outline_level: 3
-  entry: learning-outcomes-title
-  code: learning-outcomes
-- name: Practice Title
-  type: paragraph
-  based_on: Normal
-  outline_level: 3
-  entry: practice-title
-  code: practice
-- name: Case Study Title
-  type: paragraph
-  based_on: Normal
-  outline_level: 3
-  entry: case-study-title
-  code: case-study
 - name: Pull Quote Text
   type: paragraph
   based_on: Normal
@@ -516,31 +445,31 @@ styles:
   type: paragraph
   based_on: Normal
   entry: source
-- name: Block Quote
+- name: Quote Text
   type: paragraph
   based_on: Normal
-  entry: block-quote
+  entry: quote-text
 - name: Poetry Title
   type: paragraph
   based_on: Normal
-  outline_level: 8
+  outline_level: 9
   entry: poetry-title
-- name: Poetry 1
+- name: Poetry Line 1
   type: paragraph
   based_on: Normal
-  entry: poetry-1
-- name: Poetry 1 Break
+  entry: poetry-line-1
+- name: Poetry Line 1 Break
   type: paragraph
   based_on: Normal
-  entry: poetry-1-break
-- name: Poetry 2
+  entry: poetry-line-1-break
+- name: Poetry Line 2
   type: paragraph
   based_on: Normal
-  entry: poetry-2
-- name: Poetry 2 Break
+  entry: poetry-line-2
+- name: Poetry Line 2 Break
   type: paragraph
   based_on: Normal
-  entry: poetry-2-break
+  entry: poetry-line-2-break
 - name: Poetry Credits
   type: paragraph
   based_on: Normal
@@ -548,20 +477,20 @@ styles:
 - name: Dialogue Title
   type: paragraph
   based_on: Normal
-  outline_level: 8
+  outline_level: 9
   entry: dialogue-title
-- name: Dialogue 1
+- name: Dialogue Speech 1
   type: paragraph
   based_on: Normal
-  entry: dialogue-1
-- name: Dialogue 2
+  entry: dialogue-speech-1
+- name: Dialogue Speech 2
   type: paragraph
   based_on: Normal
-  entry: dialogue-2
-- name: Dialogue Break
+  entry: dialogue-speech-2
+- name: Dialogue Speech Break
   type: paragraph
   based_on: Normal
-  entry: dialogue-break
+  entry: dialogue-speech-break
 - name: List Number 1
   type: paragraph
   based_on: Normal
@@ -697,36 +626,6 @@ styles:
   based_on: Normal
   entry: list-bullet
   level: 3
-- name: List Dash 1
-  type: paragraph
-  based_on: Normal
-  entry: list-dash
-  level: 1
-- name: List Dash 2
-  type: paragraph
-  based_on: Normal
-  entry: list-dash
-  level: 2
-- name: List Dash 3
-  type: paragraph
-  based_on: Normal
-  entry: list-dash
-  level: 3
-- name: List Tick 1
-  type: paragraph
-  based_on: Normal
-  entry: list-tick
-  level: 1
-- name: List Tick 2
-  type: paragraph
-  based_on: Normal
-  entry: list-tick
-  level: 2
-- name: List Tick 3
-  type: paragraph
-  based_on: Normal
-  entry: list-tick
-  level: 3
 - name: List Definition
   type: paragraph
   based_on: Normal
@@ -738,7 +637,7 @@ styles:
 - name: Figure Caption
   type: paragraph
   based_on: Normal
-  outline_level: 8
+  outline_level: 9
   entry: figure-caption
 - name: Figure Media
   type: paragraph
@@ -763,7 +662,7 @@ styles:
 - name: Table Caption
   type: paragraph
   based_on: Normal
-  outline_level: 8
+  outline_level: 9
   entry: table-caption
 - name: Table
   type: table
@@ -821,22 +720,10 @@ styles:
   type: character
   based_on: DefaultParagraphFont
   entry: citation
-- name: Lang
-  type: character
-  based_on: DefaultParagraphFont
-  entry: language
-- name: RTL
-  type: character
-  based_on: DefaultParagraphFont
-  entry: right-to-left
 - name: URL
   type: character
   based_on: DefaultParagraphFont
   entry: url
-- name: URL No Link
-  type: character
-  based_on: DefaultParagraphFont
-  entry: url-no-link
 - name: Note Reference
   type: character
   based_on: DefaultParagraphFont
@@ -860,6 +747,13 @@ numbering:
     format: none
     text: ''
     style: Part TOC Level 1
+- name: Chapter Endnotes List
+  entry: chapter-endnotes-list
+  levels:
+  - level: 1
+    format: decimal
+    text: '%1.'
+    style: Chapter Endnotes Note 1
 - name: Endnotes List
   entry: endnote-list
   levels:
@@ -1028,36 +922,6 @@ numbering:
     format: bullet
     text: •
     style: List Bullet 3
-- name: List Dash
-  entry: list-dash
-  levels:
-  - level: 1
-    format: bullet
-    text: –
-    style: List Dash 1
-  - level: 2
-    format: bullet
-    text: –
-    style: List Dash 2
-  - level: 3
-    format: bullet
-    text: –
-    style: List Dash 3
-- name: List Tick
-  entry: list-tick
-  levels:
-  - level: 1
-    format: bullet
-    text: ✓
-    style: List Tick 1
-  - level: 2
-    format: bullet
-    text: ✓
-    style: List Tick 2
-  - level: 3
-    format: bullet
-    text: ✓
-    style: List Tick 3
 sections:
 - code: cover
   kind: section
@@ -1093,9 +957,9 @@ sections:
 - code: dedication
   kind: section
   feature: Dedication
-- code: epigraph
+- code: epigraph-page
   kind: section
-  feature: Epigraph
+  feature: Epigraph Page
 - code: toc
   kind: section
   feature: TOC
@@ -1176,26 +1040,9 @@ sections:
   feature: Chapter
   headings:
   - Chapter Title
-- code: summary
-  kind: section
-  feature: Summary
-  headings:
-  - Summary Title
-- code: review
-  kind: section
-  feature: Review
-  headings:
-  - Review Title
-- code: questions
-  kind: section
-  feature: Questions
-  headings:
-  - Questions Title
-- code: further-reading
-  kind: section
-  feature: Further Reading
-  headings:
-  - Further Reading Title
+- code: epigraph
+  kind: group
+  feature: Epigraph
 - code: chapter-endnotes
   kind: section
   feature: Chapter Endnotes
@@ -1226,11 +1073,6 @@ sections:
   feature: Appendix
   headings:
   - Appendix Title
-- code: answers
-  kind: section
-  feature: Answers
-  headings:
-  - Answers Title
 - code: endnotes
   kind: section
   feature: Endnotes
@@ -1287,41 +1129,6 @@ sections:
   feature: Box
   headings:
   - Box Title
-- code: tip
-  kind: section
-  feature: Tip
-  headings:
-  - Tip Title
-- code: notice-box
-  kind: section
-  feature: Notice
-  headings:
-  - Notice Title
-- code: warning
-  kind: section
-  feature: Warning
-  headings:
-  - Warning Title
-- code: learning-objectives
-  kind: section
-  feature: Learning Objectives
-  headings:
-  - Learning Objectives Title
-- code: learning-outcomes
-  kind: section
-  feature: Learning Outcomes
-  headings:
-  - Learning Outcomes Title
-- code: practice
-  kind: section
-  feature: Practice
-  headings:
-  - Practice Title
-- code: case-study
-  kind: section
-  feature: Case Study
-  headings:
-  - Case Study Title
 - code: pullquote
   kind: section
   feature: Pull Quote
@@ -1336,9 +1143,13 @@ sections:
 - code: quote
   kind: group
   feature: Quote
-- code: table-wrapper
+- code: poetry
   kind: group
-- code: reference-unit
+  feature: Poetry
+- code: dialogue
+  kind: group
+  feature: Dialogue
+- code: table-wrapper
   kind: group
 shortcuts:
 - style: Strong
@@ -1347,3 +1158,12 @@ shortcuts:
 - style: Emphasis
   windows: Ctrl+I
   mac: Cmd+I
+- style: Small Caps
+  windows: Ctrl+Shift+K
+  mac: Cmd+Shift+K
+- style: Superscript
+  windows: Ctrl+Shift+=
+  mac: Cmd+Shift+=
+- style: Subscript
+  windows: Ctrl+=
+  mac: Cmd+=

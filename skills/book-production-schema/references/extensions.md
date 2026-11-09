@@ -19,7 +19,9 @@ namespace bps = "https://bookproductionschema.org/ns"
 bps.attributes =
   attribute bps:cond { list { xsd:NCName+ } }?,
   attribute bps:condlink { list { xsd:NCName+ } }?,
-  attribute bps:unit { xsd:NCName }?,
+  attribute bps:key { xsd:NCName }?,
+  attribute bps:unit { xsd:string { pattern = "\S+" } }?,
+  attribute bps:scheme { xsd:NCName }?,
   attribute bps:number { text }?,
   attribute bps:ordinal { text }?,
   attribute bps:scope { text }?
@@ -29,34 +31,15 @@ bps.root.attributes =
   attribute bps:version { text }?,
   attribute bps:src { text }?
 
-# The reference scheme for numerically indexed content (docs/vocabulary-principles.md §5).
-bps.milestone =
-  element bps:milestone {
-    attr.id?,
-    attribute ref { text },
-    attribute role { "start" | "end" | "number-only" }?,
-    attribute scheme { xsd:NCName }?
-  }
+# The reference scheme for numerically indexed content (docs/vocabulary-principles.md §5). A
+# unit is stated by bps:unit, its address, one word with no spaces, with bps:scheme where a
+# title has more than one scheme: on an element with content the unit is that content, and on an anchor it is a point,
+# or with a role the place a unit that crosses structure starts or ends.
+bps.role = attribute bps:role { "start" | "end" }
 
-bps.unit =
-  element bps:unit {
-    attr.common,
-    attr.labelled,
-    attribute ref { text },
-    attribute scheme { xsd:NCName }?,
-    section.head,
-    flow*
-  }
-
-bps.ref =
-  element bps:ref {
-    attr.common,
-    attribute target { xsd:NCName }?,
-    attribute ref { text }?,
-    attribute scheme { xsd:NCName }?,
-    attribute format { "text" | "number" | "page" }?,
-    inline*
-  }
+# A cross-reference (docs/extensions.md §5) is a link whose text is filled from its target: its
+# title, its number or its page.
+bps.format = attribute bps:format { "text" | "number" | "page" }
 
 # Editorial provenance (docs/extensions.md §7): a comment and the run it is anchored to, and the
 # attributes of a tracked change (XHTML's ins and del, in base.rnc). A comment stands where

@@ -6,15 +6,16 @@ The title of a dialogue.
 
 | | |
 |---|---|
-| Selector | `p.dialogue-title` |
+| Selector | `div.dialogue p.title` |
 | Kind | paragraph |
+| Within | [`dialogue`](dialogue.md) |
 | Word and InDesign style | `Dialogue Title` |
-| Outline level | 8 |
+| Outline level | 9 |
 
 ## CSS
 
 ```css
-p.dialogue-title {
+div.dialogue > p.title {
   font-weight: bold;
   margin-top: 1.4em;
 }

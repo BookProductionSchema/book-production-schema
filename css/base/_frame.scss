@@ -39,11 +39,11 @@ p.block {
 blockquote {
   margin: $space $indent;
 
-  > p.block-quote {
+  > p.text {
     text-indent: 0;
   }
 
-  > p.block-quote + p.block-quote {
+  > p.text + p.text {
     text-indent: $indent;
   }
 }
@@ -74,52 +74,56 @@ p.source {
   text-align: right;
 }
 
-p.poetry-title {
-  font-weight: bold;
-  margin-top: $space;
+div.poetry {
+  > p.title {
+    font-weight: bold;
+    margin-top: $space;
+  }
+
+  > p.line-1,
+  > p.line-1-break {
+    margin-left: 2em;
+    text-indent: -1em;
+  }
+
+  > p.line-2,
+  > p.line-2-break {
+    margin-left: 3em;
+    text-indent: -1em;
+  }
+
+  > p.line-1-break,
+  > p.line-2-break {
+    margin-top: 0.7em;
+  }
+
+  > p.credits {
+    font-size: $small;
+    text-align: right;
+  }
 }
 
-p.poetry-1,
-p.poetry-1-break {
-  margin-left: 2em;
-  text-indent: -1em;
-}
+div.dialogue {
+  > p.title {
+    font-weight: bold;
+    margin-top: $space;
+  }
 
-p.poetry-2,
-p.poetry-2-break {
-  margin-left: 3em;
-  text-indent: -1em;
-}
+  > p.speech-1 {
+    margin-left: 2em;
+    text-indent: -2em;
+  }
 
-p.poetry-1-break,
-p.poetry-2-break {
-  margin-top: 0.7em;
-}
+  > p.speech-2 {
+    margin-left: 4em;
+    text-indent: -2em;
+  }
 
-p.poetry-credits {
-  font-size: $small;
-  text-align: right;
-}
-
-p.dialogue-title {
-  font-weight: bold;
-  margin-top: $space;
-}
-
-p.dialogue-1 {
-  margin-left: 2em;
-  text-indent: -2em;
-}
-
-p.dialogue-2 {
-  margin-left: 4em;
-  text-indent: -2em;
-}
-
-p.dialogue-break {
-  margin-top: 0.7em;
-  margin-left: 2em;
-  text-indent: -2em;
+  > p.speech-break {
+    margin-top: 0.7em;
+    margin-left: 2em;
+    text-indent: -2em;
+  }
 }
 
 div.columns {
@@ -134,8 +138,7 @@ span.small-caps {
   font-variant: small-caps;
 }
 
-span.url,
-span.url-no-link {
+span.url {
   word-break: break-all;
 }
 

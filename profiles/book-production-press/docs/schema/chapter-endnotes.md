@@ -19,7 +19,8 @@ A chapter's own notes, at its end.
 ## Structure
 
 - opens with a heading, one of [`chapter-endnotes-title`](chapter-endnotes-title.md)
-- within it: [`chapter-endnotes-title`](chapter-endnotes-title.md)
+- contains [`chapter-endnotes-list`](chapter-endnotes-list.md)
+- within it: [`chapter-endnotes-title`](chapter-endnotes-title.md) or [`chapter-endnotes-list`](chapter-endnotes-list.md)
 
 ## Rules
 
@@ -28,6 +29,7 @@ A chapter's own notes, at its end.
 | `vocab.chapter-endnotes.attribute.epub-type` | failure | `chapter-endnotes` (section.chapter section.chapter-endnotes) carries epub:type `endnotes`. | EPUB 3 Structural Semantics Vocabulary 1.1; EPUB 3.3 Content Documents §2.4 |
 | `vocab.chapter-endnotes.attribute.role` | failure | `chapter-endnotes` (section.chapter section.chapter-endnotes) carries role `doc-endnotes`. | WAI-ARIA 1.2; DPUB-ARIA 1.1 §4 |
 | `vocab.chapter-endnotes.labelled` | failure | `chapter-endnotes` (section.chapter section.chapter-endnotes) carries aria-label, or an aria-labelledby that resolves inside it. | WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections |
+| `vocab.chapter-endnotes.required` | failure | `chapter-endnotes` (section.chapter section.chapter-endnotes) holds `chapter-endnotes-list`. | Book Production Schema vocabulary (structure.required) |
 | `vocab.chapter-endnotes.heading` | failure | `chapter-endnotes` (section.chapter section.chapter-endnotes) opens with its heading, one of `chapter-endnotes-title`. | WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings |
 
 ## Content model

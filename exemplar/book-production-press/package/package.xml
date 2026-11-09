@@ -29,42 +29,41 @@
   <manifest>
     <item id="cover" href="text/cover.xhtml" media-type="application/xhtml+xml" sha256="6fda5b0b622c57122832ed0399b0d3f297817172e35e61a6783af14d68bff9fb"/>
     <item id="half-title" href="text/half-title.xhtml" media-type="application/xhtml+xml" sha256="1d0150787a1e18233cf613dd3bdab6d9c54d7b3a91aafcfbca909e5dc9a20c8f"/>
-    <item id="series-page" href="text/series-page.xhtml" media-type="application/xhtml+xml" sha256="ea1c047fd25d4cd43b19b91d1ed553465e98792797950e1731c441b29582ff50"/>
+    <item id="series-page" href="text/series-page.xhtml" media-type="application/xhtml+xml" sha256="5291ada66037fc6f66f2cf3ae16700cbf5d9831e5ea1cecbfaef488aa3e8adab"/>
     <item id="title-page" href="text/title-page.xhtml" media-type="application/xhtml+xml" sha256="5cf0a878d31c6d1c613863803cbccdc567c6ae949cf213ac9343978268c998a4"/>
-    <item id="copyright" href="text/copyright.xhtml" media-type="application/xhtml+xml" sha256="52b27591209005634bdda2a0ec9bb2ce2cc59054f9a538bdf68089927dc38c95"/>
+    <item id="copyright" href="text/copyright.xhtml" media-type="application/xhtml+xml" sha256="73744b5e204ff4f271926003fae626b211376d9726a6e03f6951f92845d4cbd4"/>
     <item id="dedication" href="text/dedication.xhtml" media-type="application/xhtml+xml" sha256="98c40ed0c197890bbdd8f0a546ba0a0e79aa1683ba27da5aea170555d777b455"/>
-    <item id="epigraph" href="text/epigraph.xhtml" media-type="application/xhtml+xml" sha256="c570e4b29058df9d2e498255f22138b253d7f307a258fde506579ea316b29364"/>
-    <item id="endorsements" href="text/endorsements.xhtml" media-type="application/xhtml+xml" sha256="82ab6ee4264c883ed0f48ec898e4aa25aebbfba8c2c2aa355ecf1657e479c2b2"/>
-    <item id="contents" href="text/contents.xhtml" media-type="application/xhtml+xml" sha256="fbacfdada37205270f8a60f0b6e21ad195125fa3b2d264ce08b90160d936e138"/>
-    <item id="foreword" href="text/foreword.xhtml" media-type="application/xhtml+xml" sha256="72ab65416974f17813495eaeea74528fe5fc781118da1d48cad796198c76eec6"/>
-    <item id="preface" href="text/preface.xhtml" media-type="application/xhtml+xml" sha256="c6462ed06654ff64aac5f40cbdb6b0bdaf889971b852f3b100a66697c318d643"/>
-    <item id="acknowledgements" href="text/acknowledgements.xhtml" media-type="application/xhtml+xml" sha256="1bded3737eb599e4951e60e77b18629e7042ec172ee1314715c5d4b74959001f"/>
-    <item id="introduction" href="text/introduction.xhtml" media-type="application/xhtml+xml" sha256="73296d6aca44c6358e9b1ce787dc768de84c85f1cfb154a8a8203e536041ba9c"/>
-    <item id="prologue" href="text/prologue.xhtml" media-type="application/xhtml+xml" sha256="6d23f1d0d12a169a43a3373e4823224a6092faa4793650f5ee874df11c6624d7"/>
-    <item id="contributors" href="text/contributors.xhtml" media-type="application/xhtml+xml" sha256="08a51cf3f75d834356967cc2125bfdb9ae23b6ad8feb9209d3c2ccfaf8083f58"/>
-    <item id="abbreviations" href="text/abbreviations.xhtml" media-type="application/xhtml+xml" sha256="b9da91ec4c051b2bfccaa587dc07a7725612436538911a0b1b8680aad8f25baf"/>
-    <item id="chronology" href="text/chronology.xhtml" media-type="application/xhtml+xml" sha256="a254de793185fc53a9fb531a78af792384fa35809b270911a6a0785993ebd92a"/>
-    <item id="front-matter" href="text/front-matter.xhtml" media-type="application/xhtml+xml" sha256="4cd399a3cb767f5792de33f726893e7cf7e1f59d6eb053de96f863d8a948b711"/>
+    <item id="epigraph" href="text/epigraph.xhtml" media-type="application/xhtml+xml" sha256="1520d1dc89c9fa680bb82890e5ff191b94e681e3b537a22c47662d08b4b26b9c"/>
+    <item id="endorsements" href="text/endorsements.xhtml" media-type="application/xhtml+xml" sha256="c77800d3ccd44de2c5f5bb5ac4699462837de52ec4334845eaccdfb6e16a595c"/>
+    <item id="contents" href="text/contents.xhtml" media-type="application/xhtml+xml" sha256="f32680da7cca3d4c027cbf269dcfaf505f82298da8fe0a0ca3c9feab860edb65"/>
+    <item id="foreword" href="text/foreword.xhtml" media-type="application/xhtml+xml" sha256="4a6057608bf66a02075f8bad8b54d15a0b03558565e0a6a41053446b02cc4eb2"/>
+    <item id="preface" href="text/preface.xhtml" media-type="application/xhtml+xml" sha256="0d7d2b04248b248cf1484187275fa287601e7f320f780a3f721b6d9e5d1a57ef"/>
+    <item id="acknowledgements" href="text/acknowledgements.xhtml" media-type="application/xhtml+xml" sha256="10af5e2e5969f9ef64d1e0782fbe4f1169301be8eee599fafdecc5927f5c4ffc"/>
+    <item id="introduction" href="text/introduction.xhtml" media-type="application/xhtml+xml" sha256="fa6b6dbb507af01d898cdd902ddba63197e6906e5cce2fbbd550edfc565d39d5"/>
+    <item id="prologue" href="text/prologue.xhtml" media-type="application/xhtml+xml" sha256="21e8f99a779d1d70e730ec9dd4fc7af949d6bc31e40c9931128380ec185668c8"/>
+    <item id="contributors" href="text/contributors.xhtml" media-type="application/xhtml+xml" sha256="142d0871008c0dafda263b814b448b51fdf7f3fb70d40689ff1b8a3d0cfd47ad"/>
+    <item id="abbreviations" href="text/abbreviations.xhtml" media-type="application/xhtml+xml" sha256="abc43a3d6f9625edcfef1f95f320d51238aa82d0b2f0c14ce5303bd38076f309"/>
+    <item id="chronology" href="text/chronology.xhtml" media-type="application/xhtml+xml" sha256="6bc788bcf8c13f957545e2a94366731aa0b08de47ca342dd3decca69f17d3e54"/>
+    <item id="front-matter" href="text/front-matter.xhtml" media-type="application/xhtml+xml" sha256="eb6496f08559d94c023b2d1f1293289f51637cf67d2826d46fa0370ad3e0ce6a"/>
     <item id="part-1" href="text/part-1.xhtml" media-type="application/xhtml+xml" sha256="972f8acf603af9a1f8892ee94f2ad5cc5881f95c318f375c76eda89567dd982e"/>
-    <item id="ch01-section" href="text/ch01-section.xhtml" media-type="application/xhtml+xml" sha256="24f94609ee1b56f8ce740b582764ce773fb4feb241514fd1af83c2131fbe31f4"/>
-    <item id="ch01" href="text/ch01.xhtml" media-type="application/xhtml+xml" sha256="765fdc47cf00ade6d4c754670bc9acbed8a5120548a21e523256436b5feff9ef"/>
-    <item id="ch02" href="text/ch02.xhtml" media-type="application/xhtml+xml" sha256="8f35a7e6af7fb3c5d9cc113fbf68aa56a08cbd5f9ceecdabab89cbc355b756ca"/>
-    <item id="ch03" href="text/ch03.xhtml" media-type="application/xhtml+xml" sha256="becfc9f6e99e949b8948c1eb35b4c604fce04c0e46877bf5eca764ff55c28ec6"/>
-    <item id="part-2" href="text/part-2.xhtml" media-type="application/xhtml+xml" sha256="667bc6cc9da1278fb7dc6ac9b0b42b9fc017a83c6d9d7febc1b3ab61c4df4c01"/>
-    <item id="ch04" href="text/ch04.xhtml" media-type="application/xhtml+xml" sha256="9cbcb47858c59b18d02772623e79ed5e783c632afd3e2e17178f02d4c91fb584"/>
-    <item id="ch05" href="text/ch05.xhtml" media-type="application/xhtml+xml" sha256="2247e5294b7d7da1964303f6210d795e64c0783838d8c89d4ec5772ba603faff"/>
-    <item id="ch06" href="text/ch06.xhtml" media-type="application/xhtml+xml" sha256="3994e24fd38bcb5d82eeddc67f824e72c16af711abd7946d097fbd6a6ec53670"/>
-    <item id="conclusion" href="text/conclusion.xhtml" media-type="application/xhtml+xml" sha256="48ff4004f5eeb41caa417cd78c980b24ac7cd3c883ac4ee7be886f220865b8ff"/>
-    <item id="epilogue" href="text/epilogue.xhtml" media-type="application/xhtml+xml" sha256="66c07719a0391ee11849d397b53c81dbaa717af17587194f29abe02ead8aa427"/>
-    <item id="afterword" href="text/afterword.xhtml" media-type="application/xhtml+xml" sha256="3c60fd6f82e89a9e42874f26a465c1f11f56a82d6a316f1a134b848639d44e7c"/>
-    <item id="appendix" href="text/appendix.xhtml" media-type="application/xhtml+xml" sha256="12e55a7ce733a2f4d82ea9d1b08af86cce1691ceb366cacb2a3c2287b4c515c1"/>
-    <item id="endnotes" href="text/endnotes.xhtml" media-type="application/xhtml+xml" sha256="ee6ba8ae4cf7f5b61bce852e807900243989aac5cdaf9519a1a160b0387a21d2"/>
-    <item id="glossary" href="text/glossary.xhtml" media-type="application/xhtml+xml" sha256="b9e9ee7eae69b377d0097e628c5f20af85d30f1a4b04a3344f88f4faf70360e6"/>
-    <item id="bibliography" href="text/bibliography.xhtml" media-type="application/xhtml+xml" sha256="42e48ae2b8a77c80c9e2c6aebc7dfdb865fe8f0d413bdcb1763bb7b13a591de8"/>
-    <item id="answers" href="text/answers.xhtml" media-type="application/xhtml+xml" sha256="dd23b741ba97691a4bd70bfff2e89fda664ee1db57f4d8dd28f1338ba32ffafa"/>
-    <item id="about-the-author" href="text/about-the-author.xhtml" media-type="application/xhtml+xml" sha256="51b9758b8f57e28d7ce30aa08bc7516d489b6f344ae4aedaeea4dc33b96510ab"/>
-    <item id="index" href="text/index.xhtml" media-type="application/xhtml+xml" sha256="f9e13181e870f352924715ab60364b54df7409605317406ea22a4b0cc5b85e09"/>
-    <item id="back-matter" href="text/back-matter.xhtml" media-type="application/xhtml+xml" sha256="fcca8ea492d4b50f5d55c3f52a479e09903948988f87db5b7c5aa5267808ac54"/>
+    <item id="ch01-section" href="text/ch01-section.xhtml" media-type="application/xhtml+xml" sha256="ea2935dff9af66a29d780d9ff73c28bb2ff671e3224b3b764ede23254c84189c"/>
+    <item id="ch01" href="text/ch01.xhtml" media-type="application/xhtml+xml" sha256="1010e79c16e200b5b298a31ee3e5c2021e3e8d50f03b3a02f8b185d5045c7897"/>
+    <item id="ch02" href="text/ch02.xhtml" media-type="application/xhtml+xml" sha256="b0d3bd0280b3452de5812511cac0fa3f78fce59ec6e87b6c18ccb7aa77b29745"/>
+    <item id="ch03" href="text/ch03.xhtml" media-type="application/xhtml+xml" sha256="61be0a71ccbce08949671666435ff3d74869ffafbcf31368ed4534091f7bfc02"/>
+    <item id="part-2" href="text/part-2.xhtml" media-type="application/xhtml+xml" sha256="8fe151f115dab27a93d07f27c7c81ad2d65dc34176998368e4e6e5840e905017"/>
+    <item id="ch04" href="text/ch04.xhtml" media-type="application/xhtml+xml" sha256="6f92ef797bebe826c957ae1c5f6617ab02abc34add69a03698963ded6afdd2a5"/>
+    <item id="ch05" href="text/ch05.xhtml" media-type="application/xhtml+xml" sha256="a8f8dbbdd9bfa64fe088f8c41b124e3f42b8af74c001e160a0e1f54e94a39f8d"/>
+    <item id="ch06" href="text/ch06.xhtml" media-type="application/xhtml+xml" sha256="c6a343a880b73c4419e3985089fba8b41ac40dbe83f8fed04f7f894bf5aeaece"/>
+    <item id="conclusion" href="text/conclusion.xhtml" media-type="application/xhtml+xml" sha256="8441c17ebd95d4ac116469ee13227bf1def62793d8db5caefc35ac7c44a29108"/>
+    <item id="epilogue" href="text/epilogue.xhtml" media-type="application/xhtml+xml" sha256="a6cbcbc1dfa70de8af78798fbcadcad18109e0f012176a2c8ab41a8967bcd170"/>
+    <item id="afterword" href="text/afterword.xhtml" media-type="application/xhtml+xml" sha256="44c1613f16a967494d9699647a2f2ca5be5b515bd314f782270bac0457acca96"/>
+    <item id="appendix" href="text/appendix.xhtml" media-type="application/xhtml+xml" sha256="cc2ce859beca2a8af5924c27da9ead10ce313624436af0238c1fe3984f97ac36"/>
+    <item id="endnotes" href="text/endnotes.xhtml" media-type="application/xhtml+xml" sha256="518d1ebe976bb733d00b1a9e8ecb83a46a1014ac635076e791d63dcd1b4600f3"/>
+    <item id="glossary" href="text/glossary.xhtml" media-type="application/xhtml+xml" sha256="8597b0e4b847dac1ba251b7226d03393ffa46c6c92d6bfdb74a2c234818e04b4"/>
+    <item id="bibliography" href="text/bibliography.xhtml" media-type="application/xhtml+xml" sha256="98f4fb34c9a6c9fe1e8ee84d26a28510fffbc31835d2ec2d366ad03baa814597"/>
+    <item id="about-the-author" href="text/about-the-author.xhtml" media-type="application/xhtml+xml" sha256="9d157a1aac3a2fdd9b36055753c5f1b75f9631e43eb3e1ed0119d7cc56ff06b1"/>
+    <item id="index" href="text/index.xhtml" media-type="application/xhtml+xml" sha256="5e33d0e4594c194d756f1a1cb7c40a8fe018a2371c06d7dc08ba93f970daca1e"/>
+    <item id="back-matter" href="text/back-matter.xhtml" media-type="application/xhtml+xml" sha256="3505ef289179c6e9b5b94e265765dab9c6388f8900b799f912162ebc8589c878"/>
     <item id="css-fonts-css" href="css/fonts.css" media-type="text/css" sha256="4258f57d4c3fcdeadf51bedfc8c9a908b6599647abd075aa72e00af21af70d8a"/>
     <item id="css-fonts-SourceCodePro-Bold-woff2" href="css/fonts/SourceCodePro-Bold.woff2" media-type="font/woff2" sha256="1916890a0a7e223c45308421dc7f20e31bca062888634ff09a24cb2b4c0b43c6"/>
     <item id="css-fonts-SourceCodePro-BoldIt-woff2" href="css/fonts/SourceCodePro-BoldIt.woff2" media-type="font/woff2" sha256="8d52472fd9e6f0c69fc6845d8bb06ee80fc48b854727bfd1878e2a6359aa7369"/>
@@ -78,7 +77,7 @@
     <item id="css-fonts-SourceSerif4-BoldIt-woff2" href="css/fonts/SourceSerif4-BoldIt.woff2" media-type="font/woff2" sha256="738ded930ea75d50331c43390217282f212419e8bf0d42932771de8047c8e404"/>
     <item id="css-fonts-SourceSerif4-It-woff2" href="css/fonts/SourceSerif4-It.woff2" media-type="font/woff2" sha256="ca3b17ed1e3e668ffd9e03385cfd46e1b095df783de53710d25d41241496026b"/>
     <item id="css-fonts-SourceSerif4-Regular-woff2" href="css/fonts/SourceSerif4-Regular.woff2" media-type="font/woff2" sha256="6b053e98f0838afe81f3e784727be4583a7c13bb42f198dc5202ecffee0aaee0"/>
-    <item id="css-house-css" href="css/house.css" media-type="text/css" sha256="593eab44b2dae77184e3c3fdd74c9433fc7ef1378f266bd7091d5830922d35cb"/>
+    <item id="css-house-css" href="css/house.css" media-type="text/css" sha256="1b850e877877653db49874cf95af5197aec3ed987db41d94130963c8cc2ddc01"/>
     <item id="images-cover-png" href="images/cover.png" media-type="image/png" sha256="c6e61188e98d1315c0847a8d1e1083c996929267d29c542e0e05da776c29a1d9"/>
     <item id="images-figure-png" href="images/figure.png" media-type="image/png" sha256="503d7d8db49d9b15d45f9c9e2d8af45b6089d7e90b664f889bbd4cd06b43d3aa"/>
     <item id="images-mark-png" href="images/mark.png" media-type="image/png" sha256="88554007801df1cf098ae517b06514036b67013d3032c723375906592ee983eb"/>
@@ -121,7 +120,6 @@
     <itemref idref="endnotes"/>
     <itemref idref="glossary"/>
     <itemref idref="bibliography"/>
-    <itemref idref="answers"/>
     <itemref idref="about-the-author"/>
     <itemref idref="index"/>
     <itemref idref="back-matter"/>

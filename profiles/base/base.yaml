@@ -22,8 +22,13 @@ version: 0.4.0
 description: >-
   The base vocabulary of a book, its semantics, the metadata policy, the style names and the assertions
   every house builds on.
-namespaces: {h: 'http://www.w3.org/1999/xhtml', epub: 'http://www.idpf.org/2007/ops', bps: 'https://bookproductionschema.org/ns',
-  math: 'http://www.w3.org/1998/Math/MathML', xs: 'http://www.w3.org/2001/XMLSchema', xml: 'http://www.w3.org/XML/1998/namespace'}
+namespaces: 
+  h: 'http://www.w3.org/1999/xhtml'
+  epub: 'http://www.idpf.org/2007/ops'
+  bps: 'https://bookproductionschema.org/ns'
+  math: 'http://www.w3.org/1998/Math/MathML'
+  xs: 'http://www.w3.org/2001/XMLSchema' 
+  xml: 'http://www.w3.org/XML/1998/namespace'
 value_sets:
   language: {citation: 'BCP 47 (RFC 5646): the well-formedness of a language tag', pattern: '[A-Za-z]{2,3}(-[A-Za-z0-9]{1,8})*'}
   epub-type:
@@ -42,44 +47,7 @@ value_sets:
       doc-pagebreak, doc-part, doc-preface, doc-prologue, doc-pullquote, doc-subtitle, doc-tip, doc-toc,
       note, table, term]
 vocabulary:
-- name: subtitle
-  kind: paragraph
-  description: A section subtitle, inside the section's header.
-  xhtml: {element: p, class: subtitle, epub:type: subtitle, role: doc-subtitle}
-  style: {role: Subtitle}
-- name: authors
-  kind: paragraph
-  description: One author line of a section or the title page.
-  xhtml: {element: p, class: authors, epub:type: contributors}
-  style: {role: Authors}
-- name: label
-  kind: character
-  description: 'The generated word of a title or caption: Chapter, Figure, Table. Generated, never typed.'
-  xhtml: {element: span, class: label, epub:type: label}
-- name: ordinal
-  kind: character
-  description: The generated number of a title or caption. Generated, never typed.
-  xhtml: {element: span, class: ordinal, epub:type: ordinal}
-- name: number
-  kind: character
-  description: The label and ordinal together, inside a title.
-  xhtml: {element: span, class: number}
-  structure:
-    required: [ordinal]
-- name: title-proper
-  kind: character
-  description: The title proper inside a numbered title, beside its number.
-  xhtml: {element: span, class: title, epub:type: title}
-- name: pagebreak
-  kind: character
-  description: >-
-    The print page marker, empty, labelled with the bare folio. Produced by the return path, never typed.
-  xhtml: {element: span, class: pagebreak, epub:type: pagebreak, role: doc-pagebreak, labelled: true}
-  severity: warning
-- name: anchor
-  kind: character
-  description: 'A link target with no content: a Word bookmark, an InDesign hyperlink destination.'
-  xhtml: {element: span, class: anchor}
+# -- Cover --
 - name: cover
   kind: section
   description: The cover document, first in the spine and not linear; one image.
@@ -90,6 +58,35 @@ vocabulary:
   kind: object
   description: The cover image, in a paragraph of the cover document.
   xhtml: {element: img, class: cover, epub:type: cover, role: doc-cover}
+# -- Endorsements page --
+- name: endorsements
+  kind: section
+  description: The praise page.
+  style: {feature: Endorsements}
+  xhtml: {element: section, class: endorsements, epub:type: frontmatter, labelled: true}
+  structure:
+    heading:
+      required: true
+      allowed: [endorsements-title]
+- name: endorsements-title
+  kind: heading
+  within: endorsements
+  description: The heading that opens endorsements.
+  xhtml: {class: title}
+  style: {role: Title, outline_level: 2}
+- name: endorsement-text
+  kind: paragraph
+  description: One endorsement.
+  within: endorsements
+  xhtml: {element: p, class: text}
+  style: {role: Text}
+- name: endorsement-credits
+  kind: paragraph
+  description: Who gave an endorsement.
+  within: endorsements
+  xhtml: {element: p, class: credits, epub:type: credits, role: doc-credits}
+  style: {role: Credits}
+# -- Half-title page --
 - name: half-title
   kind: section
   description: The half-title page.
@@ -101,6 +98,7 @@ vocabulary:
   description: A paragraph of half title text.
   xhtml: {element: p, class: text}
   style: {role: Text}
+# -- Series page --
 - name: series-page
   kind: section
   description: The list of the series the book belongs to; precedes the title page.
@@ -116,6 +114,7 @@ vocabulary:
   description: The heading that opens series page.
   xhtml: {class: title}
   style: {role: Title, outline_level: 2}
+# -- Title page --
 - name: title-page
   kind: section
   description: 'The title page: title, subtitle, edition, authors, publisher.'
@@ -143,6 +142,7 @@ vocabulary:
   within: title-page
   xhtml: {element: p, class: publisher}
   style: {role: Publisher}
+# -- Copyright page --
 - name: copyright
   kind: section
   description: The copyright page; front or back by the house's choice.
@@ -153,24 +153,6 @@ vocabulary:
       required: true
       allowed: [copyright-title]
     allowed: [copyright-text, copyright-head, copyright-break, notice, cip, colophon, columns, pagebreak]
-- name: copyright-colophon
-  kind: paragraph
-  within: copyright
-  description: A paragraph of the copyright page's colophon.
-  xhtml: {element: p, class: colophon}
-  style: {role: Colophon}
-- name: copyright-cip
-  kind: paragraph
-  within: copyright
-  description: A paragraph of the copyright page's cataloguing-in-publication data.
-  xhtml: {element: p, class: cip}
-  style: {role: CIP}
-- name: copyright-notice
-  kind: paragraph
-  within: copyright
-  description: A paragraph of the copyright page's notice.
-  xhtml: {element: p, class: notice}
-  style: {role: Notice}
 - name: copyright-title
   kind: heading
   within: copyright
@@ -200,16 +182,35 @@ vocabulary:
   description: The publisher's notice, within the copyright page.
   within: copyright
   xhtml: {element: section, class: notice, epub:type: notice, role: doc-notice, labelled: true}
+- name: copyright-notice
+  kind: paragraph
+  within: copyright
+  description: A paragraph of the copyright page's notice.
+  xhtml: {element: p, class: notice}
+  style: {role: Notice}
 - name: cip
   kind: section
   description: The cataloguing-in-publication data, within the copyright page.
   within: copyright
   xhtml: {element: section, class: cip, labelled: true}
+- name: copyright-cip
+  kind: paragraph
+  within: copyright
+  description: A paragraph of the copyright page's cataloguing-in-publication data.
+  xhtml: {element: p, class: cip}
+  style: {role: CIP}
 - name: colophon
   kind: section
   description: The colophon, within the copyright page.
   within: copyright
   xhtml: {element: section, class: colophon, epub:type: colophon, role: doc-colophon, labelled: true}
+- name: copyright-colophon
+  kind: paragraph
+  within: copyright
+  description: A paragraph of the copyright page's colophon.
+  xhtml: {element: p, class: colophon}
+  style: {role: Colophon}
+# -- Dedication page --
 - name: dedication
   kind: section
   description: The dedication; follows the title page.
@@ -221,201 +222,25 @@ vocabulary:
   description: A paragraph of dedication text.
   xhtml: {element: p, class: text}
   style: {role: Text}
-- name: epigraph
+# -- Epigraph page --
+- name: epigraph-page
   kind: section
-  description: A book epigraph.
-  style: {feature: Epigraph}
-  xhtml: {element: section, class: epigraph, epub:type: epigraph, role: doc-epigraph, labelled: true}
-- name: epigraph-text
+  description: The book's epigraph, on a page of its own in the front matter.
+  style: {feature: Epigraph Page}
+  xhtml: {element: section, class: epigraph-page, epub:type: epigraph, role: doc-epigraph, labelled: true}
+- name: epigraph-page-text
   kind: paragraph
-  within: epigraph
-  description: A paragraph of epigraph text.
+  within: epigraph-page
+  description: A paragraph of the epigraph page.
   xhtml: {element: p, class: text}
   style: {role: Text}
-- name: epigraph-credits
+- name: epigraph-page-credits
   kind: paragraph
-  description: The source of an epigraph.
-  within: epigraph
+  within: epigraph-page
+  description: The source of the epigraph page's quotation.
   xhtml: {element: p, class: credits, epub:type: credits, role: doc-credits}
   style: {role: Credits}
-- name: endorsements
-  kind: section
-  description: The praise page.
-  style: {feature: Endorsements}
-  xhtml: {element: section, class: endorsements, epub:type: frontmatter, labelled: true}
-  structure:
-    heading:
-      required: true
-      allowed: [endorsements-title]
-- name: endorsements-title
-  kind: heading
-  within: endorsements
-  description: The heading that opens endorsements.
-  xhtml: {class: title}
-  style: {role: Title, outline_level: 2}
-- name: endorsement-text
-  kind: paragraph
-  description: One endorsement.
-  within: endorsements
-  xhtml: {element: p, class: text}
-  style: {role: Text}
-- name: endorsement-credits
-  kind: paragraph
-  description: Who gave an endorsement.
-  within: endorsements
-  xhtml: {element: p, class: credits, epub:type: credits, role: doc-credits}
-  style: {role: Credits}
-- name: foreword
-  kind: section
-  description: A foreword.
-  style: {feature: Foreword}
-  xhtml: {element: section, class: foreword, epub:type: foreword, role: doc-foreword, labelled: true}
-  structure:
-    heading:
-      required: true
-      allowed: [foreword-title]
-- name: foreword-title
-  kind: heading
-  within: foreword
-  description: The heading that opens foreword.
-  xhtml: {class: title}
-  style: {role: Title, outline_level: 2}
-- name: preface
-  kind: section
-  description: A preface.
-  style: {feature: Preface}
-  xhtml: {element: section, class: preface, epub:type: preface, role: doc-preface, labelled: true}
-  structure:
-    heading:
-      required: true
-      allowed: [preface-title]
-- name: preface-title
-  kind: heading
-  within: preface
-  description: The heading that opens preface.
-  xhtml: {class: title}
-  style: {role: Title, outline_level: 2}
-- name: acknowledgements
-  kind: section
-  description: The acknowledgements.
-  style: {feature: Acknowledgements}
-  xhtml: {element: section, class: acknowledgements, epub:type: acknowledgments, role: doc-acknowledgments,
-    labelled: true}
-  structure:
-    heading:
-      required: true
-      allowed: [acknowledgements-title]
-- name: acknowledgements-title
-  kind: heading
-  within: acknowledgements
-  description: The heading that opens acknowledgements.
-  xhtml: {class: title}
-  style: {role: Title, outline_level: 2}
-- name: introduction
-  kind: section
-  description: An introduction.
-  style: {feature: Introduction}
-  xhtml: {element: section, class: introduction, epub:type: introduction, role: doc-introduction, labelled: true}
-  structure:
-    heading:
-      required: true
-      allowed: [introduction-title]
-- name: introduction-title
-  kind: heading
-  within: introduction
-  description: The heading that opens introduction.
-  xhtml: {class: title}
-  style: {role: Title, outline_level: 2}
-- name: prologue
-  kind: section
-  description: A prologue.
-  style: {feature: Prologue}
-  xhtml: {element: section, class: prologue, epub:type: prologue, role: doc-prologue, labelled: true}
-  structure:
-    heading:
-      required: true
-      allowed: [prologue-title]
-- name: prologue-title
-  kind: heading
-  within: prologue
-  description: The heading that opens prologue.
-  xhtml: {class: title}
-  style: {role: Title, outline_level: 2}
-- name: contributors
-  kind: section
-  description: Notes on the contributors.
-  style: {feature: Contributors}
-  xhtml: {element: section, class: contributors, epub:type: contributors, labelled: true}
-  structure:
-    heading:
-      required: true
-      allowed: [contributors-title]
-- name: contributors-title
-  kind: heading
-  within: contributors
-  description: The heading that opens contributors.
-  xhtml: {class: title}
-  style: {role: Title, outline_level: 2}
-- name: about-the-author
-  kind: section
-  description: About the author.
-  style: {feature: About the Author}
-  xhtml: {element: section, class: about-the-author, epub:type: contributors, labelled: true}
-  structure:
-    heading:
-      required: true
-      allowed: [about-the-author-title]
-- name: about-the-author-title
-  kind: heading
-  within: about-the-author
-  description: The heading that opens about the author.
-  xhtml: {class: title}
-  style: {role: Title, outline_level: 2}
-- name: abbreviations
-  kind: section
-  description: A list of abbreviations as a term list.
-  style: {feature: Abbreviations}
-  xhtml: {element: section, class: abbreviations, epub:type: glossary, role: doc-glossary, labelled: true}
-  structure:
-    heading:
-      required: true
-      allowed: [abbreviations-title]
-- name: abbreviations-title
-  kind: heading
-  within: abbreviations
-  description: The heading that opens abbreviations.
-  xhtml: {class: title}
-  style: {role: Title, outline_level: 2}
-- name: chronology
-  kind: section
-  description: A chronology.
-  style: {feature: Chronology}
-  xhtml: {element: section, class: chronology, epub:type: frontmatter, labelled: true}
-  structure:
-    heading:
-      required: true
-      allowed: [chronology-title]
-- name: chronology-title
-  kind: heading
-  within: chronology
-  description: The heading that opens chronology.
-  xhtml: {class: title}
-  style: {role: Title, outline_level: 2}
-- name: front-matter
-  kind: section
-  description: Any other front matter.
-  style: {feature: Front Matter}
-  xhtml: {element: section, class: front-matter, epub:type: frontmatter, labelled: true}
-  structure:
-    heading:
-      required: true
-      allowed: [front-matter-title]
-- name: front-matter-title
-  kind: heading
-  within: front-matter
-  description: The heading that opens front matter.
-  xhtml: {class: title}
-  style: {role: Title, outline_level: 1}
+# -- Contents page --
 - name: toc
   kind: section
   description: The contents.
@@ -425,7 +250,7 @@ vocabulary:
     heading:
       required: true
       allowed: [toc-title]
-    allowed: [toc-list]
+    allowed: []
     required: [toc-list]
 - name: toc-title
   kind: heading
@@ -446,40 +271,31 @@ vocabulary:
     2:
       text: ''
       style: {role: Level, modifier: '2'}
-- name: part-toc-list
-  kind: list
-  within: part-toc
-  description: The list of a part's contents.
-  xhtml: {element: ol, class: list}
-  style: {role: List}
-  levels:
-    1:
-      text: ''
-      style: {role: Level, modifier: '1'}
-- name: toc-part
-  kind: paragraph
-  description: A part in the contents.
-  within: toc
-  xhtml: {element: li, class: part}
-  style: {role: Part}
 - name: toc-front
   kind: paragraph
   description: A front-matter item in the contents.
   within: toc
   xhtml: {element: li, class: front}
   style: {role: Front}
-- name: toc-back
+- name: toc-part
   kind: paragraph
-  description: A back-matter item in the contents.
+  description: A part in the contents.
   within: toc
-  xhtml: {element: li, class: back}
-  style: {role: Back}
+  xhtml: {element: li, class: part}
+  style: {role: Part}
 - name: toc-authors
   kind: character
   description: A chapter's authors, inside a contents item.
   within: toc
   xhtml: {element: span, class: authors}
   style: {role: Authors}
+- name: toc-back
+  kind: paragraph
+  description: A back-matter item in the contents.
+  within: toc
+  xhtml: {element: li, class: back}
+  style: {role: Back}
+# -- Lists of illustrations, tables, audio, video --
 - name: loi
   kind: section
   description: The list of illustrations, required when numbered figures exist.
@@ -540,6 +356,137 @@ vocabulary:
   description: The heading that opens lov.
   xhtml: {class: title}
   style: {role: Title, outline_level: 2}
+# -- Foreword --
+- name: foreword
+  kind: section
+  description: A foreword.
+  style: {feature: Foreword}
+  xhtml: {element: section, class: foreword, epub:type: foreword, role: doc-foreword, labelled: true}
+  structure:
+    heading:
+      required: true
+      allowed: [foreword-title]
+- name: foreword-title
+  kind: heading
+  within: foreword
+  description: The heading that opens foreword.
+  xhtml: {class: title}
+  style: {role: Title, outline_level: 2}
+# -- Preface --
+- name: preface
+  kind: section
+  description: A preface.
+  style: {feature: Preface}
+  xhtml: {element: section, class: preface, epub:type: preface, role: doc-preface, labelled: true}
+  structure:
+    heading:
+      required: true
+      allowed: [preface-title]
+- name: preface-title
+  kind: heading
+  within: preface
+  description: The heading that opens preface.
+  xhtml: {class: title}
+  style: {role: Title, outline_level: 2}
+# -- Acknowledgements --
+- name: acknowledgements
+  kind: section
+  description: The acknowledgements.
+  style: {feature: Acknowledgements}
+  xhtml: {element: section, class: acknowledgements, epub:type: acknowledgments, role: doc-acknowledgments,
+    labelled: true}
+  structure:
+    heading:
+      required: true
+      allowed: [acknowledgements-title]
+- name: acknowledgements-title
+  kind: heading
+  within: acknowledgements
+  description: The heading that opens acknowledgements.
+  xhtml: {class: title}
+  style: {role: Title, outline_level: 2}
+# -- Introduction --
+- name: introduction
+  kind: section
+  description: An introduction.
+  style: {feature: Introduction}
+  xhtml: {element: section, class: introduction, epub:type: introduction, role: doc-introduction, labelled: true}
+  structure:
+    heading:
+      required: true
+      allowed: [introduction-title]
+- name: introduction-title
+  kind: heading
+  within: introduction
+  description: The heading that opens introduction.
+  xhtml: {class: title}
+  style: {role: Title, outline_level: 2}
+# -- Abbreviations --
+- name: abbreviations
+  kind: section
+  description: A list of abbreviations as a term list.
+  style: {feature: Abbreviations}
+  xhtml: {element: section, class: abbreviations, epub:type: glossary, role: doc-glossary, labelled: true}
+  structure:
+    heading:
+      required: true
+      allowed: [abbreviations-title]
+- name: abbreviations-title
+  kind: heading
+  within: abbreviations
+  description: The heading that opens abbreviations.
+  xhtml: {class: title}
+  style: {role: Title, outline_level: 2}
+# -- Chronology --
+- name: chronology
+  kind: section
+  description: A chronology.
+  style: {feature: Chronology}
+  xhtml: {element: section, class: chronology, epub:type: frontmatter, labelled: true}
+  structure:
+    heading:
+      required: true
+      allowed: [chronology-title]
+- name: chronology-title
+  kind: heading
+  within: chronology
+  description: The heading that opens chronology.
+  xhtml: {class: title}
+  style: {role: Title, outline_level: 2}
+# -- Other Front Matter --
+- name: front-matter
+  kind: section
+  description: Any other front matter.
+  style: {feature: Front Matter}
+  xhtml: {element: section, class: front-matter, epub:type: frontmatter, labelled: true}
+  structure:
+    heading:
+      required: true
+      allowed: [front-matter-title]
+- name: front-matter-title
+  kind: heading
+  within: front-matter
+  description: The heading that opens front matter.
+  xhtml: {class: title}
+  style: {role: Title, outline_level: 1}
+# == BODY MATTER ==
+# -- Prologue --
+- name: prologue
+  kind: section
+  description: A prologue.
+  style: {feature: Prologue}
+  xhtml: {element: section, class: prologue, epub:type: prologue, role: doc-prologue, labelled: true}
+  structure:
+    heading:
+      required: true
+      allowed: [prologue-title]
+- name: prologue-title
+  kind: heading
+  within: prologue
+  description: The heading that opens prologue.
+  xhtml: {class: title}
+  style: {role: Title, outline_level: 2}
+# -- Part --
 - name: part
   kind: section
   description: >-
@@ -581,6 +528,17 @@ vocabulary:
   description: The heading that opens part toc.
   xhtml: {class: title}
   style: {role: Title, outline_level: 3}
+- name: part-toc-list
+  kind: list
+  within: part-toc
+  description: The list of a part's contents.
+  xhtml: {element: ol, class: list}
+  style: {role: List}
+  levels:
+    1:
+      text: ''
+      style: {role: Level, modifier: '1'}
+# -- Chapter --
 - name: chapter
   kind: section
   description: A chapter; a numbered chapter's title carries the number group.
@@ -603,89 +561,26 @@ vocabulary:
   within: chapter
   xhtml: {element: p, class: number}
   style: {role: Number}
-- name: conclusion
-  kind: section
-  description: A conclusion.
-  style: {feature: Conclusion}
-  xhtml: {element: section, class: conclusion, epub:type: conclusion, role: doc-conclusion, labelled: true}
-  structure:
-    heading:
-      required: true
-      allowed: [conclusion-title]
-- name: conclusion-title
-  kind: heading
-  within: conclusion
-  description: The heading that opens conclusion.
-  xhtml: {class: title}
-  style: {role: Title, outline_level: 2}
-- name: epilogue
-  kind: section
-  description: An epilogue.
-  style: {feature: Epilogue}
-  xhtml: {element: section, class: epilogue, epub:type: epilogue, role: doc-epilogue, labelled: true}
-  structure:
-    heading:
-      required: true
-      allowed: [epilogue-title]
-- name: epilogue-title
-  kind: heading
-  within: epilogue
-  description: The heading that opens epilogue.
-  xhtml: {class: title}
-  style: {role: Title, outline_level: 2}
-- name: afterword
-  kind: section
-  description: An afterword.
-  style: {feature: Afterword}
-  xhtml: {element: section, class: afterword, epub:type: afterword, role: doc-afterword, labelled: true}
-  structure:
-    heading:
-      required: true
-      allowed: [afterword-title]
-- name: afterword-title
-  kind: heading
-  within: afterword
-  description: The heading that opens afterword.
-  xhtml: {class: title}
-  style: {role: Title, outline_level: 2}
-- name: section
-  kind: section
-  description: >-
-    An interior section below a chapter, at any depth; its heading is one of the heads, by the editor's
-    choice.
-  xhtml: {element: section, class: section, labelled: true}
-  structure:
-    heading:
-      required: true
-      allowed: [head-a, head-b, head-c, head-d]
-- name: head-a
-  kind: heading
-  description: >-
-    An interior head of rank A; which rank a section takes is the editor's choice, and its depth is its
-    nesting.
-  xhtml: {class: head-a}
-  style: {role: Head A, outline_level: 4}
-- name: head-b
-  kind: heading
-  description: >-
-    An interior head of rank B; which rank a section takes is the editor's choice, and its depth is its
-    nesting.
-  xhtml: {class: head-b}
-  style: {role: Head B, outline_level: 5}
-- name: head-c
-  kind: heading
-  description: >-
-    An interior head of rank C; which rank a section takes is the editor's choice, and its depth is its
-    nesting.
-  xhtml: {class: head-c}
-  style: {role: Head C, outline_level: 6}
-- name: head-d
-  kind: heading
-  description: >-
-    An interior head of rank D; which rank a section takes is the editor's choice, and its depth is its
-    nesting.
-  xhtml: {class: head-d}
-  style: {role: Head D, outline_level: 7}
+# -- Chapter Epigraph --
+- name: epigraph
+  kind: group
+  within: chapter
+  description: A chapter epigraph, under the chapter title; a quotation of one or more paragraphs and its source.
+  style: {feature: Epigraph}
+  xhtml: {element: blockquote, class: epigraph, epub:type: epigraph, role: doc-epigraph}
+- name: epigraph-text
+  kind: paragraph
+  within: epigraph
+  description: A paragraph of a chapter epigraph.
+  xhtml: {element: p, class: text}
+  style: {role: Text}
+- name: epigraph-credits
+  kind: paragraph
+  within: epigraph
+  description: The source of a chapter epigraph.
+  xhtml: {element: p, class: credits, epub:type: credits, role: doc-credits}
+  style: {role: Credits}
+# -- Chapter Endnotes --
 - name: chapter-endnotes
   kind: section
   description: A chapter's own notes, at its end.
@@ -696,12 +591,25 @@ vocabulary:
     heading:
       required: true
       allowed: [chapter-endnotes-title]
+    required: [chapter-endnotes-list]
 - name: chapter-endnotes-title
   kind: heading
   within: chapter-endnotes
   description: The heading that opens chapter endnotes.
   xhtml: {class: title}
   style: {role: Title, outline_level: 3}
+- name: chapter-endnotes-list
+  kind: list
+  within: chapter-endnotes
+  description: The ordered list of a chapter's notes; each item is an endnote.
+  xhtml: {element: ol, class: list}
+  style: {role: List}
+  levels:
+    1:
+      number: decimal
+      text: '%1.'
+      style: {role: Note, modifier: '1'}
+# -- Chapter References --
 - name: chapter-references
   kind: section
   description: A chapter's references.
@@ -719,70 +627,62 @@ vocabulary:
   description: The heading that opens chapter references.
   xhtml: {class: title}
   style: {role: Title, outline_level: 3}
-- name: questions
+- name: chapter-references-entry
+  kind: paragraph
+  within: chapter-references
+  description: One work in a chapter's references.
+  xhtml: {element: p, class: entry, epub:type: biblioentry}
+  style: {role: Entry}
+# -- Conclusion --
+- name: conclusion
   kind: section
-  description: Questions for review at the end of a chapter.
-  within: chapter
-  style: {feature: Questions}
-  xhtml: {element: section, class: questions, epub:type: assessments, labelled: true}
+  description: A conclusion.
+  style: {feature: Conclusion}
+  xhtml: {element: section, class: conclusion, epub:type: conclusion, role: doc-conclusion, labelled: true}
   structure:
     heading:
       required: true
-      allowed: [questions-title]
-- name: questions-title
+      allowed: [conclusion-title]
+- name: conclusion-title
   kind: heading
-  within: questions
-  description: The heading that opens questions.
+  within: conclusion
+  description: The heading that opens conclusion.
   xhtml: {class: title}
-  style: {role: Title, outline_level: 3}
-- name: review
+  style: {role: Title, outline_level: 2}
+# -- Epilogue --
+- name: epilogue
   kind: section
-  description: A chapter review.
-  within: chapter
-  style: {feature: Review}
-  xhtml: {element: section, class: review, labelled: true}
+  description: An epilogue.
+  style: {feature: Epilogue}
+  xhtml: {element: section, class: epilogue, epub:type: epilogue, role: doc-epilogue, labelled: true}
   structure:
     heading:
       required: true
-      allowed: [review-title]
-- name: review-title
+      allowed: [epilogue-title]
+- name: epilogue-title
   kind: heading
-  within: review
-  description: The heading that opens review.
+  within: epilogue
+  description: The heading that opens epilogue.
   xhtml: {class: title}
-  style: {role: Title, outline_level: 3}
-- name: summary
+  style: {role: Title, outline_level: 2}
+# -- Afterword --
+- name: afterword
   kind: section
-  description: A chapter summary.
-  within: chapter
-  style: {feature: Summary}
-  xhtml: {element: section, class: summary, labelled: true}
+  description: An afterword.
+  style: {feature: Afterword}
+  xhtml: {element: section, class: afterword, epub:type: afterword, role: doc-afterword, labelled: true}
   structure:
     heading:
       required: true
-      allowed: [summary-title]
-- name: summary-title
+      allowed: [afterword-title]
+- name: afterword-title
   kind: heading
-  within: summary
-  description: The heading that opens summary.
+  within: afterword
+  description: The heading that opens afterword.
   xhtml: {class: title}
-  style: {role: Title, outline_level: 3}
-- name: further-reading
-  kind: section
-  description: Further reading for a chapter.
-  within: chapter
-  style: {feature: Further Reading}
-  xhtml: {element: section, class: further-reading, labelled: true}
-  structure:
-    heading:
-      required: true
-      allowed: [further-reading-title]
-- name: further-reading-title
-  kind: heading
-  within: further-reading
-  description: The heading that opens further reading.
-  xhtml: {class: title}
-  style: {role: Title, outline_level: 3}
+  style: {role: Title, outline_level: 2}
+# == BACK MATTER ==
+# -- Appendix --
 - name: appendix
   kind: section
   description: An appendix.
@@ -804,6 +704,7 @@ vocabulary:
   within: appendix
   xhtml: {element: p, class: number}
   style: {role: Number}
+# -- Endnotes --
 - name: endnotes
   kind: section
   description: The collected notes.
@@ -834,9 +735,9 @@ vocabulary:
 - name: endnote
   kind: group
   description: >-
-    One endnote, generated from a Word endnote; its first link is a backlink. No role: DPUB-ARIA 1.1 deprecates
-    doc-endnote, and the list's section carries doc-endnotes.
-  within: endnotes
+    One endnote, generated from a Word endnote, in the collected notes or a chapter's own; its first
+    link is a backlink. No role: DPUB-ARIA 1.1 deprecates doc-endnote, and the list's section carries
+    doc-endnotes.
   style: {feature: Endnote}
   xhtml: {element: li, class: endnote, epub:type: endnote}
 - name: endnote-text
@@ -845,6 +746,7 @@ vocabulary:
   within: endnote
   xhtml: {element: p, class: text}
   style: {role: Text}
+# -- Glossary --
 - name: glossary
   kind: section
   description: The glossary.
@@ -872,6 +774,7 @@ vocabulary:
   within: glossary
   xhtml: {element: dd, class: definition, role: definition}
   style: {role: Definition}
+# -- Bibliography --
 - name: bibliography
   kind: section
   description: Works cited.
@@ -893,27 +796,23 @@ vocabulary:
   within: bibliography
   xhtml: {element: p, class: entry, epub:type: biblioentry}
   style: {role: Entry}
-- name: answers
+# -- Contributors --
+- name: contributors
   kind: section
-  description: Answers to the questions, linked to them both ways.
-  style: {feature: Answers}
-  xhtml: {element: section, class: answers, epub:type: answers, labelled: true}
+  description: Notes on the contributors.
+  style: {feature: Contributors}
+  xhtml: {element: section, class: contributors, epub:type: contributors, labelled: true}
   structure:
     heading:
       required: true
-      allowed: [answers-title]
-- name: answers-title
+      allowed: [contributors-title]
+- name: contributors-title
   kind: heading
-  within: answers
-  description: The heading that opens answers.
+  within: contributors
+  description: The heading that opens contributors.
   xhtml: {class: title}
   style: {role: Title, outline_level: 2}
-- name: answer-text
-  kind: paragraph
-  description: An answer.
-  within: answers
-  xhtml: {element: p, class: text}
-  style: {role: Text}
+# -- Index --
 - name: index
   kind: section
   description: The index.
@@ -969,6 +868,23 @@ vocabulary:
   within: index
   description: 'An index entry: its text, its locators, and the subentries nested in it as a list.'
   xhtml: {element: li, class: entry, epub:type: index-entry}
+# -- About the Author --
+- name: about-the-author
+  kind: section
+  description: About the author.
+  style: {feature: About the Author}
+  xhtml: {element: section, class: about-the-author, epub:type: contributors, labelled: true}
+  structure:
+    heading:
+      required: true
+      allowed: [about-the-author-title]
+- name: about-the-author-title
+  kind: heading
+  within: about-the-author
+  description: The heading that opens about the author.
+  xhtml: {class: title}
+  style: {role: Title, outline_level: 2}
+# -- Other Back Matter --
 - name: back-matter
   kind: section
   description: Any other back matter.
@@ -984,6 +900,76 @@ vocabulary:
   description: The heading that opens back matter.
   xhtml: {class: title}
   style: {role: Title, outline_level: 1}
+# == INTERIOR FEATURES ==
+# -- Sections and headings --
+- name: section
+  kind: section
+  description: >-
+    An interior section below a chapter, at any depth; its heading is one of the heads, by the editor's
+    choice.
+  xhtml: {element: section, class: section, labelled: true}
+  structure:
+    heading:
+      required: true
+      allowed: [head-a, head-b, head-c, head-d]
+- name: head-a
+  kind: heading
+  description: >-
+    An interior head of rank A; which rank a section takes is the editor's choice, and its depth is its
+    nesting.
+  xhtml: {class: head-a}
+  style: {role: Head A, outline_level: 4}
+- name: head-b
+  kind: heading
+  description: >-
+    An interior head of rank B; which rank a section takes is the editor's choice, and its depth is its
+    nesting.
+  xhtml: {class: head-b}
+  style: {role: Head B, outline_level: 5}
+- name: head-c
+  kind: heading
+  description: >-
+    An interior head of rank C; which rank a section takes is the editor's choice, and its depth is its
+    nesting.
+  xhtml: {class: head-c}
+  style: {role: Head C, outline_level: 6}
+- name: head-d
+  kind: heading
+  description: >-
+    An interior head of rank D; which rank a section takes is the editor's choice, and its depth is its
+    nesting.
+  xhtml: {class: head-d}
+  style: {role: Head D, outline_level: 7}
+# -- Title parts --
+- name: number
+  kind: character
+  description: The label and ordinal together, inside a title.
+  xhtml: {element: span, class: number}
+  structure:
+    required: [ordinal]
+- name: label
+  kind: character
+  description: 'The generated word of a title or caption: Chapter, Figure, Table. Generated, never typed.'
+  xhtml: {element: span, class: label, epub:type: label}
+- name: ordinal
+  kind: character
+  description: The generated number of a title or caption. Generated, never typed.
+  xhtml: {element: span, class: ordinal, epub:type: ordinal}
+- name: title-proper
+  kind: character
+  description: The title proper inside a numbered title, beside its number.
+  xhtml: {element: span, class: title, epub:type: title}
+- name: subtitle
+  kind: paragraph
+  description: A section subtitle, inside the section's header.
+  xhtml: {element: p, class: subtitle, epub:type: subtitle, role: doc-subtitle}
+  style: {role: Subtitle}
+- name: authors
+  kind: paragraph
+  description: One author line of a section or the title page.
+  xhtml: {element: p, class: authors, epub:type: contributors}
+  style: {role: Authors}
+# -- Boxed matter --
 - name: box
   kind: section
   description: >-
@@ -1001,19 +987,19 @@ vocabulary:
   within: box
   description: The heading that opens box.
   xhtml: {class: title}
-  style: {role: Title, outline_level: 3}
-- name: box-text
-  kind: paragraph
-  description: A paragraph in a box.
-  within: box
-  xhtml: {element: p, class: text}
-  style: {role: Text}
+  style: {role: Title, outline_level: 8}
 - name: box-text-first
   kind: paragraph
   description: The first paragraph in a box, or after a heading in one.
   within: box
   xhtml: {element: p, class: text-first}
   style: {role: Text, modifier: First}
+- name: box-text
+  kind: paragraph
+  description: A paragraph in a box.
+  within: box
+  xhtml: {element: p, class: text}
+  style: {role: Text}
 - name: box-list
   kind: list
   description: A bulleted list in a box.
@@ -1024,146 +1010,7 @@ vocabulary:
     1:
       text: •
       style: {role: List, modifier: '1'}
-- name: tip
-  kind: section
-  description: A tip.
-  style: {feature: Tip}
-  xhtml: {element: aside, class: tip, epub:type: tip, role: doc-tip, labelled: true}
-  structure:
-    heading:
-      required: false
-      allowed: [tip-title]
-- name: tip-title
-  kind: heading
-  within: tip
-  description: The heading that opens tip.
-  xhtml: {class: title}
-  style: {role: Title, outline_level: 3}
-- name: tip-text
-  kind: paragraph
-  description: A paragraph in a tip.
-  within: tip
-  xhtml: {element: p, class: text}
-  style: {role: Text}
-- name: notice-box
-  kind: section
-  description: >-
-    An advisory notice set apart from the text. Its role is note: ARIA in HTML allows no doc-notice on
-    an aside.
-  style: {feature: Notice}
-  xhtml: {element: aside, class: notice, epub:type: notice, role: note, labelled: true}
-  structure:
-    heading:
-      required: false
-      allowed: [notice-box-title]
-- name: notice-box-title
-  kind: heading
-  within: notice-box
-  description: The heading that opens notice box.
-  xhtml: {class: title}
-  style: {role: Title, outline_level: 3}
-- name: notice-text
-  kind: paragraph
-  description: A paragraph in a notice.
-  within: notice-box
-  xhtml: {element: p, class: text}
-  style: {role: Text}
-- name: warning
-  kind: section
-  description: A warning.
-  style: {feature: Warning}
-  xhtml: {element: aside, class: warning, epub:type: warning, labelled: true}
-  structure:
-    heading:
-      required: false
-      allowed: [warning-title]
-- name: warning-title
-  kind: heading
-  within: warning
-  description: The heading that opens warning.
-  xhtml: {class: title}
-  style: {role: Title, outline_level: 3}
-- name: warning-text
-  kind: paragraph
-  description: A paragraph in a warning.
-  within: warning
-  xhtml: {element: p, class: text}
-  style: {role: Text}
-- name: learning-objectives
-  kind: section
-  description: What a reader will be able to do after the chapter.
-  style: {feature: Learning Objectives}
-  xhtml: {element: aside, class: learning-objectives, epub:type: learning-objectives, labelled: true}
-  structure:
-    heading:
-      required: false
-      allowed: [learning-objectives-title]
-- name: learning-objectives-title
-  kind: heading
-  within: learning-objectives
-  description: The heading that opens learning objectives.
-  xhtml: {class: title}
-  style: {role: Title, outline_level: 3}
-- name: learning-outcomes
-  kind: section
-  description: The outcomes a chapter assesses.
-  style: {feature: Learning Outcomes}
-  xhtml: {element: aside, class: learning-outcomes, epub:type: learning-outcomes, labelled: true}
-  structure:
-    heading:
-      required: false
-      allowed: [learning-outcomes-title]
-- name: learning-outcomes-title
-  kind: heading
-  within: learning-outcomes
-  description: The heading that opens learning outcomes.
-  xhtml: {class: title}
-  style: {role: Title, outline_level: 3}
-- name: practice
-  kind: section
-  description: A practice exercise.
-  style: {feature: Practice}
-  xhtml: {element: aside, class: practice, epub:type: practice, labelled: true}
-  structure:
-    heading:
-      required: false
-      allowed: [practice-title]
-- name: practice-title
-  kind: heading
-  within: practice
-  description: The heading that opens practice.
-  xhtml: {class: title}
-  style: {role: Title, outline_level: 3}
-- name: case-study
-  kind: section
-  description: A case study (the Structural Semantics Vocabulary's term).
-  style: {feature: Case Study}
-  xhtml: {element: aside, class: case-study, epub:type: case-study, labelled: true}
-  structure:
-    heading:
-      required: false
-      allowed: [case-study-title]
-- name: case-study-title
-  kind: heading
-  within: case-study
-  description: The heading that opens case study.
-  xhtml: {class: title}
-  style: {role: Title, outline_level: 3}
-- name: footnote
-  kind: section
-  description: A note placed at the foot of the page in print and at the end of the section in EPUB.
-  style: {feature: Footnote}
-  xhtml: {element: aside, class: footnote, epub:type: footnote, role: doc-footnote}
-  assertions:
-  - {id: note.backlink, test: 'exists((.//h:a)[1][contains-token(@role, ''doc-backlink'')])', message: A
-      note's first link is a backlink to its reference., severity: failure, citation: DPUB-ARIA 1.1 doc-backlink;
-      DAISY Knowledge Base html/notes}
-- name: footnote-text
-  kind: paragraph
-  within: footnote
-  description: A paragraph of footnote text.
-  xhtml: {element: p, class: text}
-  style: {role: Text}
+# -- Pull Quotes --
 - name: pullquote
   kind: section
   description: A pull quote, repeating text from the page.
@@ -1175,16 +1022,35 @@ vocabulary:
   description: A paragraph of pullquote text.
   xhtml: {element: p, class: text}
   style: {role: Text}
-- name: text
+# -- Footnotes --
+- name: footnote
+  kind: section
+  description: A note placed at the foot of the page in print and at the end of the section in EPUB.
+  style: {feature: Footnote}
+  xhtml: {element: aside, class: footnote, epub:type: footnote, role: doc-footnote}
+  assertions:
+  - id: note.backlink
+    test: 'exists((.//h:a)[1][contains-token(@role, "doc-backlink")])'
+    message: A note's first link is a backlink to its reference.
+    severity: failure
+    citation: DPUB-ARIA 1.1 doc-backlink; DAISY Knowledge Base html/notes
+- name: footnote-text
   kind: paragraph
-  description: An indented body paragraph.
+  within: footnote
+  description: A paragraph of footnote text.
   xhtml: {element: p, class: text}
   style: {role: Text}
+# -- Paragraphs --
 - name: text-first
   kind: paragraph
   description: The first paragraph after a heading or a block, set full out.
   xhtml: {element: p, class: text-first}
   style: {role: Text, modifier: First}
+- name: text
+  kind: paragraph
+  description: An indented body paragraph.
+  xhtml: {element: p, class: text}
+  style: {role: Text}
 - name: text-break
   kind: paragraph
   description: A full-out paragraph after a space break.
@@ -1195,71 +1061,6 @@ vocabulary:
   description: An indented block.
   xhtml: {element: p, class: block}
   style: {role: Block}
-- name: quote
-  kind: group
-  description: A block quotation of one or more paragraphs, opened and closed in the manuscript.
-  style: {feature: Quote}
-  xhtml: {element: blockquote}
-- name: block-quote
-  kind: paragraph
-  description: A paragraph of a block quotation.
-  xhtml: {element: p, class: block-quote}
-  style: {role: Block Quote}
-- name: block-equation
-  kind: paragraph
-  description: 'A display equation: a MathML math element, display block.'
-  xhtml: {element: p, class: block-equation}
-  style: {role: Block Equation}
-- name: poetry-title
-  kind: paragraph
-  description: The title of a poem.
-  xhtml: {element: p, class: poetry-title}
-  style: {role: Poetry Title, outline_level: 8}
-- name: poetry-1
-  kind: paragraph
-  description: A line of verse.
-  xhtml: {element: p, class: poetry-1}
-  style: {role: Poetry 1}
-- name: poetry-1-break
-  kind: paragraph
-  description: The first line of a stanza.
-  xhtml: {element: p, class: poetry-1-break}
-  style: {role: Poetry 1, modifier: Break}
-- name: poetry-2
-  kind: paragraph
-  description: An indented line of verse.
-  xhtml: {element: p, class: poetry-2}
-  style: {role: Poetry 2}
-- name: poetry-2-break
-  kind: paragraph
-  description: The first indented line of a stanza.
-  xhtml: {element: p, class: poetry-2-break}
-  style: {role: Poetry 2, modifier: Break}
-- name: poetry-credits
-  kind: paragraph
-  description: The source of a poem.
-  xhtml: {element: p, class: poetry-credits, epub:type: credits, role: doc-credits}
-  style: {role: Poetry Credits}
-- name: dialogue-title
-  kind: paragraph
-  description: The title of a dialogue.
-  xhtml: {element: p, class: dialogue-title}
-  style: {role: Dialogue Title, outline_level: 8}
-- name: dialogue-1
-  kind: paragraph
-  description: A speech.
-  xhtml: {element: p, class: dialogue-1}
-  style: {role: Dialogue 1}
-- name: dialogue-2
-  kind: paragraph
-  description: An indented speech.
-  xhtml: {element: p, class: dialogue-2}
-  style: {role: Dialogue 2}
-- name: dialogue-break
-  kind: paragraph
-  description: A speech after a break.
-  xhtml: {element: p, class: dialogue-break}
-  style: {role: Dialogue Break}
 - name: signature
   kind: paragraph
   description: A signature at the end of a section, lines by br.
@@ -1282,6 +1083,91 @@ vocabulary:
   description: One column of a multi-column block.
   within: columns
   xhtml: {element: div, class: column}
+# -- Quotes --
+- name: quote
+  kind: group
+  description: A block quotation of one or more paragraphs.
+  style: {feature: Quote}
+  xhtml: {element: blockquote}
+- name: quote-text
+  kind: paragraph
+  within: quote
+  description: A paragraph of a block quotation.
+  xhtml: {element: p, class: text}
+  style: {role: Text}
+# -- Poetry --
+- name: poetry
+  kind: group
+  description: A poem or a passage of verse, a paragraph to the line; a break line opens a stanza.
+  style: {feature: Poetry}
+  xhtml: {element: div, class: poetry}
+- name: poetry-title
+  kind: paragraph
+  within: poetry
+  description: The title of a poem.
+  xhtml: {element: p, class: title}
+  style: {role: Title, outline_level: 9}
+- name: poetry-line-1
+  kind: paragraph
+  within: poetry
+  description: A line of verse.
+  xhtml: {element: p, class: line-1}
+  style: {role: Line, modifier: '1'}
+- name: poetry-line-1-break
+  kind: paragraph
+  within: poetry
+  description: The first line of a stanza.
+  xhtml: {element: p, class: line-1-break}
+  style: {role: Line, modifier: 1 Break}
+- name: poetry-line-2
+  kind: paragraph
+  within: poetry
+  description: An indented line of verse.
+  xhtml: {element: p, class: line-2}
+  style: {role: Line, modifier: '2'}
+- name: poetry-line-2-break
+  kind: paragraph
+  within: poetry
+  description: The first indented line of a stanza.
+  xhtml: {element: p, class: line-2-break}
+  style: {role: Line, modifier: 2 Break}
+- name: poetry-credits
+  kind: paragraph
+  within: poetry
+  description: The source of a poem.
+  xhtml: {element: p, class: credits, epub:type: credits, role: doc-credits}
+  style: {role: Credits}
+# -- Dialogue --
+- name: dialogue
+  kind: group
+  description: A dialogue, a paragraph to the speech.
+  style: {feature: Dialogue}
+  xhtml: {element: div, class: dialogue}
+- name: dialogue-title
+  kind: paragraph
+  within: dialogue
+  description: The title of a dialogue.
+  xhtml: {element: p, class: title}
+  style: {role: Title, outline_level: 9}
+- name: dialogue-speech-1
+  kind: paragraph
+  within: dialogue
+  description: A speech.
+  xhtml: {element: p, class: speech-1}
+  style: {role: Speech, modifier: '1'}
+- name: dialogue-speech-2
+  kind: paragraph
+  within: dialogue
+  description: An indented speech.
+  xhtml: {element: p, class: speech-2}
+  style: {role: Speech, modifier: '2'}
+- name: dialogue-speech-break
+  kind: paragraph
+  within: dialogue
+  description: A speech after a break.
+  xhtml: {element: p, class: speech-break}
+  style: {role: Speech, modifier: Break}
+# -- Lists --
 - name: list-number
   kind: list
   description: A numbered list.
@@ -1390,6 +1276,12 @@ vocabulary:
       number: decimal
       text: '%1.%2.%3.'
       style: {role: List Legal, modifier: '3'}
+- name: list-legal-number
+  kind: character
+  description: >-
+    A hand-set legal number, emitted by a renderer for a target without CSS counters. Generated, never
+    typed.
+  xhtml: {element: span, class: list-legal-number}
 - name: list-unnumbered
   kind: list
   description: An ordered list whose numbers are not shown.
@@ -1435,42 +1327,6 @@ vocabulary:
     3:
       text: •
       style: {role: List Bullet, modifier: '3'}
-- name: list-dash
-  kind: list
-  description: A list marked with dashes.
-  xhtml: {element: ul, class: list-dash}
-  style: {role: List Dash}
-  levels:
-    1:
-      text: –
-      style: {role: List Dash, modifier: '1'}
-    2:
-      text: –
-      style: {role: List Dash, modifier: '2'}
-    3:
-      text: –
-      style: {role: List Dash, modifier: '3'}
-- name: list-tick
-  kind: list
-  description: A list marked with ticks.
-  xhtml: {element: ul, class: list-tick}
-  style: {role: List Tick}
-  levels:
-    1:
-      text: ✓
-      style: {role: List Tick, modifier: '1'}
-    2:
-      text: ✓
-      style: {role: List Tick, modifier: '2'}
-    3:
-      text: ✓
-      style: {role: List Tick, modifier: '3'}
-- name: list-legal-number
-  kind: character
-  description: >-
-    A hand-set legal number, emitted by a renderer for a target without CSS counters. Generated, never
-    typed.
-  xhtml: {element: span, class: list-legal-number}
 - name: list-definition
   kind: list
   description: A stacked term list.
@@ -1481,6 +1337,7 @@ vocabulary:
   description: A two-column term list.
   xhtml: {element: dl, class: list-term}
   style: {role: List Term}
+# -- Figures --
 - name: figure
   kind: object
   description: 'A figure: one image and its caption; never a table.'
@@ -1491,21 +1348,30 @@ vocabulary:
     nav: loi
   severity: failure
   assertions:
-  - {id: fig.figure.structure, test: 'count(.//h:img) = 1 and exists(h:figcaption) and empty(.//h:table)',
-    message: 'A figure holds one image and a caption, and never a table.', severity: failure, citation: DAISY
-      Knowledge Base html/figures; HTML figure element}
+  - id: fig.figure.structure
+    test: 'count(.//h:img) = 1 and exists(h:figcaption) and empty(.//h:table)'
+    message: 'A figure holds one image and a caption, and never a table.'
+    severity: failure
+    citation: DAISY Knowledge Base html/figures; HTML figure element
 - name: figure-caption
   kind: paragraph
   within: figure
   description: The caption of a figure, with its label and number.
   xhtml: {element: figcaption, class: caption}
-  style: {role: Caption, outline_level: 8}
+  style: {role: Caption, outline_level: 9}
 - name: figure-media
   kind: paragraph
   description: The paragraph that holds the figure's image.
   within: figure
   xhtml: {element: p, class: media}
   style: {role: Media}
+- name: figure-alt
+  kind: paragraph
+  description: The alternative text, as typed in the manuscript; the converter moves it to the image's
+    alt.
+  within: figure
+  xhtml: {element: p, class: alt}
+  style: {role: Alt}
 - name: figure-credits
   kind: paragraph
   description: The credit line of a figure.
@@ -1518,13 +1384,6 @@ vocabulary:
   within: figure
   xhtml: {element: p, class: note}
   style: {role: Note}
-- name: figure-alt
-  kind: paragraph
-  description: The alternative text, as typed in the manuscript; the converter moves it to the image's
-    alt.
-  within: figure
-  xhtml: {element: p, class: alt}
-  style: {role: Alt}
 - name: long-description
   kind: object
   description: A figure's long description, immediately after the figure, which points at it with aria-details.
@@ -1533,11 +1392,13 @@ vocabulary:
   assertions:
   - id: fig.details.pairing
     test: >-
-      contains-token(@class, 'transcript') or (let $id := @id return exists(preceding-sibling::*[1][self::h:figure][@aria-details
-      = $id]) and exists(h:summary))
+      contains-token(@class, "transcript") 
+      or (
+        let $id := @id return exists(preceding-sibling::*[1][self::h:figure][@aria-details = $id]) 
+        and exists(h:summary))
     message: >-
-      A long description immediately follows the figure that points at it with aria-details, and has a
-      summary.
+      A long description immediately follows the figure that points at it with aria-details, 
+      and has a summary.
     severity: failure
     citation: WAI-ARIA 1.2 aria-details; DAISY Knowledge Base html/images
 - name: long-description-text
@@ -1546,6 +1407,28 @@ vocabulary:
   description: A paragraph of a long description.
   xhtml: {element: p, class: text}
   style: {role: Text}
+# -- Images --
+- name: image
+  kind: object
+  description: 'An image: alt always; empty alt only when presentational; no title.'
+  xhtml: {element: img}
+- name: image-inline
+  kind: object
+  description: An image in the line of text.
+  xhtml: {element: img, class: image-inline}
+- name: image-left
+  kind: object
+  description: An image floated left.
+  xhtml: {element: img, class: image-left}
+- name: image-right
+  kind: object
+  description: An image floated right.
+  xhtml: {element: img, class: image-right}
+# -- Tables --
+- name: table-skip
+  kind: paragraph
+  description: The skip link before a table, to an id after it. Generated.
+  xhtml: {element: p, class: table-skip}
 - name: table-figure
   kind: object
   description: A table with its caption.
@@ -1558,7 +1441,7 @@ vocabulary:
   assertions:
   - id: table.caption
     test: >-
-      exists(h:figcaption[h:span[contains-token(@class, 'label')] and h:span[contains-token(@class, 'ordinal')]])
+      exists(h:figcaption[h:span[contains-token(@class, "label")] and h:span[contains-token(@class, "ordinal")]])
     message: A table figure's caption carries its label and its ordinal, each in its span.
     severity: warning
     citation: EPUB Structural Semantics Vocabulary lot; DAISY Knowledge Base navigation/toc
@@ -1567,19 +1450,33 @@ vocabulary:
   within: table-figure
   description: The caption of a table, with its label and number.
   xhtml: {element: figcaption, class: caption}
-  style: {role: Caption, outline_level: 8}
-- name: table-credits
-  kind: paragraph
-  description: The credit line of a table.
+  style: {role: Caption, outline_level: 9}
+- name: table-wrapper
+  kind: group
+  description: The scrollable wrapper around a data table, focusable so it scrolls from the keyboard.
   within: table-figure
-  xhtml: {element: p, class: credits, epub:type: credits, role: doc-credits}
-  style: {role: Credits}
-- name: table-note
-  kind: paragraph
-  description: A note under a table.
-  within: table-figure
-  xhtml: {element: p, class: note}
-  style: {role: Note}
+  xhtml: {element: div, class: table}
+  assertions:
+  - id: table.wrapper
+    test: '@tabindex = "0" and exists(h:table)'
+    message: The table wrapper is focusable (tabindex 0) and holds the table.
+    severity: warning
+    citation: DAISY Knowledge Base html/tables; WCAG 2.2 2.1.1
+- name: table
+  kind: table
+  description: A data table, in its wrapper; thead and tbody as row groups; header cells scoped.
+  xhtml: {element: table, role: table}
+  style: {role: Table}
+- name: header-cell
+  kind: cell
+  description: 'A header cell, scoped by the algorithm: colgroup, rowgroup, row or col.'
+  xhtml:
+    element: th
+    scope: [col, row, colgroup, rowgroup]
+- name: data-cell
+  kind: cell
+  description: A data cell.
+  xhtml: {element: td}
 - name: table-head
   kind: paragraph
   description: A paragraph in a header cell.
@@ -1598,60 +1495,49 @@ vocabulary:
   within: table-figure
   xhtml: {element: p, class: text}
   style: {role: Text}
-- name: table-skip
+- name: table-credits
   kind: paragraph
-  description: The skip link before a table, to an id after it. Generated.
-  xhtml: {element: p, class: table-skip}
-- name: table-wrapper
-  kind: group
-  description: The scrollable wrapper around a data table, focusable so it scrolls from the keyboard.
+  description: The credit line of a table.
   within: table-figure
-  xhtml: {element: div, class: table}
-  assertions:
-  - {id: table.wrapper, test: '@tabindex = ''0'' and exists(h:table)', message: The table wrapper is focusable
-      (tabindex 0) and holds the table., severity: warning, citation: DAISY Knowledge Base html/tables;
-      WCAG 2.2 2.1.1}
-- name: table
-  kind: table
-  description: A data table, in its wrapper; thead and tbody as row groups; header cells scoped.
-  xhtml: {element: table, role: table}
-  style: {role: Table}
-- name: header-cell
-  kind: cell
-  description: 'A header cell, scoped by the algorithm: colgroup, rowgroup, row or col.'
-  xhtml:
-    element: th
-    scope: [col, row, colgroup, rowgroup]
-- name: data-cell
-  kind: cell
-  description: A data cell.
-  xhtml: {element: td}
+  xhtml: {element: p, class: credits, epub:type: credits, role: doc-credits}
+  style: {role: Credits}
+- name: table-note
+  kind: paragraph
+  description: A note under a table.
+  within: table-figure
+  xhtml: {element: p, class: note}
+  style: {role: Note}
+# -- Audio and Video --
 - name: audio
   kind: object
   description: >-
-    A sound recording with the reading system's controls; its transcript follows it, named by aria-details,
-    and the list of audio links it.
+    A sound recording with the reading system's controls; its transcript follows it, 
+    named by aria-details, and the list of audio links it.
   xhtml: {element: audio}
   assertions:
   - id: av.audio.transcript
     test: >-
-      exists(@controls) and (let $d := @aria-details return exists(following-sibling::*[1][self::h:details][contains-token(@class,
-      'transcript')][@id = $d]))
+      exists(@controls) 
+      and (
+        let $d := @aria-details 
+        return exists(following-sibling::*[1][self::h:details][contains-token(@class, "transcript")][@id = $d]))
     message: An audio element has controls, and its transcript follows it, named by aria-details.
     severity: failure
     citation: WCAG 2.2 SC 1.2.1 (audio-only, prerecorded); EPUB 3.3 §3.2 (core media types)
 - name: video
   kind: object
   description: >-
-    A video with the reading system's controls, a poster and captions; its transcript follows it, named
-    by aria-details, and the list of video links it.
+    A video with the reading system's controls, a poster and captions; 
+    its transcript follows it, named by aria-details, and the list of video links it.
   xhtml: {element: video}
   assertions:
   - id: av.video.captions
     test: >-
-      exists(@controls) and exists(h:track[@kind = 'captions'][@srclang][@label]) and (let $d := @aria-details
-      return exists(following-sibling::*[1][self::h:details][contains-token(@class, 'transcript')][@id
-      = $d]))
+      exists(@controls) 
+      and exists(h:track[@kind = "captions"][@srclang][@label]) 
+      and (
+        let $d := @aria-details
+        return exists(following-sibling::*[1][self::h:details][contains-token(@class, "transcript")][@id = $d]))
     message: >-
       A video has controls and a captions track with its language and label, and its transcript follows
       it, named by aria-details.
@@ -1670,12 +1556,29 @@ vocabulary:
   assertions:
   - id: av.transcript.pairing
     test: >-
-      let $id := @id return exists(preceding-sibling::*[1][self::h:audio or self::h:video][@aria-details
-      = $id]) and exists(h:summary)
+      let $id := @id 
+      return exists(preceding-sibling::*[1][self::h:audio or self::h:video][@aria-details = $id]) 
+        and exists(h:summary)
     message: >-
       A transcript immediately follows the audio or video that names it with aria-details, and has a summary.
     severity: failure
     citation: WCAG 2.2 SC 1.2.1, SC 1.2.3 (media alternative); WAI-ARIA 1.2 aria-details
+# -- Equations --
+- name: equation
+  kind: object
+  description: An equation in MathML, display block or inline, with alttext; the source of every rendering.
+  xhtml: {element: 'math:math'}
+- name: block-equation
+  kind: paragraph
+  description: 'A display equation: a MathML math element, display block.'
+  xhtml: {element: p, class: block-equation}
+  style: {role: Block Equation}
+- name: equation-inline
+  kind: character
+  description: 'An inline equation: a MathML math element, display inline.'
+  xhtml: {element: span, class: equation-inline}
+  style: {role: Equation Inline}
+# -- Inline styles --
 - name: emphasis
   kind: character
   description: Emphasis (italic).
@@ -1696,104 +1599,79 @@ vocabulary:
   description: Subscript.
   xhtml: {element: sub}
   style: {role: Subscript}
-- name: citation
-  kind: character
-  description: The title of a cited work.
-  xhtml: {element: cite}
-  style: {role: Citation}
 - name: small-caps
   kind: character
   description: Small capitals.
   xhtml: {element: span, class: small-caps}
   style: {role: Small Caps}
+- name: citation
+  kind: character
+  description: The title of a cited work.
+  xhtml: {element: cite}
+  style: {role: Citation}
+- name: language
+  kind: character
+  description: >-
+    A run in another language than its surroundings that carries no character style; a styled run
+    states its language on its own element. From a manuscript, a run's proofing language is kept only
+    where it differs from the document's language.
+  xhtml:
+    element: span
+    class: lang
+    lang: {set: language}
+- name: right-to-left
+  kind: character
+  description: >-
+    A right-to-left run that carries no character style, followed by a left-to-right mark where needed;
+    a styled run states its direction on its own element.
+  xhtml: {element: span, class: rtl, dir: rtl}
+# -- Links and references --
+- name: link
+  kind: character
+  description: >-
+    A link; internal links are fragment-only within a file and resolve. No class: a link's look is its
+    context's. A cross-reference is a link that states, in bps:format, how its text is filled from its
+    target: its title, its number or its page.
+  xhtml: {element: a}
 - name: url
   kind: character
   description: An external URL's text, inside its link, so a long URL can break.
   xhtml: {element: span, class: url}
   style: {role: URL}
-- name: url-no-link
-  kind: character
-  description: A URL left unlinked.
-  xhtml: {element: span, class: url-no-link}
-  style: {role: URL No Link}
 - name: note-ref
   kind: character
   description: The in-text note reference, holding the link to the note.
   xhtml: {element: span, class: note-reference}
   style: {role: Note Reference}
   assertions:
-  - {id: note.ref.role, test: 'exists(h:a[contains-token(@role, ''doc-noteref'')][contains(@href, ''#'')])',
-    message: A note reference holds a link with role doc-noteref to its note., severity: failure, citation: DPUB-ARIA
-      1.1 doc-noteref; DAISY Knowledge Base html/notes}
-- name: equation-inline
+  - id: note.ref.role
+    test: 'exists(h:a[contains-token(@role, "doc-noteref")][contains(@href, "#")])'
+    message: A note reference holds a link with role doc-noteref to its note.
+    severity: failure
+    citation: DPUB-ARIA 1.1 doc-noteref; DAISY Knowledge Base html/notes
+# -- Markers --
+- name: anchor
   kind: character
-  description: 'An inline equation: a MathML math element, display inline.'
-  xhtml: {element: span, class: equation-inline}
-  style: {role: Equation Inline}
-- name: default
-  kind: character
-  description: A plain run inside a styled item.
-  xhtml: {element: span, class: default}
-- name: language
-  kind: character
-  description: A run in another language than its surroundings.
-  xhtml:
-    element: span
-    class: lang
-    lang: {set: language}
-  style: {role: Lang}
+  description: >-
+    A link target that is a point and not an element, with the id a link names and no content: a Word
+    bookmark, an InDesign hyperlink destination. With bps:unit it is a point in a reference scheme, and
+    with a role of start or end the place a numbered unit that crosses structure starts or ends.
+  xhtml: {element: span, class: anchor, id: true}
+  severity: warning
   assertions:
-  - {id: struct.lang.spans, test: 'exists(@lang) and @lang = @xml:lang', message: 'A language run carries
-      lang and xml:lang, equal.', severity: warning, citation: WCAG 2.2 3.1.2; DAISY Knowledge Base html/lang}
-- name: right-to-left
-  kind: character
-  description: A right-to-left run, followed by a left-to-right mark where needed.
-  xhtml: {element: span, class: rtl, dir: rtl}
-  style: {role: RTL}
-- name: link
-  kind: character
-  description: >-
-    A link; internal links are fragment-only within a file and resolve. No class: a link's look is its
-    context's.
-  xhtml: {element: a}
-- name: image-inline
-  kind: object
-  description: An image in the line of text.
-  xhtml: {element: img, class: image-inline}
-- name: image-left
-  kind: object
-  description: An image floated left.
-  xhtml: {element: img, class: image-left}
-- name: image-right
-  kind: object
-  description: An image floated right.
-  xhtml: {element: img, class: image-right}
-- name: image
-  kind: object
-  description: 'An image: alt always; empty alt only when presentational; no title.'
-  xhtml: {element: img}
-- name: equation
-  kind: object
-  description: An equation in MathML, display block or inline, with alttext; the source of every rendering.
-  xhtml: {element: 'math:math'}
-- name: milestone
+  - id: link.anchor.empty
+    test: 'empty(node())'
+    message: An anchor is a point, so it holds no content.
+    severity: warning
+    citation: >-
+      HTML (the id attribute, a fragment's target); Book Production Schema vocabulary §1 (lossless
+      round trip: a bookmark and a hyperlink destination are points)
+- name: pagebreak
   kind: character
   description: >-
-    An empty marker where a numbered unit starts or ends, anywhere in flow content: its canonical address
-    as ref, its role start, end or number-only.
-  xhtml: {element: 'bps:milestone'}
-- name: reference-unit
-  kind: group
-  description: >-
-    A container for a numbered unit that never crosses structure; equivalent to a start and end milestone
-    pair.
-  xhtml: {element: 'bps:unit'}
-- name: reference
-  kind: character
-  description: >-
-    A reference-addressed link: a range or list of addresses in one scheme, resolved per text and edition
-    at build.
-  xhtml: {element: 'bps:ref'}
+    The print page marker, empty, labelled with the bare folio. Produced by the return path, never typed.
+  xhtml: {element: span, class: pagebreak, epub:type: pagebreak, role: doc-pagebreak, labelled: true}
+  severity: warning
 metadata_policy:
   required:
   - id: identifier
@@ -1857,8 +1735,8 @@ metadata_policy:
     citation: EPUB Accessibility 1.1 §3.5.2 (publication conformance)
     severity: warning
     reason: >-
-      A conformance claim in exactly the form the specification gives; the base asks for one and warns
-      without it, since a claim is the publisher's to make.
+      A conformance claim in exactly the form the specification gives; the base asks for one 
+      and warns without it, since a claim is the publisher's to make.
   prohibited: []
   guidance:
   - source: EPUB 3.3
@@ -1878,7 +1756,7 @@ metadata_policy:
 stylesheets:
   house:
     path: css/base.css
-    sha256: 34674b605253c3d56a00c83733f804d1ef863dfd946d01087e2c66f3b57a6119
+    sha256: a28d5e11405a019cbef7b8d29495ffe3c122600e279d6448dfc5db45a458abd8
     version: "bps-base.css 0.4.0 2026-11-08"
   fonts:
     path: css/fonts.css
@@ -1895,6 +1773,15 @@ templates:
     - style: Emphasis
       windows: Ctrl+I
       mac: Cmd+I
+    - style: Small Caps
+      windows: Ctrl+Shift+K
+      mac: Cmd+Shift+K
+    - style: Superscript
+      windows: Ctrl+Shift+=
+      mac: Cmd+Shift+=
+    - style: Subscript
+      windows: Ctrl+=
+      mac: Cmd+=
 targets:
 - name: epub
   path: targets/epub.yaml
@@ -1928,7 +1815,7 @@ assertions:
   test: >-
     xs:integer(substring(local-name(), 2)) = count(ancestor::h:section | ancestor::h:aside | ancestor::h:nav)
     and (exists(parent::h:header) or empty(preceding-sibling::*[not(self::h:span[contains-token(@class,
-    'pagebreak')])]))
+    "pagebreak")])]))
   message: >-
     A heading's level is the depth of its enclosing sections, and it comes first in its section or its
     header.
@@ -1944,49 +1831,93 @@ assertions:
   citation: DAISY Knowledge Base html/headings, html/sections
 - id: struct.aside.label-unique
   context: h:aside[@aria-label]
-  test: let $l := @aria-label return count(//h:aside[@aria-label = $l]) = 1
+  test: 'let $l := @aria-label return count(//h:aside[@aria-label = $l]) = 1'
   message: Boxed-matter labels are unique within the document.
   severity: warning
   citation: WCAG 2.2 2.4.6; DAISY Knowledge Base html/asides
 - id: struct.lang.document
   context: /h:html
-  test: exists(@lang) and @lang = @xml:lang
+  test: 'exists(@lang) and @lang = @xml:lang'
   message: The document declares its language in lang and xml:lang, equal.
   severity: failure
   citation: EPUB 3.3 Content Documents §2.4.3; WCAG 2.2 3.1.1
+- id: struct.lang.spans
+  context: h:body//h:*[@lang or @xml:lang]
+  test: 'exists(@lang) and @lang = @xml:lang'
+  message: A change of language carries lang and xml:lang, equal, on whichever element states it.
+  severity: warning
+  citation: WCAG 2.2 3.1.2; DAISY Knowledge Base html/lang
 - id: struct.spans.nesting
-  context: h:span[@class][not(tokenize(@class) = ('number', 'title'))]
-  test: empty(.//h:span[@class][not(tokenize(@class) = ('label', 'ordinal', 'default'))])
-  message: Styled spans do not nest, so each maps to one character style.
+  context: h:body//h:*
+  parameters:
+    elements:
+    - i
+    - b
+    - sup
+    - sub
+    - cite
+    classes:
+    - authors
+    - equation-inline
+    - small-caps
+    - url
+    - note-reference
+  test: >-
+    not(self::h:*[local-name() = $elements] or self::h:span[tokenize(@class) = $classes])
+    or empty(.//h:*[local-name() = $elements] | .//h:span[tokenize(@class) = $classes])
+  message: >-
+    Character styles do not nest: an element that carries one holds no other, so each run maps to one
+    character style.
   severity: warning
   citation: Book Production Schema vocabulary §1 (lossless round trip to character styles)
 - id: struct.attributes.prohibited
   context: h:body//*
-  test: empty(@style) and empty(@title) and not(self::h:style)
+  test: 'empty(@style) and empty(@title) and not(self::h:style)'
   message: No style element or attribute and no title attribute in the body.
   severity: failure
   citation: DAISY Knowledge Base css; WCAG 2.2 1.3.1
 - id: struct.whitespace-paragraph
   context: h:p | h:h1 | h:h2 | h:h3 | h:h4 | h:h5 | h:h6
-  test: normalize-space(.) != '' or exists(.//h:img | .//math:math)
+  test: 'normalize-space(.) != "" or exists(.//h:img | .//math:math)'
   message: No paragraph or heading is only whitespace.
   severity: warning
   citation: DAISY Knowledge Base html/paragraphs
 - id: fig.img.alt
   context: h:img
   test: >-
-    exists(@alt) and (normalize-space(@alt) != '' or @role = 'presentation') and empty(@title) and empty(@aria-label)
+    exists(@alt) and (normalize-space(@alt) != "" or @role = "presentation") and empty(@title) and empty(@aria-label)
   message: Every image has alt; an empty alt only with role presentation; no title or aria-label.
   severity: failure
   citation: WCAG 2.2 1.1.1; DAISY Knowledge Base html/images
 - id: link.cross-reference.target
-  context: h:a[starts-with(@href, '#')]
+  context: h:a[starts-with(@href, "#")]
   test: >-
     let $t := substring(@href, 2) return empty(//*[@id = $t][self::h:h1 or self::h:h2 or self::h:h3 or
     self::h:h4 or self::h:h5 or self::h:h6])
   message: A cross-reference points at the container, not at the heading inside it.
   severity: warning
   citation: DAISY Knowledge Base html/links
+- id: unit.role
+  context: h:*[@bps:role or @bps:scheme]
+  test: >-
+    exists(@bps:unit)
+    and (empty(@bps:role) or exists(self::h:span[contains-token(@class, "anchor")]))
+  message: >-
+    A unit's scheme and its role stand beside its address, and a role of start or end is an anchor's.
+  severity: warning
+  citation: Book Production Schema vocabulary §5 (the reference scheme)
+- id: unit.pairing
+  context: h:span[@bps:role]
+  test: >-
+    let $u := string(@bps:unit), $s := string(@bps:scheme) return
+    if (@bps:role = "start")
+    then exists(following::h:span[@bps:role = "end"][string(@bps:unit) = $u][string(@bps:scheme) = $s])
+    else exists(preceding::h:span[@bps:role = "start"][string(@bps:unit) = $u][string(@bps:scheme) = $s])
+  message: >-
+    A unit that starts at an anchor ends at a later anchor of the same address in its document, and one
+    that ends has started.
+  severity: warning
+  citation: Book Production Schema vocabulary §5 (the reference scheme)
 - id: struct.semantics.prohibited
   context: '*[@role or @epub:type]'
   parameters:
@@ -2022,7 +1953,7 @@ assertions:
   test: >-
     (empty(.//text()[normalize-space()]) or exists(.//text()[normalize-space()][empty(ancestor::*[self::h:i
     or self::h:b or self::h:em or self::h:strong])])) and (exists(following-sibling::*[not(self::h:span[contains-token(@class,
-    'pagebreak')])]) or exists(parent::h:header/following-sibling::*))
+    "pagebreak")])]) or exists(parent::h:header/following-sibling::*))
   message: A heading is not wholly italic or bold by inline markup, and has content after it.
   severity: warning
   citation: WCAG 2.2 1.3.1 (presentation is not structure); DAISY Knowledge Base html/headings
@@ -2035,10 +1966,15 @@ assertions:
     - head-b
     - head-c
     - head-d
-  test: empty(tokenize(@class)[. = $classes]) or (@role = 'heading' and exists(@aria-level))
+    titled:
+    - poetry
+    - dialogue
+  test: >-
+    empty(tokenize(@class)[. = $classes]) or (@role = "heading" and exists(@aria-level))
+    or (tokenize(@class) = "title" and exists(parent::h:div[tokenize(@class) = $titled]))
   message: >-
-    A paragraph does not carry a heading's class unless it stands as a heading deeper than six (role heading,
-    aria-level).
+    A paragraph does not carry a heading's class unless it stands as a heading deeper than six (role
+    heading, aria-level) or is the title of a poem or a dialogue.
   severity: failure
   citation: WCAG 2.2 1.3.1; DAISY Knowledge Base html/headings
 - id: struct.list.as-divs
@@ -2064,10 +2000,10 @@ assertions:
       copyright: Copyright
       dedication: Dedication
   test: >-
-    let $t := lower-case(replace(string(h:head/h:title), '[^\p{L}\p{N}]', '')), $h := (h:body//(h:h1 |
+    let $t := lower-case(replace(string(h:head/h:title), "[^\p{L}\p{N}]", "")), $h := (h:body//(h:h1 |
     h:h2 | h:h3 | h:h4 | h:h5 | h:h6))[1], $s := (h:body/(h:section | h:nav | h:aside))[1], $f := for
     $c in tokenize($s/@class) return $fixed($c) return (empty($h) and empty($f)) or $t = lower-case(replace(string($h),
-    '[^\p{L}\p{N}]', '')) or (some $x in $f satisfies $t = lower-case(replace($x, '[^\p{L}\p{N}]', '')))
+    "[^\p{L}\p{N}]", "")) or (some $x in $f satisfies $t = lower-case(replace($x, "[^\p{L}\p{N}]", "")))
   message: >-
     The document's title is its first heading, or the profile's fixed text for its first section, compared
     on letters and digits.
@@ -2089,7 +2025,7 @@ assertions:
   test: >-
     let $c := tokenize(@class), $k := ($c[. = $order])[1] return (empty($k) or (let $i := index-of($order,
     $k)[1] return empty(preceding::h:section[tokenize(@class) = subsequence($order, $i + 1)]))) and (not($c
-    = $copyright-page) or (if ($copyright = 'back') then empty(following::h:section[tokenize(@epub:type)
+    = $copyright-page) or (if ($copyright = "back") then empty(following::h:section[tokenize(@epub:type)
     = $body]) else empty(preceding::h:section[tokenize(@epub:type) = $body])))
   message: >-
     The front matter is in the profile's order: the series page before the title page, the dedication
@@ -2099,8 +2035,8 @@ assertions:
 - id: struct.scripts
   context: '*'
   test: >-
-    not(self::h:script) and empty(@*[starts-with(local-name(), 'on')]) and empty((@href | @src)[matches(normalize-space(.),
-    '^javascript:', 'i')])
+    not(self::h:script) and empty(@*[starts-with(local-name(), "on")]) and empty((@href | @src)[matches(normalize-space(.),
+    "^javascript:", "i")])
   message: >-
     A static document has no script: no script element, no event handler attribute and no javascript:
     address.
@@ -2112,7 +2048,7 @@ assertions:
     classes:
     - table
   test: >-
-    exists(ancestor::h:figure[tokenize(@class) = $classes]) or (if (@role = ('presentation', 'none'))
+    exists(ancestor::h:figure[tokenize(@class) = $classes]) or (if (@role = ("presentation", "none"))
     then empty(.//h:th | h:thead | h:caption) else exists(.//h:th))
   message: >-
     A table outside the profile's table figures has header cells, or is marked role presentation and has
@@ -2122,7 +2058,7 @@ assertions:
 - id: table.rowgroups
   context: h:table
   test: >-
-    @role = ('presentation', 'none') or empty(.//h:th) or (exists(h:tbody) and (exists(h:thead) or exists((h:tbody/h:tr)[1]/h:td)))
+    @role = ("presentation", "none") or empty(.//h:th) or (exists(h:tbody) and (exists(h:thead) or exists((h:tbody/h:tr)[1]/h:td)))
   message: A data table's header row is in thead, its data rows in tbody.
   severity: warning
   citation: DAISY Knowledge Base html/tables; WAI-ARIA 1.2 rowgroup
@@ -2132,9 +2068,9 @@ assertions:
     class: table-skip
     text: Skip the table
   test: >-
-    @role = ('presentation', 'none') or empty(.//h:th) or (let $b := (ancestor::h:figure[1], parent::h:div,
+    @role = ("presentation", "none") or empty(.//h:th) or (let $b := (ancestor::h:figure[1], parent::h:div,
     .)[1], $a := $b/preceding-sibling::*[1][self::h:p][contains-token(@class, $class)]/h:a[normalize-space(.)
-    = $text][starts-with(@href, '#')] return exists($a) and exists($b/following-sibling::*[1][@id = substring($a[1]/@href,
+    = $text][starts-with(@href, "#")] return exists($a) and exists($b/following-sibling::*[1][@id = substring($a[1]/@href,
     2)]))
   message: >-
     A skip link with the profile's text comes just before a data table and targets the element just after
@@ -2146,7 +2082,7 @@ assertions:
   parameters:
     header_rows: 2
   test: >-
-    @role = ('presentation', 'none') or not(exists(.//*[self::h:th or self::h:td][xs:integer((@colspan,
+    @role = ("presentation", "none") or not(exists(.//*[self::h:th or self::h:td][xs:integer((@colspan,
     1)[1]) gt 1 or xs:integer((@rowspan, 1)[1]) gt 1]) or count(h:thead/h:tr) ge $header_rows) or exists(h:caption)
     or (let $f := ancestor::h:figure[1] return exists($f/@aria-details) and exists($f/following-sibling::*[1][self::h:details][@id
     = $f/@aria-details]))
@@ -2157,13 +2093,13 @@ assertions:
   citation: DAISY Knowledge Base html/tables (summaries); WCAG 2.2 1.3.1
 - id: note.body.structure
   context: >-
-    *[tokenize(@epub:type) = ('footnote', 'endnote') or tokenize(@role) = ('doc-footnote', 'doc-endnote')]
+    *[tokenize(@epub:type) = ("footnote", "endnote") or tokenize(@role) = ("doc-footnote", "doc-endnote")]
   parameters:
     list: list
     note: endnote
     paragraph: text
   test: >-
-    if (tokenize(@epub:type) = 'footnote' or tokenize(@role) = 'doc-footnote') then exists(self::h:aside)
+    if (tokenize(@epub:type) = "footnote" or tokenize(@role) = "doc-footnote") then exists(self::h:aside)
     else (exists(self::h:li[contains-token(@class, $note)]) and exists(parent::h:ol[contains-token(@class,
     $list)][parent::h:section]) and exists(h:p) and (every $c in * satisfies exists($c[self::h:p][contains-token(@class,
     $paragraph)])))
@@ -2175,7 +2111,7 @@ assertions:
     EPUB 3 Structural Semantics Vocabulary 1.1 (footnote, endnote, endnotes); DPUB-ARIA 1.1 (doc-footnote,
     doc-endnotes); DAISY Knowledge Base html/notes
 - id: index.structure
-  context: h:li[tokenize(@epub:type) = 'index-entry'] | h:section[tokenize(@epub:type) = 'index-group']
+  context: h:li[tokenize(@epub:type) = "index-entry"] | h:section[tokenize(@epub:type) = "index-group"]
   parameters:
     entries:
     - entry
@@ -2183,7 +2119,7 @@ assertions:
   test: >-
     if (self::h:section) then (every $c in * satisfies exists($c[self::h:h1 or self::h:h2 or self::h:h3
     or self::h:h4 or self::h:h5 or self::h:h6 or self::h:ul[contains-token(@class, $list)] or self::h:span[contains-token(@class,
-    'pagebreak')]])) else (exists(parent::h:ul[contains-token(@class, $list)]) and tokenize(@class) =
+    "pagebreak")]])) else (exists(parent::h:ul[contains-token(@class, $list)]) and tokenize(@class) =
     $entries)
   message: >-
     Index entries are nested lists, each entry carrying the profile's class for its level; a letter group
@@ -2192,20 +2128,20 @@ assertions:
   citation: >-
     DPUB-ARIA 1.1 doc-index; EPUB Indexes 1.0 (index-group, index-entry); DAISY Knowledge Base html/indexes
 - id: index.links
-  context: h:a[ancestor::h:section[tokenize(@epub:type) = 'index' or tokenize(@role) = 'doc-index']]
-  test: exists(@href) and empty(@role)
+  context: h:a[ancestor::h:section[tokenize(@epub:type) = "index" or tokenize(@role) = "doc-index"]]
+  test: 'exists(@href) and empty(@role)'
   message: An index locator is a link with no role.
   severity: failure
   citation: DAISY Knowledge Base html/indexes; DPUB-ARIA 1.1 doc-index
 - id: link.external.wrapped
-  context: h:a[matches(@href, '^https?://', 'i')]
+  context: h:a[matches(@href, "^https?://", "i")]
   parameters:
     class: url
     blocked: []
   test: >-
-    let $t := normalize-space(.) return (not(matches($t, '^(https?://|www\.)', 'i')) or exists(h:span[contains-token(@class,
-    $class)][normalize-space(.) = $t])) and not(some $h in $blocked satisfies matches(@href, concat('^https?://([^/]*\.)?',
-    replace($h, '\.', '\\.'), '([/:?#]|$)'), 'i'))
+    let $t := normalize-space(.) return (not(matches($t, "^(https?://|www\.)", "i")) or exists(h:span[contains-token(@class,
+    $class)][normalize-space(.) = $t])) and not(some $h in $blocked satisfies matches(@href, concat("^https?://([^/]*\.)?",
+    replace($h, "\.", "\\."), "([/:?#]|$)"), "i"))
   message: >-
     An external link whose text is an address wraps it in the profile's class, so a long address can break,
     and no link goes to a host the profile blocks.
@@ -2214,13 +2150,13 @@ assertions:
     WCAG 2.2 2.4.4; DAISY Knowledge Base html/links; house practice (blocked hosts) as a profile parameter
 - id: link.adjacent
   context: h:a[@href]
-  test: empty(following-sibling::node()[not(self::text()[normalize-space() = ''])][1][self::h:a[@href]])
+  test: 'empty(following-sibling::node()[not(self::text()[normalize-space() = ""])][1][self::h:a[@href]])'
   message: Two links are not adjacent without text between them.
   severity: warning
   citation: WCAG 2.2 2.5.8 (target size, minimum)
 - id: fig.details.no-table
   context: h:details
-  test: empty(.//h:table[not(@role = ('presentation', 'none'))])
+  test: 'empty(.//h:table[not(@role = ("presentation", "none"))])'
   message: A long description holds no data table; a table belongs in the body.
   severity: warning
   citation: DAISY Knowledge Base html/tables, html/images (extended descriptions)

@@ -19,7 +19,7 @@ A chapter; a numbered chapter's title carries the number group.
 ## Structure
 
 - opens with a heading, one of [`chapter-title`](chapter-title.md)
-- within it: [`chapter-title`](chapter-title.md) or [`chapter-number`](chapter-number.md) or [`summary`](summary.md) or [`review`](review.md) or [`questions`](questions.md) or [`further-reading`](further-reading.md) or [`chapter-endnotes`](chapter-endnotes.md) or [`chapter-references`](chapter-references.md)
+- within it: [`chapter-title`](chapter-title.md) or [`chapter-number`](chapter-number.md) or [`epigraph`](epigraph.md) or [`chapter-endnotes`](chapter-endnotes.md) or [`chapter-references`](chapter-references.md)
 
 ## Rules
 

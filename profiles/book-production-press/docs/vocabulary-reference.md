@@ -60,13 +60,23 @@ The parts of a book that `book-production-press 0.2.0` names: what each means, h
 | copyright-cip | A paragraph of the copyright page's cataloguing-in-publication data. | `section.copyright p.cip` | `Copyright CIP` | `Copyright CIP` |  |  |  |  | `copyright` |  |
 | colophon | The colophon, within the copyright page. | `section.copyright section.colophon` |  |  | `colophon` | `doc-colophon` | `aria-label` or `aria-labelledby` |  | `copyright` |  |
 | copyright-colophon | A paragraph of the copyright page's colophon. | `section.copyright p.colophon` | `Copyright Colophon` | `Copyright Colophon` |  |  |  |  | `copyright` |  |
+
+## Dedication page
+
+| Name | What it is | Selector | Word style | InDesign style | `epub:type` | `role` | Attributes | Structure | Within | Levels |
+|---|---|---|---|---|---|---|---|---|---|---|
 | dedication | The dedication; follows the title page. | `section.dedication` | feature `Dedication` | feature `Dedication` | `dedication` | `doc-dedication` | `aria-label` or `aria-labelledby` |  |  |  |
 | dedication-text | A paragraph of dedication text. | `section.dedication p.text` | `Dedication Text` | `Dedication Text` |  |  |  |  | `dedication` |  |
-| epigraph | A book epigraph. | `section.epigraph` | feature `Epigraph` | feature `Epigraph` | `epigraph` | `doc-epigraph` | `aria-label` or `aria-labelledby` |  |  |  |
-| epigraph-text | A paragraph of epigraph text. | `section.epigraph p.text` | `Epigraph Text` | `Epigraph Text` |  |  |  |  | `epigraph` |  |
-| epigraph-credits | The source of an epigraph. | `section.epigraph p.credits` | `Epigraph Credits` | `Epigraph Credits` | `credits` | `doc-credits` |  |  | `epigraph` |  |
 
-## Contents and lists
+## Epigraph page
+
+| Name | What it is | Selector | Word style | InDesign style | `epub:type` | `role` | Attributes | Structure | Within | Levels |
+|---|---|---|---|---|---|---|---|---|---|---|
+| epigraph-page | The book's epigraph, on a page of its own in the front matter. | `section.epigraph-page` | feature `Epigraph Page` | feature `Epigraph Page` | `epigraph` | `doc-epigraph` | `aria-label` or `aria-labelledby` |  |  |  |
+| epigraph-page-text | A paragraph of the epigraph page. | `section.epigraph-page p.text` | `Epigraph Page Text` | `Epigraph Page Text` |  |  |  |  | `epigraph-page` |  |
+| epigraph-page-credits | The source of the epigraph page's quotation. | `section.epigraph-page p.credits` | `Epigraph Page Credits` | `Epigraph Page Credits` | `credits` | `doc-credits` |  |  | `epigraph-page` |  |
+
+## Contents page
 
 | Name | What it is | Selector | Word style | InDesign style | `epub:type` | `role` | Attributes | Structure | Within | Levels |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -77,6 +87,11 @@ The parts of a book that `book-production-press 0.2.0` names: what each means, h
 | toc-part | A part in the contents. | `nav.toc li.part` | `TOC Part` | `TOC Part` |  |  |  |  | `toc` |  |
 | toc-authors | A chapter's authors, inside a contents item. | `nav.toc span.authors` | `TOC Authors` | `TOC Authors` |  |  |  |  | `toc` |  |
 | toc-back | A back-matter item in the contents. | `nav.toc li.back` | `TOC Back` | `TOC Back` |  |  |  |  | `toc` |  |
+
+## Lists of illustrations, tables, audio, video
+
+| Name | What it is | Selector | Word style | InDesign style | `epub:type` | `role` | Attributes | Structure | Within | Levels |
+|---|---|---|---|---|---|---|---|---|---|---|
 | loi | The list of illustrations, required when numbered figures exist. | `nav.loi` | feature `LOI` | feature `LOI` | `loi` |  | `aria-label` or `aria-labelledby` | opens with `loi-title` |  |  |
 | loi-title | The heading that opens loi. | `nav.loi h*.title` | `LOI Title` | `LOI Title` |  |  |  |  | `loi` |  |
 | lot | The list of tables, required when numbered tables exist. | `nav.lot` | feature `LOT` | feature `LOT` | `lot` |  | `aria-label` or `aria-labelledby` | opens with `lot-title` |  |  |
@@ -86,101 +101,190 @@ The parts of a book that `book-production-press 0.2.0` names: what each means, h
 | lov | The list of video. | `nav.lov` | feature `LOV` | feature `LOV` | `lov` |  | `aria-label` or `aria-labelledby` | opens with `lov-title` |  |  |
 | lov-title | The heading that opens lov. | `nav.lov h*.title` | `LOV Title` | `LOV Title` |  |  |  |  | `lov` |  |
 
-## Prefatory matter
+## Foreword
 
 | Name | What it is | Selector | Word style | InDesign style | `epub:type` | `role` | Attributes | Structure | Within | Levels |
 |---|---|---|---|---|---|---|---|---|---|---|
 | foreword | A foreword. | `section.foreword` | feature `Foreword` | feature `Foreword` | `foreword` | `doc-foreword` | `aria-label` or `aria-labelledby` | opens with `foreword-title` |  |  |
 | foreword-title | The heading that opens foreword. | `section.foreword h*.title` | `Foreword Title` | `Foreword Title` |  |  |  |  | `foreword` |  |
+
+## Preface
+
+| Name | What it is | Selector | Word style | InDesign style | `epub:type` | `role` | Attributes | Structure | Within | Levels |
+|---|---|---|---|---|---|---|---|---|---|---|
 | preface | A preface. | `section.preface` | feature `Preface` | feature `Preface` | `preface` | `doc-preface` | `aria-label` or `aria-labelledby` | opens with `preface-title` |  |  |
 | preface-title | The heading that opens preface. | `section.preface h*.title` | `Preface Title` | `Preface Title` |  |  |  |  | `preface` |  |
+
+## Acknowledgements
+
+| Name | What it is | Selector | Word style | InDesign style | `epub:type` | `role` | Attributes | Structure | Within | Levels |
+|---|---|---|---|---|---|---|---|---|---|---|
 | acknowledgements | The acknowledgements. | `section.acknowledgements` | feature `Acknowledgements` | feature `Acknowledgements` | `acknowledgments` | `doc-acknowledgments` | `aria-label` or `aria-labelledby` | opens with `acknowledgements-title` |  |  |
 | acknowledgements-title | The heading that opens acknowledgements. | `section.acknowledgements h*.title` | `Acknowledgements Title` | `Acknowledgements Title` |  |  |  |  | `acknowledgements` |  |
+
+## Introduction
+
+| Name | What it is | Selector | Word style | InDesign style | `epub:type` | `role` | Attributes | Structure | Within | Levels |
+|---|---|---|---|---|---|---|---|---|---|---|
 | introduction | An introduction. | `section.introduction` | feature `Introduction` | feature `Introduction` | `introduction` | `doc-introduction` | `aria-label` or `aria-labelledby` | opens with `introduction-title` |  |  |
 | introduction-title | The heading that opens introduction. | `section.introduction h*.title` | `Introduction Title` | `Introduction Title` |  |  |  |  | `introduction` |  |
+
+## Abbreviations
+
+| Name | What it is | Selector | Word style | InDesign style | `epub:type` | `role` | Attributes | Structure | Within | Levels |
+|---|---|---|---|---|---|---|---|---|---|---|
 | abbreviations | A list of abbreviations as a term list. | `section.abbreviations` | feature `Abbreviations` | feature `Abbreviations` | `glossary` | `doc-glossary` | `aria-label` or `aria-labelledby` | opens with `abbreviations-title` |  |  |
 | abbreviations-title | The heading that opens abbreviations. | `section.abbreviations h*.title` | `Abbreviations Title` | `Abbreviations Title` |  |  |  |  | `abbreviations` |  |
+
+## Chronology
+
+| Name | What it is | Selector | Word style | InDesign style | `epub:type` | `role` | Attributes | Structure | Within | Levels |
+|---|---|---|---|---|---|---|---|---|---|---|
 | chronology | A chronology. | `section.chronology` | feature `Chronology` | feature `Chronology` | `frontmatter` |  | `aria-label` or `aria-labelledby` | opens with `chronology-title` |  |  |
 | chronology-title | The heading that opens chronology. | `section.chronology h*.title` | `Chronology Title` | `Chronology Title` |  |  |  |  | `chronology` |  |
+
+## Other Front Matter
+
+| Name | What it is | Selector | Word style | InDesign style | `epub:type` | `role` | Attributes | Structure | Within | Levels |
+|---|---|---|---|---|---|---|---|---|---|---|
 | front-matter | Any other front matter. | `section.front-matter` | feature `Front Matter` | feature `Front Matter` | `frontmatter` |  | `aria-label` or `aria-labelledby` | opens with `front-matter-title` |  |  |
 | front-matter-title | The heading that opens front matter. | `section.front-matter h*.title` | `Front Matter Title` | `Front Matter Title` |  |  |  |  | `front-matter` |  |
 
-## Body matter
+## Prologue
 
 | Name | What it is | Selector | Word style | InDesign style | `epub:type` | `role` | Attributes | Structure | Within | Levels |
 |---|---|---|---|---|---|---|---|---|---|---|
 | prologue | A prologue. | `section.prologue` | feature `Prologue` | feature `Prologue` | `prologue` | `doc-prologue` | `aria-label` or `aria-labelledby` | opens with `prologue-title` |  |  |
 | prologue-title | The heading that opens prologue. | `section.prologue h*.title` | `Prologue Title` | `Prologue Title` |  |  |  |  | `prologue` |  |
+
+## Part
+
+| Name | What it is | Selector | Word style | InDesign style | `epub:type` | `role` | Attributes | Structure | Within | Levels |
+|---|---|---|---|---|---|---|---|---|---|---|
 | part | A part. In the base, parts and chapters stand side by side at the top level and the nav nests chapters under parts (flat hierarchy). | `section.part` | feature `Part` | feature `Part` | `part` | `doc-part` | `aria-label` or `aria-labelledby` | opens with `part-title` |  |  |
 | part-title | The heading that opens part. | `section.part h*.title` | `Part Title` | `Part Title` |  |  |  |  | `part` |  |
 | part-number | The number line of a part opener. | `section.part p.number` | `Part Number` | `Part Number` |  |  |  |  | `part` |  |
 | part-toc | A part's own contents list, inside its header. | `section.part nav.part-toc` | feature `Part TOC` | feature `Part TOC` |  |  | `aria-label` or `aria-labelledby` | may open with `part-toc-title`; holds only `toc-list` | `part` |  |
 | part-toc-title | The heading that opens part toc. | `section.part nav.part-toc h*.title` | `Part TOC Title` | `Part TOC Title` |  |  |  |  | `part-toc` |  |
 | part-toc-list | The list of a part's contents. | `section.part nav.part-toc ol.list` | `Part TOC List` | `Part TOC List` |  |  |  |  | `part-toc` | 1: `Part TOC Level 1` (``) |
+
+## Chapter
+
+| Name | What it is | Selector | Word style | InDesign style | `epub:type` | `role` | Attributes | Structure | Within | Levels |
+|---|---|---|---|---|---|---|---|---|---|---|
 | chapter | A chapter; a numbered chapter's title carries the number group. | `section.chapter` | feature `Chapter` | feature `Chapter` | `chapter` | `doc-chapter` | `aria-label` or `aria-labelledby` | opens with `chapter-title` |  |  |
 | chapter-title | The heading that opens chapter. | `section.chapter h*.title` | `Chapter Title` | `Chapter Title` |  |  |  |  | `chapter` |  |
 | chapter-number | The number line of a chapter opener. | `section.chapter p.number` | `Chapter Number` | `Chapter Number` |  |  |  |  | `chapter` |  |
 
-## Chapter ends
+## Chapter Epigraph
 
 | Name | What it is | Selector | Word style | InDesign style | `epub:type` | `role` | Attributes | Structure | Within | Levels |
 |---|---|---|---|---|---|---|---|---|---|---|
-| summary | A chapter summary. | `section.chapter section.summary` | feature `Summary` | feature `Summary` |  |  | `aria-label` or `aria-labelledby` | opens with `summary-title` | `chapter` |  |
-| summary-title | The heading that opens summary. | `section.chapter section.summary h*.title` | `Summary Title` | `Summary Title` |  |  |  |  | `summary` |  |
-| review | A chapter review. | `section.chapter section.review` | feature `Review` | feature `Review` |  |  | `aria-label` or `aria-labelledby` | opens with `review-title` | `chapter` |  |
-| review-title | The heading that opens review. | `section.chapter section.review h*.title` | `Review Title` | `Review Title` |  |  |  |  | `review` |  |
-| questions | Questions for review at the end of a chapter. | `section.chapter section.questions` | feature `Questions` | feature `Questions` | `assessments` |  | `aria-label` or `aria-labelledby` | opens with `questions-title` | `chapter` |  |
-| questions-title | The heading that opens questions. | `section.chapter section.questions h*.title` | `Questions Title` | `Questions Title` |  |  |  |  | `questions` |  |
-| further-reading | Further reading for a chapter. | `section.chapter section.further-reading` | feature `Further Reading` | feature `Further Reading` |  |  | `aria-label` or `aria-labelledby` | opens with `further-reading-title` | `chapter` |  |
-| further-reading-title | The heading that opens further reading. | `section.chapter section.further-reading h*.title` | `Further Reading Title` | `Further Reading Title` |  |  |  |  | `further-reading` |  |
-| chapter-endnotes | A chapter's own notes, at its end. | `section.chapter section.chapter-endnotes` | feature `Chapter Endnotes` | feature `Chapter Endnotes` | `endnotes` | `doc-endnotes` | `aria-label` or `aria-labelledby` | opens with `chapter-endnotes-title` | `chapter` |  |
+| epigraph | A chapter epigraph, under the chapter title; a quotation of one or more paragraphs and its source. | `section.chapter blockquote.epigraph` | feature `Epigraph` | feature `Epigraph` | `epigraph` | `doc-epigraph` |  |  | `chapter` |  |
+| epigraph-text | A paragraph of a chapter epigraph. | `section.chapter blockquote.epigraph p.text` | `Epigraph Text` | `Epigraph Text` |  |  |  |  | `epigraph` |  |
+| epigraph-credits | The source of a chapter epigraph. | `section.chapter blockquote.epigraph p.credits` | `Epigraph Credits` | `Epigraph Credits` | `credits` | `doc-credits` |  |  | `epigraph` |  |
+
+## Chapter Endnotes
+
+| Name | What it is | Selector | Word style | InDesign style | `epub:type` | `role` | Attributes | Structure | Within | Levels |
+|---|---|---|---|---|---|---|---|---|---|---|
+| chapter-endnotes | A chapter's own notes, at its end. | `section.chapter section.chapter-endnotes` | feature `Chapter Endnotes` | feature `Chapter Endnotes` | `endnotes` | `doc-endnotes` | `aria-label` or `aria-labelledby` | opens with `chapter-endnotes-title`; contains `chapter-endnotes-list` | `chapter` |  |
 | chapter-endnotes-title | The heading that opens chapter endnotes. | `section.chapter section.chapter-endnotes h*.title` | `Chapter Endnotes Title` | `Chapter Endnotes Title` |  |  |  |  | `chapter-endnotes` |  |
+| chapter-endnotes-list | The ordered list of a chapter's notes; each item is an endnote. | `section.chapter section.chapter-endnotes ol.list` | `Chapter Endnotes List` | `Chapter Endnotes List` |  |  |  |  | `chapter-endnotes` | 1: `Chapter Endnotes Note 1` (decimal `%1.`) |
+
+## Chapter References
+
+| Name | What it is | Selector | Word style | InDesign style | `epub:type` | `role` | Attributes | Structure | Within | Levels |
+|---|---|---|---|---|---|---|---|---|---|---|
 | chapter-references | A chapter's references. | `section.chapter section.chapter-references` | feature `Chapter References` | feature `Chapter References` | `bibliography` | `doc-bibliography` | `aria-label` or `aria-labelledby` | opens with `chapter-references-title` | `chapter` |  |
 | chapter-references-title | The heading that opens chapter references. | `section.chapter section.chapter-references h*.title` | `Chapter References Title` | `Chapter References Title` |  |  |  |  | `chapter-references` |  |
+| chapter-references-entry | One work in a chapter's references. | `section.chapter section.chapter-references p.entry` | `Chapter References Entry` | `Chapter References Entry` | `biblioentry` |  |  |  | `chapter-references` |  |
 
-## Closing matter
+## Conclusion
 
 | Name | What it is | Selector | Word style | InDesign style | `epub:type` | `role` | Attributes | Structure | Within | Levels |
 |---|---|---|---|---|---|---|---|---|---|---|
 | conclusion | A conclusion. | `section.conclusion` | feature `Conclusion` | feature `Conclusion` | `conclusion` | `doc-conclusion` | `aria-label` or `aria-labelledby` | opens with `conclusion-title` |  |  |
 | conclusion-title | The heading that opens conclusion. | `section.conclusion h*.title` | `Conclusion Title` | `Conclusion Title` |  |  |  |  | `conclusion` |  |
+
+## Epilogue
+
+| Name | What it is | Selector | Word style | InDesign style | `epub:type` | `role` | Attributes | Structure | Within | Levels |
+|---|---|---|---|---|---|---|---|---|---|---|
 | epilogue | An epilogue. | `section.epilogue` | feature `Epilogue` | feature `Epilogue` | `epilogue` | `doc-epilogue` | `aria-label` or `aria-labelledby` | opens with `epilogue-title` |  |  |
 | epilogue-title | The heading that opens epilogue. | `section.epilogue h*.title` | `Epilogue Title` | `Epilogue Title` |  |  |  |  | `epilogue` |  |
+
+## Afterword
+
+| Name | What it is | Selector | Word style | InDesign style | `epub:type` | `role` | Attributes | Structure | Within | Levels |
+|---|---|---|---|---|---|---|---|---|---|---|
 | afterword | An afterword. | `section.afterword` | feature `Afterword` | feature `Afterword` | `afterword` | `doc-afterword` | `aria-label` or `aria-labelledby` | opens with `afterword-title` |  |  |
 | afterword-title | The heading that opens afterword. | `section.afterword h*.title` | `Afterword Title` | `Afterword Title` |  |  |  |  | `afterword` |  |
 
-## Back matter
+## Appendix
 
 | Name | What it is | Selector | Word style | InDesign style | `epub:type` | `role` | Attributes | Structure | Within | Levels |
 |---|---|---|---|---|---|---|---|---|---|---|
 | appendix | An appendix. | `section.appendix` | feature `Appendix` | feature `Appendix` | `appendix` | `doc-appendix` | `aria-label` or `aria-labelledby` | opens with `appendix-title` |  |  |
 | appendix-title | The heading that opens appendix. | `section.appendix h*.title` | `Appendix Title` | `Appendix Title` |  |  |  |  | `appendix` |  |
 | appendix-number | The number line of an appendix. | `section.appendix p.number` | `Appendix Number` | `Appendix Number` |  |  |  |  | `appendix` |  |
-| answers | Answers to the questions, linked to them both ways. | `section.answers` | feature `Answers` | feature `Answers` | `answers` |  | `aria-label` or `aria-labelledby` | opens with `answers-title` |  |  |
-| answers-title | The heading that opens answers. | `section.answers h*.title` | `Answers Title` | `Answers Title` |  |  |  |  | `answers` |  |
-| answer-text | An answer. | `section.answers p.text` | `Answers Text` | `Answers Text` |  |  |  |  | `answers` |  |
+
+## Endnotes
+
+| Name | What it is | Selector | Word style | InDesign style | `epub:type` | `role` | Attributes | Structure | Within | Levels |
+|---|---|---|---|---|---|---|---|---|---|---|
 | endnotes | The collected notes. | `section.endnotes` | feature `Endnotes` | feature `Endnotes` | `endnotes` | `doc-endnotes` | `aria-label` or `aria-labelledby` | opens with `endnotes-title`; contains `endnote-list` |  |  |
 | endnotes-title | The heading that opens endnotes. | `section.endnotes h*.title` | `Endnotes Title` | `Endnotes Title` |  |  |  |  | `endnotes` |  |
 | endnote-list | The ordered list of endnotes. | `section.endnotes ol.list` | `Endnotes List` | `Endnotes List` |  |  |  |  | `endnotes` | 1: `Endnotes Note 1` (decimal `%1.`) |
-| endnote | One endnote, generated from a Word endnote; its first link is a backlink. No role: DPUB-ARIA 1.1 deprecates doc-endnote, and the list's section carries doc-endnotes. | `section.endnotes li.endnote` | feature `Endnote` | feature `Endnote` | `endnote` |  |  |  | `endnotes` |  |
-| endnote-text | The text of an endnote. | `section.endnotes li.endnote p.text` | `Endnote Text` | `Endnote Text` |  |  |  |  | `endnote` |  |
+| endnote | One endnote, generated from a Word endnote, in the collected notes or a chapter's own; its first link is a backlink. No role: DPUB-ARIA 1.1 deprecates doc-endnote, and the list's section carries doc-endnotes. | `li.endnote` | feature `Endnote` | feature `Endnote` | `endnote` |  |  |  |  |  |
+| endnote-text | The text of an endnote. | `li.endnote p.text` | `Endnote Text` | `Endnote Text` |  |  |  |  | `endnote` |  |
+
+## Glossary
+
+| Name | What it is | Selector | Word style | InDesign style | `epub:type` | `role` | Attributes | Structure | Within | Levels |
+|---|---|---|---|---|---|---|---|---|---|---|
 | glossary | The glossary. | `section.glossary` | feature `Glossary` | feature `Glossary` | `glossary` | `doc-glossary` | `aria-label` or `aria-labelledby` | opens with `glossary-title` |  |  |
 | glossary-title | The heading that opens glossary. | `section.glossary h*.title` | `Glossary Title` | `Glossary Title` |  |  |  |  | `glossary` |  |
 | glossary-term | A glossary term. | `section.glossary dt.term` | `Glossary Term` | `Glossary Term` |  | `term` |  |  | `glossary` |  |
 | glossary-definition | A glossary term's definition. | `section.glossary dd.definition` | `Glossary Definition` | `Glossary Definition` |  | `definition` |  |  | `glossary` |  |
+
+## Bibliography
+
+| Name | What it is | Selector | Word style | InDesign style | `epub:type` | `role` | Attributes | Structure | Within | Levels |
+|---|---|---|---|---|---|---|---|---|---|---|
 | bibliography | Works cited. | `section.bibliography` | feature `Bibliography` | feature `Bibliography` | `bibliography` | `doc-bibliography` | `aria-label` or `aria-labelledby` | opens with `bibliography-title` |  |  |
 | bibliography-title | The heading that opens bibliography. | `section.bibliography h*.title` | `Bibliography Title` | `Bibliography Title` |  |  |  |  | `bibliography` |  |
 | bibliography-entry | One work cited. | `section.bibliography p.entry` | `Bibliography Entry` | `Bibliography Entry` | `biblioentry` |  |  |  | `bibliography` |  |
+
+## Contributors
+
+| Name | What it is | Selector | Word style | InDesign style | `epub:type` | `role` | Attributes | Structure | Within | Levels |
+|---|---|---|---|---|---|---|---|---|---|---|
 | contributors | Notes on the contributors. | `section.contributors` | feature `Contributors` | feature `Contributors` | `contributors` |  | `aria-label` or `aria-labelledby` | opens with `contributors-title` |  |  |
 | contributors-title | The heading that opens contributors. | `section.contributors h*.title` | `Contributors Title` | `Contributors Title` |  |  |  |  | `contributors` |  |
+
+## Index
+
+| Name | What it is | Selector | Word style | InDesign style | `epub:type` | `role` | Attributes | Structure | Within | Levels |
+|---|---|---|---|---|---|---|---|---|---|---|
 | index | The index. | `section.index` | feature `Index` | feature `Index` | `index` | `doc-index` | `aria-label` or `aria-labelledby` | opens with `index-title`; holds only `index-group`, `index-list`, `pagebreak` |  |  |
 | index-title | The heading that opens index. | `section.index h*.title` | `Index Title` | `Index Title` |  |  |  |  | `index` |  |
 | index-group | One letter of the index, labelled. | `section.index section.index-group` |  |  | `index-group` |  | `aria-label` or `aria-labelledby` | opens with `index-letter` | `index` |  |
 | index-letter | The heading that opens index group. | `section.index h*.letter` | `Index Letter` | `Index Letter` |  |  |  |  | `index` |  |
 | index-list | A list of index entries at one level. | `section.index ul.list` | `Index List` | `Index List` |  |  |  |  | `index` | 1: `Index Entry 1` (``); 2: `Index Entry 2` (``); 3: `Index Entry 3` (``); 4: `Index Entry 4` (``) |
 | index-entry | An index entry: its text, its locators, and the subentries nested in it as a list. | `section.index li.entry` |  |  | `index-entry` |  |  |  | `index` |  |
+
+## About the Author
+
+| Name | What it is | Selector | Word style | InDesign style | `epub:type` | `role` | Attributes | Structure | Within | Levels |
+|---|---|---|---|---|---|---|---|---|---|---|
 | about-the-author | About the author. | `section.about-the-author` | feature `About the Author` | feature `About the Author` | `contributors` |  | `aria-label` or `aria-labelledby` | opens with `about-the-author-title` |  |  |
 | about-the-author-title | The heading that opens about the author. | `section.about-the-author h*.title` | `About the Author Title` | `About the Author Title` |  |  |  |  | `about-the-author` |  |
+
+## Other Back Matter
+
+| Name | What it is | Selector | Word style | InDesign style | `epub:type` | `role` | Attributes | Structure | Within | Levels |
+|---|---|---|---|---|---|---|---|---|---|---|
 | back-matter | Any other back matter. | `section.back-matter` | feature `Back Matter` | feature `Back Matter` | `backmatter` |  | `aria-label` or `aria-labelledby` | opens with `back-matter-title` |  |  |
 | back-matter-title | The heading that opens back matter. | `section.back-matter h*.title` | `Back Matter Title` | `Back Matter Title` |  |  |  |  | `back-matter` |  |
 
@@ -214,25 +318,6 @@ The parts of a book that `book-production-press 0.2.0` names: what each means, h
 | box-text-first | The first paragraph in a box, or after a heading in one. | `aside.box p.text-first` | `Box Text First` | `Box Text First` |  |  |  |  | `box` |  |
 | box-text | A paragraph in a box. | `aside.box p.text` | `Box Text` | `Box Text` |  |  |  |  | `box` |  |
 | box-list | A bulleted list in a box. | `aside.box ul.list` | `Box List` | `Box List` |  |  |  |  | `box` | 1: `Box List 1` (`•`) |
-| tip | A tip. | `aside.tip` | feature `Tip` | feature `Tip` | `tip` | `doc-tip` | `aria-label` or `aria-labelledby` | may open with `tip-title` |  |  |
-| tip-title | The heading that opens tip. | `aside.tip h*.title` | `Tip Title` | `Tip Title` |  |  |  |  | `tip` |  |
-| tip-text | A paragraph in a tip. | `aside.tip p.text` | `Tip Text` | `Tip Text` |  |  |  |  | `tip` |  |
-| notice-box | An advisory notice set apart from the text. Its role is note: ARIA in HTML allows no doc-notice on an aside. | `aside.notice` | feature `Notice` | feature `Notice` | `notice` | `note` | `aria-label` or `aria-labelledby` | may open with `notice-box-title` |  |  |
-| notice-box-title | The heading that opens notice box. | `aside.notice h*.title` | `Notice Title` | `Notice Title` |  |  |  |  | `notice-box` |  |
-| notice-text | A paragraph in a notice. | `aside.notice p.text` | `Notice Text` | `Notice Text` |  |  |  |  | `notice-box` |  |
-| warning | A warning. | `aside.warning` | feature `Warning` | feature `Warning` | `warning` |  | `aria-label` or `aria-labelledby` | may open with `warning-title` |  |  |
-| warning-title | The heading that opens warning. | `aside.warning h*.title` | `Warning Title` | `Warning Title` |  |  |  |  | `warning` |  |
-| warning-text | A paragraph in a warning. | `aside.warning p.text` | `Warning Text` | `Warning Text` |  |  |  |  | `warning` |  |
-| learning-objectives | What a reader will be able to do after the chapter. | `aside.learning-objectives` | feature `Learning Objectives` | feature `Learning Objectives` | `learning-objectives` |  | `aria-label` or `aria-labelledby` | may open with `learning-objectives-title` |  |  |
-| learning-objectives-title | The heading that opens learning objectives. | `aside.learning-objectives h*.title` | `Learning Objectives Title` | `Learning Objectives Title` |  |  |  |  | `learning-objectives` |  |
-| learning-outcomes | The outcomes a chapter assesses. | `aside.learning-outcomes` | feature `Learning Outcomes` | feature `Learning Outcomes` | `learning-outcomes` |  | `aria-label` or `aria-labelledby` | may open with `learning-outcomes-title` |  |  |
-| learning-outcomes-title | The heading that opens learning outcomes. | `aside.learning-outcomes h*.title` | `Learning Outcomes Title` | `Learning Outcomes Title` |  |  |  |  | `learning-outcomes` |  |
-| practice | A practice exercise. | `aside.practice` | feature `Practice` | feature `Practice` | `practice` |  | `aria-label` or `aria-labelledby` | may open with `practice-title` |  |  |
-| practice-title | The heading that opens practice. | `aside.practice h*.title` | `Practice Title` | `Practice Title` |  |  |  |  | `practice` |  |
-| case-study | A case study (the Structural Semantics Vocabulary's term). | `aside.case-study` | feature `Case Study` | feature `Case Study` | `case-study` |  | `aria-label` or `aria-labelledby` | may open with `case-study-title` |  |  |
-| case-study-title | The heading that opens case study. | `aside.case-study h*.title` | `Case Study Title` | `Case Study Title` |  |  |  |  | `case-study` |  |
-| pullquote | A pull quote, repeating text from the page. | `aside.pullquote` | feature `Pull Quote` | feature `Pull Quote` | `pullquote` | `doc-pullquote` | `aria-label` or `aria-labelledby` |  |  |  |
-| pullquote-text | A paragraph of pullquote text. | `aside.pullquote p.text` | `Pull Quote Text` | `Pull Quote Text` |  |  |  |  | `pullquote` |  |
 | conformance | What conformance to the standard requires, as numbered statements, each a unit of the house's reference scheme. | `aside.conformance` | feature `Conformance` | feature `Conformance` |  |  | `aria-label` or `aria-labelledby` | may open with `conformance-title` |  |  |
 | conformance-title | The heading that opens a conformance statement, when it has one. | `aside.conformance h*.title` | `Conformance Title` | `Conformance Title` |  |  |  |  | `conformance` |  |
 | conformance-text | A paragraph of a conformance statement. | `aside.conformance p.text` | `Conformance Text` | `Conformance Text` |  |  |  |  | `conformance` |  |
@@ -241,6 +326,13 @@ The parts of a book that `book-production-press 0.2.0` names: what each means, h
 | advanced-text | A paragraph of a passage a first reading may skip. | `aside.advanced p.text` | `Advanced Text` | `Advanced Text` |  |  |  |  | `advanced` |  |
 | specimen | A vocabulary entry shown in use, in the reference part; it holds whatever flow the entry it shows may sit in. | `aside.specimen` | feature `Specimen` | feature `Specimen` |  |  | `aria-label` or `aria-labelledby` | may open with `specimen-title` |  |  |
 | specimen-title | The heading that opens a specimen. | `aside.specimen h*.title` | `Specimen Title` | `Specimen Title` |  |  |  |  | `specimen` |  |
+
+## Pull Quotes
+
+| Name | What it is | Selector | Word style | InDesign style | `epub:type` | `role` | Attributes | Structure | Within | Levels |
+|---|---|---|---|---|---|---|---|---|---|---|
+| pullquote | A pull quote, repeating text from the page. | `aside.pullquote` | feature `Pull Quote` | feature `Pull Quote` | `pullquote` | `doc-pullquote` | `aria-label` or `aria-labelledby` |  |  |  |
+| pullquote-text | A paragraph of pullquote text. | `aside.pullquote p.text` | `Pull Quote Text` | `Pull Quote Text` |  |  |  |  | `pullquote` |  |
 
 ## Footnotes
 
@@ -262,22 +354,34 @@ The parts of a book that `book-production-press 0.2.0` names: what each means, h
 | columns | A multi-column block, such as addresses on a copyright page. | `div.columns` | feature `Columns` | feature `Columns` |  |  |  | holds only `column` |  |  |
 | column | One column of a multi-column block. | `div.columns div.column` |  |  |  |  |  |  | `columns` |  |
 
-## Quotations, verse and dialogue
+## Quotes
 
 | Name | What it is | Selector | Word style | InDesign style | `epub:type` | `role` | Attributes | Structure | Within | Levels |
 |---|---|---|---|---|---|---|---|---|---|---|
-| quote | A block quotation of one or more paragraphs, opened and closed in the manuscript. | `blockquote` | feature `Quote` | feature `Quote` |  |  |  |  |  |  |
-| block-quote | A paragraph of a block quotation. | `p.block-quote` | `Block Quote` | `Block Quote` |  |  |  |  |  |  |
-| poetry-title | The title of a poem. | `p.poetry-title` | `Poetry Title` | `Poetry Title` |  |  |  |  |  |  |
-| poetry-1 | A line of verse. | `p.poetry-1` | `Poetry 1` | `Poetry 1` |  |  |  |  |  |  |
-| poetry-1-break | The first line of a stanza. | `p.poetry-1-break` | `Poetry 1 Break` | `Poetry 1 Break` |  |  |  |  |  |  |
-| poetry-2 | An indented line of verse. | `p.poetry-2` | `Poetry 2` | `Poetry 2` |  |  |  |  |  |  |
-| poetry-2-break | The first indented line of a stanza. | `p.poetry-2-break` | `Poetry 2 Break` | `Poetry 2 Break` |  |  |  |  |  |  |
-| poetry-credits | The source of a poem. | `p.poetry-credits` | `Poetry Credits` | `Poetry Credits` | `credits` | `doc-credits` |  |  |  |  |
-| dialogue-title | The title of a dialogue. | `p.dialogue-title` | `Dialogue Title` | `Dialogue Title` |  |  |  |  |  |  |
-| dialogue-1 | A speech. | `p.dialogue-1` | `Dialogue 1` | `Dialogue 1` |  |  |  |  |  |  |
-| dialogue-2 | An indented speech. | `p.dialogue-2` | `Dialogue 2` | `Dialogue 2` |  |  |  |  |  |  |
-| dialogue-break | A speech after a break. | `p.dialogue-break` | `Dialogue Break` | `Dialogue Break` |  |  |  |  |  |  |
+| quote | A block quotation of one or more paragraphs. | `blockquote` | feature `Quote` | feature `Quote` |  |  |  |  |  |  |
+| quote-text | A paragraph of a block quotation. | `blockquote p.text` | `Quote Text` | `Quote Text` |  |  |  |  | `quote` |  |
+
+## Poetry
+
+| Name | What it is | Selector | Word style | InDesign style | `epub:type` | `role` | Attributes | Structure | Within | Levels |
+|---|---|---|---|---|---|---|---|---|---|---|
+| poetry | A poem or a passage of verse, a paragraph to the line; a break line opens a stanza. | `div.poetry` | feature `Poetry` | feature `Poetry` |  |  |  |  |  |  |
+| poetry-title | The title of a poem. | `div.poetry p.title` | `Poetry Title` | `Poetry Title` |  |  |  |  | `poetry` |  |
+| poetry-line-1 | A line of verse. | `div.poetry p.line-1` | `Poetry Line 1` | `Poetry Line 1` |  |  |  |  | `poetry` |  |
+| poetry-line-1-break | The first line of a stanza. | `div.poetry p.line-1-break` | `Poetry Line 1 Break` | `Poetry Line 1 Break` |  |  |  |  | `poetry` |  |
+| poetry-line-2 | An indented line of verse. | `div.poetry p.line-2` | `Poetry Line 2` | `Poetry Line 2` |  |  |  |  | `poetry` |  |
+| poetry-line-2-break | The first indented line of a stanza. | `div.poetry p.line-2-break` | `Poetry Line 2 Break` | `Poetry Line 2 Break` |  |  |  |  | `poetry` |  |
+| poetry-credits | The source of a poem. | `div.poetry p.credits` | `Poetry Credits` | `Poetry Credits` | `credits` | `doc-credits` |  |  | `poetry` |  |
+
+## Dialogue
+
+| Name | What it is | Selector | Word style | InDesign style | `epub:type` | `role` | Attributes | Structure | Within | Levels |
+|---|---|---|---|---|---|---|---|---|---|---|
+| dialogue | A dialogue, a paragraph to the speech. | `div.dialogue` | feature `Dialogue` | feature `Dialogue` |  |  |  |  |  |  |
+| dialogue-title | The title of a dialogue. | `div.dialogue p.title` | `Dialogue Title` | `Dialogue Title` |  |  |  |  | `dialogue` |  |
+| dialogue-speech-1 | A speech. | `div.dialogue p.speech-1` | `Dialogue Speech 1` | `Dialogue Speech 1` |  |  |  |  | `dialogue` |  |
+| dialogue-speech-2 | An indented speech. | `div.dialogue p.speech-2` | `Dialogue Speech 2` | `Dialogue Speech 2` |  |  |  |  | `dialogue` |  |
+| dialogue-speech-break | A speech after a break. | `div.dialogue p.speech-break` | `Dialogue Speech Break` | `Dialogue Speech Break` |  |  |  |  | `dialogue` |  |
 
 ## Lists
 
@@ -293,12 +397,10 @@ The parts of a book that `book-production-press 0.2.0` names: what each means, h
 | list-unnumbered | An ordered list whose numbers are not shown. | `ol.list-unnumbered` | `List Unnumbered` | `List Unnumbered` |  |  |  |  |  | 1: `List Unnumbered 1` (``); 2: `List Unnumbered 2` (``); 3: `List Unnumbered 3` (``) |
 | list | An unordered list with no marker. | `ul.list` | `List` | `List` |  |  |  |  |  | 1: `List 1` (`•`); 2: `List 2` (`–`); 3: `List 3` (`▪`) |
 | list-bullet | A bulleted list. | `ul.list-bullet` | `List Bullet` | `List Bullet` |  |  |  |  |  | 1: `List Bullet 1` (`•`); 2: `List Bullet 2` (`•`); 3: `List Bullet 3` (`•`) |
-| list-dash | A list marked with dashes. | `ul.list-dash` | `List Dash` | `List Dash` |  |  |  |  |  | 1: `List Dash 1` (`–`); 2: `List Dash 2` (`–`); 3: `List Dash 3` (`–`) |
-| list-tick | A list marked with ticks. | `ul.list-tick` | `List Tick` | `List Tick` |  |  |  |  |  | 1: `List Tick 1` (`✓`); 2: `List Tick 2` (`✓`); 3: `List Tick 3` (`✓`) |
 | list-definition | A stacked term list. | `dl.list-definition` | `List Definition` | `List Definition` |  |  |  |  |  |  |
 | list-term | A two-column term list. | `dl.list-term` | `List Term` | `List Term` |  |  |  |  |  |  |
 
-## Figures and images
+## Figures
 
 | Name | What it is | Selector | Word style | InDesign style | `epub:type` | `role` | Attributes | Structure | Within | Levels |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -310,6 +412,11 @@ The parts of a book that `book-production-press 0.2.0` names: what each means, h
 | figure-note | A note under a figure. | `figure.figure p.note` | `Figure Note` | `Figure Note` |  |  |  |  | `figure` |  |
 | long-description | A figure's long description, immediately after the figure, which points at it with aria-details. | `details` | feature `Long Description` | feature `Long Description` |  |  |  |  |  |  |
 | long-description-text | A paragraph of a long description. | `details p.text` | `Long Description Text` | `Long Description Text` |  |  |  |  | `long-description` |  |
+
+## Images
+
+| Name | What it is | Selector | Word style | InDesign style | `epub:type` | `role` | Attributes | Structure | Within | Levels |
+|---|---|---|---|---|---|---|---|---|---|---|
 | image | An image: alt always; empty alt only when presentational; no title. | `img` |  |  |  |  |  |  |  |  |
 | image-inline | An image in the line of text. | `img.image-inline` |  |  |  |  |  |  |  |  |
 | image-left | An image floated left. | `img.image-left` |  |  |  |  |  |  |  |  |
@@ -332,7 +439,7 @@ The parts of a book that `book-production-press 0.2.0` names: what each means, h
 | table-credits | The credit line of a table. | `figure.table p.credits` | `Table Credits` | `Table Credits` | `credits` | `doc-credits` |  |  | `table-figure` |  |
 | table-note | A note under a table. | `figure.table p.note` | `Table Note` | `Table Note` |  |  |  |  | `table-figure` |  |
 
-## Audio and video
+## Audio and Video
 
 | Name | What it is | Selector | Word style | InDesign style | `epub:type` | `role` | Attributes | Structure | Within | Levels |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -359,28 +466,23 @@ The parts of a book that `book-production-press 0.2.0` names: what each means, h
 | subscript | Subscript. | `sub` | `Subscript` | `Subscript` |  |  |  |  |  |  |
 | small-caps | Small capitals. | `span.small-caps` | `Small Caps` | `Small Caps` |  |  |  |  |  |  |
 | citation | The title of a cited work. | `cite` | `Citation` | `Citation` |  |  |  |  |  |  |
-| language | A run in another language than its surroundings. | `span.lang` | `Lang` | `Lang` |  |  | `lang` from the `language` value set |  |  |  |
-| right-to-left | A right-to-left run, followed by a left-to-right mark where needed. | `span.rtl` | `RTL` | `RTL` |  |  | `dir="rtl"` |  |  |  |
-| default | A plain run inside a styled item. | `span.default` |  |  |  |  |  |  |  |  |
+| language | A run in another language than its surroundings that carries no character style; a styled run states its language on its own element. From a manuscript, a run's proofing language is kept only where it differs from the document's language. | `span.lang` |  |  |  |  | `lang` from the `language` value set |  |  |  |
+| right-to-left | A right-to-left run that carries no character style, followed by a left-to-right mark where needed; a styled run states its direction on its own element. | `span.rtl` |  |  |  |  | `dir="rtl"` |  |  |  |
 
 ## Links and references
 
 | Name | What it is | Selector | Word style | InDesign style | `epub:type` | `role` | Attributes | Structure | Within | Levels |
 |---|---|---|---|---|---|---|---|---|---|---|
-| link | A link; internal links are fragment-only within a file and resolve. No class: a link's look is its context's. | `a` |  |  |  |  |  |  |  |  |
+| link | A link; internal links are fragment-only within a file and resolve. No class: a link's look is its context's. A cross-reference is a link that states, in bps:format, how its text is filled from its target: its title, its number or its page. | `a` |  |  |  |  |  |  |  |  |
 | url | An external URL's text, inside its link, so a long URL can break. | `span.url` | `URL` | `URL` |  |  |  |  |  |  |
-| url-no-link | A URL left unlinked. | `span.url-no-link` | `URL No Link` | `URL No Link` |  |  |  |  |  |  |
 | note-ref | The in-text note reference, holding the link to the note. | `span.note-reference` | `Note Reference` | `Note Reference` |  |  |  |  |  |  |
-| reference | A reference-addressed link: a range or list of addresses in one scheme, resolved per text and edition at build. | `bps:ref` |  |  |  |  |  |  |  |  |
 
 ## Markers
 
 | Name | What it is | Selector | Word style | InDesign style | `epub:type` | `role` | Attributes | Structure | Within | Levels |
 |---|---|---|---|---|---|---|---|---|---|---|
-| anchor | A link target with no content: a Word bookmark, an InDesign hyperlink destination. | `span.anchor` |  |  |  |  |  |  |  |  |
+| anchor | A link target that is a point and not an element, with the id a link names and no content: a Word bookmark, an InDesign hyperlink destination. With bps:unit it is a point in a reference scheme, and with a role of start or end the place a numbered unit that crosses structure starts or ends. | `span.anchor` |  |  |  |  | `id` (any value) |  |  |  |
 | pagebreak | The print page marker, empty, labelled with the bare folio. Produced by the return path, never typed. | `span.pagebreak` |  |  | `pagebreak` | `doc-pagebreak` | `aria-label` or `aria-labelledby` |  |  |  |
-| milestone | An empty marker where a numbered unit starts or ends, anywhere in flow content: its canonical address as ref, its role start, end or number-only. | `bps:milestone` |  |  |  |  |  |  |  |  |
-| reference-unit | A container for a numbered unit that never crosses structure; equivalent to a start and end milestone pair. | `bps:unit` |  |  |  |  |  |  |  |  |
 
 ## Code
 

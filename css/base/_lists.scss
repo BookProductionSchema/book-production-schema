@@ -109,21 +109,6 @@ ul.list-bullet {
   list-style-type: disc;
 }
 
-ul.list-dash,
-ul.list-tick {
-  list-style-type: none;
-}
-
-ul.list-dash > li:before {
-  content: "\2013\00a0";
-  margin-left: -1em;
-}
-
-ul.list-tick > li:before {
-  content: "\2713\00a0";
-  margin-left: -1em;
-}
-
 dl.list-definition,
 dl.list-term {
   margin: 0.7em 0;

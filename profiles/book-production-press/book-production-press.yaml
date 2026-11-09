@@ -24,7 +24,7 @@ vocabulary:
     style: { role: Code Listing }
     assertions:
       - id: bpp.listing.language
-        test: "exists(@data-language) and normalize-space(@data-language) != ''"
+        test: 'exists(@data-language) and normalize-space(@data-language) != ""'
         message: Every code listing names its language in data-language.
         severity: warning
         citation: Book Production Press style guide (README.md, Code)
@@ -36,7 +36,7 @@ vocabulary:
     structure: { required: [listing-caption], nav: loi }
     assertions:
       - id: bpp.listing.structure
-        test: "count(h:pre[contains-token(@class, 'code-listing')]) = 1 and exists(h:figcaption) and empty(.//h:img)"
+        test: 'count(h:pre[contains-token(@class, "code-listing")]) = 1 and exists(h:figcaption) and empty(.//h:img)'
         message: A listing holds one code listing and a caption, and no image.
         severity: failure
         citation: Book Production Press style guide (README.md, Code); HTML figure element
@@ -75,7 +75,7 @@ vocabulary:
     xhtml: { element: blockquote, class: specification, cite: true, labelled: true }
     assertions:
       - id: bpp.specification.cited
-        test: "exists(h:p[contains-token(@class, 'source')][last()])"
+        test: 'exists(h:p[contains-token(@class, "source")][last()])'
         message: A specification excerpt ends with a source paragraph naming the specification, its version and its section.
         severity: failure
         citation: Book Production Press style guide (README.md, Quotation)
@@ -150,7 +150,7 @@ stylesheets:
   # stylesheet's SHA-256 and version comment, recorded whenever the stylesheet is built.
   house:
     path: profiles/book-production-press/css/house.css
-    sha256: 593eab44b2dae77184e3c3fdd74c9433fc7ef1378f266bd7091d5830922d35cb
+    sha256: 1b850e877877653db49874cf95af5197aec3ed987db41d94130963c8cc2ddc01
     version: "book-production-press.css 0.2.0 2026-11-08"
   fonts:
     path: profiles/book-production-press/css/fonts.css
@@ -159,7 +159,7 @@ stylesheets:
 
 templates:
   # The house's Word template, generated from the standard's saved skeleton with every style
-  # of the resolved profile, the base's and the house's. Its shortcuts, the base's two and its
+  # of the resolved profile, the base's and the house's. Its shortcuts, the base's five and its
   # own five, are written into one template per platform beside it,
   # book-production-press-windows.dotx and book-production-press-mac.dotx; this one carries
   # none (templates/word/README.md). The house's keys are Ctrl+Alt+Shift on Windows and
@@ -205,7 +205,23 @@ conditions:
     kind: edition
     description: "Content that appears only in the first edition."
 
-assertions: []
+assertions:
+  # The base's rule that character styles do not nest, restated whole with the house's own
+  # character styles beside the base's: code, and the name and path that are code with a class
+  # (all three the code element), and the defined term.
+  - id: struct.spans.nesting
+    context: h:body//h:*
+    parameters:
+      elements: [i, b, sup, sub, cite, code, dfn]
+      classes: [authors, equation-inline, small-caps, url, note-reference]
+    test: >-
+      not(self::h:*[local-name() = $elements] or self::h:span[tokenize(@class) = $classes])
+      or empty(.//h:*[local-name() = $elements] | .//h:span[tokenize(@class) = $classes])
+    message: >-
+      Character styles do not nest: an element that carries one holds no other, so each run maps
+      to one character style.
+    severity: warning
+    citation: Book Production Schema vocabulary §1 (lossless round trip to character styles)
 
 check_patches:
   # The house judges a cover with a poor text alternative a failure, not a warning: its books

@@ -17,6 +17,14 @@ p.text {
   text-indent: 1.5em;
 }
 
+blockquote > p.text {
+  text-indent: 0;
+}
+
+blockquote > p.text + p.text {
+  text-indent: 1.5em;
+}
+
 section.half-title > p.text,
 section.title-page > h1.title {
   font-family: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
@@ -42,24 +50,23 @@ section.copyright > section > p {
 }
 
 section.dedication > p.text,
-section.epigraph > p.text {
+section.epigraph-page > p.text {
   font-style: italic;
   text-align: center;
   margin: 3em 1.5em 0 1.5em;
+}
+
+blockquote.epigraph > p.text,
+blockquote.epigraph > p.text + p.text {
+  font-style: italic;
+  text-indent: 0;
 }
 
 section.endorsements > p.text {
   margin-top: 1.35em;
 }
 
-aside.box > p.text,
-aside.tip > p.text,
-aside.notice > p.text,
-aside.warning > p.text,
-aside.learning-objectives > p.text,
-aside.learning-outcomes > p.text,
-aside.practice > p.text,
-aside.case-study > p.text {
+aside.box > p.text {
   text-indent: 1.5em;
 }
 

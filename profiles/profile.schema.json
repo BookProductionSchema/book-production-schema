@@ -866,11 +866,14 @@
       "description": "What is checked of an entry's contents. Every name is an entry name, never an element name.",
       "properties": {
         "allowed": {
-          "description": "The only entries that may appear directly inside; absent, the entry admits what the\nhand-written grammar admits for its element and kind. A superset of `required`.",
+          "description": "The entries that may appear directly inside beside the `required` ones, which are\nadmitted without being listed. Absent, the entry admits what the hand-written grammar\nadmits for its element and kind; given, the required entries and exactly these; empty,\nthe required entries and nothing else.",
           "items": {
             "type": "string"
           },
-          "type": "array"
+          "type": [
+            "array",
+            "null"
+          ]
         },
         "heading": {
           "anyOf": [
@@ -1499,7 +1502,7 @@
       "description": "The XHTML form of an entry: the element, whether it must be labelled, and the attributes it\ncarries, each a requirement spelled as the attribute is written (`class`, `epub:type`, `role`,\n`scope`, `lang`), each the source of one generated rule.",
       "properties": {
         "element": {
-          "description": "The element in the canonical XHTML, with its prefix when not XHTML (`math:math`,\n`bps:milestone`); absent on a `heading` entry, whose element is its depth.",
+          "description": "The element in the canonical XHTML, with its prefix when not XHTML (`math:math`,\n`bps:comment`); absent on a `heading` entry, whose element is its depth.",
           "type": [
             "string",
             "null"

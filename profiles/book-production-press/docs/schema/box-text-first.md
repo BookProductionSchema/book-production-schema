@@ -14,14 +14,7 @@ The first paragraph in a box, or after a heading in one.
 ## CSS
 
 ```css
-aside.box > p.text-first,
-aside.tip > p.text-first,
-aside.notice > p.text-first,
-aside.warning > p.text-first,
-aside.learning-objectives > p.text-first,
-aside.learning-outcomes > p.text-first,
-aside.practice > p.text-first,
-aside.case-study > p.text-first {
+aside.box > p.text-first {
   text-indent: 0;
 }
 ```

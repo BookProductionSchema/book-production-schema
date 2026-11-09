@@ -2,14 +2,13 @@
 
 # right-to-left
 
-A right-to-left run, followed by a left-to-right mark where needed.
+A right-to-left run that carries no character style, followed by a left-to-right mark where needed; a styled run states its direction on its own element.
 
 | | |
 |---|---|
 | Selector | `span.rtl` |
 | Kind | character |
 | `dir` | `rtl` |
-| Word and InDesign style | `RTL` |
 
 ## Rules
 

@@ -10,7 +10,7 @@ The caption of a table, with its label and number.
 | Kind | paragraph |
 | Within | [`table-figure`](table-figure.md) |
 | Word and InDesign style | `Table Caption` |
-| Outline level | 8 |
+| Outline level | 9 |
 
 ## CSS
 
