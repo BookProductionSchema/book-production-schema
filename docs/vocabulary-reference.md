@@ -473,6 +473,6 @@ The parts of a book that `bps-base 0.4.0` names: what each means, how it is carr
 
 | Name | What it is | Selector | Word style | InDesign style | `epub:type` | `role` | Attributes | Structure | Within | Levels |
 |---|---|---|---|---|---|---|---|---|---|---|
-| anchor | A link target that is a point and not an element, with the id a link names and no content: a Word bookmark, an InDesign hyperlink destination. With bps:unit it is a point in a reference scheme, and with a role of start or end the place a numbered unit that crosses structure starts or ends. | `span.anchor` |  |  |  |  | `id` (any value) |  |  |  |
+| anchor | A link target that is a point and not an element, with the id a link names and no content: a Word bookmark, an InDesign hyperlink destination. | `span.anchor` |  |  |  |  | `id` (any value) |  |  |  |
 | pagebreak | The print page marker, empty, labelled with the bare folio. Produced by the return path, never typed. | `span.pagebreak` |  |  | `pagebreak` | `doc-pagebreak` | `aria-label` or `aria-labelledby` |  |  |  |
 

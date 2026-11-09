@@ -1654,8 +1654,7 @@ vocabulary:
   kind: character
   description: >-
     A link target that is a point and not an element, with the id a link names and no content: a Word
-    bookmark, an InDesign hyperlink destination. With bps:unit it is a point in a reference scheme, and
-    with a role of start or end the place a numbered unit that crosses structure starts or ends.
+    bookmark, an InDesign hyperlink destination.
   xhtml: {element: span, class: anchor, id: true}
   severity: warning
   assertions:
@@ -1897,27 +1896,6 @@ assertions:
   message: A cross-reference points at the container, not at the heading inside it.
   severity: warning
   citation: DAISY Knowledge Base html/links
-- id: unit.role
-  context: h:*[@bps:role or @bps:scheme]
-  test: >-
-    exists(@bps:unit)
-    and (empty(@bps:role) or exists(self::h:span[contains-token(@class, "anchor")]))
-  message: >-
-    A unit's scheme and its role stand beside its address, and a role of start or end is an anchor's.
-  severity: warning
-  citation: Book Production Schema vocabulary §5 (the reference scheme)
-- id: unit.pairing
-  context: h:span[@bps:role]
-  test: >-
-    let $u := string(@bps:unit), $s := string(@bps:scheme) return
-    if (@bps:role = "start")
-    then exists(following::h:span[@bps:role = "end"][string(@bps:unit) = $u][string(@bps:scheme) = $s])
-    else exists(preceding::h:span[@bps:role = "start"][string(@bps:unit) = $u][string(@bps:scheme) = $s])
-  message: >-
-    A unit that starts at an anchor ends at a later anchor of the same address in its document, and one
-    that ends has started.
-  severity: warning
-  citation: Book Production Schema vocabulary §5 (the reference scheme)
 - id: struct.semantics.prohibited
   context: '*[@role or @epub:type]'
   parameters:

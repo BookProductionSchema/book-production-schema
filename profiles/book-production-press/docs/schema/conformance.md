@@ -2,7 +2,7 @@
 
 # conformance
 
-What conformance to the standard requires, as numbered statements, each a unit of the house's reference scheme.
+What conformance to the standard requires, as numbered statements.
 
 | | |
 |---|---|

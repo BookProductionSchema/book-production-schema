@@ -1146,16 +1146,6 @@
       <assert id="link.cross-reference.target" role="warning" properties="citation.link.cross-reference.target" test="let $t := substring(@href, 2) return empty(//*[@id = $t][self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6])">A cross-reference points at the container, not at the heading inside it.</assert>
     </rule>
   </pattern>
-  <pattern id="pattern.unit.role">
-    <rule context="h:*[@bps:role or @bps:scheme]">
-      <assert id="unit.role" role="warning" properties="citation.unit.role" test="exists(@bps:unit) and (empty(@bps:role) or exists(self::h:span[contains-token(@class, &quot;anchor&quot;)]))">A unit's scheme and its role stand beside its address, and a role of start or end is an anchor's.</assert>
-    </rule>
-  </pattern>
-  <pattern id="pattern.unit.pairing">
-    <rule context="h:span[@bps:role]">
-      <assert id="unit.pairing" role="warning" properties="citation.unit.pairing" test="let $u := string(@bps:unit), $s := string(@bps:scheme) return if (@bps:role = &quot;start&quot;) then exists(following::h:span[@bps:role = &quot;end&quot;][string(@bps:unit) = $u][string(@bps:scheme) = $s]) else exists(preceding::h:span[@bps:role = &quot;start&quot;][string(@bps:unit) = $u][string(@bps:scheme) = $s])">A unit that starts at an anchor ends at a later anchor of the same address in its document, and one that ends has started.</assert>
-    </rule>
-  </pattern>
   <pattern id="pattern.struct.semantics.prohibited">
     <rule context="*[@role or @epub:type]">
       <let name="roles" value="map { &quot;section&quot;: (&quot;doc-tip&quot;, &quot;doc-noteref&quot;, &quot;doc-backlink&quot;, &quot;doc-pagebreak&quot;), &quot;aside&quot;: (&quot;doc-notice&quot;, &quot;complementary&quot;), &quot;li&quot;: (&quot;doc-endnote&quot;) }"/>
@@ -1695,8 +1685,6 @@
     <property id="citation.struct.whitespace-paragraph" role="citation">DAISY Knowledge Base html/paragraphs</property>
     <property id="citation.fig.img.alt" role="citation">WCAG 2.2 1.1.1; DAISY Knowledge Base html/images</property>
     <property id="citation.link.cross-reference.target" role="citation">DAISY Knowledge Base html/links</property>
-    <property id="citation.unit.role" role="citation">Book Production Schema vocabulary §5 (the reference scheme)</property>
-    <property id="citation.unit.pairing" role="citation">Book Production Schema vocabulary §5 (the reference scheme)</property>
     <property id="citation.struct.semantics.prohibited" role="citation">ARIA in HTML (W3C Recommendation), allowed roles per element (no doc-tip on a section, no doc-notice on an aside, no implicit role restated); DPUB-ARIA 1.1 (doc-endnote deprecated); EPUB 3 Structural Semantics Vocabulary 1.1 (noteref, pagebreak); DAISY Knowledge Base html/roles</property>
     <property id="citation.struct.heading.format" role="citation">WCAG 2.2 1.3.1 (presentation is not structure); DAISY Knowledge Base html/headings</property>
     <property id="citation.struct.heading.as-paragraph" role="citation">WCAG 2.2 1.3.1; DAISY Knowledge Base html/headings</property>

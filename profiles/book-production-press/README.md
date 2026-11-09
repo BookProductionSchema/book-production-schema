@@ -84,9 +84,9 @@ The settings follow the key rules of Matthew Butterick's *Butterick's Practical 
 
 **The fonts.** `css/fonts/` holds Source Code Pro (Adobe, SIL Open Font License 1.1, `css/fonts/source-code-pro-LICENSE.md`) in regular, italic, bold and bold italic, as WOFF2, from Adobe's release 2.042R-u/1.062R-i/1.026R-vf (`github.com/adobe-fonts/source-code-pro`), TrueType-flavoured like the base's. `css/fonts.css` declares the base's two families and Source Code Pro, every file named from one `fonts/` folder beside it: a book of the house copies the base's `css/fonts/` and this profile's into the one `fonts/` folder beside its copy of `fonts.css`.
 
-## The reference scheme
+## The conformance statements
 
-The house names one reference scheme, `bps-conformance`, for the standard's conformance statements. An address is a chapter and a statement, `3.4`, its levels separated by a full stop. Each statement carries its address in `bps:unit`, with `bps:scheme="bps-conformance"`, on the element that is the statement; a statement that runs from a paragraph into its list is marked by a start and an end anchor carrying the same address. Other parts of the book cite a statement by a cross-reference, a link to the statement whose text is filled from it; a range (`3.2-3.5`) or a list is a cross-reference to each statement it names. The scheme is declared here rather than in the profile: a profile field would be read by a check that every address resolves, or by a pass that recognises references in prose, and the standard has neither yet.
+The standard's conformance statements are numbered by chapter and statement, `3.4`. Other parts of the book cite a statement by a cross-reference, a link to the statement whose text is filled from it; a range or a list is a cross-reference to each statement it names. The base has no reference scheme, so a statement's number is its text and its `id` is what a link names.
 
 ## How the house's files are made
 

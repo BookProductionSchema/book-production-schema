@@ -5,7 +5,7 @@
 | [`profile-format.md`](profile-format.md) | by hand | the narrative reference of the profile format: every field with its reasons, the merge rules, the audit section |
 | [`profile-fields.md`](profile-fields.md) | generated | the field-by-field reference, from the profile's JSON Schema (`profiles/profile.schema.json`) |
 | [`package.md`](package.md) | by hand | the package: the control file, includes, the package hash |
-| [`vocabulary-principles.md`](vocabulary-principles.md) | by hand | the principles of the base vocabulary: style names, why entries are shaped as they are, what the base prohibits, the reference scheme |
+| [`vocabulary-principles.md`](vocabulary-principles.md) | by hand | the principles of the base vocabulary: style names, why entries are shaped as they are, what the base prohibits, cross-references |
 | [`extensions.md`](extensions.md) | by hand | the `bps:` production extensions: each one's purpose, its renderings in EPUB and InDesign, its carrier in ICML, and the rules for all of them |
 | [`schema/`](schema/README.md) | generated | one page per vocabulary entry: selector and attributes, style names, section code, structure, levels, rules, content model |
 | [`vocabulary-reference.md`](vocabulary-reference.md) | generated | the plain-language reference of the vocabulary, for vendors, editors and the course |

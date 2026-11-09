@@ -1,6 +1,6 @@
 ---
 name: book-production-press
-description: Use when writing, checking, repairing or converting a book of Book Production Press (the house profile book-production-press) in the Book Production Schema (BPS) - XHTML content documents in the BPS vocabulary and the house's own, validated against the house's grammar and Schematron - or when marking a Word manuscript in the house's template. Covers the house's entries, rules, conditions, reference scheme and style guide beside the base's. Open and Apache-licensed; needs only public tools.
+description: Use when writing, checking, repairing or converting a book of Book Production Press (the house profile book-production-press) in the Book Production Schema (BPS) - XHTML content documents in the BPS vocabulary and the house's own, validated against the house's grammar and Schematron - or when marking a Word manuscript in the house's template. Covers the house's entries, rules, conditions and style guide beside the base's. Open and Apache-licensed; needs only public tools.
 ---
 
 <!-- Generated from book-production-press 0.2.0; regenerate, do not edit. -->
@@ -11,7 +11,7 @@ This is the skill of Book Production Press, a house of the Book Production Schem
 
 The Book Production Schema (BPS) is an open standard for producing books. It names every part of a book once - a chapter, a footnote, a figure's caption, an index entry - and says how each is carried: as an XHTML element and class in the canonical XML, as a Word style, and as an EPUB `epub:type` and ARIA role. A publisher's house states what it requires in a profile, which extends the base.
 
-This skill follows the profile `book-production-press 0.2.0` (hash `d8eb72f91c7fd7fe9d16d7fd23236c3a0f940ef9e2faa521b0550429880654c0`): 227 entries, 48 of them sections.
+This skill follows the profile `book-production-press 0.2.0` (hash `25cc55139aada4d1cbeb2e5f8ecd8ebce425309eaadd1851093cf7c86277d2ef`): 227 entries, 48 of them sections.
 
 ## The loop
 
@@ -41,7 +41,7 @@ Each Word paragraph and character style maps to exactly one entry, and each sect
 | [metadata](references/metadata.md) | the package metadata the profile requires and prohibits |
 | [checks](references/checks.md) | the audit's checks: purpose, severity, citation, fixtures |
 | [fixing](references/fixing.md) | how each check's finding is repaired |
-| [style-guide](references/style-guide.md) | the house's rules in sentences, its look, and its reference scheme |
+| [style-guide](references/style-guide.md) | the house's rules in sentences, and its look |
 | [conditions](references/conditions.md) | the house's conditions, and how a manuscript marks them |
 
 ## Rules that save a round
@@ -69,7 +69,7 @@ The house's profile is `book-production-press 0.2.0`, and its lineage `bps-base 
 | `term` | `dfn` | `Term` | The defining instance of a term, linked to its glossary entry where the glossary has one. |
 | `specification-excerpt` | `blockquote.specification` | the code `<specification-excerpt>`, or its members' styles (`Specification Text`) | Words quoted from a public specification, with its address in cite and a closing source paragraph naming it. |
 | `specification-text` | `blockquote.specification p.text` | `Specification Text` | A paragraph of a specification excerpt. |
-| `conformance` | `aside.conformance` | `Conformance Title`, or the code `<conformance>` | What conformance to the standard requires, as numbered statements, each a unit of the house's reference scheme. |
+| `conformance` | `aside.conformance` | `Conformance Title`, or the code `<conformance>` | What conformance to the standard requires, as numbered statements. |
 | `conformance-title` | `aside.conformance h*.title` | `Conformance Title` | The heading that opens a conformance statement, when it has one. |
 | `conformance-text` | `aside.conformance p.text` | `Conformance Text` | A paragraph of a conformance statement. |
 | `advanced` | `aside.advanced` | `Advanced Title`, or the code `<advanced>` | A passage a first reading may skip, marked in the margin in print and by its label in the EPUB. |
@@ -114,9 +114,9 @@ An editor works in `profiles/book-production-press/templates/word/book-productio
 | `Term` | Ctrl+Alt+Shift+T | Cmd+Option+Shift+T |
 | `Specification Text` | Ctrl+Alt+Shift+X | Cmd+Option+Shift+X |
 
-### Its conditions, its reference scheme and its style guide
+### Its conditions and its style guide
 
-[Its conditions](references/conditions.md) say which content belongs in one medium, edition or target, and how a Word manuscript marks it with condition codes (`<cond print>` ... `</cond>`). [Its style guide](references/style-guide.md) states its rules in sentences, gives the reason for its look, and declares its reference scheme, the form of the addresses `bps:unit` carries.
+[Its conditions](references/conditions.md) say which content belongs in one medium, edition or target, and how a Word manuscript marks it with condition codes (`<cond print>` ... `</cond>`). [Its style guide](references/style-guide.md) states its rules in sentences and gives the reason for its look.
 
 ## The licence
 

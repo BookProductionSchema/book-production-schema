@@ -318,7 +318,7 @@ The parts of a book that `book-production-press 0.2.0` names: what each means, h
 | box-text-first | The first paragraph in a box, or after a heading in one. | `aside.box p.text-first` | `Box Text First` | `Box Text First` |  |  |  |  | `box` |  |
 | box-text | A paragraph in a box. | `aside.box p.text` | `Box Text` | `Box Text` |  |  |  |  | `box` |  |
 | box-list | A bulleted list in a box. | `aside.box ul.list` | `Box List` | `Box List` |  |  |  |  | `box` | 1: `Box List 1` (`•`) |
-| conformance | What conformance to the standard requires, as numbered statements, each a unit of the house's reference scheme. | `aside.conformance` | feature `Conformance` | feature `Conformance` |  |  | `aria-label` or `aria-labelledby` | may open with `conformance-title` |  |  |
+| conformance | What conformance to the standard requires, as numbered statements. | `aside.conformance` | feature `Conformance` | feature `Conformance` |  |  | `aria-label` or `aria-labelledby` | may open with `conformance-title` |  |  |
 | conformance-title | The heading that opens a conformance statement, when it has one. | `aside.conformance h*.title` | `Conformance Title` | `Conformance Title` |  |  |  |  | `conformance` |  |
 | conformance-text | A paragraph of a conformance statement. | `aside.conformance p.text` | `Conformance Text` | `Conformance Text` |  |  |  |  | `conformance` |  |
 | advanced | A passage a first reading may skip, marked in the margin in print and by its label in the EPUB. | `aside.advanced` | feature `Advanced` | feature `Advanced` |  |  | `aria-label` or `aria-labelledby` | may open with `advanced-title` |  |  |
@@ -481,7 +481,7 @@ The parts of a book that `book-production-press 0.2.0` names: what each means, h
 
 | Name | What it is | Selector | Word style | InDesign style | `epub:type` | `role` | Attributes | Structure | Within | Levels |
 |---|---|---|---|---|---|---|---|---|---|---|
-| anchor | A link target that is a point and not an element, with the id a link names and no content: a Word bookmark, an InDesign hyperlink destination. With bps:unit it is a point in a reference scheme, and with a role of start or end the place a numbered unit that crosses structure starts or ends. | `span.anchor` |  |  |  |  | `id` (any value) |  |  |  |
+| anchor | A link target that is a point and not an element, with the id a link names and no content: a Word bookmark, an InDesign hyperlink destination. | `span.anchor` |  |  |  |  | `id` (any value) |  |  |  |
 | pagebreak | The print page marker, empty, labelled with the bare folio. Produced by the return path, never typed. | `span.pagebreak` |  |  | `pagebreak` | `doc-pagebreak` | `aria-label` or `aria-labelledby` |  |  |  |
 
 ## Code

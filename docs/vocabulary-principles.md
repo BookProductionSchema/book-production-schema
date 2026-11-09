@@ -1,6 +1,6 @@
 # The principles of the base vocabulary
 
-*The rules the vocabulary of the base profile is built on: what every entry keeps, how a style name is formed, why some entries are shaped as they are, what the base prohibits, and the reference scheme for numerically indexed content. The entries themselves are in `profiles/base/base.yaml`, the authority for every spelling; [`vocabulary-reference.md`](vocabulary-reference.md) and [`schema/`](schema/README.md) are generated from it. The `bps:` extensions are in [`extensions.md`](extensions.md).*
+*The rules the vocabulary of the base profile is built on: what every entry keeps, how a style name is formed, why some entries are shaped as they are, what the base prohibits, and how cross-references are made. The entries themselves are in `profiles/base/base.yaml`, the authority for every spelling; [`vocabulary-reference.md`](vocabulary-reference.md) and [`schema/`](schema/README.md) are generated from it. The `bps:` extensions are in [`extensions.md`](extensions.md).*
 
 The base vocabulary names the parts of a book, gives each its meaning (`epub:type` and `role`), its structural constraints, and the Word and InDesign style names the base uses. It is designed from the structure of a book and from the public vocabularies (the EPUB Structural Semantics Vocabulary, SSV; DPUB-ARIA 1.1; WAI-ARIA 1.2), not from any house's list; where a house arrived at the same name, that is the domain speaking. A house's own names appear in the base only as examples of what a profile must be able to express.
 
@@ -15,7 +15,7 @@ The base vocabulary names the parts of a book, gives each its meaning (`epub:typ
 7. **Boxed-matter labels follow a generator and are unique per document.** The profile names the generator (for example title plus a chapter-scoped sequence).
 8. **`lang` and `dir` on inline text** where the language or direction changes; a right-to-left run is followed by a left-to-right mark where needed. They are attributes of the run, stated on whichever element holds it (`<i lang="fr">`), and never character styles of their own, so that no style is duplicated for a language or a direction; a run with no character style takes a plain `span`.
 9. **Neutral base names.** Base names are the domain's words or the public vocabulary's terms. House preferences (the kinds of box a house uses, its contents item classes, its visual table classes) are house classes layered by the profile.
-10. **A generic reference scheme** for numerically indexed content (§5) is part of the base vocabulary, with the Bible as one scheme.
+10. **A cross-reference is a link** to its target's `id`, with its text filled from the target (§5). The base has no reference scheme for numerically indexed content.
 
 The principles that are properties of a profile are checked whenever a profile is validated (`profile-format.md` §3.8); those that are properties of a document are assertions in the base (`profile-format.md` §3.7) and run on every document.
 
@@ -63,17 +63,8 @@ The style names, section codes and InDesign names of every entry are in the prof
 
 The `style` element and attribute (beyond the documented head exception); the `title` attribute; `h7` and beyond; `hidden` on a nav; named character entities other than the XML five; ligature code points; `table` inside a `figure` of class `figure`; `details` containing a data table; a one-child `header`; nested styled spans.
 
-## 5. The reference scheme for numerically indexed content
+## 5. Cross-references, and numerically indexed content
 
-Many texts are addressed by a numeric hierarchy that runs across the structural one: Bible verses within chapters within books; Stephanus pages and sections for Plato; Bekker numbers for Aristotle; book and line for epic; chapter and section for legal and patristic texts. The base vocabulary carries one generic mechanism for this, and a vertical profile names its scheme.
+A cross-reference is a link to its target by `id` whose text is filled from the target: its title, its number or its page (`extensions.md` §5). The target is any element with an `id`, or, where the target is a point and not an element, an anchor: the empty `span.anchor`, which carries its `id` and no content. The target exists, as for every link.
 
-| Construct | Meaning | Constraints |
-|---|---|---|
-| `bps:scheme` (profile data) | a reference scheme: its name, its levels (for example work, book, chapter, verse), the datatype of each level, the separators of its canonical string form, and its alias tables by language and house style | one or more schemes per title; the canonical string form is built from scheme-neutral identifiers, never from a translation's display names |
-| `bps:unit` on an element with content | a numbered unit that never crosses structure (a numbered section, a Bekker section, a verse that is one paragraph): the unit is the element's content | the unit's canonical address as the attribute's value; `bps:scheme` beside it where a title has more than one scheme; one address to an element |
-| `bps:unit` on an anchor | a point in the scheme, and with `bps:role` the place a unit that crosses structure starts or ends, because such units cross paragraph and line boundaries | the anchor is the empty `span.anchor`, with its `id`, and may stand anywhere in flow content; a `bps:role` of `start` or `end`; a start has its end later in the same document, at an anchor of the same address and scheme; a unit that would cross from one document into the next ends at the end of the first and starts again, with the same address, at the beginning of the next, so that each document is whole |
-| a cross-reference to a unit | a link to the unit's element or anchor by its `id`, its text filled from the target (`extensions.md` §5) | the target exists, as for every link; a reference that names its target by address or range, not by `id`, is not yet in the base |
-| alias tables (profile data) | per language and house style: canonical identifier, titles, abbreviations, recognition patterns | a vendor's own numbering or id scheme is a separate mapping, never the identity |
-| versification or numbering data (profile data) | the counts per level per edition (chapters per book, verses per chapter, titles as unit 0) taken from a public source | validation of every address against it; splits per edition recorded |
-
-The generic shape covers Bible references (the double hierarchy of book, chapter and verse against book, section and paragraph), classical paginations and section numbers, and legal or liturgical numbering, with one address form and one set of checks: a scheme and a role stand beside an address, a role is an anchor's, and a unit that starts ends.
+Many texts are addressed by a numeric hierarchy that runs across the structural one: Bible verses within chapters within books; Stephanus pages and sections for Plato; Bekker numbers for Aristotle; book and line for epic; chapter and section for legal and patristic texts. The base has no reference scheme for them in this release: no attribute states a unit's address, and no reference names its target by address or by range. A house whose texts are addressed this way marks its units with its own entries (a verse number as a character style, an anchor where a unit starts) and refers to them by link.

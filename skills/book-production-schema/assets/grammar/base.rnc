@@ -303,13 +303,11 @@ inline.element =
 
 # The page marker's label is its folio.
 # A span kept for a reader and not shown (a heading's number beside a number line).
-# An anchor may mark where a unit of the reference scheme starts or ends.
 span.attrs =
   attr.common,
   attr.semantic,
   attribute aria-label { text }?,
-  attribute hidden { "hidden" }?,
-  bps.role?
+  attribute hidden { "hidden" }?
 span.content = inline*
 span = element span { span.attrs, attribute class { bps.class.span }?, span.content }
 

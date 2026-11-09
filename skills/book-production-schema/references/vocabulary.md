@@ -471,6 +471,6 @@ Every part of a book the profile names. **Selector** is how it is written in a c
 
 | Name | Selector | Meaning | Word | Code | Within | What it is |
 |---|---|---|---|---|---|---|
-| anchor | `span.anchor` |  |  |  |  | A link target that is a point and not an element, with the id a link names and no content: a Word bookmark, an InDesign hyperlink destination. With bps:unit it is a point in a reference scheme, and with a role of start or end the place a numbered unit that crosses structure starts or ends. |
+| anchor | `span.anchor` |  |  |  |  | A link target that is a point and not an element, with the id a link names and no content: a Word bookmark, an InDesign hyperlink destination. |
 | pagebreak | `span.pagebreak` | `pagebreak` / `doc-pagebreak` |  |  |  | The print page marker, empty, labelled with the bare folio. Produced by the return path, never typed. |
 

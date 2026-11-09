@@ -230,9 +230,6 @@ A list is a run of paragraphs in the list's level styles. Each paragraph is a `l
 | a run's proofing language | `lang` and `xml:lang` on the run's element (a `span.lang` where the run has no character style), only where it differs from the document's language |
 | a right-to-left run | `dir="rtl"` on the run's element (a `span.rtl` where the run has no character style) |
 | a cross-reference field (`REF`, `PAGEREF`) | `a[href]` to the bookmark's `id`, with `bps:format` (`text`, `number`, `page`) saying how its text is filled from the target |
-| a unit code around a block: `<unit scheme address>` and `</unit scheme address>`, each in its own paragraph of the `Section` style | `bps:unit` (the address) and `bps:scheme` on the element between them; the scheme is left out where the title has one, and an address has no spaces |
-| a unit code around a run, inline | the same attributes on the run's element (a `span` where no element holds exactly the run) |
-| a unit code at a point, inline: `<unit …>` where a unit starts, `</unit …>` where it ends, `<unit …/>` at a point | an empty `span.anchor` with an `id`, `bps:unit`, `bps:scheme`, and `bps:role` of `start` or `end` (none at a point); a unit that would cross into the next document ends at the end of the first and starts again in the next |
 | a hyperlink | `a[href]`; an external URL's text in `span.url` |
 | an index entry field (`XE`) | `bps:index-entry` with the field's switches as attributes |
 | a comment | `bps:comment` and its anchor range, counted and reported, never refused |

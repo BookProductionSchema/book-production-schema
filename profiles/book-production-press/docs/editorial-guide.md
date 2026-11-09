@@ -307,7 +307,7 @@ Some text belongs in one edition or one medium only: a page reference only in pr
 | `Box Text First` | The first paragraph in a box, or after a heading in one. |
 | `Box Text` | A paragraph in a box. |
 | `Box List 1` (the list style `Box List`) | A bulleted list in a box. |
-| `Conformance Title`, or the code `<conformance>` | What conformance to the standard requires, as numbered statements, each a unit of the house's reference scheme. |
+| `Conformance Title`, or the code `<conformance>` | What conformance to the standard requires, as numbered statements. |
 | `Conformance Text` | A paragraph of a conformance statement. |
 | `Advanced Title`, or the code `<advanced>` | A passage a first reading may skip, marked in the margin in print and by its label in the EPUB. |
 | `Advanced Text` | A paragraph of a passage a first reading may skip. |

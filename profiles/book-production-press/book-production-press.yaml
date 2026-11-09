@@ -89,7 +89,7 @@ vocabulary:
   # ------------------------------------------------------------------ boxed matter (house)
   - name: conformance
     kind: section
-    description: "What conformance to the standard requires, as numbered statements, each a unit of the house's reference scheme."
+    description: "What conformance to the standard requires, as numbered statements."
     style: { feature: Conformance }
     xhtml: { element: aside, class: conformance, labelled: true }
     structure: { heading: { required: false, allowed: [conformance-title] } }

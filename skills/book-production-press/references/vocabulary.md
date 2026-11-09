@@ -316,7 +316,7 @@ Every part of a book the profile names. **Selector** is how it is written in a c
 | box-text-first | `aside.box p.text-first` |  | `Box Text First` |  | `box` | The first paragraph in a box, or after a heading in one. |
 | box-text | `aside.box p.text` |  | `Box Text` |  | `box` | A paragraph in a box. |
 | box-list | `aside.box ul.list` |  | `Box List`: `Box List 1` |  | `box` | A bulleted list in a box. |
-| conformance | `aside.conformance` |  | `Conformance Title`, or the code `<conformance>` | `<conformance>` |  | What conformance to the standard requires, as numbered statements, each a unit of the house's reference scheme. |
+| conformance | `aside.conformance` |  | `Conformance Title`, or the code `<conformance>` | `<conformance>` |  | What conformance to the standard requires, as numbered statements. |
 | conformance-title | `aside.conformance h*.title` |  | `Conformance Title` |  | `conformance` | The heading that opens a conformance statement, when it has one. |
 | conformance-text | `aside.conformance p.text` |  | `Conformance Text` |  | `conformance` | A paragraph of a conformance statement. |
 | advanced | `aside.advanced` |  | `Advanced Title`, or the code `<advanced>` | `<advanced>` |  | A passage a first reading may skip, marked in the margin in print and by its label in the EPUB. |
@@ -479,7 +479,7 @@ Every part of a book the profile names. **Selector** is how it is written in a c
 
 | Name | Selector | Meaning | Word | Code | Within | What it is |
 |---|---|---|---|---|---|---|
-| anchor | `span.anchor` |  |  |  |  | A link target that is a point and not an element, with the id a link names and no content: a Word bookmark, an InDesign hyperlink destination. With bps:unit it is a point in a reference scheme, and with a role of start or end the place a numbered unit that crosses structure starts or ends. |
+| anchor | `span.anchor` |  |  |  |  | A link target that is a point and not an element, with the id a link names and no content: a Word bookmark, an InDesign hyperlink destination. |
 | pagebreak | `span.pagebreak` | `pagebreak` / `doc-pagebreak` |  |  |  | The print page marker, empty, labelled with the bare folio. Produced by the return path, never typed. |
 
 ## Code
