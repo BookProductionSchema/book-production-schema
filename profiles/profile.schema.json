@@ -293,7 +293,7 @@
       "properties": {
         "isbn": {
           "$ref": "#/$defs/IsbnPolicy",
-          "description": "Whether a submission must name an ISBN: `required` (the default) makes a submission\nwithout one `failed` (`det.isbn.missing`); `optional` does not. Either way a named ISBN\nmust be one the package states, if it states any (`det.isbn.mismatch`)."
+          "description": "Whether a submission must have an ISBN: the one it names or, when it names none, one its\npackage states in any of its identifiers. `required` (the default) makes a submission\nwith neither `failed` (`det.isbn.missing`); `optional` does not. Either way a named ISBN\nmust be one the package states, if it states any (`det.isbn.mismatch`)."
         },
         "must_review": {
           "description": "Rules whose warnings make a title `conditional` rather than `clean`. Merged under\n`extends` as a union with the parent's.",
@@ -424,16 +424,16 @@
       "type": "object"
     },
     "IsbnPolicy": {
-      "description": "Whether a submission must name an ISBN.",
+      "description": "Whether a submission must have an ISBN: one it names, or one its package states.",
       "oneOf": [
         {
           "const": "required",
-          "description": "Every submission names an ISBN-13 (or ISBN-10) with a valid check digit.",
+          "description": "Every submission has an ISBN-13 (or ISBN-10) with a valid check digit: the one it names,\nor when it names none, one its package states in any of its identifiers.",
           "type": "string"
         },
         {
           "const": "optional",
-          "description": "A submission may name none.",
+          "description": "A submission may have none.",
           "type": "string"
         }
       ]

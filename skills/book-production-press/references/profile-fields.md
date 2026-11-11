@@ -129,7 +129,7 @@ How findings become a determination.
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `isbn` | [IsbnPolicy](#isbnpolicy) |  | Whether a submission must name an ISBN: `required` (the default) makes a submission without one `failed` (`det.isbn.missing`); `optional` does not. Either way a named ISBN must be one the package states, if it states any (`det.isbn.mismatch`). |
+| `isbn` | [IsbnPolicy](#isbnpolicy) |  | Whether a submission must have an ISBN: the one it names or, when it names none, one its package states in any of its identifiers. `required` (the default) makes a submission with neither `failed` (`det.isbn.missing`); `optional` does not. Either way a named ISBN must be one the package states, if it states any (`det.isbn.mismatch`). |
 | `must_review` | list of string |  | Rules whose warnings make a title `conditional` rather than `clean`. Merged under `extends` as a union with the parent's. |
 | `must_review_disabled` | list of string |  | Rules in the parent's `must_review` that this profile disables, after the union. Naming a rule the parent's set lacks, or one this profile also adds, is an error. A resolved profile keeps the disabled rules listed, as it keeps a disabled entry; a child enables one again by naming it in `must_review`. |
 
@@ -181,12 +181,12 @@ A section's heading: whether it is required, and the `heading` entries it may be
 
 ## IsbnPolicy
 
-Whether a submission must name an ISBN.
+Whether a submission must have an ISBN: one it names, or one its package states.
 
 | Form | Meaning |
 |---|---|
-| `required` | Every submission names an ISBN-13 (or ISBN-10) with a valid check digit. |
-| `optional` | A submission may name none. |
+| `required` | Every submission has an ISBN-13 (or ISBN-10) with a valid check digit: the one it names, or when it names none, one its package states in any of its identifiers. |
+| `optional` | A submission may have none. |
 
 ## Kind
 
