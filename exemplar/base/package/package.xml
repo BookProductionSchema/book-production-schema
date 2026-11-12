@@ -30,9 +30,9 @@
     <item id="half-title" href="text/half-title.xhtml" media-type="application/xhtml+xml" sha256="1ef93e8769d9d869a4198946d7ddbc4466f1f6a42ad2eb5589836c197d870872"/>
     <item id="series-page" href="text/series-page.xhtml" media-type="application/xhtml+xml" sha256="5e1f1bab35ab8d504cbdb97b7757a3853dd1b30b3d0085cd129ea52ba0032761"/>
     <item id="title-page" href="text/title-page.xhtml" media-type="application/xhtml+xml" sha256="d758e1c8d96b3332fd95f6f372635bb7b33c40bf2ba6796690f1ee7fbe89b385"/>
-    <item id="copyright" href="text/copyright.xhtml" media-type="application/xhtml+xml" sha256="dd816b402ba41f5d9202b8c0b92e8ed649b2703fd728489edd487f148992c70d"/>
+    <item id="copyright" href="text/copyright.xhtml" media-type="application/xhtml+xml" sha256="0f66a07f4d3a6eb44a92076dff47e277d9b2197198fcf78367acd2c306b328ab"/>
     <item id="dedication" href="text/dedication.xhtml" media-type="application/xhtml+xml" sha256="2ebcf4ca89909c6032bfb634bd76ef7873ccfaff9f4f850cf67c421642c717bf"/>
-    <item id="epigraph" href="text/epigraph.xhtml" media-type="application/xhtml+xml" sha256="ee03b9c49a694bf263be018c1eb796b2a923096dad2baeaa569e38ed6fec2410"/>
+    <item id="epigraph-page" href="text/epigraph-page.xhtml" media-type="application/xhtml+xml" sha256="ee03b9c49a694bf263be018c1eb796b2a923096dad2baeaa569e38ed6fec2410"/>
     <item id="endorsements" href="text/endorsements.xhtml" media-type="application/xhtml+xml" sha256="577bd3b4c05f6c024e1aa285592c6b54cbcc64c203eb9def4b618746ed02707b"/>
     <item id="contents" href="text/contents.xhtml" media-type="application/xhtml+xml" sha256="e7ae0dca40974416a02d993d761335d169f5702baecfff72ce81899e4322f70c"/>
     <item id="foreword" href="text/foreword.xhtml" media-type="application/xhtml+xml" sha256="e6fbdeecc2dbfe370eb4285a96158fd84678df14e0e81846371264d9c65a2665"/>
@@ -88,7 +88,7 @@
     <itemref idref="title-page"/>
     <itemref idref="copyright"/>
     <itemref idref="dedication"/>
-    <itemref idref="epigraph"/>
+    <itemref idref="epigraph-page"/>
     <itemref idref="endorsements"/>
     <itemref idref="contents"/>
     <itemref idref="foreword"/>
