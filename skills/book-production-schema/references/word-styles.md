@@ -222,13 +222,55 @@ A list is a run of paragraphs in the list's level styles. Each paragraph is a `l
 | a tracked change | `ins`, `del` with `bps:author`, `bps:date`, counted and reported, never refused |
 | an equation | MathML `math`, display block or inline |
 | a section break, page break | `bps:section-break`, `bps:page-break` with the break type |
+| a column break, a tab | `bps:column-break`, `bps:tab`: hints for a typesetter, which a digital rendering leaves out (a tab is then a space) |
+| a contents field (`TOC`), an index field (`INDEX`) | nothing of what Word last showed: the contents and the index are generated again (section 8) |
+| a `SEQ`, `STYLEREF`, `DATE`, `TIME` or `DOCPROPERTY` field | the text Word last showed |
+| any other field | the text Word last showed, and `ingest.word.field-unsupported` |
+| a table | `table` with `thead` for its header rows, `colspan` and `rowspan` from its merged cells, each cell's paragraphs by their styles, and its caption paragraph with it in the table's figure. Column widths are not carried, and a row's header cell is not marked: Word marks header rows only |
+| a picture | `img` under a name that is the hash of its bytes, with its description as `alt`; which image entry it is follows from its place (a cover's, one alone in its paragraph, one in a line of text). A floating picture is carried in the line. A VML or legacy picture is not converted (`ingest.word.legacy-picture`) |
+| a text box, a shape, a chart | not converted (`ingest.word.alternate-content`); its text is carried where a fallback holds any |
+| the numbering format of footnotes and endnotes | the format of the notes' marks, which are generated (section 8) |
 
 ## 7. What the converter reports
+
+Each finding names a style, a field or a construct, with a count where the thing recurs, and never the manuscript's text. A profile sets a rule's severity or disables it by its id. Each rule has its page and a failing manuscript in `checks/`.
 
 | Rule | When | Severity |
 |---|---|---|
 | `ingest.style.unmapped` | a paragraph or run style the profile does not name, with its count | failure |
-| `ingest.code.malformed` | a section code that is unknown, malformed, or not closed where nesting requires | failure |
+| `ingest.code.malformed` | a code that is unknown, malformed, states an attribute its entry does not ask for, or is not closed where nesting requires | failure |
+| `ingest.format.direct` | formatting by hand that no character entry carries (a colour, a size, a font), by kind with its count | warning |
+| `ingest.para.empty` | empty paragraphs, counted and left out | notice |
+| `ingest.word.field-unsupported` | a field outside those of section 6, by name with its count | warning |
+| `ingest.word.numbering-unsupported` | numbering the list model cannot express: a paragraph numbered directly, a level whose format or text is not the profile's | warning |
+| `ingest.word.legacy-picture` | a VML or legacy picture | warning |
+| `ingest.word.alternate-content` | a text box, a shape, a chart | warning |
+| `ingest.word.equation-unsupported` | an equation construct outside the subset converted to MathML, by name | warning |
+| `ingest.word.ignored-part` | a part that is not read: headers, footers, note separators, the document's default formatting; and the contents or index Word last generated | notice |
+| `ingest.word.ignored-property` | a property with no place in the package: tab stop definitions, a table's column widths, a floating picture's position | notice |
 | `ingest.revision.unresolved` | tracked changes or comments remain, with their counts | notice |
 
-The converter's output is then validated like any package: the grammar, the Schematron generated from the profile, and the package check.
+The converter's output is then validated like any package: the grammar, the Schematron generated from the profile, and the package check. A package that does not validate is not built from.
+
+## 8. What a converter settles that no style states
+
+A manuscript says what each paragraph is. The rest of a package is settled by rule, the same for every manuscript, so that two converters given one manuscript write one package.
+
+**Codes.** A code that opens a section, a group or an object may state, before its label, the attributes its entry asks for with any value and no style can carry: `<specification-excerpt cite="https://example.org/spec" A quoted specification>`. Only an attribute the entry asks for is stated.
+
+**Headers.** A section's number line and its heading stand together in the section's `header`, and a subtitle straight after the heading joins them.
+
+**Objects.** A figure that holds only its caption takes the preformatted block that stands before it, or after it: a listing is its code and its caption. A line break in preformatted text is a new line. A list entry with no level styles of its own (a definition list) takes its paragraphs in turn, a term and then its definition.
+
+**What is generated is never typed, and what is typed of it is not kept.** A manuscript carries the heading of its contents, of each list and of its index, and nothing under them.
+
+- *Numbers.* A section's number is read from its number line (its last word the ordinal, the rest the label) and written into its title for a reader who hears the title. A caption's label is its object's feature in the profile and its ordinal its count within the nearest numbered section (`Figure 1.1`). A note's mark is its place, in the format the manuscript's notes are numbered in. A cross-reference's text is filled from its target.
+- *The contents* lists every top-level section that follows it and has a heading: a part's item holds the chapters that follow the part; a numbered section's item gives its label, ordinal and title, a chapter's its ordinal and title; a section's author lines follow its link.
+- *The lists* of figures and of tables list every such object by its caption.
+- *The index* is compiled from its entries: one anchor where entries were marked together, entries nested by level and sorted letter by letter or word by word, each located by the label of the numbered object or section its anchor is in until the book has pages, and a cross-reference linked to the entry it names.
+
+**The package.** One content document for each top-level section, in reading order, named by the section's entry (numbered where an entry repeats). A link to a unit in another document names that document. A document's title is the profile's fixed text for its section, else its heading, else its label, else the paragraph that names it. Every section, box and listed object has an `id`, the same on every run: an `id` the manuscript carries (a bookmark's name) is kept, and any other is made from the document's name and the unit's place in it, never from its text. Each document's head states the manuscript it came from, by name and hash, and the converter that wrote it.
+
+**The book's metadata is not the manuscript's.** It is given with the manuscript, in the terms of the package's control file, and nothing of Word's document properties supplies it.
+
+**What a Word manuscript does not carry**, and a package made from one therefore lacks until production supplies it: a recording or a video, the words shown in its place, its captions and its transcript, and the lists of audio and video; print page markers; which side of the text a floated image stands on; a table's row headers; the words that describe an equation; a code listing's language.
