@@ -31,7 +31,7 @@
     <item id="half-title" href="text/half-title.xhtml" media-type="application/xhtml+xml" sha256="0b72281d12d2e9911a0533e5268d6d0653cb213e4df7bf0ed8ea6c9093c294d5"/>
     <item id="series-page" href="text/series-page.xhtml" media-type="application/xhtml+xml" sha256="89d58daa977c0cacfbc089ffc1813970518314ca4a585323224f0c4c921ddb85"/>
     <item id="title-page" href="text/title-page.xhtml" media-type="application/xhtml+xml" sha256="a2c45d69b0f206918abf16da1959423bc63c308009ae2171cc9ec084c91d80ad"/>
-    <item id="copyright" href="text/copyright.xhtml" media-type="application/xhtml+xml" sha256="6889221208f263ce28b0c47abbf912f9e7fc9e2d4e3856b5c142357a90bdb58c"/>
+    <item id="copyright" href="text/copyright.xhtml" media-type="application/xhtml+xml" sha256="c693e51ce72244c2dca54905b3b10ebe594fe6aa88e9acb530bb4546b5b16a17"/>
     <item id="dedication" href="text/dedication.xhtml" media-type="application/xhtml+xml" sha256="2afaa2169095dd9668c8bfeb4c48c9d3658088a2ace004bb1a34eaecd13ec9da"/>
     <item id="epigraph-page" href="text/epigraph-page.xhtml" media-type="application/xhtml+xml" sha256="ddd41b7e447c517a824568a5c7c69c6bb988a4e49843284d9389b16f3572850a"/>
     <item id="endorsements" href="text/endorsements.xhtml" media-type="application/xhtml+xml" sha256="8a91bd33e8a81ef294d744944ae00a09dc5785de9867103a3a8617b84b8bcc60"/>
