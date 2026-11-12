@@ -47,3 +47,14 @@ bps.comment-ref =
 bps.revision.attributes =
   attribute bps:author { text }?,
   attribute bps:date { xsd:dateTime }?
+
+# Typesetting intent carried from the manuscript (docs/extensions.md §6): a forced break of the
+# page, the column or the section, with its type, and a tab. Each stands in the line where the
+# manuscript has it, empty. A rendering that has no use for a break leaves it out, and renders a
+# tab as a space.
+bps.break.kind = attribute kind { "next" | "odd" | "even" | "continuous" }?
+bps.hint =
+  element bps:page-break { bps.break.kind }
+  | element bps:column-break { bps.break.kind }
+  | element bps:section-break { bps.break.kind }
+  | element bps:tab { attribute align { "left" | "right" | "center" | "decimal" | "here" }? }

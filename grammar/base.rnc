@@ -297,6 +297,7 @@ inline.element =
   | m.math
   | bps.comment
   | bps.comment-ref
+  | bps.hint
   | element ins { attr.common, bps.revision.attributes, inline* }
   | element del { attr.common, bps.revision.attributes, inline* }
   | bps.house.inline
