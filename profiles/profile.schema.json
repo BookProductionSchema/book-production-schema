@@ -287,6 +287,43 @@
       ],
       "type": "object"
     },
+    "ContentsShape": {
+      "additionalProperties": false,
+      "description": "The contents' shape: how deep it lists, and which sections are the body, so that what comes\nbefore the body is front matter and what comes after it back matter.",
+      "properties": {
+        "body": {
+          "description": "The `epub:type`s of the sections the body is made of (`part`, `chapter`): the body runs\nfrom the first such section to the last.",
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "closing": {
+          "description": "The `epub:type`s of the sections that close the body when they follow its last section\nstraight after it (`conclusion`, `epilogue`, `afterword`).",
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "depth": {
+          "description": "How many levels of sections the contents lists: 1 is the top-level sections alone (a\npart's chapters are listed under it at any depth); 2 lists each one's sections too.",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
     "DeterminationPolicy": {
       "additionalProperties": false,
       "description": "How findings become a determination.",
@@ -354,6 +391,60 @@
       ],
       "type": "object"
     },
+    "Generated": {
+      "additionalProperties": false,
+      "description": "What generated matter is made of that is the house's to say (`docs/profile-format.md`\n§6.1). Every field is optional so that a child changes one and keeps the rest of its\nparent's: a resolved profile has the base's values wherever no house states its own.",
+      "properties": {
+        "contents": {
+          "$ref": "#/$defs/ContentsShape",
+          "description": "The contents' shape."
+        },
+        "index": {
+          "$ref": "#/$defs/IndexStyle",
+          "description": "The index's style."
+        },
+        "words": {
+          "$ref": "#/$defs/GeneratedWords",
+          "description": "The words a generated label is made of beside the profile's own names."
+        }
+      },
+      "type": "object"
+    },
+    "GeneratedWords": {
+      "additionalProperties": false,
+      "description": "The words of generated labels that are not the profile's names of its entries.",
+      "properties": {
+        "back": {
+          "description": "The link back from an endnote to its call (`↩`).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "back_to_note": {
+          "description": "Before a note's number, in the name of the link back to its call (`Back to note`).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "description_of": {
+          "description": "Before the name of what a long description describes (`Description of`).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "skip_the": {
+          "description": "Before the name of what a skip link skips (`Skip the`).",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
     "Grammar": {
       "additionalProperties": false,
       "description": "A house's own grammar: the hand-written `house.rnc` that replaces the base\ngrammar's include point (`bps.house.flow`, `bps.house.inline`) with the XHTML elements the\nhouse adds. The base names none; its `grammar/house.rnc` is the empty include point.",
@@ -419,6 +510,63 @@
         "required": {
           "description": "Whether the section must open with a heading; `false` admits one without demanding it.",
           "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "IndexSort": {
+      "description": "How an index's entries are ordered.",
+      "oneOf": [
+        {
+          "const": "letter-by-letter",
+          "description": "Spaces and punctuation ignored.",
+          "type": "string"
+        },
+        {
+          "const": "word-by-word",
+          "description": "Spaces significant, punctuation ignored.",
+          "type": "string"
+        }
+      ]
+    },
+    "IndexStyle": {
+      "additionalProperties": false,
+      "description": "An index's style (`docs/profile-format.md` §6.1).",
+      "properties": {
+        "ignored": {
+          "description": "The words a sub-entry sorts without when it begins with them (`of`, `the`).",
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "letter_heads": {
+          "description": "A letter head before each letter's entries, where the profile has an entry for one.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "run_in": {
+          "description": "Sub-entries run in after their main entry, not a list within it.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "sort": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/IndexSort"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The order of its entries."
         }
       },
       "type": "object"
@@ -1593,6 +1741,10 @@
         }
       ],
       "description": "The parent profile, if any."
+    },
+    "generated": {
+      "$ref": "#/$defs/Generated",
+      "description": "What generated matter is made of that is the house's to say: the words of generated\nlabels, the contents' shape and the index's style."
     },
     "grammar": {
       "$ref": "#/$defs/Grammar",

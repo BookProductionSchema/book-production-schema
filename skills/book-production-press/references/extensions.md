@@ -22,7 +22,17 @@ bps.attributes =
   attribute bps:key { xsd:NCName }?,
   attribute bps:number { text }?,
   attribute bps:ordinal { text }?,
-  attribute bps:scope { text }?
+  attribute bps:scope { text }?,
+  bps.layout.attributes
+
+# What a manuscript states of the print layout (docs/extensions.md §6): an image's drawn size
+# and the side it floats to, a table's columns' widths. Every length is in points.
+bps.length = xsd:token { pattern = "[0-9]+(\.[0-9]+)?pt" }
+bps.layout.attributes =
+  attribute bps:width { bps.length }?,
+  attribute bps:height { bps.length }?,
+  attribute bps:placement { "left" | "right" }?,
+  attribute bps:widths { list { bps.length+ } }?
 
 # Attributes of the root element: the vocabulary version and the manuscript a document came from.
 bps.root.attributes =

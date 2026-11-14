@@ -419,8 +419,8 @@ The parts of a book that `book-production-press 0.2.0` names: what each means, h
 |---|---|---|---|---|---|---|---|---|---|---|
 | image | An image: alt always; empty alt only when presentational; no title. | `img` |  |  |  |  |  |  |  |  |
 | image-inline | An image in the line of text. | `img.image-inline` |  |  |  |  |  |  |  |  |
-| image-left | An image floated left. | `img.image-left` |  |  |  |  |  |  |  |  |
-| image-right | An image floated right. | `img.image-right` |  |  |  |  |  |  |  |  |
+| image-left | An image floated left. | `img.image-left` |  |  |  |  | `bps:placement="left"` |  |  |  |
+| image-right | An image floated right. | `img.image-right` |  |  |  |  | `bps:placement="right"` |  |  |  |
 
 ## Tables
 
@@ -443,6 +443,10 @@ The parts of a book that `book-production-press 0.2.0` names: what each means, h
 
 | Name | What it is | Selector | Word style | InDesign style | `epub:type` | `role` | Attributes | Structure | Within | Levels |
 |---|---|---|---|---|---|---|---|---|---|---|
+| audio-figure | A sound recording with its caption, listed in the list of audio; the recording's transcript follows it inside the figure. | `figure.audio` | feature `Audio` | feature `Audio` |  |  |  | contains `audio-caption`; listed in `loa` |  |  |
+| audio-caption | The caption of a recording, with its label and number. | `figure.audio figcaption.caption` | `Audio Caption` | `Audio Caption` |  |  |  |  | `audio-figure` |  |
+| video-figure | A video with its caption, listed in the list of video; the video's transcript follows it inside the figure. | `figure.video` | feature `Video` | feature `Video` |  |  |  | contains `video-caption`; listed in `lov` |  |  |
+| video-caption | The caption of a video, with its label and number. | `figure.video figcaption.caption` | `Video Caption` | `Video Caption` |  |  |  |  | `video-figure` |  |
 | audio | A sound recording with the reading system's controls; its transcript follows it, named by aria-details, and the list of audio links it. | `audio` |  |  |  |  |  |  |  |  |
 | video | A video with the reading system's controls, a poster and captions; its transcript follows it, named by aria-details, and the list of video links it. | `video` |  |  |  |  |  |  |  |  |
 | media-track | A video's timed text track: WebVTT, kind captions, with srclang and label. | `track` |  |  |  |  |  |  |  |  |

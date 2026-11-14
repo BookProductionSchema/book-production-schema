@@ -8,6 +8,7 @@ An image floated left.
 |---|---|
 | Selector | `img.image-left` |
 | Kind | object |
+| `bps:placement` | `left` |
 | Code | `<image-left>` |
 | In a manuscript | the code `<image-left>` |
 

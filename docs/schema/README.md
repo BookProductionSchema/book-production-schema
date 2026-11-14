@@ -2,7 +2,7 @@
 
 # The schema of bps-base 0.4.0
 
-One page per entry of the vocabulary: its selector and attributes, how each tool spells its style, what it must contain, the rules that check it, its CSS and its content model. The profile's content address is `be7b629fe1b5a0bb4fc4cae1a936110c8d0be0e457a7f382e39f6cfc5f958048`.
+One page per entry of the vocabulary: its selector and attributes, how each tool spells its style, what it must contain, the rules that check it, its CSS and its content model. The profile's content address is `c68fd0cb37f3a874ab583101913709df1a3d8bb2fc47bf8cf89c7f5512f21e73`.
 
 ## Cover
 
@@ -433,6 +433,10 @@ One page per entry of the vocabulary: its selector and attributes, how each tool
 
 | Entry | Selector | Kind | Style |
 |---|---|---|---|
+| [audio-figure](audio-figure.md) | `figure.audio` | object |  |
+| [audio-caption](audio-caption.md) | `figure.audio figcaption.caption` | paragraph | `Audio Caption` |
+| [video-figure](video-figure.md) | `figure.video` | object |  |
+| [video-caption](video-caption.md) | `figure.video figcaption.caption` | paragraph | `Video Caption` |
 | [audio](audio.md) | `audio` | object |  |
 | [video](video.md) | `video` | object |  |
 | [media-track](media-track.md) | `track` | object |  |

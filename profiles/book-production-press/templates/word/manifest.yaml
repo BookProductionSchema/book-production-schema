@@ -688,6 +688,16 @@ styles:
   type: paragraph
   based_on: Normal
   entry: table-note
+- name: Audio Caption
+  type: paragraph
+  based_on: Normal
+  outline_level: 9
+  entry: audio-caption
+- name: Video Caption
+  type: paragraph
+  based_on: Normal
+  outline_level: 9
+  entry: video-caption
 - name: Block Equation
   type: paragraph
   based_on: Normal

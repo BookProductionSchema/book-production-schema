@@ -1034,6 +1034,26 @@
       <assert id="vocab.table-credits.attribute.role" role="failure" properties="citation.vocab.table-credits.attribute.role check.vocab.table-credits.attribute.role" test="contains-token(@role, &quot;doc-credits&quot;)">`table-credits` (figure.table p.credits) carries role `doc-credits`.</assert>
     </rule>
   </pattern>
+  <pattern id="pattern.vocab.audio-figure.required">
+    <rule context="h:figure[contains-token(@class, &quot;audio&quot;)]">
+      <assert id="vocab.audio-figure.required" role="failure" properties="citation.vocab.audio-figure.required check.vocab.audio-figure.required" test="exists(.//*[self::h:figcaption[contains-token(@class, &quot;caption&quot;)]])">`audio-figure` (figure.audio) holds `audio-caption`.</assert>
+    </rule>
+  </pattern>
+  <pattern id="pattern.vocab.audio-figure.nav">
+    <rule context="h:figure[contains-token(@class, &quot;audio&quot;)]">
+      <assert id="vocab.audio-figure.nav" role="failure" properties="citation.vocab.audio-figure.nav check.vocab.audio-figure.nav" test="exists(@id)">`audio-figure` (figure.audio) carries an id, for the `loa` list to point at.</assert>
+    </rule>
+  </pattern>
+  <pattern id="pattern.vocab.video-figure.required">
+    <rule context="h:figure[contains-token(@class, &quot;video&quot;)]">
+      <assert id="vocab.video-figure.required" role="failure" properties="citation.vocab.video-figure.required check.vocab.video-figure.required" test="exists(.//*[self::h:figcaption[contains-token(@class, &quot;caption&quot;)]])">`video-figure` (figure.video) holds `video-caption`.</assert>
+    </rule>
+  </pattern>
+  <pattern id="pattern.vocab.video-figure.nav">
+    <rule context="h:figure[contains-token(@class, &quot;video&quot;)]">
+      <assert id="vocab.video-figure.nav" role="failure" properties="citation.vocab.video-figure.nav check.vocab.video-figure.nav" test="exists(@id)">`video-figure` (figure.video) carries an id, for the `lov` list to point at.</assert>
+    </rule>
+  </pattern>
   <pattern id="pattern.av.audio.transcript">
     <rule context="h:audio">
       <assert id="av.audio.transcript" role="failure" properties="citation.av.audio.transcript" test="exists(@controls)  and (
@@ -1658,6 +1678,14 @@
     <property id="check.vocab.table-credits.attribute.epub-type" role="check">struct.semantics.required</property>
     <property id="citation.vocab.table-credits.attribute.role" role="citation">WAI-ARIA 1.2; DPUB-ARIA 1.1 §4</property>
     <property id="check.vocab.table-credits.attribute.role" role="check">struct.semantics.required</property>
+    <property id="citation.vocab.audio-figure.required" role="citation">Book Production Schema vocabulary (structure.required)</property>
+    <property id="check.vocab.audio-figure.required" role="check">struct.grammar</property>
+    <property id="citation.vocab.audio-figure.nav" role="citation">EPUB 3 Structural Semantics Vocabulary loi, lot; DAISY Knowledge Base navigation/toc</property>
+    <property id="check.vocab.audio-figure.nav" role="check">nav.loi-lot.required</property>
+    <property id="citation.vocab.video-figure.required" role="citation">Book Production Schema vocabulary (structure.required)</property>
+    <property id="check.vocab.video-figure.required" role="check">struct.grammar</property>
+    <property id="citation.vocab.video-figure.nav" role="citation">EPUB 3 Structural Semantics Vocabulary loi, lot; DAISY Knowledge Base navigation/toc</property>
+    <property id="check.vocab.video-figure.nav" role="check">nav.loi-lot.required</property>
     <property id="citation.av.audio.transcript" role="citation">WCAG 2.2 SC 1.2.1 (audio-only, prerecorded); EPUB 3.3 §3.2 (core media types)</property>
     <property id="citation.av.video.captions" role="citation">WCAG 2.2 SC 1.2.2 (captions, prerecorded), SC 1.2.3 (audio description or media alternative)</property>
     <property id="citation.av.transcript.pairing" role="citation">WCAG 2.2 SC 1.2.1, SC 1.2.3 (media alternative); WAI-ARIA 1.2 aria-details</property>

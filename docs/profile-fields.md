@@ -16,6 +16,7 @@ A house profile as authored (before `extends` resolution).
 | `conditions` | list of [ConditionToken](#conditiontoken) |  | The conditions vocabulary: whole tokens, never substrings. |
 | `description` | string |  | Plain-language description. |
 | `extends` | [Extends](#extends) |  | The parent profile, if any. |
+| `generated` | [Generated](#generated) |  | What generated matter is made of that is the house's to say: the words of generated labels, the contents' shape and the index's style. |
 | `grammar` | [Grammar](#grammar) |  | The house's own grammar: its `house.rnc`, which replaces the base's include point. |
 | `layers` | list of [LayerRef](#layerref) |  | Layers applied in order between the parent and this profile's own sections: a certifier's rules, or any shared fragment, each a profile file with no `extends` of its own. Empty after resolution. |
 | `metadata_patches` | list of [MetadataPatch](#metadatapatch) |  | Field-level changes to the parent's metadata rules, by id. Empty after resolution. |
@@ -123,6 +124,16 @@ One token in the conditions vocabulary.
 | `kind` | [ConditionKind](#conditionkind) | yes | What kind of condition it is. |
 | `name` | string | yes | The token, matched whole. |
 
+## ContentsShape
+
+The contents' shape: how deep it lists, and which sections are the body, so that what comes before the body is front matter and what comes after it back matter.
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `body` | list of string |  | The `epub:type`s of the sections the body is made of (`part`, `chapter`): the body runs from the first such section to the last. |
+| `closing` | list of string |  | The `epub:type`s of the sections that close the body when they follow its last section straight after it (`conclusion`, `epilogue`, `afterword`). |
+| `depth` | integer |  | How many levels of sections the contents lists: 1 is the top-level sections alone (a part's chapters are listed under it at any depth); 2 lists each one's sections too. |
+
 ## DeterminationPolicy
 
 How findings become a determination.
@@ -151,6 +162,27 @@ A file the profile names by path and, when pinned, by hash.
 | `path` | string | yes | Path in the standard repository. |
 | `sha256` | string |  | SHA-256 of the file, hex, when pinned. |
 
+## Generated
+
+What generated matter is made of that is the house's to say (`docs/profile-format.md` §6.1). Every field is optional so that a child changes one and keeps the rest of its parent's: a resolved profile has the base's values wherever no house states its own.
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `contents` | [ContentsShape](#contentsshape) |  | The contents' shape. |
+| `index` | [IndexStyle](#indexstyle) |  | The index's style. |
+| `words` | [GeneratedWords](#generatedwords) |  | The words a generated label is made of beside the profile's own names. |
+
+## GeneratedWords
+
+The words of generated labels that are not the profile's names of its entries.
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `back` | string |  | The link back from an endnote to its call (`↩`). |
+| `back_to_note` | string |  | Before a note's number, in the name of the link back to its call (`Back to note`). |
+| `description_of` | string |  | Before the name of what a long description describes (`Description of`). |
+| `skip_the` | string |  | Before the name of what a skip link skips (`Skip the`). |
+
 ## Grammar
 
 A house's own grammar: the hand-written `house.rnc` that replaces the base grammar's include point (`bps.house.flow`, `bps.house.inline`) with the XHTML elements the house adds. The base names none; its `grammar/house.rnc` is the empty include point.
@@ -178,6 +210,26 @@ A section's heading: whether it is required, and the `heading` entries it may be
 |---|---|---|---|
 | `allowed` | list of string |  | The `heading` entries the heading may be. |
 | `required` | boolean |  | Whether the section must open with a heading; `false` admits one without demanding it. |
+
+## IndexSort
+
+How an index's entries are ordered.
+
+| Form | Meaning |
+|---|---|
+| `letter-by-letter` | Spaces and punctuation ignored. |
+| `word-by-word` | Spaces significant, punctuation ignored. |
+
+## IndexStyle
+
+An index's style (`docs/profile-format.md` §6.1).
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `ignored` | list of string |  | The words a sub-entry sorts without when it begins with them (`of`, `the`). |
+| `letter_heads` | boolean |  | A letter head before each letter's entries, where the profile has an entry for one. |
+| `run_in` | boolean |  | Sub-entries run in after their main entry, not a list within it. |
+| `sort` | [IndexSort](#indexsort) |  | The order of its entries. |
 
 ## IsbnPolicy
 

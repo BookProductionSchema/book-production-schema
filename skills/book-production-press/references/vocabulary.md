@@ -441,6 +441,10 @@ Every part of a book the profile names. **Selector** is how it is written in a c
 
 | Name | Selector | Meaning | Word | Code | Within | What it is |
 |---|---|---|---|---|---|---|
+| audio-figure | `figure.audio` |  | the code `<audio-figure>`, or its members' styles (`Audio Caption`) | `<audio-figure>` |  | A sound recording with its caption, listed in the list of audio; the recording's transcript follows it inside the figure. |
+| audio-caption | `figure.audio figcaption.caption` |  | `Audio Caption` |  | `audio-figure` | The caption of a recording, with its label and number. |
+| video-figure | `figure.video` |  | the code `<video-figure>`, or its members' styles (`Video Caption`) | `<video-figure>` |  | A video with its caption, listed in the list of video; the video's transcript follows it inside the figure. |
+| video-caption | `figure.video figcaption.caption` |  | `Video Caption` |  | `video-figure` | The caption of a video, with its label and number. |
 | audio | `audio` |  | the code `<audio>` | `<audio>` |  | A sound recording with the reading system's controls; its transcript follows it, named by aria-details, and the list of audio links it. |
 | video | `video` |  | the code `<video>` | `<video>` |  | A video with the reading system's controls, a poster and captions; its transcript follows it, named by aria-details, and the list of video links it. |
 | media-track | `track` |  | the code `<media-track>` | `<media-track>` |  | A video's timed text track: WebVTT, kind captions, with srclang and label. |

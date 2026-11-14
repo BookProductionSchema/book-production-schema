@@ -1419,11 +1419,11 @@ vocabulary:
 - name: image-left
   kind: object
   description: An image floated left.
-  xhtml: {element: img, class: image-left}
+  xhtml: {element: img, class: image-left, 'bps:placement': left}
 - name: image-right
   kind: object
   description: An image floated right.
-  xhtml: {element: img, class: image-right}
+  xhtml: {element: img, class: image-right, 'bps:placement': right}
 # -- Tables --
 - name: table-skip
   kind: paragraph
@@ -1508,6 +1508,38 @@ vocabulary:
   xhtml: {element: p, class: note}
   style: {role: Note}
 # -- Audio and Video --
+- name: audio-figure
+  kind: object
+  description: >-
+    A sound recording with its caption, listed in the list of audio; the recording's
+    transcript follows it inside the figure.
+  style: {feature: Audio}
+  xhtml: {element: figure, class: audio}
+  structure:
+    required: [audio-caption]
+    nav: loa
+- name: audio-caption
+  kind: paragraph
+  within: audio-figure
+  description: The caption of a recording, with its label and number.
+  xhtml: {element: figcaption, class: caption}
+  style: {role: Caption, outline_level: 9}
+- name: video-figure
+  kind: object
+  description: >-
+    A video with its caption, listed in the list of video; the video's transcript follows
+    it inside the figure.
+  style: {feature: Video}
+  xhtml: {element: figure, class: video}
+  structure:
+    required: [video-caption]
+    nav: lov
+- name: video-caption
+  kind: paragraph
+  within: video-figure
+  description: The caption of a video, with its label and number.
+  xhtml: {element: figcaption, class: caption}
+  style: {role: Caption, outline_level: 9}
 - name: audio
   kind: object
   description: >-
@@ -1781,6 +1813,40 @@ templates:
     - style: Subscript
       windows: Ctrl+=
       mac: Cmd+=
+generated:
+  words:
+    back_to_note: Back to note
+    back: "\u21A9"
+    skip_the: Skip the
+    description_of: Description of
+  contents:
+    depth: 1
+    body:
+    - part
+    - chapter
+    closing:
+    - conclusion
+    - epilogue
+    - afterword
+  index:
+    sort: letter-by-letter
+    run_in: false
+    letter_heads: true
+    ignored:
+    - a
+    - an
+    - the
+    - and
+    - or
+    - of
+    - in
+    - on
+    - for
+    - to
+    - with
+    - by
+    - at
+    - as
 targets:
 - name: epub
   path: targets/epub.yaml

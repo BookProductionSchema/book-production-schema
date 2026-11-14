@@ -78,6 +78,8 @@ A group (paragraphs held together, with no place in the outline and no heading) 
 | `<figure>` | `figure.figure` | `Figure Caption`, `Figure Media`, `Figure Alt`, `Figure Credits`, `Figure Note` |  | anywhere |
 | `<long-description>` | `details` | `Long Description Text` |  | anywhere |
 | `<table-figure>` | `figure.table` | `Table Caption`, `Table Head`, `Table Subhead`, `Table Text`, `Table Credits`, `Table Note` |  | anywhere |
+| `<audio-figure>` | `figure.audio` | `Audio Caption` |  | anywhere |
+| `<video-figure>` | `figure.video` | `Video Caption` |  | anywhere |
 | `<listing>` | `figure.listing` | `Listing Caption` |  | anywhere |
 | `<specification-excerpt>` | `blockquote.specification` | `Specification Text` | `cite` (any value), `aria-label` or `aria-labelledby` | anywhere |
 
@@ -149,6 +151,8 @@ Each paragraph styled with one of these becomes the element and class given, ins
 | `Table Text` | `p.text` | `figure.table` |  |
 | `Table Credits` | `p.credits` | `figure.table` | `epub:type="credits"`, `role="doc-credits"` |
 | `Table Note` | `p.note` | `figure.table` |  |
+| `Audio Caption` | `figcaption.caption` | `figure.audio` |  |
+| `Video Caption` | `figcaption.caption` | `figure.video` |  |
 | `Block Equation` | `p.block-equation` |  |  |
 | `Code Listing` | `pre.code-listing` |  |  |
 | `Listing Caption` | `figcaption.caption` | `figure.listing` |  |
@@ -240,8 +244,8 @@ A list is a run of paragraphs in the list's level styles. Each paragraph is a `l
 | a contents field (`TOC`), an index field (`INDEX`) | nothing of what Word last showed: the contents and the index are generated again (section 8) |
 | a `SEQ`, `STYLEREF`, `DATE`, `TIME` or `DOCPROPERTY` field | the text Word last showed |
 | any other field | the text Word last showed, and `ingest.word.field-unsupported` |
-| a table | `table` with `thead` for its header rows, `colspan` and `rowspan` from its merged cells, each cell's paragraphs by their styles, and its caption paragraph with it in the table's figure. Column widths are not carried, and a row's header cell is not marked: Word marks header rows only |
-| a picture | `img` under a name that is the hash of its bytes, with its description as `alt`; which image entry it is follows from its place (a cover's, one alone in its paragraph, one in a line of text). A floating picture is carried in the line. A VML or legacy picture is not converted (`ingest.word.legacy-picture`) |
+| a table | `table` with `thead` for its header rows, `colspan` and `rowspan` from its merged cells, each cell's paragraphs by their styles, and its caption paragraph with it in the table's figure. A table laid out at fixed widths states its columns' widths for print (`bps:widths`, in points); one fitted to its contents states none. A row's header cell is not marked: Word marks header rows only |
+| a picture | `img` under a name that is the hash of its bytes, with its description as `alt`; which image entry it is follows from its place (a cover's, one alone in its paragraph, one in a line of text). A picture drawn at a size other than its own states that size for print (`bps:width`, `bps:height`, in points). A floating picture aligned to the left or the right of the column states that side (`bps:placement`) and is the image entry that states the same placement; one placed any other way is carried in the line. A VML or legacy picture is not converted (`ingest.word.legacy-picture`) |
 | a text box, a shape, a chart | not converted (`ingest.word.alternate-content`); its text is carried where a fallback holds any |
 | the numbering format of footnotes and endnotes | the format of the notes' marks, which are generated (section 8) |
 
@@ -261,7 +265,7 @@ Each finding names a style, a field or a construct, with a count where the thing
 | `ingest.word.alternate-content` | a text box, a shape, a chart | warning |
 | `ingest.word.equation-unsupported` | an equation construct outside the subset converted to MathML, by name | warning |
 | `ingest.word.ignored-part` | a part that is not read: headers, footers, note separators, the document's default formatting; and the contents or index Word last generated | notice |
-| `ingest.word.ignored-property` | a property with no place in the package: tab stop definitions, a table's column widths, a floating picture's position | notice |
+| `ingest.word.ignored-property` | a property with no place in the package: tab stop definitions, the position of a floating picture aligned to neither side of the column | notice |
 | `ingest.revision.unresolved` | tracked changes or comments remain, with their counts | notice |
 
 The converter's output is then validated like any package: the grammar, the Schematron generated from the profile, and the package check. A package that does not validate is not built from.
@@ -279,12 +283,12 @@ A manuscript says what each paragraph is. The rest of a package is settled by ru
 **What is generated is never typed, and what is typed of it is not kept.** A manuscript carries the heading of its contents, of each list and of its index, and nothing under them.
 
 - *Numbers.* A section's number is read from its number line (its last word the ordinal, the rest the label) and written into its title for a reader who hears the title. A caption's label is its object's feature in the profile and its ordinal its count within the nearest numbered section (`Figure 1.1`). A note's mark is its place, in the format the manuscript's notes are numbered in. A cross-reference's text is filled from its target.
-- *The contents* lists every top-level section that follows it and has a heading: a part's item holds the chapters that follow the part; a numbered section's item gives its label, ordinal and title, a chapter's its ordinal and title; a section's author lines follow its link.
-- *The lists* of figures and of tables list every such object by its caption.
-- *The index* is compiled from its entries: one anchor where entries were marked together, entries nested by level and sorted letter by letter or word by word, each located by the label of the numbered object or section its anchor is in until the book has pages, and a cross-reference linked to the entry it names.
+- *The contents* lists every top-level section that follows it and has a heading, to the depth the profile's `generated.contents` states: a part's item holds the chapters that follow the part; a numbered section's item gives its label, ordinal and title, a chapter's its ordinal and title; a section's author lines follow its link.
+- *The lists* of figures, tables, audio and video list every such object by its caption.
+- *The index* is compiled from its entries: one anchor where entries were marked together, entries nested by level and sorted as the profile's `generated.index` states, each located by the label of the numbered object or section its anchor is in until the book has pages, and a cross-reference linked to the entry it names.
 
 **The package.** One content document for each top-level section, in reading order, named by the section's entry (numbered where an entry repeats). A link to a unit in another document names that document. A document's title is the profile's fixed text for its section, else its heading, else its label, else the paragraph that names it. Every section, box and listed object has an `id`, the same on every run: an `id` the manuscript carries (a bookmark's name) is kept, and any other is made from the document's name and the unit's place in it, never from its text. Each document's head states the manuscript it came from, by name and hash, and the converter that wrote it.
 
 **The book's metadata is not the manuscript's.** It is given with the manuscript, in the terms of the package's control file, and nothing of Word's document properties supplies it.
 
-**What a Word manuscript does not carry**, and a package made from one therefore lacks until production supplies it: a recording or a video, the words shown in its place, its captions and its transcript, and the lists of audio and video; print page markers; which side of the text a floated image stands on; a table's row headers; the words that describe an equation; a code listing's language.
+**What a Word manuscript does not carry**, and a package made from one therefore lacks until production supplies it: a recording or a video, the words shown in its place, its captions and its transcript, and the lists of audio and video; print page markers; a table's row headers; the words that describe an equation; a code listing's language.

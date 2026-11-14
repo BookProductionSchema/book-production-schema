@@ -29,6 +29,7 @@ grammar: { … }                   # §5: a house's own grammar file
 stylesheets: { … }               # §5
 templates: { … }                 # §5
 targets: [ … ]                   # §6
+generated: { … }                 # §6.1: the words of generated labels, the contents' shape, the index's style
 conditions: [ … ]                # §6
 value_sets: { … }                # §6: named sets of attribute values, each with its citation
 namespaces: { … }                # §5: prefix to namespace, for the grammar, the vocabulary and the assertions
@@ -154,6 +155,8 @@ The entry's `within` is not a placement constraint: where an entry may sit is st
 | `true` | the attribute is present, with any value | `cite: true` on a quotation that must say where it is from |
 
 A literal that contains a character the regular expression syntax reserves is escaped, so a media type is written `image/svg\+xml`; the base has few such values. Four attributes are token lists in XHTML, `class`, `epub:type`, `role` and `bps:cond`, and a requirement on one of them is read per token: a string means a token matches it, a list means at least one token matches one of them, and a set means every token is in the set.
+
+An extension attribute other than `bps:cond` (`bps:placement` on the base's floated images) is the package's alone: the tooling writes it, a rendering removes it, and so it is no Schematron requirement. It says which entry an element is where the extension decides it: a floated image is the entry whose `bps:placement` names its side. The grammar holds the extension's values wherever it is present ([`extensions.md`](extensions.md) §6).
 
 A value set is a named, cited vocabulary of attribute values declared once at the top level, such as the base's `language`, `epub-type` and `dpub-role` (see §6). `lang` and `xml:lang` are never `true`: a language attribute must hold a language tag, so the base writes them as `{ set: language }`.
 
@@ -431,6 +434,36 @@ A target is a vendor rendering target the house produces, pointing at the target
 
 **Value sets.** A value set is a vocabulary of attribute values kept somewhere else, a language code, a structural semantic, an ARIA role, declared once by name so that an entry constrains an attribute to it (`lang: { set: language }`, §3.3) rather than copying the list. Each set carries the citation of the vocabulary it comes from and either its `values`, when the vocabulary is closed, or a `pattern`, a regular expression the whole value must match, when it is open and only its form can be checked. The base declares `language`, `epub-type` and `dpub-role`. `lang` is the reason for the form: a language attribute with a value that is not a language tag is wrong, and the set catches it with the same test the metadata policy applies to `dc:language` (§4). A profile's `conditions` are a value set under that name without being declared twice, so `bps:cond: { set: conditions }` holds every token to the conditions the profile defines. A set's name is unique in the resolved profile; a house adds a set or replaces one whole (§8); and an entry that names a set the resolved profile lacks is an error.
 
+### 6.1 Generated matter
+
+Some of what a book carries is never typed: the contents, an index, the link back from a note, the link that skips a table, the summary of a long description. What it lists comes from the book, and how it reads is the house's, stated here so that no tool supplies it:
+
+```yaml
+generated:
+  words:                        # the words of generated labels beside the entries' own names
+    back_to_note: Back to note  # before a note's number, naming the link back to its call
+    back: "\u21A9"              # the link back from a note: ↩
+    skip_the: Skip the          # before what a skip link skips: "Skip the table"
+    description_of: Description of   # before what a long description describes
+  contents:
+    depth: 1                    # 1: the top-level sections; 2: each one's own sections too
+    body: [part, chapter]       # the epub:types the body is made of
+    closing: [conclusion, epilogue, afterword]   # types that close the body straight after it
+  index:
+    sort: letter-by-letter      # or word-by-word
+    run_in: false               # sub-entries in a list within the entry, or run in after it
+    letter_heads: true          # a head before each letter's entries
+    ignored: [a, an, the, of, …]   # the words a sub-entry sorts without when it begins with them
+```
+
+**Words** are the house's language for what a generated label says beside the profile's names: a label made from an entry (`Figure 1.1`) takes the entry's name, and these take the rest.
+
+**The contents** lists the top-level sections that follow it, and a part's chapters under the part whatever the depth. At a `depth` of 2 each section's own sections are listed under it, and so on down. A section before the first of a `body` type is front matter, and one after the last, past any of a `closing` type straight after it, is back matter; each kind is listed with its own item entry where the profile has one (`toc-front`, `toc-back`, `toc-part`).
+
+**The index** is sorted letter by letter (spaces and punctuation ignored) or word by word (spaces kept), on the sort key an entry gives where it gives one; a sub-entry sorts without the `ignored` words it begins with. Run in, the sub-entries follow the main entry after a colon, parted by semicolons; otherwise they are a list within it.
+
+Each field merges on its own under `extends` (§8): a house that states `index.sort` keeps the rest of its parent's section. The base states every field.
+
 ## 7. What is not in the profile
 
 Three things a reader might look for here live elsewhere, each with the thing it governs:
@@ -472,6 +505,7 @@ Resolution merges the child over the resolved parent, section by section:
 | `stylesheets.house`, `.vendor` | the child's when set, else the parent's |
 | `templates.word`, `.indesign` | the file (path and hash) is the child's when set, else the parent's; `shortcuts` merge by style and `macros` by name, the child's replacing the parent's of the same key, and `extra_styles` is the union, so a house keeps the base's shortcuts and adds its own |
 | `targets`, `conditions` | by `name`: a child entry replaces the parent's, else is added |
+| `generated` | field by field: each field the child states replaces the parent's (a list whole), and the rest are the parent's |
 | `assertions` (profile level) | by `id`, as vocabulary entries; an entry's assertions travel with the entry |
 | `value_sets` | by name; a child's set replaces the parent's whole, and a set named `null` is removed, which is an error while any entry still names it |
 | `namespaces` | by prefix; a child adds prefixes and may not rebind or remove one of the base's, nor remove one that anything in the resolved profile still uses |
@@ -608,4 +642,7 @@ The determination is a function of every finding of the audit (the validator's, 
 | `templates.{word,indesign}.{path,sha256,extra_styles,shortcuts,macros}` | string, string, lists | `path` | §5 |
 | `targets[].{name,path,version}` | string | `name`, `path` | §6 |
 | `conditions[].{name,kind,description}` | string, enum, string | `name`, `kind` | §6 |
+| `generated.words.{back_to_note,back,skip_the,description_of}` | string | no; the base states each | §6.1 |
+| `generated.contents.{depth,body,closing}` | integer, list of `epub:type`s, list of `epub:type`s | no; the base states each | §6.1 |
+| `generated.index.{sort,run_in,letter_heads,ignored}` | enum, boolean, boolean, list of strings | no; the base states each | §6.1 |
 | `layers[].{name,path,hash}` | string | `name` and `path` or `hash` or both | §8 |

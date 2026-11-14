@@ -8,6 +8,7 @@ An image floated right.
 |---|---|
 | Selector | `img.image-right` |
 | Kind | object |
+| `bps:placement` | `right` |
 | Code | `<image-right>` |
 | In a manuscript | the code `<image-right>` |
 

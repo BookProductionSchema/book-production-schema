@@ -43,7 +43,7 @@ A content document is XHTML with its document-level metadata in `head` (`title`,
 | Part | What it holds |
 |---|---|
 | `metadata` | Dublin Core elements, `meta` properties and `link`s, as in EPUB 3.3; governed by the profile's metadata policy (`profile-format.md` §4), the same policy the audit applies to the built OPF, so a finding about metadata is the same finding before and after the build |
-| `profile` | the profile the package was authored under: its name and version, and its content address once released |
+| `profile` | the profile the package was authored under: its name and version, its content address once released, and `edition`, the edition of the house's this book is, where the house has editions: one of the profile's conditions of kind `edition`. A rendering declares the book's edition beside its medium, so what is conditioned on that edition is in it, and another edition's content is not (`extensions.md` §3.1) |
 | `manifest` | every file of the package except the control file, each with an id, a path relative to the package root, a media type and the SHA-256 of its bytes |
 | `spine` | the content documents in reading order, by manifest id; an included document is in the manifest and not in the spine |
 

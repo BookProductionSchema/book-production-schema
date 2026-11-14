@@ -54,13 +54,15 @@ link =
     empty
   }
 
-# The profile the package was authored under: its name and version, and its content address
-# once the package is released (written by the tooling, never by hand).
+# The profile the package was authored under: its name and version, its content address once
+# the package is released (written by the tooling, never by hand), and the edition of the
+# house's the book is, one of the profile's conditions of kind edition.
 profile =
   element profile {
     attribute name { text },
     attribute version { text },
     attribute hash { hash }?,
+    attribute edition { xsd:NCName }?,
     empty
   }
 

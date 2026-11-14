@@ -380,6 +380,15 @@ A section (a chapter, a box) opens with the style of its heading, `Chapter Title
 | `Table Credits` | The credit line of a table. |
 | `Table Note` | A note under a table. |
 
+### Audio and Video
+
+| Use | For |
+|---|---|
+| the code `<audio-figure>`, or the styles spelled `Audio …` | A sound recording with its caption, listed in the list of audio; the recording's transcript follows it inside the figure. |
+| `Audio Caption` | The caption of a recording, with its label and number. |
+| the code `<video-figure>`, or the styles spelled `Video …` | A video with its caption, listed in the list of video; the video's transcript follows it inside the figure. |
+| `Video Caption` | The caption of a video, with its label and number. |
+
 ### Equations
 
 | Use | For |
