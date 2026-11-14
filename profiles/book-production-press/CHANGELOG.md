@@ -4,6 +4,7 @@
 
 The house complete, for its one title, the exemplar.
 
+- **The specimen's package** (14 November 2026, M4A-S18: the base's generated section, the recording and the video in their captioned figures, the table's columns' widths and the floated images' placement; and the title is the house's first edition, `edition-1`, so its EPUB carries the edition statement its copyright page conditions on it): its hash is `0621e81d0fa0f69bc3a30a49c3d38454bd5777b4574380cccbbd17a000cc928a`.
 - **The specimen's package** (13 November 2026, M4A-S10: the block equation stands alone in its paragraph with no label, since Word makes a displayed equation that shares its paragraph with text inline when it saves the file): its hash is `eaa06cf300971bde4b8d6cd8a4f9d3892e96d4728d57279891bb43b9c015e4cc`.
 - **The specimen's package** (12 November 2026, M4A-S17: the package is as it was but for its build stamp; the conversion specification states what a converter settles that no style does): its hash is `9a852dd1682b84b7736662252f4d2c6e34044d72b358aef1848a781fb4e0f368`.
 - **The specimen's package** (12 November 2026, M4A-S11: the manuscript leaves the lists of audio and video out with the recordings they list, so a converted package has no list's title with nothing under it; the package is as it was but for its build stamp): its hash is `82f20b4f369bb5c51b060dc3a565f0260fb0f12d052b5a292f1f5aefce524cd8`.

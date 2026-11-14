@@ -25,13 +25,13 @@
     <meta property="schema:accessibilitySummary">This publication meets EPUB Accessibility 1.1 and WCAG 2.2 Level AA. It has a table of contents, a page list, structured headings and landmarks; every image has alternative text, and the complex ones a long description; every recording has a transcript and every video captions. It contains no hazards.</meta>
     <meta property="dcterms:conformsTo">EPUB Accessibility 1.1 - WCAG 2.2 Level AA</meta>
   </metadata>
-  <profile name="book-production-press" version="0.2.0"/>
+  <profile name="book-production-press" version="0.2.0" edition="edition-1"/>
   <manifest>
     <item id="cover" href="text/cover.xhtml" media-type="application/xhtml+xml" sha256="73267a5bdd76a12608926810034a9f74ce18feccf1b937da8dbb277b0c0eba58"/>
     <item id="half-title" href="text/half-title.xhtml" media-type="application/xhtml+xml" sha256="0b72281d12d2e9911a0533e5268d6d0653cb213e4df7bf0ed8ea6c9093c294d5"/>
     <item id="series-page" href="text/series-page.xhtml" media-type="application/xhtml+xml" sha256="89d58daa977c0cacfbc089ffc1813970518314ca4a585323224f0c4c921ddb85"/>
     <item id="title-page" href="text/title-page.xhtml" media-type="application/xhtml+xml" sha256="a2c45d69b0f206918abf16da1959423bc63c308009ae2171cc9ec084c91d80ad"/>
-    <item id="copyright" href="text/copyright.xhtml" media-type="application/xhtml+xml" sha256="9417b823612aea62e6687dafa114362e3d82d256fefd3d824bc2cbd5fa7bfe64"/>
+    <item id="copyright" href="text/copyright.xhtml" media-type="application/xhtml+xml" sha256="ab6267463d88fdd947485da357817508271ce4c8173abee1ef3256dad2881ef2"/>
     <item id="dedication" href="text/dedication.xhtml" media-type="application/xhtml+xml" sha256="2afaa2169095dd9668c8bfeb4c48c9d3658088a2ace004bb1a34eaecd13ec9da"/>
     <item id="epigraph-page" href="text/epigraph-page.xhtml" media-type="application/xhtml+xml" sha256="ddd41b7e447c517a824568a5c7c69c6bb988a4e49843284d9389b16f3572850a"/>
     <item id="endorsements" href="text/endorsements.xhtml" media-type="application/xhtml+xml" sha256="8a91bd33e8a81ef294d744944ae00a09dc5785de9867103a3a8617b84b8bcc60"/>
@@ -46,9 +46,9 @@
     <item id="chronology" href="text/chronology.xhtml" media-type="application/xhtml+xml" sha256="f2f0303ef77e7c83130c3989381bea0b5d1fb133e1d97642b9d10fc13b5dc097"/>
     <item id="front-matter" href="text/front-matter.xhtml" media-type="application/xhtml+xml" sha256="ab44967df8cb238456116890926f4880f70939d61f24bf5fc69e283780cfd966"/>
     <item id="part-1" href="text/part-1.xhtml" media-type="application/xhtml+xml" sha256="0afd1180ea5595bd02c71e59e84a85272a559e80fc7c44f1644d7c96a5cd1481"/>
-    <item id="ch01-section" href="text/ch01-section.xhtml" media-type="application/xhtml+xml" sha256="01586294c5a29e8e4bba9711935c806c516f395b29912d776c4aa80e8b4bb115"/>
+    <item id="ch01-section" href="text/ch01-section.xhtml" media-type="application/xhtml+xml" sha256="f61c3d5bf9bc55175a6f248f8ae1f35caf598dc57cc962a7b1c85ed687ed6be3"/>
     <item id="ch01" href="text/ch01.xhtml" media-type="application/xhtml+xml" sha256="4be51283ebc50d80d832746fc799ecbab33a95b2117adcf59cf9877c6173ee95"/>
-    <item id="ch02" href="text/ch02.xhtml" media-type="application/xhtml+xml" sha256="031cbdadf72e0b99c0ccbf04f369fc62554d3a5225c689548d7e6e279f1fed36"/>
+    <item id="ch02" href="text/ch02.xhtml" media-type="application/xhtml+xml" sha256="951999be9507a024529a2564ed14dbecc9da39b57f7f6de9318b3712d323a49d"/>
     <item id="ch03" href="text/ch03.xhtml" media-type="application/xhtml+xml" sha256="b3b0c00474d8b401cf1efd73b2e07e4bbd5c2c48b58f3acaeab9a55460aebecf"/>
     <item id="part-2" href="text/part-2.xhtml" media-type="application/xhtml+xml" sha256="781678ecff675767a6b652257cc59e5010121e0af40323b69b77d29a60ffe2dc"/>
     <item id="ch04" href="text/ch04.xhtml" media-type="application/xhtml+xml" sha256="cef504d5f209b2c9a6c87177f7c0275103dc8f83819c95d861f0f87babc87a71"/>
