@@ -4,6 +4,7 @@
 
 The house complete, for its one title, the exemplar.
 
+- **The specimen's package** (13 November 2026, M4A-S10: the block equation stands alone in its paragraph with no label, since Word makes a displayed equation that shares its paragraph with text inline when it saves the file): its hash is `eaa06cf300971bde4b8d6cd8a4f9d3892e96d4728d57279891bb43b9c015e4cc`.
 - **The specimen's package** (12 November 2026, M4A-S17: the package is as it was but for its build stamp; the conversion specification states what a converter settles that no style does): its hash is `9a852dd1682b84b7736662252f4d2c6e34044d72b358aef1848a781fb4e0f368`.
 - **The specimen's package** (12 November 2026, M4A-S11: the manuscript leaves the lists of audio and video out with the recordings they list, so a converted package has no list's title with nothing under it; the package is as it was but for its build stamp): its hash is `82f20b4f369bb5c51b060dc3a565f0260fb0f12d052b5a292f1f5aefce524cd8`.
 - **The specimen's package** (12 November 2026, M4A-S10: written as its manuscript brings it back. An index term's anchor stands at the end of the paragraph it is marked in, a row's header cell holds a paragraph as every cell does, the cover image has no id of its own, a column's paragraph is the section's text entry, and an item's nested list follows its words with no space between): its hash is `a56eaee5449ec04d24fb2f578e982a510b97d075ae20b8cb00ccda936ba8e345`.

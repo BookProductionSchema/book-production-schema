@@ -4,6 +4,7 @@
 
 What the lists of audio and video list, and the rest of the check catalogue that can be audited on an EPUB.
 
+- **The specimen's package** (13 November 2026, M4A-S10: the block equation stands alone in its paragraph with no label, since Word makes a displayed equation that shares its paragraph with text inline when it saves the file): its hash is `dff2a267d2839325c670cc960ede140dd7d5e3374c85fb702a8b31da047a7c03`.
 - **The specimen's package** (12 November 2026, M4A-S17: the package is as it was but for its build stamp; the conversion specification states what a converter settles that no style does): its hash is `f5d2d788860f466b8d03dab1d5e31879325b82d419183610014a6b5f2332f674`.
 - **The specimen's package** (12 November 2026, M4A-S11: the manuscript leaves the lists of audio and video out with the recordings they list, so a converted package has no list's title with nothing under it; the package is as it was but for its build stamp): its hash is `bbcab5114730b9904d563773daa5c6e16f07cd022a210959534c5e53a6afa90a`.
 - **The specimen's package** (12 November 2026, M4A-S10: written as its manuscript brings it back. An index term's anchor stands at the end of the paragraph it is marked in, a row's header cell holds a paragraph as every cell does, the cover image has no id of its own, a column's paragraph is the section's text entry, and an item's nested list follows its words with no space between): its hash is `627cdae651aeca9c9f82791178923096bc9a1d0394f45950539858bf5c3bc64e`.
