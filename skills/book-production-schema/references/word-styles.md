@@ -277,4 +277,6 @@ A manuscript says what each paragraph is. The rest of a package is settled by ru
 
 **The book's metadata is not the manuscript's.** It is given with the manuscript, in the terms of the package's control file, and nothing of Word's document properties supplies it.
 
+**The cover may be given with the manuscript.** A cover has no style: in a manuscript it is a section code around a picture. A house whose manuscripts take no codes gives the cover with the manuscript instead, as it gives the metadata: its image, and its description, which becomes the image's text alternative. The cover's document is then written from them, first in the reading order: the profile's cover section, holding its image. A manuscript that carries its own cover keeps it. A book whose manuscript carries no cover and which is given none is made without one, and the conversion says so (`ingest.cover.missing`, a warning); what a book with no cover is, the audit's cover checks judge.
+
 **What a Word manuscript does not carry**, and a package made from one therefore lacks until production supplies it: a recording or a video, the words shown in its place, its captions and its transcript, and the lists of audio and video; print page markers; a table's row headers; the words that describe an equation; a code listing's language.

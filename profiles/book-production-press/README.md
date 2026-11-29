@@ -49,10 +49,15 @@ These are the rules the house's patches state, in sentences. A rule cites the he
 - The accessibility summary is the house's own sentence, exactly: "This publication meets EPUB Accessibility 1.1 and WCAG 2.2 Level AA. It has a table of contents, a page list, structured headings and landmarks; every image has alternative text, and the complex ones a long description; every recording has a transcript and every video captions. It contains no hazards."
 - The accessibility hazard is `none`. The house certifies through the audit's record, so it states no `a11y:certifiedBy`.
 
+### The specimen and the cover
+
+- The house's specimen is the plain form (`specimen.form: plain`): the demonstration title, a book as an author of the house writes one. Its manuscript has no section code, no run-in labels and no parts.
+- A cover is not a page of a manuscript. It is given with the manuscript, beside it: its image, and its description, which becomes the image's text alternative and names the book and its author.
+
 ### Conditions
 
 - Beside the base's media, `print` and `digital`, the house has one edition, `edition-1`. A title states which edition it is, and what its manuscript conditions on the edition is in that edition alone.
-- In a Word manuscript, conditional content is marked by condition codes in the section-code grammar: `<cond print>` opens and `</cond>` closes, around blocks in paragraphs of their own, or inline around a run. They are the only codes a manuscript of the house needs.
+- In a Word manuscript, conditional content is marked by condition codes in the section-code grammar: `<cond print>` opens and `</cond>` closes, around blocks in paragraphs of their own, or inline around a run. They are the only codes a manuscript of the house needs, and the demonstration title, which conditions nothing, has none.
 
 ## The house's look
 
@@ -81,4 +86,4 @@ The profile is written by hand. Everything else is generated from it, and the ne
 - `docs/`: the house's schema pages, conversion specification, vocabulary reference and editorial guide, generated from the resolved profile, for the entries the house keeps. The field reference is the standard's alone, since it documents the format.
 - `editorial-guide/` by hand: the house's own text for its editorial guide, one file per section it completes (`marking.md`, `notes.md`, `typing.md`), which `docs/editorial-guide.md` carries in its place.
 - `skills/book-production-press/` in the standard's root: the house skill for agents, generated.
-- `exemplar/book-production-press/` in the standard's root: the demonstration title, generated from the resolved profile, using every entry the house keeps.
+- `exemplar/book-production-press/` in the standard's root: the demonstration title, generated from the resolved profile in the plain form, using every entry the house keeps: its package, its EPUB, its manuscript, and beside the manuscript its cover's image and description.

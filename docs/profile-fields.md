@@ -23,6 +23,7 @@ A house profile as authored (before `extends` resolution).
 | `metadata_policy` | [MetadataPolicy](#metadatapolicy) |  | Required and prohibited package metadata, with citations and certifier guidance. |
 | `name` | string | yes | The profile's name, such as `bps-base` or a house's slug. |
 | `namespaces` | map of string |  | Namespace prefixes, bound once for the grammar, the vocabulary and the assertions; the base binds `h`, `epub`, `bps`, `math`, `xs` and `xml`, which no profile may rebind. |
+| `specimen` | [Specimen](#specimen) |  | How the profile's specimen, its exemplar, is made: the full way, or the plain way of a house whose manuscripts take no section codes. |
 | `stylesheets` | [Stylesheets](#stylesheets) |  | The stylesheets the house uses and their identity hashes. |
 | `targets` | list of [TargetRef](#targetref) |  | Vendor rendering targets the house produces. |
 | `templates` | [Templates](#templates) |  | The Word and InDesign template manifests. |
@@ -377,6 +378,23 @@ A keyboard shortcut for a style, in a Word template. Keys are modifiers then one
 | `mac` | string |  | The keys on a Mac, such as `Cmd+Option+Shift+1`. |
 | `style` | string | yes | The style the shortcut applies, by its generated name (`Text First`): a paragraph or character style of the template's manifest. |
 | `windows` | string |  | The keys on Windows, such as `Ctrl+Alt+Shift+1`. |
+
+## Specimen
+
+How a profile's specimen is made (`docs/profile-format.md` §6.2): the book generated from the resolved profile that uses every active entry, with its Word manuscript. A child's `form` replaces its parent's; a resolved profile that states none has the full form.
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `form` | [SpecimenForm](#specimenform) |  | The form of the specimen: `full` where no profile in the chain states one. |
+
+## SpecimenForm
+
+The form of a profile's specimen.
+
+| Form | Meaning |
+|---|---|
+| `full` | Every active entry in every arrangement a manuscript may hold it in, with a section code wherever a style alone cannot say where a feature begins and ends, a run-in label naming each style the first time it is used, and parts. What a vendor is handed to prove a converter on. |
+| `plain` | A book as an author of the house writes one: every active entry, arranged so that no feature needs a section code (no text returns to a level after a subsection, no feature stands in another, no two features with no heading stand together, nothing is conditional), with no run-in labels and no parts; and its cover is not in its manuscript but beside it. |
 
 ## Structure
 

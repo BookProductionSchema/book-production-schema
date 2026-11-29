@@ -32,6 +32,7 @@ stylesheets: { … }               # §5
 templates: { … }                 # §5
 targets: [ … ]                   # §6
 generated: { … }                 # §6.1: the words of generated labels, the contents' shape, the index's style
+specimen: { … }                  # §6.2: the form of the profile's specimen, full or plain
 conditions: [ … ]                # §6
 value_sets: { … }                # §6: named sets of attribute values, each with its citation
 namespaces: { … }                # §5: prefix to namespace, for the grammar, the vocabulary and the assertions
@@ -514,6 +515,24 @@ generated:
 
 Each field merges on its own under `extends` (§8): a house that states `index.sort` keeps the rest of its parent's section. The base states every field.
 
+### 6.2 The specimen
+
+A profile's specimen is the book made from it to show it: a package that uses every active entry of the resolved profile at least once, the EPUB packed from it and its Word manuscript in the profile's template (`exemplar/README.md`). It is what a vendor is handed as "produce this", and what a house shows as its own. The profile states which of two forms it takes:
+
+```yaml
+specimen:
+  form: plain                   # full (the default) | plain
+```
+
+| `form` | What the specimen is |
+|---|---|
+| `full` | Every entry in every arrangement a manuscript may hold it in: parts; text that returns to a section after a subsection; a box with a title and one without; a section in a document of its own; conditional paragraphs; and a run-in label naming each style the first time it is used (`Text First.`). Its manuscript has a section code (§3.2) wherever a style alone cannot say where a feature begins and ends, the cover's among them. It is the specimen a converter is proved on, and the base's. |
+| `plain` | A book as an author of the house writes one, for a house whose manuscripts take no section codes. Every active entry is used, arranged so that none needs a code: a chapter's own text stands before its first head, and once a head has opened a section every paragraph after it is in a section, so no text returns to a level it has left; a feature with no heading is followed by something else, never by another of its kind; a box has its title and holds only its own styles; a section with no heading is not written; nothing is conditional; there are no parts and no run-in labels. Its manuscript has no paragraph in the `Section` style. |
+
+**The cover of a plain specimen** is in its package and its EPUB, and not in its manuscript: a cover has no style, so in a manuscript it could only be a code and a picture. It stands beside the manuscript instead, as a house of this kind hands a cover over with a book: its image, and its description, which is the image's text alternative (`docs/conversion-spec.md` §8).
+
+An entry the plain form cannot place without a code (a section with no heading, a house's own group) is reported when the specimen is made, so a house either switches the entry off or takes the full form. The form is the child's when it states one, else its parent's (§8); a profile that states none, and whose parents state none, has the full form, and its content address is what it was before the field existed.
+
 ## 7. What is not in the profile
 
 Three things a reader might look for here live elsewhere, each with the thing it governs:
@@ -557,6 +576,7 @@ Resolution merges the child over the resolved parent, section by section:
 | `templates.word`, `.indesign` | the file (path and hash) is the child's when set, else the parent's; `shortcuts` merge by style and `macros` by name, the child's replacing the parent's of the same key, and `extra_styles` is the union, so a house keeps the base's shortcuts and adds its own |
 | `targets`, `conditions` | by `name`: a child entry replaces the parent's, else is added |
 | `generated` | field by field: each field the child states replaces the parent's (a list whole), and the rest are the parent's |
+| `specimen` | `form` is the child's when it states one, else the parent's |
 | `assertions` (profile level) | by `id`, as vocabulary entries; an entry's assertions travel with the entry |
 | `value_sets` | by name; a child's set replaces the parent's whole, and a set named `null` is removed, which is an error while any entry still names it |
 | `namespaces` | by prefix; a child adds prefixes and may not rebind or remove one of the base's, nor remove one that anything in the resolved profile still uses |
@@ -699,4 +719,5 @@ The determination is a function of every finding of the audit (the validator's, 
 | `generated.words.{back_to_note,back,skip_the,description_of}` | string | no; the base states each | §6.1 |
 | `generated.contents.{depth,body,closing}` | integer, list of `epub:type`s, list of `epub:type`s | no; the base states each | §6.1 |
 | `generated.index.{sort,run_in,letter_heads,ignored}` | enum, boolean, boolean, list of strings | no; the base states each | §6.1 |
+| `specimen.form` | enum: `full`, `plain` | no; `full` where none is stated | §6.2 |
 | `layers[].{name,path,hash}` | string | `name` and `path` or `hash` or both | §8 |

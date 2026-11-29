@@ -255,6 +255,12 @@ metadata_patches:
     text: "none"
     citation: EPUB Accessibility 1.1 §2.2; schema.org accessibilityHazard; Book Production Press style guide (README.md, Metadata)
 
+specimen:
+  # The house's specimen is the demonstration title, made the plain way: a book as an author of
+  # the house writes one, with nothing in its manuscript that needs a section code, no run-in
+  # labels and no parts. Its cover travels beside its manuscript (docs/profile-format.md §6.2).
+  form: plain
+
 conditions:
   # The edition facet, which the base leaves to a house: a title of the house states which
   # edition it is, and what a manuscript conditions on the edition is in that edition alone.
