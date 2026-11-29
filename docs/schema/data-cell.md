@@ -8,6 +8,7 @@ A data cell.
 |---|---|
 | Selector | `td` |
 | Kind | cell |
+| InDesign cell style | `Data Cell` |
 
 ## CSS
 

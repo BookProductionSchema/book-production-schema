@@ -11,7 +11,7 @@ The parts of a book that `book-production-press 0.2.0` names: what each means, h
 | Name | What it is | Selector | Word style | InDesign style | `epub:type` | `role` | Attributes | Structure | Within | Levels |
 |---|---|---|---|---|---|---|---|---|---|---|
 | cover | The cover document, first in the spine and not linear; one image. | `section.cover` |  |  |  |  | `aria-label` or `aria-labelledby` | contains `cover-image` |  |  |
-| cover-image | The cover image, in a paragraph of the cover document. | `img.cover` |  |  | `cover` | `doc-cover` |  |  |  |  |
+| cover-image | The cover image, in a paragraph of the cover document. | `img.cover` |  | `Cover Image` (object style) | `cover` | `doc-cover` |  |  |  |  |
 
 ## Title page
 
@@ -141,8 +141,8 @@ The parts of a book that `book-production-press 0.2.0` names: what each means, h
 
 | Name | What it is | Selector | Word style | InDesign style | `epub:type` | `role` | Attributes | Structure | Within | Levels |
 |---|---|---|---|---|---|---|---|---|---|---|
-| image | An image: alt always; empty alt only when presentational; no title. | `img` |  |  |  |  |  |  |  |  |
-| image-inline | An image in the line of text. | `img.image-inline` |  |  |  |  |  |  |  |  |
+| image | An image: alt always; empty alt only when presentational; no title. | `img` |  | `Image` (object style) |  |  |  |  |  |  |
+| image-inline | An image in the line of text. | `img.image-inline` |  | `Image Inline` (object style) |  |  |  |  |  |  |
 
 ## Tables
 
@@ -153,8 +153,8 @@ The parts of a book that `book-production-press 0.2.0` names: what each means, h
 | table-caption | The caption of a table, with its label and number. | `figure.table figcaption.caption` | `Table Caption` | `Table Caption` |  |  |  |  | `table-figure` |  |
 | table-wrapper | The scrollable wrapper around a data table, focusable so it scrolls from the keyboard. | `figure.table div.table` |  |  |  |  |  |  | `table-figure` |  |
 | table | A data table, in its wrapper; thead and tbody as row groups; header cells scoped. | `table` | `Table` | `Table` |  | `table` |  |  |  |  |
-| header-cell | A header cell, scoped by the algorithm: colgroup, rowgroup, row or col. | `th` |  |  |  |  | `scope` one of `col`, `row`, `colgroup`, `rowgroup` |  |  |  |
-| data-cell | A data cell. | `td` |  |  |  |  |  |  |  |  |
+| header-cell | A header cell, scoped by the algorithm: colgroup, rowgroup, row or col. | `th` |  | `Header Cell` (cell style) |  |  | `scope` one of `col`, `row`, `colgroup`, `rowgroup` |  |  |  |
+| data-cell | A data cell. | `td` |  | `Data Cell` (cell style) |  |  |  |  |  |  |
 | table-head | A paragraph in a header cell. | `figure.table p.head` | `Table Head` | `Table Head` |  |  |  |  | `table-figure` |  |
 | table-text | A paragraph in a data cell. | `figure.table p.text` | `Table Text` | `Table Text` |  |  |  |  | `table-figure` |  |
 | table-note | A note under a table. | `figure.table p.note` | `Table Note` | `Table Note` |  |  |  |  | `table-figure` |  |

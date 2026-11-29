@@ -8,6 +8,7 @@ An image in the line of text.
 |---|---|
 | Selector | `img.image-inline` |
 | Kind | object |
+| InDesign object style | `Image Inline` |
 | Code | `<image-inline>` |
 | In a manuscript | the code `<image-inline>` |
 

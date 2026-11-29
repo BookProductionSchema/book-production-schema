@@ -10,6 +10,7 @@ The cover image, in a paragraph of the cover document.
 | Kind | object |
 | `epub:type` | `cover` |
 | `role` | `doc-cover` |
+| InDesign object style | `Cover Image` |
 | Code | `<cover-image>` |
 | In a manuscript | the code `<cover-image>` |
 

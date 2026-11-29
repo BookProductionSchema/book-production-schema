@@ -9,6 +9,7 @@ An image floated right.
 | Selector | `img.image-right` |
 | Kind | object |
 | `bps:placement` | `right` |
+| InDesign object style | `Image Right` |
 | Code | `<image-right>` |
 | In a manuscript | the code `<image-right>` |
 

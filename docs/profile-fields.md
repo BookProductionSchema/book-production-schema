@@ -420,13 +420,13 @@ A change to an entry's `structure`: a field given replaces the entry's; `null` r
 
 ## StyleName
 
-A style name as parts. On a container (`section`, `group`, `object`) only `feature`: the apparatus name as Word and InDesign spell it, the prefix of every member's style name. On a member: `role` and `modifier`, `outline_level` on a heading (or a paragraph whose style carries one), `word` or `indesign` where one carrier's whole name differs from the composed one, and `based_on` where the based-on rule does not find the base style the style is built on.
+A style name as parts. On a container (`section`, `group`, `object`) only `feature`: the apparatus name as Word and InDesign spell it, the prefix of every member's style name. On a member: `role` and `modifier`, `outline_level` on a heading (or a paragraph whose style carries one), `word` or `indesign` where one carrier's whole name differs from the composed one, and `based_on` where the based-on rule does not find the base style the style is built on. On a `cell`, and on an `object` beside its `feature`, `indesign` names the entry's InDesign cell style or object style, which Word has none for.
 
 | Field | Type | Required | Description |
 |---|---|---|---|
 | `based_on` | string |  | On a paragraph's, a heading's or a list level's style: the base style it is based on in the templates, by the name `templates.base_styles` gives it, where the based-on rule (the base style of the same role and modifier, else of the role, else the default) does not find the right one. |
 | `feature` | string |  | On a container: the feature's name as the tools spell it, such as `Case Study`. |
-| `indesign` | string |  | The whole InDesign style name, when it is not the composed one. |
+| `indesign` | string |  | The whole InDesign style name, when it is not the composed one. On a `cell` or an `object` entry, which have a style in InDesign alone and no parts to compose its name from, the name of its InDesign cell style or object style. |
 | `modifier` | string |  | On a member: a modifier, such as `First` or `Continued`, or a list level's `'2'`. |
 | `outline_level` | integer |  | The outline level the Word template sets on the paragraph style, 1 to 9: required on a `heading`, allowed on a `paragraph`. |
 | `role` | string |  | On a member: the role within its feature, such as `Title`, `Text` or `Caption`. |

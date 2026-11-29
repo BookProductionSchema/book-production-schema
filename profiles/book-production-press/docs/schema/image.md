@@ -8,6 +8,7 @@ An image: alt always; empty alt only when presentational; no title.
 |---|---|
 | Selector | `img` |
 | Kind | object |
+| InDesign object style | `Image` |
 | Code | `<image>` |
 | In a manuscript | the code `<image>` |
 

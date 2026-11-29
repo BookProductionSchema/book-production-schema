@@ -8,6 +8,7 @@ An equation in MathML, display block or inline, with alttext; the source of ever
 |---|---|
 | Selector | `math:math` |
 | Kind | object |
+| InDesign object style | `Equation` |
 | Code | `<equation>` |
 | In a manuscript | the code `<equation>` |
 

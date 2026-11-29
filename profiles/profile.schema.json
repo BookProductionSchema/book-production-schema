@@ -1160,7 +1160,7 @@
     },
     "StyleName": {
       "additionalProperties": false,
-      "description": "A style name as parts. On a container (`section`, `group`, `object`) only `feature`: the\napparatus name as Word and InDesign spell it, the prefix of every member's style name. On a\nmember: `role` and `modifier`, `outline_level` on a heading (or a paragraph whose style carries\none), `word` or `indesign` where one carrier's whole name differs from the composed one, and\n`based_on` where the based-on rule does not find the base style the style is built on.",
+      "description": "A style name as parts. On a container (`section`, `group`, `object`) only `feature`: the\napparatus name as Word and InDesign spell it, the prefix of every member's style name. On a\nmember: `role` and `modifier`, `outline_level` on a heading (or a paragraph whose style carries\none), `word` or `indesign` where one carrier's whole name differs from the composed one, and\n`based_on` where the based-on rule does not find the base style the style is built on. On a\n`cell`, and on an `object` beside its `feature`, `indesign` names the entry's InDesign cell\nstyle or object style, which Word has none for.",
       "properties": {
         "based_on": {
           "description": "On a paragraph's, a heading's or a list level's style: the base style it is based on in\nthe templates, by the name `templates.base_styles` gives it, where the based-on rule\n(the base style of the same role and modifier, else of the role, else the default) does\nnot find the right one.",
@@ -1177,7 +1177,7 @@
           ]
         },
         "indesign": {
-          "description": "The whole InDesign style name, when it is not the composed one.",
+          "description": "The whole InDesign style name, when it is not the composed one. On a `cell` or an\n`object` entry, which have a style in InDesign alone and no parts to compose its name\nfrom, the name of its InDesign cell style or object style.",
           "type": [
             "string",
             "null"

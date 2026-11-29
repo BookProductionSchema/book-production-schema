@@ -58,6 +58,7 @@ vocabulary:
   kind: object
   description: The cover image, in a paragraph of the cover document.
   xhtml: {element: img, class: cover, epub:type: cover, role: doc-cover}
+  style: {indesign: Cover Image}
 # -- Endorsements page --
 - name: endorsements
   kind: section
@@ -1408,22 +1409,29 @@ vocabulary:
   xhtml: {element: p, class: text}
   style: {role: Text}
 # -- Images --
+# An image is an object: it has no style in Word, and in InDesign the frame it is placed in takes
+# the object style its entry names (`style.indesign`, docs/profile-format.md §3.1), as a table's
+# cells take the cell styles theirs name.
 - name: image
   kind: object
   description: 'An image: alt always; empty alt only when presentational; no title.'
   xhtml: {element: img}
+  style: {indesign: Image}
 - name: image-inline
   kind: object
   description: An image in the line of text.
   xhtml: {element: img, class: image-inline}
+  style: {indesign: Image Inline}
 - name: image-left
   kind: object
   description: An image floated left.
   xhtml: {element: img, class: image-left, 'bps:placement': left}
+  style: {indesign: Image Left}
 - name: image-right
   kind: object
   description: An image floated right.
   xhtml: {element: img, class: image-right, 'bps:placement': right}
+  style: {indesign: Image Right}
 # -- Tables --
 - name: table-skip
   kind: paragraph
@@ -1473,10 +1481,12 @@ vocabulary:
   xhtml:
     element: th
     scope: [col, row, colgroup, rowgroup]
+  style: {indesign: Header Cell}
 - name: data-cell
   kind: cell
   description: A data cell.
   xhtml: {element: td}
+  style: {indesign: Data Cell}
 - name: table-head
   kind: paragraph
   description: A paragraph in a header cell.
@@ -1600,6 +1610,7 @@ vocabulary:
   kind: object
   description: An equation in MathML, display block or inline, with alttext; the source of every rendering.
   xhtml: {element: 'math:math'}
+  style: {indesign: Equation}
 - name: block-equation
   kind: paragraph
   description: 'A display equation: a MathML math element, display block.'

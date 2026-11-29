@@ -1,0 +1,383 @@
+# Generated from book-production-press 0.2.0; the profile is the source, and the next release regenerates this file.
+# Every InDesign style the profile needs, by kind, each with what it is based on: what a
+# template is built to and checked against.
+profile: book-production-press 0.2.0
+styles:
+- name: Text
+  kind: paragraph
+  based_on: '[No Paragraph Style]'
+  base: true
+  entries:
+  - text
+- name: Text First
+  kind: paragraph
+  based_on: Text
+  base: true
+  entries:
+  - text-first
+- name: Text Break
+  kind: paragraph
+  based_on: Text
+  base: true
+  entries:
+  - text-break
+- name: Title
+  kind: paragraph
+  based_on: '[No Paragraph Style]'
+  base: true
+  purpose: design
+- name: Subtitle
+  kind: paragraph
+  based_on: '[No Paragraph Style]'
+  base: true
+  entries:
+  - subtitle
+- name: Number
+  kind: paragraph
+  based_on: '[No Paragraph Style]'
+  base: true
+  purpose: design
+- name: Head A
+  kind: paragraph
+  based_on: '[No Paragraph Style]'
+  base: true
+  entries:
+  - head-a
+- name: Head B
+  kind: paragraph
+  based_on: '[No Paragraph Style]'
+  base: true
+  entries:
+  - head-b
+- name: Caption
+  kind: paragraph
+  based_on: '[No Paragraph Style]'
+  base: true
+  purpose: design
+- name: Credits
+  kind: paragraph
+  based_on: '[No Paragraph Style]'
+  base: true
+  purpose: design
+- name: Note
+  kind: paragraph
+  based_on: '[No Paragraph Style]'
+  base: true
+  purpose: design
+- name: List 1
+  kind: paragraph
+  based_on: '[No Paragraph Style]'
+  base: true
+  entries:
+  - list
+  level: 1
+  text: •
+- name: List 2
+  kind: paragraph
+  based_on: '[No Paragraph Style]'
+  base: true
+  entries:
+  - list
+  level: 2
+  text: –
+- name: List 3
+  kind: paragraph
+  based_on: '[No Paragraph Style]'
+  base: true
+  entries:
+  - list
+  level: 3
+  text: ▪
+- name: Entry
+  kind: paragraph
+  based_on: '[No Paragraph Style]'
+  base: true
+  purpose: design
+- name: Table Text
+  kind: paragraph
+  based_on: '[No Paragraph Style]'
+  base: true
+  entries:
+  - table-text
+- name: Table Head
+  kind: paragraph
+  based_on: Table Text
+  base: true
+  entries:
+  - table-head
+- name: Title Page Title
+  kind: paragraph
+  based_on: Title
+  entries:
+  - title-page-title
+- name: Title Page Edition
+  kind: paragraph
+  based_on: Text
+  entries:
+  - title-page-edition
+- name: Title Page Publisher
+  kind: paragraph
+  based_on: Text
+  entries:
+  - title-page-publisher
+- name: Copyright Title
+  kind: paragraph
+  based_on: Title
+  entries:
+  - copyright-title
+- name: Copyright Text
+  kind: paragraph
+  based_on: Text
+  entries:
+  - copyright-text
+- name: TOC Title
+  kind: paragraph
+  based_on: Title
+  entries:
+  - toc-title
+- name: TOC Level 1
+  kind: paragraph
+  based_on: Text
+  entries:
+  - toc-list
+  level: 1
+- name: TOC Level 2
+  kind: paragraph
+  based_on: Text
+  entries:
+  - toc-list
+  level: 2
+- name: Introduction Title
+  kind: paragraph
+  based_on: Title
+  entries:
+  - introduction-title
+- name: Chapter Title
+  kind: paragraph
+  based_on: Title
+  entries:
+  - chapter-title
+- name: Chapter Number
+  kind: paragraph
+  based_on: Number
+  entries:
+  - chapter-number
+- name: Bibliography Title
+  kind: paragraph
+  based_on: Title
+  entries:
+  - bibliography-title
+- name: Bibliography Entry
+  kind: paragraph
+  based_on: Entry
+  entries:
+  - bibliography-entry
+- name: About the Author Title
+  kind: paragraph
+  based_on: Title
+  entries:
+  - about-the-author-title
+- name: Authors
+  kind: paragraph
+  based_on: Text
+  entries:
+  - authors
+- name: Box Title
+  kind: paragraph
+  based_on: Title
+  entries:
+  - box-title
+- name: Box Text First
+  kind: paragraph
+  based_on: Text First
+  entries:
+  - box-text-first
+- name: Box Text
+  kind: paragraph
+  based_on: Text
+  entries:
+  - box-text
+- name: Box List 1
+  kind: paragraph
+  based_on: List 1
+  entries:
+  - box-list
+  level: 1
+  text: •
+- name: Footnote Text
+  kind: paragraph
+  based_on: Text
+  entries:
+  - footnote-text
+- name: Quote Text
+  kind: paragraph
+  based_on: Text
+  entries:
+  - quote-text
+- name: List Number 1
+  kind: paragraph
+  based_on: List 1
+  entries:
+  - list-number
+  level: 1
+  list: List Number
+  number: decimal
+  text: '%1.'
+- name: List Number 2
+  kind: paragraph
+  based_on: List 2
+  entries:
+  - list-number
+  level: 2
+  list: List Number
+  number: lower-alpha
+  text: '%2.'
+- name: List Number 3
+  kind: paragraph
+  based_on: List 3
+  entries:
+  - list-number
+  level: 3
+  list: List Number
+  number: lower-roman
+  text: '%3.'
+- name: List Bullet 1
+  kind: paragraph
+  based_on: List 1
+  entries:
+  - list-bullet
+  level: 1
+  text: •
+- name: List Bullet 2
+  kind: paragraph
+  based_on: List 2
+  entries:
+  - list-bullet
+  level: 2
+  text: •
+- name: List Bullet 3
+  kind: paragraph
+  based_on: List 3
+  entries:
+  - list-bullet
+  level: 3
+  text: •
+- name: Figure Caption
+  kind: paragraph
+  based_on: Caption
+  entries:
+  - figure-caption
+- name: Figure Media
+  kind: paragraph
+  based_on: Text
+  entries:
+  - figure-media
+- name: Figure Alt
+  kind: paragraph
+  based_on: Text
+  entries:
+  - figure-alt
+- name: Figure Credits
+  kind: paragraph
+  based_on: Credits
+  entries:
+  - figure-credits
+- name: Table Caption
+  kind: paragraph
+  based_on: Caption
+  entries:
+  - table-caption
+- name: Table Note
+  kind: paragraph
+  based_on: Note
+  entries:
+  - table-note
+- name: ForceNextPage
+  kind: paragraph
+  based_on: '[No Paragraph Style]'
+  purpose: break
+  forces: next
+- name: ForceOddPage
+  kind: paragraph
+  based_on: '[No Paragraph Style]'
+  purpose: break
+  forces: odd
+- name: ForceEvenPage
+  kind: paragraph
+  based_on: '[No Paragraph Style]'
+  purpose: break
+  forces: even
+- name: Emphasis
+  kind: character
+  based_on: '[None]'
+  entries:
+  - emphasis
+- name: Strong
+  kind: character
+  based_on: '[None]'
+  entries:
+  - strong
+- name: Superscript
+  kind: character
+  based_on: '[None]'
+  entries:
+  - superscript
+- name: Subscript
+  kind: character
+  based_on: '[None]'
+  entries:
+  - subscript
+- name: Small Caps
+  kind: character
+  based_on: '[None]'
+  entries:
+  - small-caps
+- name: Citation
+  kind: character
+  based_on: '[None]'
+  entries:
+  - citation
+- name: URL
+  kind: character
+  based_on: '[None]'
+  entries:
+  - url
+- name: Note Reference
+  kind: character
+  based_on: '[None]'
+  entries:
+  - note-ref
+- name: Table
+  kind: table
+  based_on: '[No Table Style]'
+  entries:
+  - table
+- name: Header Cell
+  kind: cell
+  based_on: '[None]'
+  entries:
+  - header-cell
+- name: Data Cell
+  kind: cell
+  based_on: '[None]'
+  entries:
+  - data-cell
+- name: Cover Image
+  kind: object
+  based_on: '[None]'
+  entries:
+  - cover-image
+- name: Image
+  kind: object
+  based_on: '[None]'
+  entries:
+  - image
+- name: Image Inline
+  kind: object
+  based_on: '[None]'
+  entries:
+  - image-inline
+- name: List Number
+  kind: list
+  entries:
+  - list-number

@@ -9,6 +9,7 @@ A header cell, scoped by the algorithm: colgroup, rowgroup, row or col.
 | Selector | `th` |
 | Kind | cell |
 | `scope` | one of `col`, `row`, `colgroup`, `rowgroup` |
+| InDesign cell style | `Header Cell` |
 
 ## Rules
 

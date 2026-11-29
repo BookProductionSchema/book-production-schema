@@ -2,7 +2,7 @@
 
 # The schema of bps-base 0.4.0
 
-One page per entry of the vocabulary: its selector and attributes, how each tool spells its style, what it must contain, the rules that check it, its CSS and its content model. The profile's content address is `00c3839737ba857e534530aece936ea95acc1815e1e1adf46a15ff1facf89ef2`.
+One page per entry of the vocabulary: its selector and attributes, how each tool spells its style, what it must contain, the rules that check it, its CSS and its content model. The profile's content address is `b91a6324c2688ab1999610e63e5fb7246b0052155ed6586a8e488174ca1b5c4a`.
 
 ## Cover
 
