@@ -26,13 +26,15 @@ bps.attributes =
   bps.layout.attributes
 
 # What a manuscript states of the print layout (docs/extensions.md §6): an image's drawn size
-# and the side it floats to, a table's columns' widths. Every length is in points.
+# and the side it floats to, a table's columns' widths. Every length is in points. And what a
+# typeset document states of it: a typesetting adjustment of a paragraph's style, in words.
 bps.length = xsd:token { pattern = "[0-9]+(\.[0-9]+)?pt" }
 bps.layout.attributes =
   attribute bps:width { bps.length }?,
   attribute bps:height { bps.length }?,
   attribute bps:placement { "left" | "right" }?,
-  attribute bps:widths { list { bps.length+ } }?
+  attribute bps:widths { list { bps.length+ } }?,
+  attribute bps:adjust { xsd:token { minLength = "1" } }?
 
 # Attributes of the root element: the vocabulary version and the manuscript a document came from.
 bps.root.attributes =
