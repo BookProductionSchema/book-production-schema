@@ -20,14 +20,14 @@
     <meta property="schema:accessibilityHazard">none</meta>
     <dc:source id="print-source">urn:uuid:0afd392c-3835-4a95-ae4b-efcca810a1f4</dc:source>
     <meta refines="#print-source" property="source-of">pagination</meta>
-    <meta property="schema:accessibilitySummary">This publication meets EPUB Accessibility 1.1 and WCAG 2.2 Level AA. It has a table of contents, a page list, structured headings and landmarks; every image has alternative text, and the complex ones a long description; every recording has a transcript and every video captions. It contains no hazards.</meta>
+    <meta property="schema:accessibilitySummary">This publication meets EPUB Accessibility 1.1 and WCAG 2.2 Level AA. It has a table of contents, a page list, structured headings and landmarks, and every image has alternative text. It contains no hazards.</meta>
     <meta property="dcterms:conformsTo">EPUB Accessibility 1.1 - WCAG 2.2 Level AA</meta>
   </metadata>
   <profile name="book-production-press" version="0.2.0" edition="edition-1"/>
   <manifest>
     <item id="cover" href="text/cover.xhtml" media-type="application/xhtml+xml" sha256="73267a5bdd76a12608926810034a9f74ce18feccf1b937da8dbb277b0c0eba58"/>
     <item id="title-page" href="text/title-page.xhtml" media-type="application/xhtml+xml" sha256="45a19d14f9144faac3dcd0869641b3b2a3ba9961c0dab54d04a8963051b3990d"/>
-    <item id="copyright" href="text/copyright.xhtml" media-type="application/xhtml+xml" sha256="55e5296ebbf1d03ca755a9bf2af2d330c9e691b251bce16fd1af9bac072fd986"/>
+    <item id="copyright" href="text/copyright.xhtml" media-type="application/xhtml+xml" sha256="5bf655c7b3b58572f386970f7dca0bd4ddf79c7d80971ce01550201e7382ceb0"/>
     <item id="contents" href="text/contents.xhtml" media-type="application/xhtml+xml" sha256="353f17fa15864c4e3b78e3b591681a24d5cb672fd8b4be8ce1039a9ed46dc3e9"/>
     <item id="introduction" href="text/introduction.xhtml" media-type="application/xhtml+xml" sha256="b749710b19e8a3053b2938a1d3e1d0041834fe119b72142b21766928f88eba0f"/>
     <item id="ch01" href="text/ch01.xhtml" media-type="application/xhtml+xml" sha256="ce78757825866863512eb4b82013787d5b230d098299205e6aced01d3faede8f"/>

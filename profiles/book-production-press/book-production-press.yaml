@@ -247,9 +247,11 @@ metadata_policy:
     - { source: Book Production Press style guide, version: "0.2.0", date: "2026-11-04" }
 
 metadata_patches:
-  # The house's exact accessibility summary, which the pkg.metadata.summary check reads.
+  # The house's exact accessibility summary, which the pkg.metadata.summary check reads. It
+  # says what is true of the house's books: they have images, and no long descriptions,
+  # recordings or video, which the house has switched off.
   - id: accessibility-summary
-    text: "This publication meets EPUB Accessibility 1\\.1 and WCAG 2\\.2 Level AA\\. It has a table of contents, a page list, structured headings and landmarks; every image has alternative text, and the complex ones a long description; every recording has a transcript and every video captions\\. It contains no hazards\\."
+    text: "This publication meets EPUB Accessibility 1\\.1 and WCAG 2\\.2 Level AA\\. It has a table of contents, a page list, structured headings and landmarks, and every image has alternative text\\. It contains no hazards\\."
     citation: EPUB Accessibility 1.1 §2.2; schema.org accessibilitySummary; Book Production Press style guide (README.md, Metadata)
   - id: accessibility-hazard
     text: "none"

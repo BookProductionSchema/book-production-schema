@@ -46,7 +46,7 @@ These are the rules the house's patches state, in sentences. A rule cites the he
 
 - The publisher is `Book Production Press`, exactly.
 - The rights statement names the Apache License, Version 2.0, under which the house publishes, as the standard and its documentation are published.
-- The accessibility summary is the house's own sentence, exactly: "This publication meets EPUB Accessibility 1.1 and WCAG 2.2 Level AA. It has a table of contents, a page list, structured headings and landmarks; every image has alternative text, and the complex ones a long description; every recording has a transcript and every video captions. It contains no hazards."
+- The accessibility summary is the house's own sentence, exactly: "This publication meets EPUB Accessibility 1.1 and WCAG 2.2 Level AA. It has a table of contents, a page list, structured headings and landmarks, and every image has alternative text. It contains no hazards." It claims what the house's books have: the house has switched off long descriptions, recordings and video, so the sentence speaks of none.
 - The accessibility hazard is `none`. The house certifies through the audit's record, so it states no `a11y:certifiedBy`.
 
 ### The specimen and the cover
