@@ -136,6 +136,14 @@ vocabulary:
     xhtml: { class: title }
     style: { role: Title, outline_level: 3 }
 
+vocabulary_patches:
+  # The base style `Term`, which the glossary's term is built on (docs/profile-format.md §5.1),
+  # has the name of the house's character style for a defined term (`term`, above), and Word has
+  # one style of a name whatever its type. The glossary's term states the running text as its
+  # base, so the house's templates need no paragraph style `Term`.
+  - name: glossary-term
+    style: { based_on: Text }
+
 grammar:
   # The house's own elements (pre, code, dfn), written by hand in place of the base's empty
   # include point. Its SHA-256 is recorded beside its path, and pinned at release.

@@ -241,7 +241,7 @@ Each finding names a style, a field or a construct, with a count where the thing
 
 | Rule | When | Severity |
 |---|---|---|
-| `ingest.style.unmapped` | a paragraph or run style the profile does not name, with its count | failure |
+| `ingest.style.unmapped` | a paragraph or run style the profile does not name, with its count; a base style of the template that is no entry's own is such a style, whatever is built on it | failure |
 | `ingest.code.malformed` | a code that is unknown, malformed, states an attribute its entry does not ask for, or is not closed where nesting requires | failure |
 | `ingest.format.direct` | formatting by hand that no character entry carries (a colour, a size, a font), by kind with its count | warning |
 | `ingest.para.empty` | empty paragraphs, counted and left out | notice |

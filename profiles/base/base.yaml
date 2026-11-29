@@ -1177,15 +1177,15 @@ vocabulary:
     1:
       number: decimal
       text: '%1.'
-      style: {role: List Number, modifier: '1'}
+      style: {role: List Number, modifier: '1', based_on: List 1}
     2:
       number: lower-alpha
       text: '%2.'
-      style: {role: List Number, modifier: '2'}
+      style: {role: List Number, modifier: '2', based_on: List 2}
     3:
       number: lower-roman
       text: '%3.'
-      style: {role: List Number, modifier: '3'}
+      style: {role: List Number, modifier: '3', based_on: List 3}
 - name: list-alpha-upper
   kind: list
   description: A list lettered A, B, C.
@@ -1195,15 +1195,15 @@ vocabulary:
     1:
       number: upper-alpha
       text: '%1.'
-      style: {role: List Alpha Upper, modifier: '1'}
+      style: {role: List Alpha Upper, modifier: '1', based_on: List 1}
     2:
       number: decimal
       text: '%2.'
-      style: {role: List Alpha Upper, modifier: '2'}
+      style: {role: List Alpha Upper, modifier: '2', based_on: List 2}
     3:
       number: lower-roman
       text: '%3.'
-      style: {role: List Alpha Upper, modifier: '3'}
+      style: {role: List Alpha Upper, modifier: '3', based_on: List 3}
 - name: list-alpha-lower
   kind: list
   description: A list lettered a, b, c.
@@ -1213,15 +1213,15 @@ vocabulary:
     1:
       number: lower-alpha
       text: '%1.'
-      style: {role: List Alpha Lower, modifier: '1'}
+      style: {role: List Alpha Lower, modifier: '1', based_on: List 1}
     2:
       number: lower-roman
       text: '%2.'
-      style: {role: List Alpha Lower, modifier: '2'}
+      style: {role: List Alpha Lower, modifier: '2', based_on: List 2}
     3:
       number: decimal
       text: '%3.'
-      style: {role: List Alpha Lower, modifier: '3'}
+      style: {role: List Alpha Lower, modifier: '3', based_on: List 3}
 - name: list-roman-upper
   kind: list
   description: A list numbered I, II, III.
@@ -1231,15 +1231,15 @@ vocabulary:
     1:
       number: upper-roman
       text: '%1.'
-      style: {role: List Roman Upper, modifier: '1'}
+      style: {role: List Roman Upper, modifier: '1', based_on: List 1}
     2:
       number: upper-alpha
       text: '%2.'
-      style: {role: List Roman Upper, modifier: '2'}
+      style: {role: List Roman Upper, modifier: '2', based_on: List 2}
     3:
       number: decimal
       text: '%3.'
-      style: {role: List Roman Upper, modifier: '3'}
+      style: {role: List Roman Upper, modifier: '3', based_on: List 3}
 - name: list-roman-lower
   kind: list
   description: A list numbered i, ii, iii.
@@ -1249,15 +1249,15 @@ vocabulary:
     1:
       number: lower-roman
       text: '%1.'
-      style: {role: List Roman Lower, modifier: '1'}
+      style: {role: List Roman Lower, modifier: '1', based_on: List 1}
     2:
       number: lower-alpha
       text: '%2.'
-      style: {role: List Roman Lower, modifier: '2'}
+      style: {role: List Roman Lower, modifier: '2', based_on: List 2}
     3:
       number: decimal
       text: '%3.'
-      style: {role: List Roman Lower, modifier: '3'}
+      style: {role: List Roman Lower, modifier: '3', based_on: List 3}
 - name: list-legal
   kind: list
   description: A list numbered 1, 1.1, 1.1.1.
@@ -1267,15 +1267,15 @@ vocabulary:
     1:
       number: decimal
       text: '%1.'
-      style: {role: List Legal, modifier: '1'}
+      style: {role: List Legal, modifier: '1', based_on: List 1}
     2:
       number: decimal
       text: '%1.%2.'
-      style: {role: List Legal, modifier: '2'}
+      style: {role: List Legal, modifier: '2', based_on: List 2}
     3:
       number: decimal
       text: '%1.%2.%3.'
-      style: {role: List Legal, modifier: '3'}
+      style: {role: List Legal, modifier: '3', based_on: List 3}
 - name: list-legal-number
   kind: character
   description: >-
@@ -1290,13 +1290,13 @@ vocabulary:
   levels:
     1:
       text: ''
-      style: {role: List Unnumbered, modifier: '1'}
+      style: {role: List Unnumbered, modifier: '1', based_on: List 1}
     2:
       text: ''
-      style: {role: List Unnumbered, modifier: '2'}
+      style: {role: List Unnumbered, modifier: '2', based_on: List 2}
     3:
       text: ''
-      style: {role: List Unnumbered, modifier: '3'}
+      style: {role: List Unnumbered, modifier: '3', based_on: List 3}
 - name: list
   kind: list
   description: An unordered list with no marker.
@@ -1320,13 +1320,13 @@ vocabulary:
   levels:
     1:
       text: •
-      style: {role: List Bullet, modifier: '1'}
+      style: {role: List Bullet, modifier: '1', based_on: List 1}
     2:
       text: •
-      style: {role: List Bullet, modifier: '2'}
+      style: {role: List Bullet, modifier: '2', based_on: List 2}
     3:
       text: •
-      style: {role: List Bullet, modifier: '3'}
+      style: {role: List Bullet, modifier: '3', based_on: List 3}
 - name: list-definition
   kind: list
   description: A stacked term list.
@@ -1488,7 +1488,7 @@ vocabulary:
   description: A subheading paragraph in a cell.
   within: table-figure
   xhtml: {element: p, class: subhead}
-  style: {role: Subhead}
+  style: {role: Subhead, based_on: Table Head}
 - name: table-text
   kind: paragraph
   description: A paragraph in a data cell.
@@ -1795,6 +1795,44 @@ stylesheets:
     version: "bps-fonts.css 0.2.0 2026-11-02"
   vendor: null
 templates:
+  # The base styles (docs/profile-format.md §5.1): the paragraph styles a template's other
+  # paragraph styles are based on, in Word and in InDesign alike, so that designing these designs
+  # the template. A style is based on the base style named by its role and modifier where there
+  # is one (`Box Text First` on `Text First`), else on the one named by its role (`Chapter Title`
+  # on `Title`, `Figure Caption` on `Caption`), else on the default, `Text`; a style whose base
+  # is none of those states `based_on` (a numbered list's levels on `List 1` to `List 3`, the
+  # table's subhead on `Table Head`). The first-paragraph and after-a-break text are based on
+  # `Text` and a table's head on its text; every other base style is based on the carrier's own
+  # root style (`Normal` in Word), so that none takes the running text's indent. A base style
+  # that is no entry's own (`Title`, `Number`, `Caption`, `Credits`, `Note`, `Entry`, `Term`,
+  # `Definition`) is for design only: a template hides it from a writer's styles, and a
+  # paragraph left in one is reported as an unmapped style.
+  base_styles:
+  - name: Text
+  - name: Text First
+    based_on: Text
+  - name: Text Break
+    based_on: Text
+  - name: Title
+  - name: Subtitle
+  - name: Number
+  - name: Head A
+  - name: Head B
+  - name: Head C
+  - name: Head D
+  - name: Caption
+  - name: Credits
+  - name: Note
+  - name: List 1
+  - name: List 2
+  - name: List 3
+  - name: Entry
+  - name: Term
+  - name: Definition
+  - name: Table Text
+  - name: Table Head
+    based_on: Table Text
+  default_base_style: Text
   word:
     path: templates/word/bps-base.dotx
     shortcuts:

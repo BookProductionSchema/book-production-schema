@@ -5,791 +5,839 @@ styles:
 - name: Section
   type: paragraph
   based_on: Normal
-- name: Endorsements Title
+- name: Title
   type: paragraph
   based_on: Normal
+  base: true
+  hidden: true
+- name: Number
+  type: paragraph
+  based_on: Normal
+  base: true
+  hidden: true
+- name: Caption
+  type: paragraph
+  based_on: Normal
+  base: true
+  hidden: true
+- name: Credits
+  type: paragraph
+  based_on: Normal
+  base: true
+  hidden: true
+- name: Note
+  type: paragraph
+  based_on: Normal
+  base: true
+  hidden: true
+- name: Entry
+  type: paragraph
+  based_on: Normal
+  base: true
+  hidden: true
+- name: Definition
+  type: paragraph
+  based_on: Normal
+  base: true
+  hidden: true
+- name: Endorsements Title
+  type: paragraph
+  based_on: Title
   outline_level: 2
   entry: endorsements-title
   code: endorsements
 - name: Endorsements Text
   type: paragraph
-  based_on: Normal
+  based_on: Text
   entry: endorsement-text
 - name: Endorsements Credits
   type: paragraph
-  based_on: Normal
+  based_on: Credits
   entry: endorsement-credits
 - name: Half Title Text
   type: paragraph
-  based_on: Normal
+  based_on: Text
   entry: half-title-text
 - name: Series Page Title
   type: paragraph
-  based_on: Normal
+  based_on: Title
   outline_level: 2
   entry: series-page-title
   code: series-page
 - name: Title Page Title
   type: paragraph
-  based_on: Normal
+  based_on: Title
   outline_level: 2
   entry: title-page-title
   code: title-page
 - name: Title Page Edition
   type: paragraph
-  based_on: Normal
+  based_on: Text
   entry: title-page-edition
 - name: Title Page Publisher
   type: paragraph
-  based_on: Normal
+  based_on: Text
   entry: title-page-publisher
 - name: Copyright Title
   type: paragraph
-  based_on: Normal
+  based_on: Title
   outline_level: 2
   entry: copyright-title
   code: copyright
 - name: Copyright Text
   type: paragraph
-  based_on: Normal
+  based_on: Text
   entry: copyright-text
 - name: Copyright Head
   type: paragraph
-  based_on: Normal
+  based_on: Text
   entry: copyright-head
 - name: Copyright Break
   type: paragraph
-  based_on: Normal
+  based_on: Text
   entry: copyright-break
 - name: Copyright Notice
   type: paragraph
-  based_on: Normal
+  based_on: Text
   entry: copyright-notice
 - name: Copyright CIP
   type: paragraph
-  based_on: Normal
+  based_on: Text
   entry: copyright-cip
 - name: Copyright Colophon
   type: paragraph
-  based_on: Normal
+  based_on: Text
   entry: copyright-colophon
 - name: Dedication Text
   type: paragraph
-  based_on: Normal
+  based_on: Text
   entry: dedication-text
 - name: Epigraph Page Text
   type: paragraph
-  based_on: Normal
+  based_on: Text
   entry: epigraph-page-text
 - name: Epigraph Page Credits
   type: paragraph
-  based_on: Normal
+  based_on: Credits
   entry: epigraph-page-credits
 - name: TOC Title
   type: paragraph
-  based_on: Normal
+  based_on: Title
   outline_level: 2
   entry: toc-title
   code: toc
 - name: TOC Level 1
   type: paragraph
-  based_on: Normal
+  based_on: Text
   entry: toc-list
   level: 1
 - name: TOC Level 2
   type: paragraph
-  based_on: Normal
+  based_on: Text
   entry: toc-list
   level: 2
 - name: TOC Front
   type: paragraph
-  based_on: Normal
+  based_on: Text
   entry: toc-front
 - name: TOC Part
   type: paragraph
-  based_on: Normal
+  based_on: Text
   entry: toc-part
 - name: TOC Authors
   type: character
-  based_on: DefaultParagraphFont
+  based_on: Default Paragraph Font
   entry: toc-authors
 - name: TOC Back
   type: paragraph
-  based_on: Normal
+  based_on: Text
   entry: toc-back
 - name: LOI Title
   type: paragraph
-  based_on: Normal
+  based_on: Title
   outline_level: 2
   entry: loi-title
   code: loi
 - name: LOT Title
   type: paragraph
-  based_on: Normal
+  based_on: Title
   outline_level: 2
   entry: lot-title
   code: lot
 - name: LOA Title
   type: paragraph
-  based_on: Normal
+  based_on: Title
   outline_level: 2
   entry: loa-title
   code: loa
 - name: LOV Title
   type: paragraph
-  based_on: Normal
+  based_on: Title
   outline_level: 2
   entry: lov-title
   code: lov
 - name: Foreword Title
   type: paragraph
-  based_on: Normal
+  based_on: Title
   outline_level: 2
   entry: foreword-title
   code: foreword
 - name: Preface Title
   type: paragraph
-  based_on: Normal
+  based_on: Title
   outline_level: 2
   entry: preface-title
   code: preface
 - name: Acknowledgements Title
   type: paragraph
-  based_on: Normal
+  based_on: Title
   outline_level: 2
   entry: acknowledgements-title
   code: acknowledgements
 - name: Introduction Title
   type: paragraph
-  based_on: Normal
+  based_on: Title
   outline_level: 2
   entry: introduction-title
   code: introduction
 - name: Abbreviations Title
   type: paragraph
-  based_on: Normal
+  based_on: Title
   outline_level: 2
   entry: abbreviations-title
   code: abbreviations
 - name: Chronology Title
   type: paragraph
-  based_on: Normal
+  based_on: Title
   outline_level: 2
   entry: chronology-title
   code: chronology
 - name: Front Matter Title
   type: paragraph
-  based_on: Normal
+  based_on: Title
   outline_level: 1
   entry: front-matter-title
   code: front-matter
 - name: Prologue Title
   type: paragraph
-  based_on: Normal
+  based_on: Title
   outline_level: 2
   entry: prologue-title
   code: prologue
 - name: Part Title
   type: paragraph
-  based_on: Normal
+  based_on: Title
   outline_level: 1
   entry: part-title
   code: part
 - name: Part Number
   type: paragraph
-  based_on: Normal
+  based_on: Number
   entry: part-number
 - name: Part TOC Title
   type: paragraph
-  based_on: Normal
+  based_on: Title
   outline_level: 3
   entry: part-toc-title
   code: part-toc
 - name: Part TOC Level 1
   type: paragraph
-  based_on: Normal
+  based_on: Text
   entry: part-toc-list
   level: 1
 - name: Chapter Title
   type: paragraph
-  based_on: Normal
+  based_on: Title
   outline_level: 2
   entry: chapter-title
   code: chapter
 - name: Chapter Number
   type: paragraph
-  based_on: Normal
+  based_on: Number
   entry: chapter-number
 - name: Epigraph Text
   type: paragraph
-  based_on: Normal
+  based_on: Text
   entry: epigraph-text
 - name: Epigraph Credits
   type: paragraph
-  based_on: Normal
+  based_on: Credits
   entry: epigraph-credits
 - name: Chapter Endnotes Title
   type: paragraph
-  based_on: Normal
+  based_on: Title
   outline_level: 3
   entry: chapter-endnotes-title
   code: chapter-endnotes
 - name: Chapter Endnotes Note 1
   type: paragraph
-  based_on: Normal
+  based_on: Note
   entry: chapter-endnotes-list
   level: 1
 - name: Chapter References Title
   type: paragraph
-  based_on: Normal
+  based_on: Title
   outline_level: 3
   entry: chapter-references-title
   code: chapter-references
 - name: Chapter References Entry
   type: paragraph
-  based_on: Normal
+  based_on: Entry
   entry: chapter-references-entry
 - name: Conclusion Title
   type: paragraph
-  based_on: Normal
+  based_on: Title
   outline_level: 2
   entry: conclusion-title
   code: conclusion
 - name: Epilogue Title
   type: paragraph
-  based_on: Normal
+  based_on: Title
   outline_level: 2
   entry: epilogue-title
   code: epilogue
 - name: Afterword Title
   type: paragraph
-  based_on: Normal
+  based_on: Title
   outline_level: 2
   entry: afterword-title
   code: afterword
 - name: Appendix Title
   type: paragraph
-  based_on: Normal
+  based_on: Title
   outline_level: 2
   entry: appendix-title
   code: appendix
 - name: Appendix Number
   type: paragraph
-  based_on: Normal
+  based_on: Number
   entry: appendix-number
 - name: Endnotes Title
   type: paragraph
-  based_on: Normal
+  based_on: Title
   outline_level: 2
   entry: endnotes-title
   code: endnotes
 - name: Endnotes Note 1
   type: paragraph
-  based_on: Normal
+  based_on: Note
   entry: endnote-list
   level: 1
 - name: Endnote Text
   type: paragraph
-  based_on: Normal
+  based_on: Text
   entry: endnote-text
 - name: Glossary Title
   type: paragraph
-  based_on: Normal
+  based_on: Title
   outline_level: 2
   entry: glossary-title
   code: glossary
 - name: Glossary Term
   type: paragraph
-  based_on: Normal
+  based_on: Text
   entry: glossary-term
 - name: Glossary Definition
   type: paragraph
-  based_on: Normal
+  based_on: Definition
   entry: glossary-definition
 - name: Bibliography Title
   type: paragraph
-  based_on: Normal
+  based_on: Title
   outline_level: 2
   entry: bibliography-title
   code: bibliography
 - name: Bibliography Entry
   type: paragraph
-  based_on: Normal
+  based_on: Entry
   entry: bibliography-entry
 - name: Contributors Title
   type: paragraph
-  based_on: Normal
+  based_on: Title
   outline_level: 2
   entry: contributors-title
   code: contributors
 - name: Index Title
   type: paragraph
-  based_on: Normal
+  based_on: Title
   outline_level: 2
   entry: index-title
   code: index
 - name: Index Letter
   type: paragraph
-  based_on: Normal
+  based_on: Text
   outline_level: 3
   entry: index-letter
   code: index
 - name: Index Entry 1
   type: paragraph
-  based_on: Normal
+  based_on: Entry
   entry: index-list
   level: 1
 - name: Index Entry 2
   type: paragraph
-  based_on: Normal
+  based_on: Entry
   entry: index-list
   level: 2
 - name: Index Entry 3
   type: paragraph
-  based_on: Normal
+  based_on: Entry
   entry: index-list
   level: 3
 - name: Index Entry 4
   type: paragraph
-  based_on: Normal
+  based_on: Entry
   entry: index-list
   level: 4
 - name: About the Author Title
   type: paragraph
-  based_on: Normal
+  based_on: Title
   outline_level: 2
   entry: about-the-author-title
   code: about-the-author
 - name: Back Matter Title
   type: paragraph
-  based_on: Normal
+  based_on: Title
   outline_level: 1
   entry: back-matter-title
   code: back-matter
 - name: Head A
   type: paragraph
   based_on: Normal
+  base: true
   outline_level: 4
   entry: head-a
 - name: Head B
   type: paragraph
   based_on: Normal
+  base: true
   outline_level: 5
   entry: head-b
 - name: Head C
   type: paragraph
   based_on: Normal
+  base: true
   outline_level: 6
   entry: head-c
 - name: Head D
   type: paragraph
   based_on: Normal
+  base: true
   outline_level: 7
   entry: head-d
 - name: Subtitle
   type: paragraph
   based_on: Normal
+  base: true
   entry: subtitle
 - name: Authors
   type: paragraph
-  based_on: Normal
+  based_on: Text
   entry: authors
 - name: Box Title
   type: paragraph
-  based_on: Normal
+  based_on: Title
   outline_level: 8
   entry: box-title
   code: box
 - name: Box Text First
   type: paragraph
-  based_on: Normal
+  based_on: Text First
   entry: box-text-first
 - name: Box Text
   type: paragraph
-  based_on: Normal
+  based_on: Text
   entry: box-text
 - name: Box List 1
   type: paragraph
-  based_on: Normal
+  based_on: List 1
   entry: box-list
   level: 1
 - name: Pull Quote Text
   type: paragraph
-  based_on: Normal
+  based_on: Text
   entry: pullquote-text
 - name: Footnote Text
   type: paragraph
-  based_on: Normal
+  based_on: Text
   entry: footnote-text
 - name: Text First
   type: paragraph
-  based_on: Normal
+  based_on: Text
+  base: true
   entry: text-first
 - name: Text
   type: paragraph
   based_on: Normal
+  base: true
   entry: text
 - name: Text Break
   type: paragraph
-  based_on: Normal
+  based_on: Text
+  base: true
   entry: text-break
 - name: Block
   type: paragraph
-  based_on: Normal
+  based_on: Text
   entry: block
 - name: Signature
   type: paragraph
-  based_on: Normal
+  based_on: Text
   entry: signature
 - name: Source
   type: paragraph
-  based_on: Normal
+  based_on: Text
   entry: source
 - name: Quote Text
   type: paragraph
-  based_on: Normal
+  based_on: Text
   entry: quote-text
 - name: Poetry Title
   type: paragraph
-  based_on: Normal
+  based_on: Title
   outline_level: 9
   entry: poetry-title
 - name: Poetry Line 1
   type: paragraph
-  based_on: Normal
+  based_on: Text
   entry: poetry-line-1
 - name: Poetry Line 1 Break
   type: paragraph
-  based_on: Normal
+  based_on: Text
   entry: poetry-line-1-break
 - name: Poetry Line 2
   type: paragraph
-  based_on: Normal
+  based_on: Text
   entry: poetry-line-2
 - name: Poetry Line 2 Break
   type: paragraph
-  based_on: Normal
+  based_on: Text
   entry: poetry-line-2-break
 - name: Poetry Credits
   type: paragraph
-  based_on: Normal
+  based_on: Credits
   entry: poetry-credits
 - name: Dialogue Title
   type: paragraph
-  based_on: Normal
+  based_on: Title
   outline_level: 9
   entry: dialogue-title
 - name: Dialogue Speech 1
   type: paragraph
-  based_on: Normal
+  based_on: Text
   entry: dialogue-speech-1
 - name: Dialogue Speech 2
   type: paragraph
-  based_on: Normal
+  based_on: Text
   entry: dialogue-speech-2
 - name: Dialogue Speech Break
   type: paragraph
-  based_on: Normal
+  based_on: Text
   entry: dialogue-speech-break
 - name: List Number 1
   type: paragraph
-  based_on: Normal
+  based_on: List 1
   entry: list-number
   level: 1
 - name: List Number 2
   type: paragraph
-  based_on: Normal
+  based_on: List 2
   entry: list-number
   level: 2
 - name: List Number 3
   type: paragraph
-  based_on: Normal
+  based_on: List 3
   entry: list-number
   level: 3
 - name: List Alpha Upper 1
   type: paragraph
-  based_on: Normal
+  based_on: List 1
   entry: list-alpha-upper
   level: 1
 - name: List Alpha Upper 2
   type: paragraph
-  based_on: Normal
+  based_on: List 2
   entry: list-alpha-upper
   level: 2
 - name: List Alpha Upper 3
   type: paragraph
-  based_on: Normal
+  based_on: List 3
   entry: list-alpha-upper
   level: 3
 - name: List Alpha Lower 1
   type: paragraph
-  based_on: Normal
+  based_on: List 1
   entry: list-alpha-lower
   level: 1
 - name: List Alpha Lower 2
   type: paragraph
-  based_on: Normal
+  based_on: List 2
   entry: list-alpha-lower
   level: 2
 - name: List Alpha Lower 3
   type: paragraph
-  based_on: Normal
+  based_on: List 3
   entry: list-alpha-lower
   level: 3
 - name: List Roman Upper 1
   type: paragraph
-  based_on: Normal
+  based_on: List 1
   entry: list-roman-upper
   level: 1
 - name: List Roman Upper 2
   type: paragraph
-  based_on: Normal
+  based_on: List 2
   entry: list-roman-upper
   level: 2
 - name: List Roman Upper 3
   type: paragraph
-  based_on: Normal
+  based_on: List 3
   entry: list-roman-upper
   level: 3
 - name: List Roman Lower 1
   type: paragraph
-  based_on: Normal
+  based_on: List 1
   entry: list-roman-lower
   level: 1
 - name: List Roman Lower 2
   type: paragraph
-  based_on: Normal
+  based_on: List 2
   entry: list-roman-lower
   level: 2
 - name: List Roman Lower 3
   type: paragraph
-  based_on: Normal
+  based_on: List 3
   entry: list-roman-lower
   level: 3
 - name: List Legal 1
   type: paragraph
-  based_on: Normal
+  based_on: List 1
   entry: list-legal
   level: 1
 - name: List Legal 2
   type: paragraph
-  based_on: Normal
+  based_on: List 2
   entry: list-legal
   level: 2
 - name: List Legal 3
   type: paragraph
-  based_on: Normal
+  based_on: List 3
   entry: list-legal
   level: 3
 - name: List Unnumbered 1
   type: paragraph
-  based_on: Normal
+  based_on: List 1
   entry: list-unnumbered
   level: 1
 - name: List Unnumbered 2
   type: paragraph
-  based_on: Normal
+  based_on: List 2
   entry: list-unnumbered
   level: 2
 - name: List Unnumbered 3
   type: paragraph
-  based_on: Normal
+  based_on: List 3
   entry: list-unnumbered
   level: 3
 - name: List 1
   type: paragraph
   based_on: Normal
+  base: true
   entry: list
   level: 1
 - name: List 2
   type: paragraph
   based_on: Normal
+  base: true
   entry: list
   level: 2
 - name: List 3
   type: paragraph
   based_on: Normal
+  base: true
   entry: list
   level: 3
 - name: List Bullet 1
   type: paragraph
-  based_on: Normal
+  based_on: List 1
   entry: list-bullet
   level: 1
 - name: List Bullet 2
   type: paragraph
-  based_on: Normal
+  based_on: List 2
   entry: list-bullet
   level: 2
 - name: List Bullet 3
   type: paragraph
-  based_on: Normal
+  based_on: List 3
   entry: list-bullet
   level: 3
 - name: List Definition
   type: paragraph
-  based_on: Normal
+  based_on: Text
   entry: list-definition
 - name: List Term
   type: paragraph
-  based_on: Normal
+  based_on: Text
   entry: list-term
 - name: Figure Caption
   type: paragraph
-  based_on: Normal
+  based_on: Caption
   outline_level: 9
   entry: figure-caption
 - name: Figure Media
   type: paragraph
-  based_on: Normal
+  based_on: Text
   entry: figure-media
 - name: Figure Alt
   type: paragraph
-  based_on: Normal
+  based_on: Text
   entry: figure-alt
 - name: Figure Credits
   type: paragraph
-  based_on: Normal
+  based_on: Credits
   entry: figure-credits
 - name: Figure Note
   type: paragraph
-  based_on: Normal
+  based_on: Note
   entry: figure-note
 - name: Long Description Text
   type: paragraph
-  based_on: Normal
+  based_on: Text
   entry: long-description-text
 - name: Table Caption
   type: paragraph
-  based_on: Normal
+  based_on: Caption
   outline_level: 9
   entry: table-caption
 - name: Table
   type: table
-  based_on: TableNormal
+  based_on: Normal Table
   entry: table
 - name: Table Head
   type: paragraph
-  based_on: Normal
+  based_on: Table Text
+  base: true
   entry: table-head
 - name: Table Subhead
   type: paragraph
-  based_on: Normal
+  based_on: Table Head
   entry: table-subhead
 - name: Table Text
   type: paragraph
   based_on: Normal
+  base: true
   entry: table-text
 - name: Table Credits
   type: paragraph
-  based_on: Normal
+  based_on: Credits
   entry: table-credits
 - name: Table Note
   type: paragraph
-  based_on: Normal
+  based_on: Note
   entry: table-note
 - name: Audio Caption
   type: paragraph
-  based_on: Normal
+  based_on: Caption
   outline_level: 9
   entry: audio-caption
 - name: Video Caption
   type: paragraph
-  based_on: Normal
+  based_on: Caption
   outline_level: 9
   entry: video-caption
 - name: Block Equation
   type: paragraph
-  based_on: Normal
+  based_on: Text
   entry: block-equation
 - name: Equation Inline
   type: character
-  based_on: DefaultParagraphFont
+  based_on: Default Paragraph Font
   entry: equation-inline
 - name: Emphasis
   type: character
-  based_on: DefaultParagraphFont
+  based_on: Default Paragraph Font
   entry: emphasis
 - name: Strong
   type: character
-  based_on: DefaultParagraphFont
+  based_on: Default Paragraph Font
   entry: strong
 - name: Superscript
   type: character
-  based_on: DefaultParagraphFont
+  based_on: Default Paragraph Font
   entry: superscript
 - name: Subscript
   type: character
-  based_on: DefaultParagraphFont
+  based_on: Default Paragraph Font
   entry: subscript
 - name: Small Caps
   type: character
-  based_on: DefaultParagraphFont
+  based_on: Default Paragraph Font
   entry: small-caps
 - name: Citation
   type: character
-  based_on: DefaultParagraphFont
+  based_on: Default Paragraph Font
   entry: citation
 - name: URL
   type: character
-  based_on: DefaultParagraphFont
+  based_on: Default Paragraph Font
   entry: url
 - name: Note Reference
   type: character
-  based_on: DefaultParagraphFont
+  based_on: Default Paragraph Font
   entry: note-ref
 - name: Code Listing
   type: paragraph
-  based_on: Normal
+  based_on: Text
   entry: code-listing
 - name: Listing Caption
   type: paragraph
-  based_on: Normal
+  based_on: Caption
   outline_level: 8
   entry: listing-caption
 - name: Code
   type: character
-  based_on: DefaultParagraphFont
+  based_on: Default Paragraph Font
   entry: code-inline
 - name: Code Name
   type: character
-  based_on: DefaultParagraphFont
+  based_on: Default Paragraph Font
   entry: code-name
 - name: Code Path
   type: character
-  based_on: DefaultParagraphFont
+  based_on: Default Paragraph Font
   entry: code-path
 - name: Term
   type: character
-  based_on: DefaultParagraphFont
+  based_on: Default Paragraph Font
   entry: term
 - name: Specification Text
   type: paragraph
-  based_on: Normal
+  based_on: Text
   entry: specification-text
 - name: Conformance Title
   type: paragraph
-  based_on: Normal
+  based_on: Title
   outline_level: 3
   entry: conformance-title
   code: conformance
 - name: Conformance Text
   type: paragraph
-  based_on: Normal
+  based_on: Text
   entry: conformance-text
 - name: Advanced Title
   type: paragraph
-  based_on: Normal
+  based_on: Title
   outline_level: 3
   entry: advanced-title
   code: advanced
 - name: Advanced Text
   type: paragraph
-  based_on: Normal
+  based_on: Text
   entry: advanced-text
 - name: Specimen Title
   type: paragraph
-  based_on: Normal
+  based_on: Title
   outline_level: 3
   entry: specimen-title
   code: specimen

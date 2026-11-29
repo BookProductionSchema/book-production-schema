@@ -70,6 +70,15 @@ The audit section. Everything here is a delta over the parent's, like the rest o
 | `overrides` | [OverridePolicy](#overridepolicy) |  | Who may override a finding, whether overrides expire, and what vendors see; the parent's when not set. |
 | `tool_severity_map` | list of [ToolSeverityMapping](#toolseveritymapping) |  | How each tool's native severities map to the one vocabulary. |
 
+## BaseStyle
+
+A base style of the templates: a paragraph style that other paragraph styles are based on. Its name is a role, or a role and a modifier, as a style name spells them (`Text`, `Text First`, `Title`, `List 1`), or the whole name of a style of the vocabulary that others are built on (`Table Head`). Where it is the style of an active entry it is that entry's style; where it is no entry's it is for design only: hidden from a writer's styles, and no paragraph of a manuscript may be left in it.
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `based_on` | string |  | The base style it is itself based on, by name; absent, the carrier's own root style (`Normal` in Word). |
+| `name` | string | yes | The style's name in both carriers. |
+
 ## Check
 
 One check in the catalogue.
@@ -393,10 +402,11 @@ A change to an entry's `structure`: a field given replaces the entry's; `null` r
 
 ## StyleName
 
-A style name as parts. On a container (`section`, `group`, `object`) only `feature`: the apparatus name as Word and InDesign spell it, the prefix of every member's style name. On a member: `role` and `modifier`, `outline_level` on a heading (or a paragraph whose style carries one), and `word` or `indesign` where one carrier's whole name differs from the composed one.
+A style name as parts. On a container (`section`, `group`, `object`) only `feature`: the apparatus name as Word and InDesign spell it, the prefix of every member's style name. On a member: `role` and `modifier`, `outline_level` on a heading (or a paragraph whose style carries one), `word` or `indesign` where one carrier's whole name differs from the composed one, and `based_on` where the based-on rule does not find the base style the style is built on.
 
 | Field | Type | Required | Description |
 |---|---|---|---|
+| `based_on` | string |  | On a paragraph's, a heading's or a list level's style: the base style it is based on in the templates, by the name `templates.base_styles` gives it, where the based-on rule (the base style of the same role and modifier, else of the role, else the default) does not find the right one. |
 | `feature` | string |  | On a container: the feature's name as the tools spell it, such as `Case Study`. |
 | `indesign` | string |  | The whole InDesign style name, when it is not the composed one. |
 | `modifier` | string |  | On a member: a modifier, such as `First` or `Continued`, or a list level's `'2'`. |
@@ -410,6 +420,7 @@ A change to a style name: a part given replaces the entry's; a part set to `null
 
 | Field | Type | Required | Description |
 |---|---|---|---|
+| `based_on` | string |  | See [`StyleName::based_on`]. |
 | `feature` | string |  | See [`StyleName::feature`]. |
 | `indesign` | string |  | See [`StyleName::indesign`]. |
 | `modifier` | string |  | See [`StyleName::modifier`]. |
@@ -461,10 +472,12 @@ A template file and the style names it must define.
 
 ## Templates
 
-The Word and InDesign template manifests.
+The Word and InDesign template manifests, and the base styles both templates are built on.
 
 | Field | Type | Required | Description |
 |---|---|---|---|
+| `base_styles` | list of [BaseStyle](#basestyle) |  | The base styles: the paragraph styles a template's other paragraph styles are based on, each stated once with what it is itself based on, so that designing these designs the template. A style is based on the base style named by its role and modifier where there is one, else on the one named by its role, else on `default_base_style`; a style states `based_on` where that is not the right one. |
+| `default_base_style` | string |  | The base style a paragraph style is based on when no base style has its role's name and it states none: the running text's. Absent, such a style is based on the carrier's own root style (`Normal` in Word). |
 | `indesign` | [TemplateManifest](#templatemanifest) |  | The InDesign template. |
 | `word` | [TemplateManifest](#templatemanifest) |  | The Word template. |
 

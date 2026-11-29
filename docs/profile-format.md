@@ -98,6 +98,8 @@ Only `role` is required of a member's style, and only `feature` is allowed in a 
 
 **A different name in one carrier.** A house whose InDesign styles are not named as its Word styles are, which is common where the two templates grew up apart, states the spelling that differs on the style: `word` or `indesign`, each an exact name that replaces the composed spelling in that carrier alone, with the other carrier still composed. `style: { role: Text, indesign: body }` is `Text` in Word and `body` in InDesign; a list level's style may carry the same. The override is the whole name, so a house whose feature prefix differs in InDesign writes it on each member that differs. The invariants then hold per carrier: names are unique within a container in Word and, separately, in InDesign (§3.8); each template is checked against the profile's names for its own carrier; and the return path from InDesign maps a style back to its entry by the InDesign name. A house that works in one tool only still has both spellings composed and loses nothing. A `heading` entry's style is the heading's paragraph style: `Chapter Title` is the style of `chapter-title`, the heading entry within `chapter`, and it is what opens the chapter in a manuscript. For a `list` the style is the list style (Word's numbering style, InDesign's named list), and each level's paragraph style is in `levels` (§3.5). A `section`, a `group` and an `object` have no style of their own, only the feature their members' styles are spelled under: a section is opened by its heading's style, its code or a break (§3.2), and a caption is a `paragraph` entry within its object (`figure-caption`, spelled `Figure Caption` from the figure's feature). (A house that does not adopt the three-part naming writes the whole style name in `role`, gives its containers no feature, and leaves `within` to the selector; the composed spellings are the same, and only the grouping of styles by feature is lost.)
 
+**`based_on`.** A paragraph's, a heading's or a list level's style may state `based_on`: the base style it is built on in the templates, by the name `templates.base_styles` gives it (§5.1). Most styles state none, since the based-on rule finds the base style from the style's role and modifier; a style states one where the rule does not find the right one, as a numbered list's levels do (`{ role: List Number, modifier: '1', based_on: List 1 }`). It says nothing of the XHTML, and no class is made from it.
+
 **`outline_level`.** A `heading` entry's style carries `outline_level`, 1 to 9, and must: it is the outline level the Word template sets on the heading's paragraph style, and the one fact by which a manuscript's sections are nested in the canonical XML when nothing else marks them. It is an attribute of the Word style, not of the XHTML, where depth is nesting (§3.4), and the two are decoupled by design: which heading an editor uses is an editorial choice (for example, Head A then Head C in one section, because the Head Cs of two sections are parallel). 
 
 Nesting follows from the outline levels in sequence. The nesting rule: a heading of outline level *B* opens a new subsection at depth *N + 1* below the preceding section whose heading's outline level *N* is less than *B*, and it closes the intervening sections that have outline level greater than *N*. The depth rises by one whatever the gap in outline levels, so headings Head A, Head C, Head C, Head B (outline levels 2, 4, 4, 3) make one section holding three subsections, with the Head Cs and the Head B as siblings at the same depth. Only a `heading` entry opens a section. 
@@ -331,6 +333,7 @@ The vocabulary has principles a profile must keep ([`vocabulary-principles.md`](
 | A value set has a citation and exactly one of `values` (non-empty) or `pattern`; set names are unique | a set is a cited vocabulary, closed or open |
 | Every prefix used in an `element`, an attribute key or an assertion test is bound in `namespaces`; the base's six prefixes are bound to their URIs and to no other; the house grammar's declarations agree with the profile's | one binding per prefix, stated once, shared by the grammar, the vocabulary and the Schematron |
 | A styled `character` entry requires no styled `character` child | spans do not nest; the spans written around a number's ordinal have no style and may group |
+| Base style names are unique, compared without regard to case; a base style's `based_on`, `templates.default_base_style` and a style's `based_on` each name a base style; no base style is based on itself, at any remove; `based_on` is on a `paragraph` or `heading` entry's style, a `list` entry's that has no levels, or a list level's, and not on a style that is itself a base style | every paragraph style of a template has one base, which the profile states or the rule finds (§5.1) |
 
 A disabled entry is kept but takes no part in the one-to-one rules, so a house that disables an entry may reuse its style name.
 
@@ -377,6 +380,11 @@ stylesheets:
   fonts:  { path: css/fonts.css }   # the @font-face declarations, separate so a house may drop them
   vendor: null                 # one additional vendor stylesheet the house allows
 templates:
+  base_styles:                        # §5.1: the styles a template's paragraph styles are based on
+    - { name: Text }
+    - { name: Text First, based_on: Text }
+    - { name: Title }
+  default_base_style: Text            # §5.1: the base of a style whose role has no base style
   word:
     path: templates/word/base.dotx
     sha256: null                      # written at release
@@ -409,6 +417,46 @@ A house adds its own (`kp: https://koganpage.com/ns`), merged by prefix under `e
 A Word template may carry **keyboard shortcuts** and **macros**. Shortcuts are stated per style in the profile; because Windows and Mac keys differ, a house that uses them has two templates, one per platform, from the one manifest. The base states five, which every house inherits, each taking over the keys Word itself gives the formatting: `Ctrl+B` and `Ctrl+I` (`Cmd+B` and `Cmd+I` on a Mac) for the `Strong` and `Emphasis` character styles, `Ctrl+Shift+K` (`Cmd+Shift+K`) for `Small Caps`, `Ctrl+Shift+=` (`Cmd+Shift+=`) for `Superscript` and `Ctrl+=` (`Cmd+=`) for `Subscript`, so that the keys every writer presses for bold, italic, small capitals, superscript and subscript apply a style the conversion keeps rather than direct formatting it must guess at. A shortcut names a paragraph or character style of the manifest by its composed name, and its keys as modifiers then one key joined by `+`: `Ctrl`, `Alt` and `Shift` on either platform, `Opt` (or `Option`) and `Cmd` (or `Command`) on a Mac, and a letter, a digit, `=` or `F1` to `F24`; it needs `Ctrl`, `Alt` or `Cmd`, so that it never replaces typing, and no two shortcuts on a platform share their keys or their style. The manifest lists them, and the platform templates carry them as Word's key map customisations (the part `word/customizations.xml`, as Microsoft's MS-OI29500 and MS-OE376 specify it): `<house>-windows.dotx` and `<house>-mac.dotx`, beside the platform-neutral template `templates.word` names, which carries none. A check of a platform template against the profile reports a shortcut the template lacks (`word.shortcut.missing`) or binds to other keys (`word.shortcut.different`). Macros are listed by name and purpose so the editorial guide can teach them; the VBA itself lives in the macro-enabled template (`.dotm`), maintained by hand, and a check of the template against the profile reports a listed macro the template lacks. The base carries none until a working editor asks for one.
 
 A stylesheet is identified by its SHA-256 and the version comment inside the file; the audit's stylesheet check compares the hash in the profile with the file in the package. **No one types a hash.** A profile in development references everything by path: the parent, the layers, the stylesheets, the templates. At release, the hashes are computed and written (each stylesheet's, template's and house grammar's SHA-256, and `extends` and `layers` pinned by the content address of what the path resolved to), and the released profile is what the archive stores and the audit reads. A house editor edits paths; the hashes are the tool's record of what those paths meant on the day. A title may carry a stylesheet of its own that overrides the house's; that needs no permission in the profile, and the audit reports it and checks its selectors against the vocabulary like any other. The base and house stylesheets are authored in SCSS and compiled to plain CSS by a Sass compiler (`css/README.md`); the hash is taken over the compiled file, which is what the package carries. A vendor stylesheet and a per-title stylesheet are plain CSS. A template manifest names the file, its hash when pinned, and any style names the template must define beyond those the vocabulary implies (`extra_styles`). The Word styles a profile implies follow from the vocabulary's style names, so the template is checked against the profile rather than maintained beside it.
+
+### 5.1 The base styles of the templates
+
+A template's paragraph styles are compound: `Chapter Title`, `Box Text First` and `Figure Caption` are each a feature, then a role, then a modifier (§3.1). A house has well over a hundred of them, and a template in which each is designed by itself is over a hundred jobs. So every paragraph style is **based on a base style**, a style named for a role alone, and a template's design is the design of its base styles: set the type of `Title` and every section's title follows, in Word and in InDesign alike.
+
+The profile states the base styles once, in `templates.base_styles`, each with the base style it is itself based on:
+
+```yaml
+templates:
+  base_styles:
+    - { name: Text }
+    - { name: Text First, based_on: Text }
+    - { name: Text Break, based_on: Text }
+    - { name: Title }
+    - { name: Caption }
+    - { name: List 1 }
+    - { name: Table Text }
+    - { name: Table Head, based_on: Table Text }
+  default_base_style: Text
+```
+
+A base style's `name` is a role, or a role and a modifier, spelled as a style name spells them (`Text`, `Text First`, `Title`, `List 1`); or it is the whole name of a style of the vocabulary that others are built on (`Table Head`). A base style with no `based_on` is based on the carrier's own root style, `Normal` in Word.
+
+**The based-on rule.** What a paragraph style is based on is found in this order, and nobody sets it by hand in a template:
+
+1. A style that is itself a base style is based on what `base_styles` states for it: `Text First` on `Text`, `Text` on the root.
+2. A style that states `based_on` (§3.1) is based on the base style it names: `List Number 1` on `List 1`, `Table Subhead` on `Table Head`.
+3. Otherwise it is based on the base style named by its role and modifier, where there is one: `Box Text First` on `Text First`.
+4. Otherwise on the base style named by its role: `Chapter Title` on `Title`, `Box Text` on `Text`, `Figure Caption` on `Caption`, `Table Note` on `Note`.
+5. Otherwise on `default_base_style`, which is `Text` in the base: `Copyright Notice` on `Text`. A profile that states no default bases such a style on the carrier's root.
+
+The rule reads the style's name in the carrier and its parts, so a style renamed in one carrier (`word`, `indesign`) is still built on its role's base style, and the Word template and the InDesign template have the same chain. Character and table styles have no base style: each is based on its carrier's default.
+
+**A base style is an entry's style, or it is for design only.** Where a base style's name is the style of an active entry (`Text`, `Text First`, `Head A`, `Subtitle`, `List 1`, `Table Head`), it is that entry's style and a writer uses it. Where it is no entry's (`Title`, `Number`, `Caption`, `Credits`, `Note`, `Entry`, `Term` and `Definition` in the base), it exists so that the styles built on it can be designed in one place: a template hides it from a writer's list of styles, and a paragraph left in one in a manuscript is reported as a style the profile does not name (`ingest.style.unmapped`), never read as one of the styles built on it. A template holds a design-only base style only while a style stands on it, so a house that switches off every entry built on one has a template without it.
+
+**Names a carrier already has.** A base style whose name is one of Word's own styles (`Title`, `Subtitle`, `Caption`) is Word's style in the template, as any profile style of such a name is (`templates/word/README.md`). Word has one style of a name whatever its type, so a design-only base style may not share its name with a character or table style of the profile: a house whose character style is `Term` states `based_on` on the styles the base builds on the base style `Term`, and its templates then need no paragraph style of that name. Generating a template refuses a profile that leaves such a clash, and one in which a style that is no list's level is based on a list's level, whose numbering it would take.
+
+Under `extends` (§8) the base styles merge by name: a child's base style replaces the parent's of that name, whole, a new name is added after the parent's, and `default_base_style` is the child's when it states one. A child changes one style's base with a patch (`vocabulary_patches: [{ name: glossary-term, style: { based_on: Text } }]`), and `based_on: null` there removes what the parent's style states.
+
+The base's own base styles are `Text`, with `Text First` and `Text Break` based on it; `Title`, `Subtitle` and `Number`; `Head A` to `Head D`; `Caption`, `Credits` and `Note`; `List 1`, `List 2` and `List 3`, the unmarked list's levels, which the levels of every other list are based on, level for level; `Entry`, `Term` and `Definition`; and `Table Text`, with `Table Head` based on it. All but the three named are based on the root style, so that none takes the running text's indent.
 
 ## 6. Targets, conditions and value sets
 
@@ -503,6 +551,7 @@ Resolution merges the child over the resolved parent, section by section:
 | `metadata_policy.guidance` | appended |
 | `grammar.house` | the child's when set, else the parent's |
 | `stylesheets.house`, `.vendor` | the child's when set, else the parent's |
+| `templates.base_styles`, `.default_base_style` | the base styles by `name`: a child's replaces the parent's of that name, else is added; the default is the child's when set, else the parent's (§5.1) |
 | `templates.word`, `.indesign` | the file (path and hash) is the child's when set, else the parent's; `shortcuts` merge by style and `macros` by name, the child's replacing the parent's of the same key, and `extra_styles` is the union, so a house keeps the base's shortcuts and adds its own |
 | `targets`, `conditions` | by `name`: a child entry replaces the parent's, else is added |
 | `generated` | field by field: each field the child states replaces the parent's (a list whole), and the rest are the parent's |
@@ -617,6 +666,7 @@ The determination is a function of every finding of the audit (the validator's, 
 | `namespaces.<prefix>` | URI | the base's six, in the base | §5 |
 | `vocabulary[].style.feature` | string | on a container that an entry is `within` | §3.1 |
 | `vocabulary[].style.{role,modifier,outline_level,word,indesign}` | string, string, integer, string, string | `role` on a member; `outline_level` on a `heading` | §3.1 |
+| `vocabulary[].style.based_on` | base style name | no | §3.1, §5.1 |
 | `vocabulary[].structure.{allowed,required,heading,nav}` | see §3.4 | no | §3.4 |
 | `vocabulary[].levels.<1-9>.{number,text,style}` | see §3.5 | `style`, `text` | §3.5 |
 | `vocabulary[].severity` | enum | no | §3.6 |
@@ -639,6 +689,8 @@ The determination is a function of every finding of the audit (the validator's, 
 | `metadata_policy.guidance[].{source,version,date,url}` | string | `source`, `date` | §4.2 |
 | `grammar.house.{path,sha256}` | string | `path` | §5 |
 | `stylesheets.{house,fonts,vendor}.{path,sha256,version}` | string | `path` | §5 |
+| `templates.base_styles[].{name,based_on}` | string, base style name | `name` | §5.1 |
+| `templates.default_base_style` | base style name | no | §5.1 |
 | `templates.{word,indesign}.{path,sha256,extra_styles,shortcuts,macros}` | string, string, lists | `path` | §5 |
 | `targets[].{name,path,version}` | string | `name`, `path` | §6 |
 | `conditions[].{name,kind,description}` | string, enum, string | `name`, `kind` | §6 |
