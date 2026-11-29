@@ -11,7 +11,7 @@ This is the skill of Book Production Press, a house of the Book Production Schem
 
 The Book Production Schema (BPS) is an open standard for producing books. It names every part of a book once - a chapter, a footnote, a figure's caption, an index entry - and says how each is carried: as an XHTML element and class in the canonical XML, as a Word style, and as an EPUB `epub:type` and ARIA role. A publisher's house states what it requires in a profile, which extends the base.
 
-This skill follows the profile `book-production-press 0.2.0` (hash `0c5510fe12b2dd3a20a231129b35ad79a76da30c077a2cfcd154ca5a24d2ab46`): 231 entries, 48 of them sections.
+This skill follows the profile `book-production-press 0.2.0` (hash `3f1065c42e18b30cde427899aebdbce3363ac7d79128bde065e687916d7217fe`): 75 entries, 11 of them sections.
 
 ## The loop
 
@@ -56,44 +56,13 @@ Each Word paragraph and character style maps to exactly one entry, and each sect
 
 The house's profile is `book-production-press 0.2.0`, and its lineage `bps-base > book-production-press`: everything below is what the house adds to the base or changes in it, from the house's own profile file.
 
-### Its own entries
-
-| Entry | Selector | Word style | What it is for |
-|---|---|---|---|
-| `code-listing` | `pre.code-listing` | `Code Listing` | Program text or markup, set as it is written, line for line; its language in data-language. |
-| `listing` | `figure.listing` | the code `<listing>`, or its members' styles (`Listing Caption`) | A numbered, captioned code listing: one code listing and its caption, listed with the figures. |
-| `listing-caption` | `figure.listing figcaption.caption` | `Listing Caption` | The caption of a listing, with its label and number. |
-| `code-inline` | `code` | `Code` | Code in the running text: a value, an expression, a command. |
-| `code-name` | `code.code-name` | `Code Name` | The name of an element, attribute, class, field, check or style, in the running text. |
-| `code-path` | `code.code-path` | `Code Path` | A file or directory path, in the running text. |
-| `term` | `dfn` | `Term` | The defining instance of a term, linked to its glossary entry where the glossary has one. |
-| `specification-excerpt` | `blockquote.specification` | the code `<specification-excerpt>`, or its members' styles (`Specification Text`) | Words quoted from a public specification, with its address in cite and a closing source paragraph naming it. |
-| `specification-text` | `blockquote.specification p.text` | `Specification Text` | A paragraph of a specification excerpt. |
-| `conformance` | `aside.conformance` | `Conformance Title`, or the code `<conformance>` | What conformance to the standard requires, as numbered statements. |
-| `conformance-title` | `aside.conformance h*.title` | `Conformance Title` | The heading that opens a conformance statement, when it has one. |
-| `conformance-text` | `aside.conformance p.text` | `Conformance Text` | A paragraph of a conformance statement. |
-| `advanced` | `aside.advanced` | `Advanced Title`, or the code `<advanced>` | A passage a first reading may skip, marked in the margin in print and by its label in the EPUB. |
-| `advanced-title` | `aside.advanced h*.title` | `Advanced Title` | The heading that opens a passage a first reading may skip. |
-| `advanced-text` | `aside.advanced p.text` | `Advanced Text` | A paragraph of a passage a first reading may skip. |
-| `specimen` | `aside.specimen` | `Specimen Title`, or the code `<specimen>` | A vocabulary entry shown in use, in the reference part; it holds whatever flow the entry it shows may sit in. |
-| `specimen-title` | `aside.specimen h*.title` | `Specimen Title` | The heading that opens a specimen. |
-
-### Its rules
-
-| Rule | Severity | What it says | Citation |
-|---|---|---|---|
-| `bpp.listing.language` | warning | Every code listing names its language in data-language. | Book Production Press style guide (README.md, Code) |
-| `bpp.listing.structure` | failure | A listing holds one code listing and a caption, and no image. | Book Production Press style guide (README.md, Code); HTML figure element |
-| `bpp.specification.cited` | failure | A specification excerpt ends with a source paragraph naming the specification, its version and its section. | Book Production Press style guide (README.md, Quotation) |
-| `struct.spans.nesting` | warning | Character styles do not nest: an element that carries one holds no other, so each run maps to one character style. | Book Production Schema vocabulary §1 (lossless round trip to character styles) |
-
 ### What it changes in the base
 
 - The check `cover.alt`: its severity is failure.
-- The check `nav.landmarks.present`: its `required` is `["toc","bodymatter","index"]`.
+- The check `nav.landmarks.present`: its `required` is `["toc","bodymatter"]`.
 - A warning from `fig.image.pixels` or `table.as-text` must be reviewed by a person: it makes the determination conditional, not clean.
 - The package must state `dc:publisher`: Every book the house publishes names the house as its publisher, exactly.
-- The package must state `dc:rights`: The house's books are the standard's own documentation, under the Apache License 2.0 with the rest of it.
+- The package must state `dc:rights`: The house's books are published under the Apache License 2.0, as the standard and its documentation are.
 - The metadata rule `accessibility-summary` takes the house's own value ([metadata](references/metadata.md)).
 - The metadata rule `accessibility-hazard` takes the house's own value ([metadata](references/metadata.md)).
 
@@ -108,11 +77,6 @@ An editor works in `profiles/book-production-press/templates/word/book-productio
 | `Small Caps` | Ctrl+Shift+K | Cmd+Shift+K |
 | `Superscript` | Ctrl+Shift+= | Cmd+Shift+= |
 | `Subscript` | Ctrl+= | Cmd+= |
-| `Code Listing` | Ctrl+Alt+Shift+P | Cmd+Option+Shift+P |
-| `Code` | Ctrl+Alt+Shift+C | Cmd+Option+Shift+C |
-| `Code Name` | Ctrl+Alt+Shift+N | Cmd+Option+Shift+N |
-| `Term` | Ctrl+Alt+Shift+T | Cmd+Option+Shift+T |
-| `Specification Text` | Ctrl+Alt+Shift+X | Cmd+Option+Shift+X |
 
 ### Its conditions and its style guide
 

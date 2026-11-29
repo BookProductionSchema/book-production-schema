@@ -33,7 +33,6 @@ The heading that opens title page.
   hyphens: manual;
 }
 
-section.half-title > p.text,
 section.title-page > h1.title {
   font-family: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
   font-weight: bold;

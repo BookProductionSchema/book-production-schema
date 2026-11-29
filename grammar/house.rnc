@@ -8,8 +8,8 @@
 # New elements for every house enter through the base, not here (docs/extensions.md §10).
 #
 # A house names its own house.rnc in its profile (grammar.house), and a validation under it
-# composes that file in place of this one; Book Production Press's is
-# profiles/book-production-press/grammar/house.rnc.
+# composes that file in place of this one. A house that adds no element names none and is
+# validated with this file, as Book Production Press is.
 
 bps.house.flow = notAllowed
 bps.house.inline = notAllowed

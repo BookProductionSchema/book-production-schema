@@ -21,19 +21,18 @@ Some content belongs in one medium, one edition or one rendering target only. In
 
 ### How this house marks sections
 
-A section opens with its title in the section's title style: `Chapter Title`, `Head A`, `Box Title`, `Conformance Title`. The title style is the mark, so a chapter needs nothing else, and a box whose every paragraph is in the box's own styles (`Box Text`, `Box List`) ends at the first paragraph that is not.
+A section opens with its title in the section's title style: `Introduction Title`, `Chapter Title`, `Head A`, `Box Title`. The title style is the mark, and a book of this house needs no other:
 
-Where that is not enough, a code says where the section starts and ends. A code is typed in a paragraph of its own, styled `Section`: the section's name in angle brackets opens it, and the same name after a slash closes it.
+- **A chapter** is its number line in `Chapter Number`, its title in `Chapter Title`, and everything up to the next chapter's.
+- **A section of a chapter** is its head, `Head A`, and everything up to the next `Head A`; a `Head B` opens a section inside it. Once a chapter has a head, every paragraph after it belongs to a section, so put what the whole chapter has to say before its first head.
+- **A box** is its title in `Box Title` and the paragraphs in the box's own styles after it (`Box Text First`, `Box Text`, `Box List 1`). It ends at the first paragraph that is not in them, so give every box a title, and keep a figure, a table or a quotation outside it.
+- **A quotation, a figure and a table** are the paragraphs in their own styles (`Quote Text`; `Figure Caption`, `Figure Media`, `Figure Alt`, `Figure Credits`; `Table Caption`, the table, `Table Note`), and each ends at the first paragraph that is not. Two quotations do not stand one straight after the other: a paragraph of text goes between.
 
-- `<conformance Conformance 2.1>` … `</conformance>`: a section with no title, its label after the name.
-- `<box>`, then the box's title in `Box Title`, then a figure or a code listing, then `</box>`: a box that holds something in another feature's styles. The title after the code is the box's title, not a second box.
-- A closing code has nothing after the name: `</box>`, never `</box Box 1>`.
-
-Codes nest, and each closes in the order it opened.
+The base has section codes, a section's name in angle brackets in a paragraph of the `Section` style, for what a title style cannot say. This house's books are written so that none is needed, and a manuscript of the house has no paragraph in `Section` but a condition's.
 
 ### How this house marks conditional content
 
-Some text belongs in one edition or one medium only: a page reference only in print, a link only in the digital edition, the first edition's statement only in the first edition. Word has no feature that marks text for any condition you name, so the house marks it with a condition code, in the same form as a section code.
+Some text belongs in one edition or one medium only: a page reference only in print, a link only in the digital edition, the first edition's statement only in the first edition. Word has no feature that marks text for any condition you name, so the house marks it with a condition code, the one code its manuscripts use.
 
 - `<cond print>` opens and `</cond>` closes. The name is one or more of the house's conditions: the media `print` and `digital`, the edition `edition-1`, and the targets `kindle`, `adobe`, `nook`, `kobo` and `app`. `<cond digital kindle>` is digital and only for Kindle.
 - **Around paragraphs**, each code goes in a paragraph of its own, styled `Section`:
@@ -42,6 +41,5 @@ Some text belongs in one edition or one medium only: a page reference only in pr
   This printed edition is the source of the page numbers in the digital edition's page list.
   `</cond>`
 
-  A condition may hold a whole section, and a section may hold a condition; close the inner one first.
 - **Within a paragraph**, type the codes around the words they condition, in the paragraph's own style: `as shown <cond print>on page 12</cond><cond digital>in the figure</cond>`.
 - Do not hide conditional text with Word's hidden-text formatting, and do not use `IF` fields or content controls for it: each is lost or misread when the manuscript is converted.

@@ -10,21 +10,19 @@ A table with its caption.
 | Kind | object |
 | Feature | `Table`: the first part of the style names of everything within it |
 | Code | `<table-figure>` |
-| In a manuscript | the code `<table-figure>`, or its members' styles (`Table Caption`, `Table Head`, `Table Subhead`, `Table Text`, `Table Credits`, `Table Note`) |
+| In a manuscript | the code `<table-figure>`, or its members' styles (`Table Caption`, `Table Head`, `Table Text`, `Table Note`) |
 | Severity | failure |
 
 ## Structure
 
 - contains [`table-caption`](table-caption.md)
-- listed in [`lot`](lot.md)
-- within it: [`table-caption`](table-caption.md) or [`table-wrapper`](table-wrapper.md) or [`table-head`](table-head.md) or [`table-subhead`](table-subhead.md) or [`table-text`](table-text.md) or [`table-credits`](table-credits.md) or [`table-note`](table-note.md)
+- within it: [`table-caption`](table-caption.md) or [`table-wrapper`](table-wrapper.md) or [`table-head`](table-head.md) or [`table-text`](table-text.md) or [`table-note`](table-note.md)
 
 ## Rules
 
 | Rule | Severity | What it says | Citation |
 |---|---|---|---|
 | `vocab.table-figure.required` | failure | `table-figure` (figure.table) holds `table-caption`. | Book Production Schema vocabulary (structure.required) |
-| `vocab.table-figure.nav` | failure | `table-figure` (figure.table) carries an id, for the `lot` list to point at. | EPUB 3 Structural Semantics Vocabulary loi, lot; DAISY Knowledge Base navigation/toc |
 | `table.caption` | warning | A table figure's caption carries its label and its ordinal, each in its span. | EPUB Structural Semantics Vocabulary lot; DAISY Knowledge Base navigation/toc |
 
 ## CSS

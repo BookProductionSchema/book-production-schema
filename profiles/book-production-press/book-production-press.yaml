@@ -1,185 +1,235 @@
 # yaml-language-server: $schema=../profile.schema.json
-# Book Production Press: the standard's own demonstration imprint, and the house of its exemplar,
-# the documentation of the Book Production Schema as a book.
+# Book Production Press: the standard's own demonstration imprint, and the house of the
+# demonstration title, a plain nonfiction book.
 #
-# It extends the base by path during development and pins it by hash at release. It adds what a
-# technical book needs: code listings, code and names in the text, defined terms, excerpts from
-# public specifications, conformance statements, specimens of the vocabulary in use, and
-# passages a first reading may skip. It keeps every base entry, and its specimen uses them all. Its rules
-# are stated in plain sentences in README.md, its style guide, which its assertions cite.
+# It extends the base by path during development and pins it by hash at release. It adds no
+# entry of its own. It switches off every base entry a plain nonfiction book does not use, each
+# with `disabled` (docs/profile-format.md §8), so its schema, its Word template, its editorial
+# guide and its exemplar hold what such a book needs and no more: a title page, a copyright page,
+# the contents, an introduction, chapters with two levels of head, text, a quotation, lists, a
+# figure, a table, a box, footnotes, the inline styles, a bibliography and a page about the
+# author. Nothing is cut from the base, and a house that needs more switches less off.
 #
-# Style names follow the base's composed-name rule (docs/profile-format.md §3.1): a container
-# states its feature, and its members' styles are spelled under it.
+# What is the house's own is its rules: its severities, its must-review set, its metadata
+# policy and its stylesheet's settings. They are stated in plain sentences in README.md, its
+# style guide, which its rules cite.
 name: book-production-press
 version: 0.2.0
 extends: { path: ../base/base.yaml }
-description: The house profile of Book Production Press, the Book Production Schema's own imprint, adding what a technical book needs and keeping everything the base names.
-
-vocabulary:
-  # ------------------------------------------------------------------ code (house)
-  - name: code-listing
-    kind: paragraph
-    description: "Program text or markup, set as it is written, line for line; its language in data-language."
-    xhtml: { element: pre, class: code-listing }
-    style: { role: Code Listing }
-    assertions:
-      - id: bpp.listing.language
-        test: 'exists(@data-language) and normalize-space(@data-language) != ""'
-        message: Every code listing names its language in data-language.
-        severity: warning
-        citation: Book Production Press style guide (README.md, Code)
-  - name: listing
-    kind: object
-    description: "A numbered, captioned code listing: one code listing and its caption, listed with the figures."
-    style: { feature: Listing }
-    xhtml: { element: figure, class: listing }
-    structure: { required: [listing-caption], nav: loi }
-    assertions:
-      - id: bpp.listing.structure
-        test: 'count(h:pre[contains-token(@class, "code-listing")]) = 1 and exists(h:figcaption) and empty(.//h:img)'
-        message: A listing holds one code listing and a caption, and no image.
-        severity: failure
-        citation: Book Production Press style guide (README.md, Code); HTML figure element
-  - name: listing-caption
-    kind: paragraph
-    within: listing
-    description: The caption of a listing, with its label and number.
-    xhtml: { element: figcaption, class: caption }
-    style: { role: Caption, outline_level: 8 }
-  - name: code-inline
-    kind: character
-    description: "Code in the running text: a value, an expression, a command."
-    xhtml: { element: code }
-    style: { role: Code }
-  - name: code-name
-    kind: character
-    description: "The name of an element, attribute, class, field, check or style, in the running text."
-    xhtml: { element: code, class: code-name }
-    style: { role: Code Name }
-  - name: code-path
-    kind: character
-    description: "A file or directory path, in the running text."
-    xhtml: { element: code, class: code-path }
-    style: { role: Code Path }
-
-  # ------------------------------------------------------------------ terms and excerpts (house)
-  - name: term
-    kind: character
-    description: "The defining instance of a term, linked to its glossary entry where the glossary has one."
-    xhtml: { element: dfn }
-    style: { role: Term }
-  - name: specification-excerpt
-    kind: group
-    description: "Words quoted from a public specification, with its address in cite and a closing source paragraph naming it."
-    style: { feature: Specification }
-    xhtml: { element: blockquote, class: specification, cite: true, labelled: true }
-    assertions:
-      - id: bpp.specification.cited
-        test: 'exists(h:p[contains-token(@class, "source")][last()])'
-        message: A specification excerpt ends with a source paragraph naming the specification, its version and its section.
-        severity: failure
-        citation: Book Production Press style guide (README.md, Quotation)
-  - name: specification-text
-    kind: paragraph
-    within: specification-excerpt
-    description: A paragraph of a specification excerpt.
-    xhtml: { element: p, class: text }
-    style: { role: Text }
-
-  # ------------------------------------------------------------------ boxed matter (house)
-  - name: conformance
-    kind: section
-    description: "What conformance to the standard requires, as numbered statements."
-    style: { feature: Conformance }
-    xhtml: { element: aside, class: conformance, labelled: true }
-    structure: { heading: { required: false, allowed: [conformance-title] } }
-  - name: conformance-title
-    kind: heading
-    within: conformance
-    description: The heading that opens a conformance statement, when it has one.
-    xhtml: { class: title }
-    style: { role: Title, outline_level: 3 }
-  - name: conformance-text
-    kind: paragraph
-    within: conformance
-    description: A paragraph of a conformance statement.
-    xhtml: { element: p, class: text }
-    style: { role: Text }
-  - name: advanced
-    kind: section
-    description: "A passage a first reading may skip, marked in the margin in print and by its label in the EPUB."
-    style: { feature: Advanced }
-    xhtml: { element: aside, class: advanced, labelled: true }
-    structure: { heading: { required: false, allowed: [advanced-title] } }
-  - name: advanced-title
-    kind: heading
-    within: advanced
-    description: The heading that opens a passage a first reading may skip.
-    xhtml: { class: title }
-    style: { role: Title, outline_level: 3 }
-  - name: advanced-text
-    kind: paragraph
-    within: advanced
-    description: A paragraph of a passage a first reading may skip.
-    xhtml: { element: p, class: text }
-    style: { role: Text }
-  - name: specimen
-    kind: section
-    description: "A vocabulary entry shown in use, in the reference part; it holds whatever flow the entry it shows may sit in."
-    style: { feature: Specimen }
-    xhtml: { element: aside, class: specimen, labelled: true }
-    structure: { heading: { required: false, allowed: [specimen-title] } }
-  - name: specimen-title
-    kind: heading
-    within: specimen
-    description: The heading that opens a specimen.
-    xhtml: { class: title }
-    style: { role: Title, outline_level: 3 }
+description: The house profile of Book Production Press, the Book Production Schema's own imprint, holding what a plain nonfiction book needs of the base and the house's own rules.
 
 vocabulary_patches:
-  # The base style `Term`, which the glossary's term is built on (docs/profile-format.md §5.1),
-  # has the name of the house's character style for a defined term (`term`, above), and Word has
-  # one style of a name whatever its type. The glossary's term states the running text as its
-  # base, so the house's templates need no paragraph style `Term`.
-  - name: glossary-term
-    style: { based_on: Text }
+  # What the house switches off, in the base's order. An entry switched off is kept in the
+  # resolved profile and takes no part in it: no class in the grammar, no rule in the
+  # Schematron, no style in the Word template, no page in the editorial guide.
+  #
+  # ------------------------------------------------------------------ front matter
+  - { name: endorsements, disabled: true }
+  - { name: endorsements-title, disabled: true }
+  - { name: endorsement-text, disabled: true }
+  - { name: endorsement-credits, disabled: true }
+  - { name: half-title, disabled: true }
+  - { name: half-title-text, disabled: true }
+  - { name: series-page, disabled: true }
+  - { name: series-page-title, disabled: true }
+  # The copyright page is plain: its title and its paragraphs.
+  - { name: copyright-head, disabled: true }
+  - { name: copyright-break, disabled: true }
+  - { name: notice, disabled: true }
+  - { name: copyright-notice, disabled: true }
+  - { name: cip, disabled: true }
+  - { name: copyright-cip, disabled: true }
+  - { name: colophon, disabled: true }
+  - { name: copyright-colophon, disabled: true }
+  # The dedication and the epigraph page have no heading, so each takes a section code in a
+  # manuscript today; the house switches them on again when they need none.
+  - { name: dedication, disabled: true }
+  - { name: dedication-text, disabled: true }
+  - { name: epigraph-page, disabled: true }
+  - { name: epigraph-page-text, disabled: true }
+  - { name: epigraph-page-credits, disabled: true }
+  # The contents lists every section alike: no item styles for front matter, parts or back
+  # matter, and no author beside a chapter.
+  - { name: toc-front, disabled: true }
+  - { name: toc-part, disabled: true }
+  - { name: toc-authors, disabled: true }
+  - { name: toc-back, disabled: true }
+  # No lists of illustrations, tables, audio or video (see `figure` and `table-figure` below).
+  - { name: loi, disabled: true }
+  - { name: loi-title, disabled: true }
+  - { name: lot, disabled: true }
+  - { name: lot-title, disabled: true }
+  - { name: loa, disabled: true }
+  - { name: loa-title, disabled: true }
+  - { name: lov, disabled: true }
+  - { name: lov-title, disabled: true }
+  # Of the sections before the body, the introduction alone.
+  - { name: foreword, disabled: true }
+  - { name: foreword-title, disabled: true }
+  - { name: preface, disabled: true }
+  - { name: preface-title, disabled: true }
+  - { name: acknowledgements, disabled: true }
+  - { name: acknowledgements-title, disabled: true }
+  - { name: abbreviations, disabled: true }
+  - { name: abbreviations-title, disabled: true }
+  - { name: chronology, disabled: true }
+  - { name: chronology-title, disabled: true }
+  - { name: front-matter, disabled: true }
+  - { name: front-matter-title, disabled: true }
+  - { name: prologue, disabled: true }
+  - { name: prologue-title, disabled: true }
 
-grammar:
-  # The house's own elements (pre, code, dfn), written by hand in place of the base's empty
-  # include point. Its SHA-256 is recorded beside its path, and pinned at release.
-  house:
-    path: profiles/book-production-press/grammar/house.rnc
-    sha256: f76380635f58e07cf4e692e16d5bc9654db6c20ebce1c47e7081ab4b1bf77723
+  # ------------------------------------------------------------------ the body
+  # No parts: a part takes a section code in a manuscript today.
+  - { name: part, disabled: true }
+  - { name: part-title, disabled: true }
+  - { name: part-number, disabled: true }
+  - { name: part-toc, disabled: true }
+  - { name: part-toc-title, disabled: true }
+  - { name: part-toc-list, disabled: true }
+  # A chapter is its number, its title and its text: no epigraph, and no notes or references
+  # of its own, since the house's notes are footnotes.
+  - { name: epigraph, disabled: true }
+  - { name: epigraph-text, disabled: true }
+  - { name: epigraph-credits, disabled: true }
+  - { name: chapter-endnotes, disabled: true }
+  - { name: chapter-endnotes-title, disabled: true }
+  - { name: chapter-endnotes-list, disabled: true }
+  - { name: chapter-references, disabled: true }
+  - { name: chapter-references-title, disabled: true }
+  - { name: chapter-references-entry, disabled: true }
+  - { name: conclusion, disabled: true }
+  - { name: conclusion-title, disabled: true }
+  - { name: epilogue, disabled: true }
+  - { name: epilogue-title, disabled: true }
+  - { name: afterword, disabled: true }
+  - { name: afterword-title, disabled: true }
+
+  # ------------------------------------------------------------------ back matter
+  # Of the sections after the body, the bibliography and the page about the author.
+  - { name: appendix, disabled: true }
+  - { name: appendix-title, disabled: true }
+  - { name: appendix-number, disabled: true }
+  - { name: endnotes, disabled: true }
+  - { name: endnotes-title, disabled: true }
+  - { name: endnote-list, disabled: true }
+  - { name: endnote, disabled: true }
+  - { name: endnote-text, disabled: true }
+  - { name: glossary, disabled: true }
+  - { name: glossary-title, disabled: true }
+  - { name: glossary-term, disabled: true }
+  - { name: glossary-definition, disabled: true }
+  - { name: contributors, disabled: true }
+  - { name: contributors-title, disabled: true }
+  - { name: index, disabled: true }
+  - { name: index-title, disabled: true }
+  - { name: index-group, disabled: true }
+  - { name: index-letter, disabled: true }
+  - { name: index-list, disabled: true }
+  - { name: index-entry, disabled: true }
+  - { name: back-matter, disabled: true }
+  - { name: back-matter-title, disabled: true }
+
+  # ------------------------------------------------------------------ heads and blocks
+  # Two levels of head, A and B.
+  - { name: head-c, disabled: true }
+  - { name: head-d, disabled: true }
+  - { name: pullquote, disabled: true }
+  - { name: pullquote-text, disabled: true }
+  - { name: block, disabled: true }
+  - { name: signature, disabled: true }
+  - { name: source, disabled: true }
+  - { name: columns, disabled: true }
+  - { name: column, disabled: true }
+  - { name: poetry, disabled: true }
+  - { name: poetry-title, disabled: true }
+  - { name: poetry-line-1, disabled: true }
+  - { name: poetry-line-1-break, disabled: true }
+  - { name: poetry-line-2, disabled: true }
+  - { name: poetry-line-2-break, disabled: true }
+  - { name: poetry-credits, disabled: true }
+  - { name: dialogue, disabled: true }
+  - { name: dialogue-title, disabled: true }
+  - { name: dialogue-speech-1, disabled: true }
+  - { name: dialogue-speech-2, disabled: true }
+  - { name: dialogue-speech-break, disabled: true }
+
+  # ------------------------------------------------------------------ lists
+  # A numbered list, a bulleted list and a list with no marker.
+  - { name: list-alpha-upper, disabled: true }
+  - { name: list-alpha-lower, disabled: true }
+  - { name: list-roman-upper, disabled: true }
+  - { name: list-roman-lower, disabled: true }
+  - { name: list-legal, disabled: true }
+  - { name: list-legal-number, disabled: true }
+  - { name: list-unnumbered, disabled: true }
+  - { name: list-definition, disabled: true }
+  - { name: list-term, disabled: true }
+
+  # ------------------------------------------------------------------ figures and tables
+  # A figure is its caption, its image, its alternative text and its credit; a table its
+  # caption, its cells and a note.
+  - { name: figure-note, disabled: true }
+  - { name: long-description, disabled: true }
+  - { name: long-description-text, disabled: true }
+  - { name: image-left, disabled: true }
+  - { name: image-right, disabled: true }
+  - { name: table-subhead, disabled: true }
+  - { name: table-credits, disabled: true }
+
+  # ------------------------------------------------------------------ recordings and mathematics
+  - { name: audio-figure, disabled: true }
+  - { name: audio-caption, disabled: true }
+  - { name: video-figure, disabled: true }
+  - { name: video-caption, disabled: true }
+  - { name: audio, disabled: true }
+  - { name: video, disabled: true }
+  - { name: media-track, disabled: true }
+  - { name: transcript, disabled: true }
+  - { name: equation, disabled: true }
+  - { name: block-equation, disabled: true }
+  - { name: equation-inline, disabled: true }
+
+  # ------------------------------------------------------------------ inline
+  - { name: right-to-left, disabled: true }
+
+  # ------------------------------------------------------------------ what follows from it
+  # Four base entries name, in their structure, an entry the house has switched off. A profile
+  # that leaves such a name standing does not resolve, or its grammar is not written. Each is
+  # mended here, never in the base: the copyright page admits its paragraphs and a page marker,
+  # a section's heading is one of the two heads the house keeps, and a figure and a table are
+  # in no list, since the house has no list of illustrations or of tables.
+  - name: copyright
+    structure: { allowed: [copyright-text, pagebreak] }
+  - name: section
+    structure: { heading: { required: true, allowed: [head-a, head-b] } }
+  - name: figure
+    structure: { nav: null }
+  - name: table-figure
+    structure: { nav: null }
 
 stylesheets:
-  # The house's own, in place of the base's: house.css is complete, the base's rules
-  # compiled under the house's settings with the house's entries (css/house.scss), so a book
-  # links it alone; fonts.css declares the base's two families and Source Code Pro. Each
-  # stylesheet's SHA-256 and version comment, recorded whenever the stylesheet is built.
+  # The house's own, in place of the base's: house.css is complete, the base's rules for what
+  # the house keeps compiled under the house's settings (css/house.scss), so a book links it
+  # alone; fonts.css declares the base's two families. Each stylesheet's SHA-256 and version
+  # comment, recorded whenever the stylesheet is built.
   house:
     path: profiles/book-production-press/css/house.css
-    sha256: 1b850e877877653db49874cf95af5197aec3ed987db41d94130963c8cc2ddc01
-    version: "book-production-press.css 0.2.0 2026-11-08"
+    sha256: f4493f3d14dcdc656a445664130f6320f454e4eae1943019c3e50b01801adf0f
+    version: "book-production-press.css 0.2.0 2026-11-28"
   fonts:
     path: profiles/book-production-press/css/fonts.css
-    sha256: 4258f57d4c3fcdeadf51bedfc8c9a908b6599647abd075aa72e00af21af70d8a
-    version: "book-production-press-fonts.css 0.2.0 2026-11-03"
+    sha256: 002c13f5392f5fc40d7625138d2ca24ed9b25fb6feb934aecef69b0526702248
+    version: "book-production-press-fonts.css 0.2.0 2026-11-28"
 
 templates:
   # The house's Word template, generated from the standard's saved skeleton with every style
-  # of the resolved profile, the base's and the house's. Its shortcuts, the base's five and its
-  # own five, are written into one template per platform beside it,
+  # of the resolved profile: the styles of what the house keeps, and no others. The base's five
+  # shortcuts are written into one template per platform beside it,
   # book-production-press-windows.dotx and book-production-press-mac.dotx; this one carries
-  # none (templates/word/README.md). The house's keys are Ctrl+Alt+Shift on Windows and
-  # Command+Option+Shift on a Mac with one letter, which Word's own shortcuts leave free.
+  # none (templates/word/README.md). The house states no shortcut of its own.
   word:
     path: profiles/book-production-press/templates/word/book-production-press.dotx
-    shortcuts:
-      - { style: Code Listing, windows: Ctrl+Alt+Shift+P, mac: Cmd+Option+Shift+P }
-      - { style: Code, windows: Ctrl+Alt+Shift+C, mac: Cmd+Option+Shift+C }
-      - { style: Code Name, windows: Ctrl+Alt+Shift+N, mac: Cmd+Option+Shift+N }
-      - { style: Term, windows: Ctrl+Alt+Shift+T, mac: Cmd+Option+Shift+T }
-      - { style: Specification Text, windows: Ctrl+Alt+Shift+X, mac: Cmd+Option+Shift+X }
 
 metadata_policy:
   required:
@@ -192,7 +242,7 @@ metadata_policy:
       element: dc:rights
       text: "(?s).*Apache License, Version 2\\.0.*"
       citation: EPUB 3.3 §5.5.3.2 (the dc:rights element); Book Production Press style guide (README.md, Metadata)
-      reason: The house's books are the standard's own documentation, under the Apache License 2.0 with the rest of it.
+      reason: The house's books are published under the Apache License 2.0, as the standard and its documentation are.
   guidance:
     - { source: Book Production Press style guide, version: "0.2.0", date: "2026-11-04" }
 
@@ -206,38 +256,18 @@ metadata_patches:
     citation: EPUB Accessibility 1.1 §2.2; schema.org accessibilityHazard; Book Production Press style guide (README.md, Metadata)
 
 conditions:
-  # The edition facet, which the base leaves to a house: the first edition's statement on the
-  # copyright page is conditional on it, so the exemplar uses conditional content by edition as
-  # well as by medium.
+  # The edition facet, which the base leaves to a house: a title of the house states which
+  # edition it is, and what a manuscript conditions on the edition is in that edition alone.
   - name: edition-1
     kind: edition
     description: "Content that appears only in the first edition."
-
-assertions:
-  # The base's rule that character styles do not nest, restated whole with the house's own
-  # character styles beside the base's: code, and the name and path that are code with a class
-  # (all three the code element), and the defined term.
-  - id: struct.spans.nesting
-    context: h:body//h:*
-    parameters:
-      elements: [i, b, sup, sub, cite, code, dfn]
-      classes: [authors, equation-inline, small-caps, url, note-reference]
-    test: >-
-      not(self::h:*[local-name() = $elements] or self::h:span[tokenize(@class) = $classes])
-      or empty(.//h:*[local-name() = $elements] | .//h:span[tokenize(@class) = $classes])
-    message: >-
-      Character styles do not nest: an element that carries one holds no other, so each run maps
-      to one character style.
-    severity: warning
-    citation: Book Production Schema vocabulary §1 (lossless round trip to character styles)
 
 check_patches:
   # The house judges a cover with a poor text alternative a failure, not a warning: its books
   # are the standard's own showcase for accessibility.
   - { id: cover.alt, severity: failure }
-  # A technical book is consulted, not read straight through: its landmarks name the contents
-  # and the index as well as where the body begins.
-  - { id: nav.landmarks.present, parameters: { required: [toc, bodymatter, index] } }
+  # The landmarks name the contents as well as where the body begins.
+  - { id: nav.landmarks.present, parameters: { required: [toc, bodymatter] } }
 
 audit:
   determination:

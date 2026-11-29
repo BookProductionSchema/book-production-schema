@@ -21,22 +21,12 @@ The ordered list of contents items.
 ## CSS
 
 ```css
-nav.toc > ol.list,
-nav.part-toc > ol.list,
-nav.loi > ol.list,
-nav.lot > ol.list,
-nav.loa > ol.list,
-nav.lov > ol.list {
+nav.toc > ol.list {
   list-style-type: none;
   padding: 0;
 }
 
-nav.toc li > ol.list,
-nav.part-toc li > ol.list,
-nav.loi li > ol.list,
-nav.lot li > ol.list,
-nav.loa li > ol.list,
-nav.lov li > ol.list {
+nav.toc li > ol.list {
   list-style-type: none;
   padding: 0 0 0 1.5em;
 }

@@ -1,5 +1,4 @@
-// The house's settings: the base's settings module configured with the house's values,
-// forwarded so that the house's partials see them, and the house's own settings beside them.
+// The house's settings: the base's settings module configured with the house's values.
 // README.md ("The house's look") gives the reason for each value.
 
 @forward "../../../../css/base/settings" with (
@@ -18,17 +17,3 @@
   // The measure of a block set narrower than the page: about 66 characters of the text face.
   $measure: 33em
 );
-
-// Code: the monospace stack, the house's font first, then what reading systems commonly have.
-$mono: "Source Code Pro", Menlo, Consolas, "DejaVu Sans Mono", monospace;
-
-// Code is set a little smaller than the text around it, since every character of a monospaced
-// face is as wide as its widest; a listing's lines are closer than the text's.
-$code-size: 0.9em;
-$code-line: 1.3;
-
-// The set-apart rule of a specimen: a double rule, so that a specimen is never taken for a box.
-$specimen-rule: 0.2em double currentColor;
-
-// The house's mark for a passage a first reading may skip: a heavy rule down its margin.
-$margin-mark: 0.3em solid currentColor;

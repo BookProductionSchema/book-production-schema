@@ -1,6 +1,6 @@
-/*! book-production-press.css 0.2.0 2026-11-08 */
+/*! book-production-press.css 0.2.0 2026-11-28 */
 // The Book Production Press house stylesheet: the base's rules under the house's
-// settings, and the house's own entries.
+// settings. The house adds no entry of its own, so it has no partial of its own beside them.
 //
 // Compiled to plain CSS by a Sass compiler (sass css/house.scss css/house.css); house.css is
 // what a book of the house links and what the profile hashes. It is complete: a book links this
@@ -25,11 +25,3 @@
 @use "../../../css/base/notes";
 @use "../../../css/base/lists";
 @use "../../../css/base/index";
-
-// The house's entries.
-@use "house/code";
-@use "house/terms";
-@use "house/specification";
-@use "house/conformance";
-@use "house/advanced";
-@use "house/specimen";

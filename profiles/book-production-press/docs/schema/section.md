@@ -10,18 +10,18 @@ An interior section below a chapter, at any depth; its heading is one of the hea
 | Kind | section |
 | Labelled | `aria-label`, or `aria-labelledby` naming an id inside it |
 | Code | `<section>` |
-| In a manuscript | `Head A`, `Head B`, `Head C` or `Head D`, or the code `<section>` |
+| In a manuscript | `Head A` or `Head B`, or the code `<section>` |
 
 ## Structure
 
-- opens with a heading, one of [`head-a`](head-a.md), [`head-b`](head-b.md), [`head-c`](head-c.md) or [`head-d`](head-d.md)
+- opens with a heading, one of [`head-a`](head-a.md) or [`head-b`](head-b.md)
 
 ## Rules
 
 | Rule | Severity | What it says | Citation |
 |---|---|---|---|
 | `vocab.section.labelled` | failure | `section` (section.section) carries aria-label, or an aria-labelledby that resolves inside it. | WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections |
-| `vocab.section.heading` | failure | `section` (section.section) opens with its heading, one of `head-a` or `head-b` or `head-c` or `head-d`. | WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings |
+| `vocab.section.heading` | failure | `section` (section.section) opens with its heading, one of `head-a` or `head-b`. | WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings |
 
 ## Content model
 

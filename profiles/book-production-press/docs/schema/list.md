@@ -21,20 +21,8 @@ An unordered list with no marker.
 ## CSS
 
 ```css
-ol.list-unnumbered,
 ul.list {
   list-style-type: none;
-}
-
-section.index ul.list {
-  list-style-type: none;
-  margin: 0;
-  padding: 0;
-}
-
-section.index li.entry > ul.list {
-  margin-left: 0;
-  text-indent: 0;
 }
 ```
 

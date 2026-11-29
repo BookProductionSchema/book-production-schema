@@ -34,9 +34,7 @@ The heading that opens chapter.
 }
 
 section.chapter > h1.title,
-section.chapter > header > h1.title,
-section.appendix > h1.title,
-section.appendix > header > h1.title {
+section.chapter > header > h1.title {
   font-family: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
   font-weight: bold;
   font-size: 1.728em;

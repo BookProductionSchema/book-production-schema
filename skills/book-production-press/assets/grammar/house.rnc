@@ -1,27 +1,15 @@
-# Book Production Press's own elements: the house's replacement for the base grammar's
-# include point (grammar/house.rnc). Written by hand; the class patterns it names
-# (bps.class.pre, bps.class.code) are generated from the house profile into classes.rnc beside
-# this file.
+# A house's additional elements: the include point base.rnc offers a house profile.
+# The base adds nothing. A house grammar directory replaces this file, defining its elements
+# with their class patterns from the house's generated classes.rnc, for example:
 #
-# A house adds XHTML elements here and `bps:` tokens in its profile, never `bps:` elements
-# (docs/extensions.md §10). An element with a class the house does
-# not define is refused, and so is a class on `dfn`, which has none.
+#   bps.house.flow = element pre { attr.common, attribute class { bps.class.pre }?, text }
+#   bps.house.inline = element code { attr.common, attribute class { bps.class.code }?, text }
 #
-#   pre    the code listing (code-listing): program text set line for line, its language in
-#          data-language. Text only: a listing is not marked up inside. It stands anywhere in
-#          the flow; a numbered listing is a figure.listing holding one.
-#   code   code in the running text (code-inline, no class), a name (code-name) or a path
-#          (code-path). Text only.
-#   dfn    the defining instance of a term (term); it may hold a link to the glossary entry.
+# New elements for every house enter through the base, not here (docs/extensions.md §10).
+#
+# A house names its own house.rnc in its profile (grammar.house), and a validation under it
+# composes that file in place of this one. A house that adds no element names none and is
+# validated with this file, as Book Production Press is.
 
-bps.house.flow =
-  element pre {
-    attr.common,
-    attribute class { bps.class.pre }?,
-    attribute data-language { text }?,
-    text
-  }
-
-bps.house.inline =
-  element code { attr.common, attribute class { bps.class.code }?, text }
-  | element dfn { attr.common, inline* }
+bps.house.flow = notAllowed
+bps.house.inline = notAllowed

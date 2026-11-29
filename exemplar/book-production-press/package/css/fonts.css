@@ -1,11 +1,9 @@
-/* book-production-press-fonts.css 0.2.0 2026-11-03 */
-/* The house fonts: the base's two families, Source Serif 4 and Source Sans 3, and the
-   house's monospace for code, Source Code Pro (Adobe, SIL Open Font License 1.1,
-   fonts/source-code-pro-LICENSE.md), each in regular, italic, bold and bold italic.
-   Every file is named from one fonts/ folder beside this sheet. In the standard, Source Code
-   Pro's files are this profile's css/fonts/ and the base families' are the base's css/fonts/; a
-   book of the house copies both sets, with their licence files, into the one fonts/ folder
-   beside its copy of this sheet. */
+/* book-production-press-fonts.css 0.2.0 2026-11-28 */
+/* The house fonts: the base's two families, Source Serif 4 and Source Sans 3 (Adobe, SIL Open
+   Font License 1.1, fonts/source-serif-LICENSE.md, fonts/source-sans-LICENSE.md), each in
+   regular, italic, bold and bold italic. Every file is named from one fonts/ folder beside this
+   sheet: the base's css/fonts/, which a book of the house copies beside its copy of this
+   sheet. */
 
 @font-face {
   font-family: "Source Serif 4";
@@ -61,32 +59,4 @@
   font-style: italic;
   font-weight: bold;
   src: url("fonts/SourceSans3-BoldIt.woff2") format("woff2");
-}
-
-@font-face {
-  font-family: "Source Code Pro";
-  font-style: normal;
-  font-weight: normal;
-  src: url("fonts/SourceCodePro-Regular.woff2") format("woff2");
-}
-
-@font-face {
-  font-family: "Source Code Pro";
-  font-style: italic;
-  font-weight: normal;
-  src: url("fonts/SourceCodePro-It.woff2") format("woff2");
-}
-
-@font-face {
-  font-family: "Source Code Pro";
-  font-style: normal;
-  font-weight: bold;
-  src: url("fonts/SourceCodePro-Bold.woff2") format("woff2");
-}
-
-@font-face {
-  font-family: "Source Code Pro";
-  font-style: italic;
-  font-weight: bold;
-  src: url("fonts/SourceCodePro-BoldIt.woff2") format("woff2");
 }

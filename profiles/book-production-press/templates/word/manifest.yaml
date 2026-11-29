@@ -35,35 +35,6 @@ styles:
   based_on: Normal
   base: true
   hidden: true
-- name: Definition
-  type: paragraph
-  based_on: Normal
-  base: true
-  hidden: true
-- name: Endorsements Title
-  type: paragraph
-  based_on: Title
-  outline_level: 2
-  entry: endorsements-title
-  code: endorsements
-- name: Endorsements Text
-  type: paragraph
-  based_on: Text
-  entry: endorsement-text
-- name: Endorsements Credits
-  type: paragraph
-  based_on: Credits
-  entry: endorsement-credits
-- name: Half Title Text
-  type: paragraph
-  based_on: Text
-  entry: half-title-text
-- name: Series Page Title
-  type: paragraph
-  based_on: Title
-  outline_level: 2
-  entry: series-page-title
-  code: series-page
 - name: Title Page Title
   type: paragraph
   based_on: Title
@@ -88,38 +59,6 @@ styles:
   type: paragraph
   based_on: Text
   entry: copyright-text
-- name: Copyright Head
-  type: paragraph
-  based_on: Text
-  entry: copyright-head
-- name: Copyright Break
-  type: paragraph
-  based_on: Text
-  entry: copyright-break
-- name: Copyright Notice
-  type: paragraph
-  based_on: Text
-  entry: copyright-notice
-- name: Copyright CIP
-  type: paragraph
-  based_on: Text
-  entry: copyright-cip
-- name: Copyright Colophon
-  type: paragraph
-  based_on: Text
-  entry: copyright-colophon
-- name: Dedication Text
-  type: paragraph
-  based_on: Text
-  entry: dedication-text
-- name: Epigraph Page Text
-  type: paragraph
-  based_on: Text
-  entry: epigraph-page-text
-- name: Epigraph Page Credits
-  type: paragraph
-  based_on: Credits
-  entry: epigraph-page-credits
 - name: TOC Title
   type: paragraph
   based_on: Title
@@ -136,115 +75,12 @@ styles:
   based_on: Text
   entry: toc-list
   level: 2
-- name: TOC Front
-  type: paragraph
-  based_on: Text
-  entry: toc-front
-- name: TOC Part
-  type: paragraph
-  based_on: Text
-  entry: toc-part
-- name: TOC Authors
-  type: character
-  based_on: Default Paragraph Font
-  entry: toc-authors
-- name: TOC Back
-  type: paragraph
-  based_on: Text
-  entry: toc-back
-- name: LOI Title
-  type: paragraph
-  based_on: Title
-  outline_level: 2
-  entry: loi-title
-  code: loi
-- name: LOT Title
-  type: paragraph
-  based_on: Title
-  outline_level: 2
-  entry: lot-title
-  code: lot
-- name: LOA Title
-  type: paragraph
-  based_on: Title
-  outline_level: 2
-  entry: loa-title
-  code: loa
-- name: LOV Title
-  type: paragraph
-  based_on: Title
-  outline_level: 2
-  entry: lov-title
-  code: lov
-- name: Foreword Title
-  type: paragraph
-  based_on: Title
-  outline_level: 2
-  entry: foreword-title
-  code: foreword
-- name: Preface Title
-  type: paragraph
-  based_on: Title
-  outline_level: 2
-  entry: preface-title
-  code: preface
-- name: Acknowledgements Title
-  type: paragraph
-  based_on: Title
-  outline_level: 2
-  entry: acknowledgements-title
-  code: acknowledgements
 - name: Introduction Title
   type: paragraph
   based_on: Title
   outline_level: 2
   entry: introduction-title
   code: introduction
-- name: Abbreviations Title
-  type: paragraph
-  based_on: Title
-  outline_level: 2
-  entry: abbreviations-title
-  code: abbreviations
-- name: Chronology Title
-  type: paragraph
-  based_on: Title
-  outline_level: 2
-  entry: chronology-title
-  code: chronology
-- name: Front Matter Title
-  type: paragraph
-  based_on: Title
-  outline_level: 1
-  entry: front-matter-title
-  code: front-matter
-- name: Prologue Title
-  type: paragraph
-  based_on: Title
-  outline_level: 2
-  entry: prologue-title
-  code: prologue
-- name: Part Title
-  type: paragraph
-  based_on: Title
-  outline_level: 1
-  entry: part-title
-  code: part
-- name: Part Number
-  type: paragraph
-  based_on: Number
-  entry: part-number
-- name: Part TOC Title
-  type: paragraph
-  based_on: Title
-  outline_level: 3
-  entry: part-toc-title
-  code: part-toc
-- name: Part TOC Level 1
-  type: paragraph
-  based_on: Text
-  entry: part-toc-list
-  level: 1
 - name: Chapter Title
   type: paragraph
   based_on: Title
@@ -255,92 +91,6 @@ styles:
   type: paragraph
   based_on: Number
   entry: chapter-number
-- name: Epigraph Text
-  type: paragraph
-  based_on: Text
-  entry: epigraph-text
-- name: Epigraph Credits
-  type: paragraph
-  based_on: Credits
-  entry: epigraph-credits
-- name: Chapter Endnotes Title
-  type: paragraph
-  based_on: Title
-  outline_level: 3
-  entry: chapter-endnotes-title
-  code: chapter-endnotes
-- name: Chapter Endnotes Note 1
-  type: paragraph
-  based_on: Note
-  entry: chapter-endnotes-list
-  level: 1
-- name: Chapter References Title
-  type: paragraph
-  based_on: Title
-  outline_level: 3
-  entry: chapter-references-title
-  code: chapter-references
-- name: Chapter References Entry
-  type: paragraph
-  based_on: Entry
-  entry: chapter-references-entry
-- name: Conclusion Title
-  type: paragraph
-  based_on: Title
-  outline_level: 2
-  entry: conclusion-title
-  code: conclusion
-- name: Epilogue Title
-  type: paragraph
-  based_on: Title
-  outline_level: 2
-  entry: epilogue-title
-  code: epilogue
-- name: Afterword Title
-  type: paragraph
-  based_on: Title
-  outline_level: 2
-  entry: afterword-title
-  code: afterword
-- name: Appendix Title
-  type: paragraph
-  based_on: Title
-  outline_level: 2
-  entry: appendix-title
-  code: appendix
-- name: Appendix Number
-  type: paragraph
-  based_on: Number
-  entry: appendix-number
-- name: Endnotes Title
-  type: paragraph
-  based_on: Title
-  outline_level: 2
-  entry: endnotes-title
-  code: endnotes
-- name: Endnotes Note 1
-  type: paragraph
-  based_on: Note
-  entry: endnote-list
-  level: 1
-- name: Endnote Text
-  type: paragraph
-  based_on: Text
-  entry: endnote-text
-- name: Glossary Title
-  type: paragraph
-  based_on: Title
-  outline_level: 2
-  entry: glossary-title
-  code: glossary
-- name: Glossary Term
-  type: paragraph
-  based_on: Text
-  entry: glossary-term
-- name: Glossary Definition
-  type: paragraph
-  based_on: Definition
-  entry: glossary-definition
 - name: Bibliography Title
   type: paragraph
   based_on: Title
@@ -351,56 +101,12 @@ styles:
   type: paragraph
   based_on: Entry
   entry: bibliography-entry
-- name: Contributors Title
-  type: paragraph
-  based_on: Title
-  outline_level: 2
-  entry: contributors-title
-  code: contributors
-- name: Index Title
-  type: paragraph
-  based_on: Title
-  outline_level: 2
-  entry: index-title
-  code: index
-- name: Index Letter
-  type: paragraph
-  based_on: Text
-  outline_level: 3
-  entry: index-letter
-  code: index
-- name: Index Entry 1
-  type: paragraph
-  based_on: Entry
-  entry: index-list
-  level: 1
-- name: Index Entry 2
-  type: paragraph
-  based_on: Entry
-  entry: index-list
-  level: 2
-- name: Index Entry 3
-  type: paragraph
-  based_on: Entry
-  entry: index-list
-  level: 3
-- name: Index Entry 4
-  type: paragraph
-  based_on: Entry
-  entry: index-list
-  level: 4
 - name: About the Author Title
   type: paragraph
   based_on: Title
   outline_level: 2
   entry: about-the-author-title
   code: about-the-author
-- name: Back Matter Title
-  type: paragraph
-  based_on: Title
-  outline_level: 1
-  entry: back-matter-title
-  code: back-matter
 - name: Head A
   type: paragraph
   based_on: Normal
@@ -413,18 +119,6 @@ styles:
   base: true
   outline_level: 5
   entry: head-b
-- name: Head C
-  type: paragraph
-  based_on: Normal
-  base: true
-  outline_level: 6
-  entry: head-c
-- name: Head D
-  type: paragraph
-  based_on: Normal
-  base: true
-  outline_level: 7
-  entry: head-d
 - name: Subtitle
   type: paragraph
   based_on: Normal
@@ -453,10 +147,6 @@ styles:
   based_on: List 1
   entry: box-list
   level: 1
-- name: Pull Quote Text
-  type: paragraph
-  based_on: Text
-  entry: pullquote-text
 - name: Footnote Text
   type: paragraph
   based_on: Text
@@ -476,64 +166,10 @@ styles:
   based_on: Text
   base: true
   entry: text-break
-- name: Block
-  type: paragraph
-  based_on: Text
-  entry: block
-- name: Signature
-  type: paragraph
-  based_on: Text
-  entry: signature
-- name: Source
-  type: paragraph
-  based_on: Text
-  entry: source
 - name: Quote Text
   type: paragraph
   based_on: Text
   entry: quote-text
-- name: Poetry Title
-  type: paragraph
-  based_on: Title
-  outline_level: 9
-  entry: poetry-title
-- name: Poetry Line 1
-  type: paragraph
-  based_on: Text
-  entry: poetry-line-1
-- name: Poetry Line 1 Break
-  type: paragraph
-  based_on: Text
-  entry: poetry-line-1-break
-- name: Poetry Line 2
-  type: paragraph
-  based_on: Text
-  entry: poetry-line-2
-- name: Poetry Line 2 Break
-  type: paragraph
-  based_on: Text
-  entry: poetry-line-2-break
-- name: Poetry Credits
-  type: paragraph
-  based_on: Credits
-  entry: poetry-credits
-- name: Dialogue Title
-  type: paragraph
-  based_on: Title
-  outline_level: 9
-  entry: dialogue-title
-- name: Dialogue Speech 1
-  type: paragraph
-  based_on: Text
-  entry: dialogue-speech-1
-- name: Dialogue Speech 2
-  type: paragraph
-  based_on: Text
-  entry: dialogue-speech-2
-- name: Dialogue Speech Break
-  type: paragraph
-  based_on: Text
-  entry: dialogue-speech-break
 - name: List Number 1
   type: paragraph
   based_on: List 1
@@ -548,96 +184,6 @@ styles:
   type: paragraph
   based_on: List 3
   entry: list-number
-  level: 3
-- name: List Alpha Upper 1
-  type: paragraph
-  based_on: List 1
-  entry: list-alpha-upper
-  level: 1
-- name: List Alpha Upper 2
-  type: paragraph
-  based_on: List 2
-  entry: list-alpha-upper
-  level: 2
-- name: List Alpha Upper 3
-  type: paragraph
-  based_on: List 3
-  entry: list-alpha-upper
-  level: 3
-- name: List Alpha Lower 1
-  type: paragraph
-  based_on: List 1
-  entry: list-alpha-lower
-  level: 1
-- name: List Alpha Lower 2
-  type: paragraph
-  based_on: List 2
-  entry: list-alpha-lower
-  level: 2
-- name: List Alpha Lower 3
-  type: paragraph
-  based_on: List 3
-  entry: list-alpha-lower
-  level: 3
-- name: List Roman Upper 1
-  type: paragraph
-  based_on: List 1
-  entry: list-roman-upper
-  level: 1
-- name: List Roman Upper 2
-  type: paragraph
-  based_on: List 2
-  entry: list-roman-upper
-  level: 2
-- name: List Roman Upper 3
-  type: paragraph
-  based_on: List 3
-  entry: list-roman-upper
-  level: 3
-- name: List Roman Lower 1
-  type: paragraph
-  based_on: List 1
-  entry: list-roman-lower
-  level: 1
-- name: List Roman Lower 2
-  type: paragraph
-  based_on: List 2
-  entry: list-roman-lower
-  level: 2
-- name: List Roman Lower 3
-  type: paragraph
-  based_on: List 3
-  entry: list-roman-lower
-  level: 3
-- name: List Legal 1
-  type: paragraph
-  based_on: List 1
-  entry: list-legal
-  level: 1
-- name: List Legal 2
-  type: paragraph
-  based_on: List 2
-  entry: list-legal
-  level: 2
-- name: List Legal 3
-  type: paragraph
-  based_on: List 3
-  entry: list-legal
-  level: 3
-- name: List Unnumbered 1
-  type: paragraph
-  based_on: List 1
-  entry: list-unnumbered
-  level: 1
-- name: List Unnumbered 2
-  type: paragraph
-  based_on: List 2
-  entry: list-unnumbered
-  level: 2
-- name: List Unnumbered 3
-  type: paragraph
-  based_on: List 3
-  entry: list-unnumbered
   level: 3
 - name: List 1
   type: paragraph
@@ -672,14 +218,6 @@ styles:
   based_on: List 3
   entry: list-bullet
   level: 3
-- name: List Definition
-  type: paragraph
-  based_on: Text
-  entry: list-definition
-- name: List Term
-  type: paragraph
-  based_on: Text
-  entry: list-term
 - name: Figure Caption
   type: paragraph
   based_on: Caption
@@ -697,14 +235,6 @@ styles:
   type: paragraph
   based_on: Credits
   entry: figure-credits
-- name: Figure Note
-  type: paragraph
-  based_on: Note
-  entry: figure-note
-- name: Long Description Text
-  type: paragraph
-  based_on: Text
-  entry: long-description-text
 - name: Table Caption
   type: paragraph
   based_on: Caption
@@ -719,41 +249,15 @@ styles:
   based_on: Table Text
   base: true
   entry: table-head
-- name: Table Subhead
-  type: paragraph
-  based_on: Table Head
-  entry: table-subhead
 - name: Table Text
   type: paragraph
   based_on: Normal
   base: true
   entry: table-text
-- name: Table Credits
-  type: paragraph
-  based_on: Credits
-  entry: table-credits
 - name: Table Note
   type: paragraph
   based_on: Note
   entry: table-note
-- name: Audio Caption
-  type: paragraph
-  based_on: Caption
-  outline_level: 9
-  entry: audio-caption
-- name: Video Caption
-  type: paragraph
-  based_on: Caption
-  outline_level: 9
-  entry: video-caption
-- name: Block Equation
-  type: paragraph
-  based_on: Text
-  entry: block-equation
-- name: Equation Inline
-  type: character
-  based_on: Default Paragraph Font
-  entry: equation-inline
 - name: Emphasis
   type: character
   based_on: Default Paragraph Font
@@ -786,61 +290,6 @@ styles:
   type: character
   based_on: Default Paragraph Font
   entry: note-ref
-- name: Code Listing
-  type: paragraph
-  based_on: Text
-  entry: code-listing
-- name: Listing Caption
-  type: paragraph
-  based_on: Caption
-  outline_level: 8
-  entry: listing-caption
-- name: Code
-  type: character
-  based_on: Default Paragraph Font
-  entry: code-inline
-- name: Code Name
-  type: character
-  based_on: Default Paragraph Font
-  entry: code-name
-- name: Code Path
-  type: character
-  based_on: Default Paragraph Font
-  entry: code-path
-- name: Term
-  type: character
-  based_on: Default Paragraph Font
-  entry: term
-- name: Specification Text
-  type: paragraph
-  based_on: Text
-  entry: specification-text
-- name: Conformance Title
-  type: paragraph
-  based_on: Title
-  outline_level: 3
-  entry: conformance-title
-  code: conformance
-- name: Conformance Text
-  type: paragraph
-  based_on: Text
-  entry: conformance-text
-- name: Advanced Title
-  type: paragraph
-  based_on: Title
-  outline_level: 3
-  entry: advanced-title
-  code: advanced
-- name: Advanced Text
-  type: paragraph
-  based_on: Text
-  entry: advanced-text
-- name: Specimen Title
-  type: paragraph
-  based_on: Title
-  outline_level: 3
-  entry: specimen-title
-  code: specimen
 numbering:
 - name: TOC List
   entry: toc-list
@@ -853,46 +302,6 @@ numbering:
     format: none
     text: ''
     style: TOC Level 2
-- name: Part TOC List
-  entry: part-toc-list
-  levels:
-  - level: 1
-    format: none
-    text: ''
-    style: Part TOC Level 1
-- name: Chapter Endnotes List
-  entry: chapter-endnotes-list
-  levels:
-  - level: 1
-    format: decimal
-    text: '%1.'
-    style: Chapter Endnotes Note 1
-- name: Endnotes List
-  entry: endnote-list
-  levels:
-  - level: 1
-    format: decimal
-    text: '%1.'
-    style: Endnotes Note 1
-- name: Index List
-  entry: index-list
-  levels:
-  - level: 1
-    format: none
-    text: ''
-    style: Index Entry 1
-  - level: 2
-    format: none
-    text: ''
-    style: Index Entry 2
-  - level: 3
-    format: none
-    text: ''
-    style: Index Entry 3
-  - level: 4
-    format: none
-    text: ''
-    style: Index Entry 4
 - name: Box List
   entry: box-list
   levels:
@@ -915,96 +324,6 @@ numbering:
     format: lowerRoman
     text: '%3.'
     style: List Number 3
-- name: List Alpha Upper
-  entry: list-alpha-upper
-  levels:
-  - level: 1
-    format: upperLetter
-    text: '%1.'
-    style: List Alpha Upper 1
-  - level: 2
-    format: decimal
-    text: '%2.'
-    style: List Alpha Upper 2
-  - level: 3
-    format: lowerRoman
-    text: '%3.'
-    style: List Alpha Upper 3
-- name: List Alpha Lower
-  entry: list-alpha-lower
-  levels:
-  - level: 1
-    format: lowerLetter
-    text: '%1.'
-    style: List Alpha Lower 1
-  - level: 2
-    format: lowerRoman
-    text: '%2.'
-    style: List Alpha Lower 2
-  - level: 3
-    format: decimal
-    text: '%3.'
-    style: List Alpha Lower 3
-- name: List Roman Upper
-  entry: list-roman-upper
-  levels:
-  - level: 1
-    format: upperRoman
-    text: '%1.'
-    style: List Roman Upper 1
-  - level: 2
-    format: upperLetter
-    text: '%2.'
-    style: List Roman Upper 2
-  - level: 3
-    format: decimal
-    text: '%3.'
-    style: List Roman Upper 3
-- name: List Roman Lower
-  entry: list-roman-lower
-  levels:
-  - level: 1
-    format: lowerRoman
-    text: '%1.'
-    style: List Roman Lower 1
-  - level: 2
-    format: lowerLetter
-    text: '%2.'
-    style: List Roman Lower 2
-  - level: 3
-    format: decimal
-    text: '%3.'
-    style: List Roman Lower 3
-- name: List Legal
-  entry: list-legal
-  levels:
-  - level: 1
-    format: decimal
-    text: '%1.'
-    style: List Legal 1
-  - level: 2
-    format: decimal
-    text: '%1.%2.'
-    style: List Legal 2
-  - level: 3
-    format: decimal
-    text: '%1.%2.%3.'
-    style: List Legal 3
-- name: List Unnumbered
-  entry: list-unnumbered
-  levels:
-  - level: 1
-    format: none
-    text: ''
-    style: List Unnumbered 1
-  - level: 2
-    format: none
-    text: ''
-    style: List Unnumbered 2
-  - level: 3
-    format: none
-    text: ''
-    style: List Unnumbered 3
 - name: List
   entry: list
   levels:
@@ -1038,19 +357,6 @@ numbering:
 sections:
 - code: cover
   kind: section
-- code: endorsements
-  kind: section
-  feature: Endorsements
-  headings:
-  - Endorsements Title
-- code: half-title
-  kind: section
-  feature: Half Title
-- code: series-page
-  kind: section
-  feature: Series Page
-  headings:
-  - Series Page Title
 - code: title-page
   kind: section
   feature: Title Page
@@ -1061,227 +367,49 @@ sections:
   feature: Copyright
   headings:
   - Copyright Title
-- code: notice
-  kind: section
-- code: cip
-  kind: section
-- code: colophon
-  kind: section
-- code: dedication
-  kind: section
-  feature: Dedication
-- code: epigraph-page
-  kind: section
-  feature: Epigraph Page
 - code: toc
   kind: section
   feature: TOC
   headings:
   - TOC Title
-- code: loi
-  kind: section
-  feature: LOI
-  headings:
-  - LOI Title
-- code: lot
-  kind: section
-  feature: LOT
-  headings:
-  - LOT Title
-- code: loa
-  kind: section
-  feature: LOA
-  headings:
-  - LOA Title
-- code: lov
-  kind: section
-  feature: LOV
-  headings:
-  - LOV Title
-- code: foreword
-  kind: section
-  feature: Foreword
-  headings:
-  - Foreword Title
-- code: preface
-  kind: section
-  feature: Preface
-  headings:
-  - Preface Title
-- code: acknowledgements
-  kind: section
-  feature: Acknowledgements
-  headings:
-  - Acknowledgements Title
 - code: introduction
   kind: section
   feature: Introduction
   headings:
   - Introduction Title
-- code: abbreviations
-  kind: section
-  feature: Abbreviations
-  headings:
-  - Abbreviations Title
-- code: chronology
-  kind: section
-  feature: Chronology
-  headings:
-  - Chronology Title
-- code: front-matter
-  kind: section
-  feature: Front Matter
-  headings:
-  - Front Matter Title
-- code: prologue
-  kind: section
-  feature: Prologue
-  headings:
-  - Prologue Title
-- code: part
-  kind: section
-  feature: Part
-  headings:
-  - Part Title
-- code: part-toc
-  kind: section
-  feature: Part TOC
-  headings:
-  - Part TOC Title
 - code: chapter
   kind: section
   feature: Chapter
   headings:
   - Chapter Title
-- code: epigraph
-  kind: group
-  feature: Epigraph
-- code: chapter-endnotes
-  kind: section
-  feature: Chapter Endnotes
-  headings:
-  - Chapter Endnotes Title
-- code: chapter-references
-  kind: section
-  feature: Chapter References
-  headings:
-  - Chapter References Title
-- code: conclusion
-  kind: section
-  feature: Conclusion
-  headings:
-  - Conclusion Title
-- code: epilogue
-  kind: section
-  feature: Epilogue
-  headings:
-  - Epilogue Title
-- code: afterword
-  kind: section
-  feature: Afterword
-  headings:
-  - Afterword Title
-- code: appendix
-  kind: section
-  feature: Appendix
-  headings:
-  - Appendix Title
-- code: endnotes
-  kind: section
-  feature: Endnotes
-  headings:
-  - Endnotes Title
-- code: endnote
-  kind: group
-  feature: Endnote
-- code: glossary
-  kind: section
-  feature: Glossary
-  headings:
-  - Glossary Title
 - code: bibliography
   kind: section
   feature: Bibliography
   headings:
   - Bibliography Title
-- code: contributors
-  kind: section
-  feature: Contributors
-  headings:
-  - Contributors Title
-- code: index
-  kind: section
-  feature: Index
-  headings:
-  - Index Title
-- code: index-group
-  kind: section
-  headings:
-  - Index Letter
-- code: index-entry
-  kind: group
 - code: about-the-author
   kind: section
   feature: About the Author
   headings:
   - About the Author Title
-- code: back-matter
-  kind: section
-  feature: Back Matter
-  headings:
-  - Back Matter Title
 - code: section
   kind: section
   headings:
   - Head A
   - Head B
-  - Head C
-  - Head D
 - code: box
   kind: section
   feature: Box
   headings:
   - Box Title
-- code: pullquote
-  kind: section
-  feature: Pull Quote
 - code: footnote
   kind: section
   feature: Footnote
-- code: columns
-  kind: group
-  feature: Columns
-- code: column
-  kind: group
 - code: quote
   kind: group
   feature: Quote
-- code: poetry
-  kind: group
-  feature: Poetry
-- code: dialogue
-  kind: group
-  feature: Dialogue
 - code: table-wrapper
   kind: group
-- code: specification-excerpt
-  kind: group
-  feature: Specification
-- code: conformance
-  kind: section
-  feature: Conformance
-  headings:
-  - Conformance Title
-- code: advanced
-  kind: section
-  feature: Advanced
-  headings:
-  - Advanced Title
-- code: specimen
-  kind: section
-  feature: Specimen
-  headings:
-  - Specimen Title
 shortcuts:
 - style: Strong
   windows: Ctrl+B
@@ -1298,18 +426,3 @@ shortcuts:
 - style: Subscript
   windows: Ctrl+=
   mac: Cmd+=
-- style: Code Listing
-  windows: Ctrl+Alt+Shift+P
-  mac: Cmd+Option+Shift+P
-- style: Code
-  windows: Ctrl+Alt+Shift+C
-  mac: Cmd+Option+Shift+C
-- style: Code Name
-  windows: Ctrl+Alt+Shift+N
-  mac: Cmd+Option+Shift+N
-- style: Term
-  windows: Ctrl+Alt+Shift+T
-  mac: Cmd+Option+Shift+T
-- style: Specification Text
-  windows: Ctrl+Alt+Shift+X
-  mac: Cmd+Option+Shift+X

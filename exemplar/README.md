@@ -7,7 +7,7 @@ The book is fiction throughout. Its title, *The Whole Art of Printing*, and its 
 | Path | What it is |
 |---|---|
 | `base/` | the base profile's specimen: `package/` (the canonical XML package, `package.xml` and its `text/`, `css/`, `images/` and `media/`), `epub/base.epub` packed from it, `manuscript/base.docx` written from it in the base's Word template |
-| `book-production-press/` | the house's specimen, the same three, under the house's stylesheet and template, with the house's own entries among the base's; it carries the test ISBN 9780000000019 |
+| `book-production-press/` | the house's specimen, the same three, under the house's stylesheet and template, with the entries the house keeps and none it has switched off; it carries the test ISBN 9780000000019 |
 | `corpus/` | the filler: Moxon's text, with its provenance |
 | `assets/media/` | the recording, the video and its captions the specimens embed |
 

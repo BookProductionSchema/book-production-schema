@@ -21,20 +21,6 @@ blockquote > p.text {
 blockquote > p.text + p.text {
   text-indent: 1.5em;
 }
-
-blockquote.epigraph > p.text,
-blockquote.epigraph > p.text + p.text {
-  font-style: italic;
-  text-indent: 0;
-}
-
-blockquote.specification > p.text {
-  text-indent: 0;
-}
-
-blockquote.specification > p.text + p.text {
-  text-indent: 1.5em;
-}
 ```
 
 ## Content model

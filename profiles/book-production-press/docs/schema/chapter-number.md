@@ -15,9 +15,7 @@ The number line of a chapter opener.
 
 ```css
 section.chapter > p.number,
-section.chapter > header > p.number,
-section.appendix > p.number,
-section.appendix > header > p.number {
+section.chapter > header > p.number {
   font-family: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
   margin-top: 2em;
 }

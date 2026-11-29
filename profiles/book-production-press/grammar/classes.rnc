@@ -2,116 +2,58 @@
 # One class-choice pattern per element; base.rnc uses them as `attribute class { bps.class.p }?`.
 # An entry with an `allowed` list is not in its element's list: it has its own form below.
 
-bps.class.heading = "head-a" | "head-b" | "head-c" | "head-d" | "letter" | "title"
+bps.class.heading = "head-a" | "head-b" | "title"
 bps.class.section =
-  "abbreviations"
-  | "about-the-author"
-  | "acknowledgements"
-  | "afterword"
-  | "appendix"
-  | "back-matter"
+  "about-the-author"
   | "bibliography"
   | "chapter"
-  | "chapter-endnotes"
-  | "chapter-references"
-  | "chronology"
-  | "cip"
-  | "colophon"
-  | "conclusion"
-  | "contributors"
   | "cover"
-  | "dedication"
-  | "endnotes"
-  | "endorsements"
-  | "epigraph-page"
-  | "epilogue"
-  | "foreword"
-  | "front-matter"
-  | "glossary"
-  | "half-title"
-  | "index-group"
   | "introduction"
-  | "notice"
-  | "part"
-  | "preface"
-  | "prologue"
   | "section"
-  | "series-page"
   | "title-page"
-bps.class.aside = "advanced" | "box" | "conformance" | "footnote" | "pullquote" | "specimen"
-bps.class.nav = "loa" | "loi" | "lot" | "lov"
+bps.class.aside = "box" | "footnote"
+bps.class.nav = notAllowed
 bps.class.p =
   "alt"
   | "authors"
-  | "block"
-  | "block-equation"
-  | "break"
-  | "cip"
-  | "colophon"
   | "credits"
   | "edition"
   | "entry"
   | "head"
   | "head-a"
   | "head-b"
-  | "head-c"
-  | "head-d"
-  | "letter"
-  | "line-1"
-  | "line-1-break"
-  | "line-2"
-  | "line-2-break"
   | "media"
   | "note"
-  | "notice"
   | "number"
   | "publisher"
-  | "signature"
-  | "source"
-  | "speech-1"
-  | "speech-2"
-  | "speech-break"
-  | "subhead"
   | "subtitle"
   | "table-skip"
   | "text"
   | "text-break"
   | "text-first"
   | "title"
-bps.class.blockquote = "epigraph" | "specification"
-bps.class.div = "column" | "dialogue" | "poetry" | "table"
-bps.class.ol =
-  "list"
-  | "list-alpha-lower"
-  | "list-alpha-upper"
-  | "list-legal"
-  | "list-number"
-  | "list-roman-lower"
-  | "list-roman-upper"
-  | "list-unnumbered"
+bps.class.blockquote = notAllowed
+bps.class.div = "table"
+bps.class.ol = "list" | "list-number"
 bps.class.ul = "list" | "list-bullet"
-bps.class.li = "back" | "endnote" | "entry" | "front" | "part"
-bps.class.dl = "list-definition" | "list-term"
-bps.class.dt = "term"
-bps.class.dd = "definition"
-bps.class.figure = "audio" | "figure" | "listing" | "table" | "video"
+bps.class.li = notAllowed
+bps.class.dl = notAllowed
+bps.class.dt = notAllowed
+bps.class.dd = notAllowed
+bps.class.figure = "figure" | "table"
 bps.class.figcaption = "caption"
-bps.class.details = "transcript"
+bps.class.details = notAllowed
 bps.class.table = notAllowed
 bps.class.th = notAllowed
 bps.class.td = notAllowed
 bps.class.span =
   "anchor"
-  | "authors"
-  | "equation-inline"
   | "label"
   | "lang"
-  | "list-legal-number"
   | "note-reference"
   | "number"
   | "ordinal"
   | "pagebreak"
-  | "rtl"
   | "small-caps"
   | "title"
   | "url"
@@ -121,47 +63,17 @@ bps.class.b = notAllowed
 bps.class.sup = notAllowed
 bps.class.sub = notAllowed
 bps.class.cite = notAllowed
-bps.class.img = "cover" | "image-inline" | "image-left" | "image-right"
-bps.class.code = "code-name" | "code-path"
-bps.class.pre = "code-listing"
+bps.class.img = "cover" | "image-inline"
 
 # Entries with their own content model (structure.allowed): the element, exactly the
 # entry's class, the section head or caption the element always takes, and only the listed children.
-bps.entry.columns =
-  element div {
-    division.attrs,
-    attribute class { "columns" },
-    (element div { division.attrs, attribute class { "column" }, division.content })*
-  }
 bps.entry.copyright =
   element section {
     section.attrs,
     attribute class { "copyright" },
     section.head,
     (element p { p.attrs, attribute class { "text" }, p.content }
-      | element p { p.attrs, attribute class { "head" }, p.content }
-      | element p { p.attrs, attribute class { "break" }, p.content }
-      | element section { section.attrs, attribute class { "notice" }, section.content }
-      | element section { section.attrs, attribute class { "cip" }, section.content }
-      | element section { section.attrs, attribute class { "colophon" }, section.content }
-      | bps.entry.columns
       | element span { span.attrs, attribute class { "pagebreak" }, span.content })*
-  }
-bps.entry.index =
-  element section {
-    section.attrs,
-    attribute class { "index" },
-    section.head,
-    (element section { section.attrs, attribute class { "index-group" }, section.content }
-      | element ul { ul.attrs, attribute class { "list" }, ul.content }
-      | element span { span.attrs, attribute class { "pagebreak" }, span.content })*
-  }
-bps.entry.part-toc =
-  element nav {
-    nav.attrs,
-    attribute class { "part-toc" },
-    section.head,
-    (element ol { ol.attrs, attribute class { "list" }, ol.content })*
   }
 bps.entry.toc =
   element nav {
@@ -171,9 +83,9 @@ bps.entry.toc =
     (element ol { ol.attrs, attribute class { "list" }, ol.content })*
   }
 
-bps.specific.section = bps.entry.copyright | bps.entry.index
+bps.specific.section = bps.entry.copyright
 bps.specific.aside = notAllowed
-bps.specific.nav = bps.entry.part-toc | bps.entry.toc
-bps.specific.div = bps.entry.columns
+bps.specific.nav = bps.entry.toc
+bps.specific.div = notAllowed
 bps.specific.blockquote = notAllowed
 bps.specific.figure = notAllowed

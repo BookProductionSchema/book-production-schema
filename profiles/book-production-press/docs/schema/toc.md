@@ -20,7 +20,7 @@ The contents.
 - opens with a heading, one of [`toc-title`](toc-title.md)
 - contains [`toc-list`](toc-list.md)
 - holds only [`toc-list`](toc-list.md) (its own content model in the grammar)
-- within it: [`toc-title`](toc-title.md) or [`toc-list`](toc-list.md) or [`toc-front`](toc-front.md) or [`toc-part`](toc-part.md) or [`toc-authors`](toc-authors.md) or [`toc-back`](toc-back.md)
+- within it: [`toc-title`](toc-title.md) or [`toc-list`](toc-list.md)
 
 ## Rules
 

@@ -10,21 +10,19 @@ A figure: one image and its caption; never a table.
 | Kind | object |
 | Feature | `Figure`: the first part of the style names of everything within it |
 | Code | `<figure>` |
-| In a manuscript | the code `<figure>`, or its members' styles (`Figure Caption`, `Figure Media`, `Figure Alt`, `Figure Credits`, `Figure Note`) |
+| In a manuscript | the code `<figure>`, or its members' styles (`Figure Caption`, `Figure Media`, `Figure Alt`, `Figure Credits`) |
 | Severity | failure |
 
 ## Structure
 
 - contains [`figure-caption`](figure-caption.md)
-- listed in [`loi`](loi.md)
-- within it: [`figure-caption`](figure-caption.md) or [`figure-media`](figure-media.md) or [`figure-alt`](figure-alt.md) or [`figure-credits`](figure-credits.md) or [`figure-note`](figure-note.md)
+- within it: [`figure-caption`](figure-caption.md) or [`figure-media`](figure-media.md) or [`figure-alt`](figure-alt.md) or [`figure-credits`](figure-credits.md)
 
 ## Rules
 
 | Rule | Severity | What it says | Citation |
 |---|---|---|---|
 | `vocab.figure.required` | failure | `figure` (figure.figure) holds `figure-caption`. | Book Production Schema vocabulary (structure.required) |
-| `vocab.figure.nav` | failure | `figure` (figure.figure) carries an id, for the `loi` list to point at. | EPUB 3 Structural Semantics Vocabulary loi, lot; DAISY Knowledge Base navigation/toc |
 | `fig.figure.structure` | failure | A figure holds one image and a caption, and never a table. | DAISY Knowledge Base html/figures; HTML figure element |
 
 ## CSS
