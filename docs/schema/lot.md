@@ -16,7 +16,7 @@ The list of tables, required when numbered tables exist.
 
 ## Structure
 
-- opens with a heading, one of [`lot-title`](lot-title.md)
+- opens with a heading, one of [`lot-title`](lot-title.md); a page marker ([`pagebreak`](pagebreak.md)) before the heading is passed over
 - within it: [`lot-title`](lot-title.md)
 
 ## Rules
@@ -25,7 +25,7 @@ The list of tables, required when numbered tables exist.
 |---|---|---|---|
 | `vocab.lot.attribute.epub-type` | failure | `lot` (nav.lot) carries epub:type `lot`. | EPUB 3 Structural Semantics Vocabulary 1.1; EPUB 3.3 Content Documents §2.4 |
 | `vocab.lot.labelled` | failure | `lot` (nav.lot) carries aria-label, or an aria-labelledby that resolves inside it. | WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections |
-| `vocab.lot.heading` | failure | `lot` (nav.lot) opens with its heading, one of `lot-title`. | WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings |
+| `vocab.lot.heading` | failure | `lot` (nav.lot) opens with its heading, one of `lot-title`. | WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings; DAISY Knowledge Base navigation/pagebreaks (a page marker stands before the heading its page begins with, and is passed over) |
 
 ## Content model
 

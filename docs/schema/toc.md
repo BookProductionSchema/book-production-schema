@@ -17,9 +17,9 @@ The contents.
 
 ## Structure
 
-- opens with a heading, one of [`toc-title`](toc-title.md)
+- opens with a heading, one of [`toc-title`](toc-title.md); a page marker ([`pagebreak`](pagebreak.md)) before the heading is passed over
 - contains [`toc-list`](toc-list.md)
-- holds only [`toc-list`](toc-list.md) (its own content model in the grammar)
+- holds only [`toc-list`](toc-list.md) (its own content model in the grammar), and a page marker ([`pagebreak`](pagebreak.md)) wherever a page begins in it
 - within it: [`toc-title`](toc-title.md) or [`toc-list`](toc-list.md) or [`toc-front`](toc-front.md) or [`toc-part`](toc-part.md) or [`toc-authors`](toc-authors.md) or [`toc-back`](toc-back.md)
 
 ## Rules
@@ -30,8 +30,8 @@ The contents.
 | `vocab.toc.attribute.role` | failure | `toc` (nav.toc) carries role `doc-toc`. | WAI-ARIA 1.2; DPUB-ARIA 1.1 §4 |
 | `vocab.toc.labelled` | failure | `toc` (nav.toc) carries aria-label, or an aria-labelledby that resolves inside it. | WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections |
 | `vocab.toc.required` | failure | `toc` (nav.toc) holds `toc-list`. | Book Production Schema vocabulary (structure.required) |
-| `vocab.toc.allowed` | failure | `toc` (nav.toc) holds only `toc-list`. | Book Production Schema vocabulary (structure.allowed) |
-| `vocab.toc.heading` | failure | `toc` (nav.toc) opens with its heading, one of `toc-title`. | WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings |
+| `vocab.toc.allowed` | failure | `toc` (nav.toc) holds only `toc-list`. | Book Production Schema vocabulary (structure.allowed); DAISY Knowledge Base navigation/pagebreaks (a page marker stands where its page begins, in any section) |
+| `vocab.toc.heading` | failure | `toc` (nav.toc) opens with its heading, one of `toc-title`. | WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings; DAISY Knowledge Base navigation/pagebreaks (a page marker stands before the heading its page begins with, and is passed over) |
 
 ## Content model
 

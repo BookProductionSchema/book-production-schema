@@ -108,7 +108,12 @@ header =
     (heading | p | nav)+
   }
 
-section.head = (header | heading)?
+# A section opens with its heading. A print page marker stands at the beginning of the page it
+# names, so where a page begins with a heading its marker comes before the heading and is passed
+# over, never inside it (DAISY Knowledge Base, navigation/pagebreaks). `bps.pagebreak` is the
+# profile's page marker (classes.rnc), which a section takes wherever the page falls in it,
+# whatever its entry's `allowed` lists.
+section.head = bps.pagebreak*, (header | heading)?
 
 # A container is its general form, taking any class of the profile's list, or the form of an
 # entry with its own content model, chosen by that entry's class.

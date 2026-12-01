@@ -123,8 +123,14 @@ bps.class.sub = notAllowed
 bps.class.cite = notAllowed
 bps.class.img = "cover" | "image-inline" | "image-left" | "image-right"
 
+# The print page marker. It stands at the beginning of the page it names, so before a section's
+# heading where the page begins with one (base.rnc's section.head; DAISY Knowledge Base,
+# navigation/pagebreaks), and in any section wherever the page falls, whatever its entry lists.
+bps.pagebreak = element span { span.attrs, attribute class { "pagebreak" }, span.content }
+
 # Entries with their own content model (structure.allowed): the element, exactly the
-# entry's class, the section head or caption the element always takes, and only the listed children.
+# entry's class, the section head or caption the element always takes, and only the listed children
+# (a section, the page marker too).
 bps.entry.columns =
   element div {
     division.attrs,
@@ -143,7 +149,7 @@ bps.entry.copyright =
       | element section { section.attrs, attribute class { "cip" }, section.content }
       | element section { section.attrs, attribute class { "colophon" }, section.content }
       | bps.entry.columns
-      | element span { span.attrs, attribute class { "pagebreak" }, span.content })*
+      | bps.pagebreak)*
   }
 bps.entry.index =
   element section {
@@ -152,21 +158,23 @@ bps.entry.index =
     section.head,
     (element section { section.attrs, attribute class { "index-group" }, section.content }
       | element ul { ul.attrs, attribute class { "list" }, ul.content }
-      | element span { span.attrs, attribute class { "pagebreak" }, span.content })*
+      | bps.pagebreak)*
   }
 bps.entry.part-toc =
   element nav {
     nav.attrs,
     attribute class { "part-toc" },
     section.head,
-    (element ol { ol.attrs, attribute class { "list" }, ol.content })*
+    (element ol { ol.attrs, attribute class { "list" }, ol.content }
+      | bps.pagebreak)*
   }
 bps.entry.toc =
   element nav {
     nav.attrs,
     attribute class { "toc" },
     section.head,
-    (element ol { ol.attrs, attribute class { "list" }, ol.content })*
+    (element ol { ol.attrs, attribute class { "list" }, ol.content }
+      | bps.pagebreak)*
   }
 
 bps.specific.section = bps.entry.copyright | bps.entry.index

@@ -17,7 +17,7 @@ The index.
 
 ## Structure
 
-- opens with a heading, one of [`index-title`](index-title.md)
+- opens with a heading, one of [`index-title`](index-title.md); a page marker ([`pagebreak`](pagebreak.md)) before the heading is passed over
 - holds only [`index-group`](index-group.md) or [`index-list`](index-list.md) or [`pagebreak`](pagebreak.md) (its own content model in the grammar)
 - within it: [`index-title`](index-title.md) or [`index-group`](index-group.md) or [`index-letter`](index-letter.md) or [`index-list`](index-list.md) or [`index-entry`](index-entry.md)
 
@@ -28,8 +28,8 @@ The index.
 | `vocab.index.attribute.epub-type` | failure | `index` (section.index) carries epub:type `index`. | EPUB 3 Structural Semantics Vocabulary 1.1; EPUB 3.3 Content Documents §2.4 |
 | `vocab.index.attribute.role` | failure | `index` (section.index) carries role `doc-index`. | WAI-ARIA 1.2; DPUB-ARIA 1.1 §4 |
 | `vocab.index.labelled` | failure | `index` (section.index) carries aria-label, or an aria-labelledby that resolves inside it. | WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections |
-| `vocab.index.allowed` | failure | `index` (section.index) holds only `index-group` or `index-list` or `pagebreak`. | Book Production Schema vocabulary (structure.allowed) |
-| `vocab.index.heading` | failure | `index` (section.index) opens with its heading, one of `index-title`. | WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings |
+| `vocab.index.allowed` | failure | `index` (section.index) holds only `index-group` or `index-list` or `pagebreak`. | Book Production Schema vocabulary (structure.allowed); DAISY Knowledge Base navigation/pagebreaks (a page marker stands where its page begins, in any section) |
+| `vocab.index.heading` | failure | `index` (section.index) opens with its heading, one of `index-title`. | WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings; DAISY Knowledge Base navigation/pagebreaks (a page marker stands before the heading its page begins with, and is passed over) |
 
 ## CSS
 

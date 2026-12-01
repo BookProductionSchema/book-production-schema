@@ -17,7 +17,7 @@ An afterword.
 
 ## Structure
 
-- opens with a heading, one of [`afterword-title`](afterword-title.md)
+- opens with a heading, one of [`afterword-title`](afterword-title.md); a page marker ([`pagebreak`](pagebreak.md)) before the heading is passed over
 - within it: [`afterword-title`](afterword-title.md)
 
 ## Rules
@@ -27,7 +27,7 @@ An afterword.
 | `vocab.afterword.attribute.epub-type` | failure | `afterword` (section.afterword) carries epub:type `afterword`. | EPUB 3 Structural Semantics Vocabulary 1.1; EPUB 3.3 Content Documents §2.4 |
 | `vocab.afterword.attribute.role` | failure | `afterword` (section.afterword) carries role `doc-afterword`. | WAI-ARIA 1.2; DPUB-ARIA 1.1 §4 |
 | `vocab.afterword.labelled` | failure | `afterword` (section.afterword) carries aria-label, or an aria-labelledby that resolves inside it. | WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections |
-| `vocab.afterword.heading` | failure | `afterword` (section.afterword) opens with its heading, one of `afterword-title`. | WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings |
+| `vocab.afterword.heading` | failure | `afterword` (section.afterword) opens with its heading, one of `afterword-title`. | WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings; DAISY Knowledge Base navigation/pagebreaks (a page marker stands before the heading its page begins with, and is passed over) |
 
 ## Content model
 

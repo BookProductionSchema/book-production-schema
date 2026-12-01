@@ -219,7 +219,7 @@ A section's heading: whether it is required, and the `heading` entries it may be
 | Field | Type | Required | Description |
 |---|---|---|---|
 | `allowed` | list of string |  | The `heading` entries the heading may be. |
-| `required` | boolean |  | Whether the section must open with a heading; `false` admits one without demanding it. |
+| `required` | boolean |  | Whether the section must open with a heading; `false` admits one without demanding it. A print page marker before the heading is passed over. |
 
 ## IndexSort
 
@@ -402,7 +402,7 @@ What is checked of an entry's contents. Every name is an entry name, never an el
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `allowed` | list of string |  | The entries that may appear directly inside beside the `required` ones, which are admitted without being listed. Absent, the entry admits what the hand-written grammar admits for its element and kind; given, the required entries and exactly these; empty, the required entries and nothing else. |
+| `allowed` | list of string |  | The entries that may appear directly inside beside the `required` ones, which are admitted without being listed. Absent, the entry admits what the hand-written grammar admits for its element and kind; given, the required entries and exactly these; empty, the required entries and nothing else. A `section` also takes its heading and, wherever a page begins in it, a print page marker, neither of them listed. |
 | `heading` | [Heading](#heading) or `none` |  | On a `section`: whether it has a heading and which `heading` entries it may be; absent (or `none`) admits none. |
 | `nav` | string |  | The `nav` entry whose list points at this entry (`loi`, `lot`, `loa`, `lov`). |
 | `required` | list of string |  | Entries that must each appear directly inside. |

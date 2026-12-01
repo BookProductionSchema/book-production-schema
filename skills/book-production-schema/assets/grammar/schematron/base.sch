@@ -44,7 +44,7 @@
   </pattern>
   <pattern id="pattern.vocab.endorsements.heading">
     <rule context="h:section[contains-token(@class, &quot;endorsements&quot;)]">
-      <assert id="vocab.endorsements.heading" role="failure" properties="citation.vocab.endorsements.heading check.vocab.endorsements.heading" test="exists((*[1] | *[1][self::h:header]/*[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6])[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6][tokenize(@class) = (&quot;title&quot;)])">`endorsements` (section.endorsements) opens with its heading, one of `endorsements-title`.</assert>
+      <assert id="vocab.endorsements.heading" role="failure" properties="citation.vocab.endorsements.heading check.vocab.endorsements.heading" test="exists((*[not(self::h:span[contains-token(@class, &quot;pagebreak&quot;)])][1] | *[not(self::h:span[contains-token(@class, &quot;pagebreak&quot;)])][1][self::h:header]/*[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6])[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6][tokenize(@class) = (&quot;title&quot;)])">`endorsements` (section.endorsements) opens with its heading, one of `endorsements-title`.</assert>
     </rule>
   </pattern>
   <pattern id="pattern.vocab.endorsement-credits.attribute.epub-type">
@@ -84,7 +84,7 @@
   </pattern>
   <pattern id="pattern.vocab.series-page.heading">
     <rule context="h:section[contains-token(@class, &quot;series-page&quot;)]">
-      <assert id="vocab.series-page.heading" role="failure" properties="citation.vocab.series-page.heading check.vocab.series-page.heading" test="exists((*[1] | *[1][self::h:header]/*[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6])[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6][tokenize(@class) = (&quot;title&quot;)])">`series-page` (section.series-page) opens with its heading, one of `series-page-title`.</assert>
+      <assert id="vocab.series-page.heading" role="failure" properties="citation.vocab.series-page.heading check.vocab.series-page.heading" test="exists((*[not(self::h:span[contains-token(@class, &quot;pagebreak&quot;)])][1] | *[not(self::h:span[contains-token(@class, &quot;pagebreak&quot;)])][1][self::h:header]/*[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6])[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6][tokenize(@class) = (&quot;title&quot;)])">`series-page` (section.series-page) opens with its heading, one of `series-page-title`.</assert>
     </rule>
   </pattern>
   <pattern id="pattern.vocab.title-page.attribute.epub-type">
@@ -99,7 +99,7 @@
   </pattern>
   <pattern id="pattern.vocab.title-page.heading">
     <rule context="h:section[contains-token(@class, &quot;title-page&quot;)]">
-      <assert id="vocab.title-page.heading" role="failure" properties="citation.vocab.title-page.heading check.vocab.title-page.heading" test="exists((*[1] | *[1][self::h:header]/*[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6])[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6][tokenize(@class) = (&quot;title&quot;)])">`title-page` (section.title-page) opens with its heading, one of `title-page-title`.</assert>
+      <assert id="vocab.title-page.heading" role="failure" properties="citation.vocab.title-page.heading check.vocab.title-page.heading" test="exists((*[not(self::h:span[contains-token(@class, &quot;pagebreak&quot;)])][1] | *[not(self::h:span[contains-token(@class, &quot;pagebreak&quot;)])][1][self::h:header]/*[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6])[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6][tokenize(@class) = (&quot;title&quot;)])">`title-page` (section.title-page) opens with its heading, one of `title-page-title`.</assert>
     </rule>
   </pattern>
   <pattern id="pattern.vocab.copyright.attribute.epub-type">
@@ -114,12 +114,12 @@
   </pattern>
   <pattern id="pattern.vocab.copyright.allowed">
     <rule context="h:section[contains-token(@class, &quot;copyright&quot;)]">
-      <assert id="vocab.copyright.allowed" role="failure" properties="citation.vocab.copyright.allowed check.vocab.copyright.allowed" test="every $c in * satisfies ($c[self::h:header or self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6] or $c[self::h:p[contains-token(@class, &quot;text&quot;)] or self::h:p[contains-token(@class, &quot;head&quot;)] or self::h:p[contains-token(@class, &quot;break&quot;)] or self::h:section[contains-token(@class, &quot;notice&quot;)] or self::h:section[contains-token(@class, &quot;cip&quot;)] or self::h:section[contains-token(@class, &quot;colophon&quot;)] or self::h:div[contains-token(@class, &quot;columns&quot;)] or self::h:span[contains-token(@class, &quot;pagebreak&quot;)]])">`copyright` (section.copyright) holds only `copyright-text` or `copyright-head` or `copyright-break` or `notice` or `cip` or `colophon` or `columns` or `pagebreak`.</assert>
+      <assert id="vocab.copyright.allowed" role="failure" properties="citation.vocab.copyright.allowed check.vocab.copyright.allowed" test="every $c in * satisfies ($c[self::h:header or self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6 or self::h:span[contains-token(@class, &quot;pagebreak&quot;)]] or $c[self::h:p[contains-token(@class, &quot;text&quot;)] or self::h:p[contains-token(@class, &quot;head&quot;)] or self::h:p[contains-token(@class, &quot;break&quot;)] or self::h:section[contains-token(@class, &quot;notice&quot;)] or self::h:section[contains-token(@class, &quot;cip&quot;)] or self::h:section[contains-token(@class, &quot;colophon&quot;)] or self::h:div[contains-token(@class, &quot;columns&quot;)] or self::h:span[contains-token(@class, &quot;pagebreak&quot;)]])">`copyright` (section.copyright) holds only `copyright-text` or `copyright-head` or `copyright-break` or `notice` or `cip` or `colophon` or `columns` or `pagebreak`.</assert>
     </rule>
   </pattern>
   <pattern id="pattern.vocab.copyright.heading">
     <rule context="h:section[contains-token(@class, &quot;copyright&quot;)]">
-      <assert id="vocab.copyright.heading" role="failure" properties="citation.vocab.copyright.heading check.vocab.copyright.heading" test="exists((*[1] | *[1][self::h:header]/*[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6])[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6][tokenize(@class) = (&quot;title&quot;)])">`copyright` (section.copyright) opens with its heading, one of `copyright-title`.</assert>
+      <assert id="vocab.copyright.heading" role="failure" properties="citation.vocab.copyright.heading check.vocab.copyright.heading" test="exists((*[not(self::h:span[contains-token(@class, &quot;pagebreak&quot;)])][1] | *[not(self::h:span[contains-token(@class, &quot;pagebreak&quot;)])][1][self::h:header]/*[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6])[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6][tokenize(@class) = (&quot;title&quot;)])">`copyright` (section.copyright) opens with its heading, one of `copyright-title`.</assert>
     </rule>
   </pattern>
   <pattern id="pattern.vocab.notice.attribute.epub-type">
@@ -244,12 +244,12 @@
   </pattern>
   <pattern id="pattern.vocab.toc.allowed">
     <rule context="h:nav[contains-token(@class, &quot;toc&quot;)]">
-      <assert id="vocab.toc.allowed" role="failure" properties="citation.vocab.toc.allowed check.vocab.toc.allowed" test="every $c in * satisfies ($c[self::h:header or self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6] or $c[self::h:ol[contains-token(@class, &quot;list&quot;)]])">`toc` (nav.toc) holds only `toc-list`.</assert>
+      <assert id="vocab.toc.allowed" role="failure" properties="citation.vocab.toc.allowed check.vocab.toc.allowed" test="every $c in * satisfies ($c[self::h:header or self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6 or self::h:span[contains-token(@class, &quot;pagebreak&quot;)]] or $c[self::h:ol[contains-token(@class, &quot;list&quot;)]])">`toc` (nav.toc) holds only `toc-list`.</assert>
     </rule>
   </pattern>
   <pattern id="pattern.vocab.toc.heading">
     <rule context="h:nav[contains-token(@class, &quot;toc&quot;)]">
-      <assert id="vocab.toc.heading" role="failure" properties="citation.vocab.toc.heading check.vocab.toc.heading" test="exists((*[1] | *[1][self::h:header]/*[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6])[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6][tokenize(@class) = (&quot;title&quot;)])">`toc` (nav.toc) opens with its heading, one of `toc-title`.</assert>
+      <assert id="vocab.toc.heading" role="failure" properties="citation.vocab.toc.heading check.vocab.toc.heading" test="exists((*[not(self::h:span[contains-token(@class, &quot;pagebreak&quot;)])][1] | *[not(self::h:span[contains-token(@class, &quot;pagebreak&quot;)])][1][self::h:header]/*[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6])[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6][tokenize(@class) = (&quot;title&quot;)])">`toc` (nav.toc) opens with its heading, one of `toc-title`.</assert>
     </rule>
   </pattern>
   <pattern id="pattern.vocab.loi.attribute.epub-type">
@@ -264,7 +264,7 @@
   </pattern>
   <pattern id="pattern.vocab.loi.heading">
     <rule context="h:nav[contains-token(@class, &quot;loi&quot;)]">
-      <assert id="vocab.loi.heading" role="failure" properties="citation.vocab.loi.heading check.vocab.loi.heading" test="exists((*[1] | *[1][self::h:header]/*[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6])[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6][tokenize(@class) = (&quot;title&quot;)])">`loi` (nav.loi) opens with its heading, one of `loi-title`.</assert>
+      <assert id="vocab.loi.heading" role="failure" properties="citation.vocab.loi.heading check.vocab.loi.heading" test="exists((*[not(self::h:span[contains-token(@class, &quot;pagebreak&quot;)])][1] | *[not(self::h:span[contains-token(@class, &quot;pagebreak&quot;)])][1][self::h:header]/*[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6])[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6][tokenize(@class) = (&quot;title&quot;)])">`loi` (nav.loi) opens with its heading, one of `loi-title`.</assert>
     </rule>
   </pattern>
   <pattern id="pattern.vocab.lot.attribute.epub-type">
@@ -279,7 +279,7 @@
   </pattern>
   <pattern id="pattern.vocab.lot.heading">
     <rule context="h:nav[contains-token(@class, &quot;lot&quot;)]">
-      <assert id="vocab.lot.heading" role="failure" properties="citation.vocab.lot.heading check.vocab.lot.heading" test="exists((*[1] | *[1][self::h:header]/*[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6])[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6][tokenize(@class) = (&quot;title&quot;)])">`lot` (nav.lot) opens with its heading, one of `lot-title`.</assert>
+      <assert id="vocab.lot.heading" role="failure" properties="citation.vocab.lot.heading check.vocab.lot.heading" test="exists((*[not(self::h:span[contains-token(@class, &quot;pagebreak&quot;)])][1] | *[not(self::h:span[contains-token(@class, &quot;pagebreak&quot;)])][1][self::h:header]/*[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6])[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6][tokenize(@class) = (&quot;title&quot;)])">`lot` (nav.lot) opens with its heading, one of `lot-title`.</assert>
     </rule>
   </pattern>
   <pattern id="pattern.vocab.loa.attribute.epub-type">
@@ -294,7 +294,7 @@
   </pattern>
   <pattern id="pattern.vocab.loa.heading">
     <rule context="h:nav[contains-token(@class, &quot;loa&quot;)]">
-      <assert id="vocab.loa.heading" role="failure" properties="citation.vocab.loa.heading check.vocab.loa.heading" test="exists((*[1] | *[1][self::h:header]/*[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6])[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6][tokenize(@class) = (&quot;title&quot;)])">`loa` (nav.loa) opens with its heading, one of `loa-title`.</assert>
+      <assert id="vocab.loa.heading" role="failure" properties="citation.vocab.loa.heading check.vocab.loa.heading" test="exists((*[not(self::h:span[contains-token(@class, &quot;pagebreak&quot;)])][1] | *[not(self::h:span[contains-token(@class, &quot;pagebreak&quot;)])][1][self::h:header]/*[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6])[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6][tokenize(@class) = (&quot;title&quot;)])">`loa` (nav.loa) opens with its heading, one of `loa-title`.</assert>
     </rule>
   </pattern>
   <pattern id="pattern.vocab.lov.attribute.epub-type">
@@ -309,7 +309,7 @@
   </pattern>
   <pattern id="pattern.vocab.lov.heading">
     <rule context="h:nav[contains-token(@class, &quot;lov&quot;)]">
-      <assert id="vocab.lov.heading" role="failure" properties="citation.vocab.lov.heading check.vocab.lov.heading" test="exists((*[1] | *[1][self::h:header]/*[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6])[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6][tokenize(@class) = (&quot;title&quot;)])">`lov` (nav.lov) opens with its heading, one of `lov-title`.</assert>
+      <assert id="vocab.lov.heading" role="failure" properties="citation.vocab.lov.heading check.vocab.lov.heading" test="exists((*[not(self::h:span[contains-token(@class, &quot;pagebreak&quot;)])][1] | *[not(self::h:span[contains-token(@class, &quot;pagebreak&quot;)])][1][self::h:header]/*[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6])[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6][tokenize(@class) = (&quot;title&quot;)])">`lov` (nav.lov) opens with its heading, one of `lov-title`.</assert>
     </rule>
   </pattern>
   <pattern id="pattern.vocab.foreword.attribute.epub-type">
@@ -329,7 +329,7 @@
   </pattern>
   <pattern id="pattern.vocab.foreword.heading">
     <rule context="h:section[contains-token(@class, &quot;foreword&quot;)]">
-      <assert id="vocab.foreword.heading" role="failure" properties="citation.vocab.foreword.heading check.vocab.foreword.heading" test="exists((*[1] | *[1][self::h:header]/*[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6])[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6][tokenize(@class) = (&quot;title&quot;)])">`foreword` (section.foreword) opens with its heading, one of `foreword-title`.</assert>
+      <assert id="vocab.foreword.heading" role="failure" properties="citation.vocab.foreword.heading check.vocab.foreword.heading" test="exists((*[not(self::h:span[contains-token(@class, &quot;pagebreak&quot;)])][1] | *[not(self::h:span[contains-token(@class, &quot;pagebreak&quot;)])][1][self::h:header]/*[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6])[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6][tokenize(@class) = (&quot;title&quot;)])">`foreword` (section.foreword) opens with its heading, one of `foreword-title`.</assert>
     </rule>
   </pattern>
   <pattern id="pattern.vocab.preface.attribute.epub-type">
@@ -349,7 +349,7 @@
   </pattern>
   <pattern id="pattern.vocab.preface.heading">
     <rule context="h:section[contains-token(@class, &quot;preface&quot;)]">
-      <assert id="vocab.preface.heading" role="failure" properties="citation.vocab.preface.heading check.vocab.preface.heading" test="exists((*[1] | *[1][self::h:header]/*[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6])[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6][tokenize(@class) = (&quot;title&quot;)])">`preface` (section.preface) opens with its heading, one of `preface-title`.</assert>
+      <assert id="vocab.preface.heading" role="failure" properties="citation.vocab.preface.heading check.vocab.preface.heading" test="exists((*[not(self::h:span[contains-token(@class, &quot;pagebreak&quot;)])][1] | *[not(self::h:span[contains-token(@class, &quot;pagebreak&quot;)])][1][self::h:header]/*[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6])[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6][tokenize(@class) = (&quot;title&quot;)])">`preface` (section.preface) opens with its heading, one of `preface-title`.</assert>
     </rule>
   </pattern>
   <pattern id="pattern.vocab.acknowledgements.attribute.epub-type">
@@ -369,7 +369,7 @@
   </pattern>
   <pattern id="pattern.vocab.acknowledgements.heading">
     <rule context="h:section[contains-token(@class, &quot;acknowledgements&quot;)]">
-      <assert id="vocab.acknowledgements.heading" role="failure" properties="citation.vocab.acknowledgements.heading check.vocab.acknowledgements.heading" test="exists((*[1] | *[1][self::h:header]/*[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6])[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6][tokenize(@class) = (&quot;title&quot;)])">`acknowledgements` (section.acknowledgements) opens with its heading, one of `acknowledgements-title`.</assert>
+      <assert id="vocab.acknowledgements.heading" role="failure" properties="citation.vocab.acknowledgements.heading check.vocab.acknowledgements.heading" test="exists((*[not(self::h:span[contains-token(@class, &quot;pagebreak&quot;)])][1] | *[not(self::h:span[contains-token(@class, &quot;pagebreak&quot;)])][1][self::h:header]/*[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6])[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6][tokenize(@class) = (&quot;title&quot;)])">`acknowledgements` (section.acknowledgements) opens with its heading, one of `acknowledgements-title`.</assert>
     </rule>
   </pattern>
   <pattern id="pattern.vocab.introduction.attribute.epub-type">
@@ -389,7 +389,7 @@
   </pattern>
   <pattern id="pattern.vocab.introduction.heading">
     <rule context="h:section[contains-token(@class, &quot;introduction&quot;)]">
-      <assert id="vocab.introduction.heading" role="failure" properties="citation.vocab.introduction.heading check.vocab.introduction.heading" test="exists((*[1] | *[1][self::h:header]/*[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6])[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6][tokenize(@class) = (&quot;title&quot;)])">`introduction` (section.introduction) opens with its heading, one of `introduction-title`.</assert>
+      <assert id="vocab.introduction.heading" role="failure" properties="citation.vocab.introduction.heading check.vocab.introduction.heading" test="exists((*[not(self::h:span[contains-token(@class, &quot;pagebreak&quot;)])][1] | *[not(self::h:span[contains-token(@class, &quot;pagebreak&quot;)])][1][self::h:header]/*[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6])[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6][tokenize(@class) = (&quot;title&quot;)])">`introduction` (section.introduction) opens with its heading, one of `introduction-title`.</assert>
     </rule>
   </pattern>
   <pattern id="pattern.vocab.abbreviations.attribute.epub-type">
@@ -409,7 +409,7 @@
   </pattern>
   <pattern id="pattern.vocab.abbreviations.heading">
     <rule context="h:section[contains-token(@class, &quot;abbreviations&quot;)]">
-      <assert id="vocab.abbreviations.heading" role="failure" properties="citation.vocab.abbreviations.heading check.vocab.abbreviations.heading" test="exists((*[1] | *[1][self::h:header]/*[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6])[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6][tokenize(@class) = (&quot;title&quot;)])">`abbreviations` (section.abbreviations) opens with its heading, one of `abbreviations-title`.</assert>
+      <assert id="vocab.abbreviations.heading" role="failure" properties="citation.vocab.abbreviations.heading check.vocab.abbreviations.heading" test="exists((*[not(self::h:span[contains-token(@class, &quot;pagebreak&quot;)])][1] | *[not(self::h:span[contains-token(@class, &quot;pagebreak&quot;)])][1][self::h:header]/*[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6])[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6][tokenize(@class) = (&quot;title&quot;)])">`abbreviations` (section.abbreviations) opens with its heading, one of `abbreviations-title`.</assert>
     </rule>
   </pattern>
   <pattern id="pattern.vocab.chronology.attribute.epub-type">
@@ -424,7 +424,7 @@
   </pattern>
   <pattern id="pattern.vocab.chronology.heading">
     <rule context="h:section[contains-token(@class, &quot;chronology&quot;)]">
-      <assert id="vocab.chronology.heading" role="failure" properties="citation.vocab.chronology.heading check.vocab.chronology.heading" test="exists((*[1] | *[1][self::h:header]/*[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6])[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6][tokenize(@class) = (&quot;title&quot;)])">`chronology` (section.chronology) opens with its heading, one of `chronology-title`.</assert>
+      <assert id="vocab.chronology.heading" role="failure" properties="citation.vocab.chronology.heading check.vocab.chronology.heading" test="exists((*[not(self::h:span[contains-token(@class, &quot;pagebreak&quot;)])][1] | *[not(self::h:span[contains-token(@class, &quot;pagebreak&quot;)])][1][self::h:header]/*[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6])[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6][tokenize(@class) = (&quot;title&quot;)])">`chronology` (section.chronology) opens with its heading, one of `chronology-title`.</assert>
     </rule>
   </pattern>
   <pattern id="pattern.vocab.front-matter.attribute.epub-type">
@@ -439,7 +439,7 @@
   </pattern>
   <pattern id="pattern.vocab.front-matter.heading">
     <rule context="h:section[contains-token(@class, &quot;front-matter&quot;)]">
-      <assert id="vocab.front-matter.heading" role="failure" properties="citation.vocab.front-matter.heading check.vocab.front-matter.heading" test="exists((*[1] | *[1][self::h:header]/*[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6])[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6][tokenize(@class) = (&quot;title&quot;)])">`front-matter` (section.front-matter) opens with its heading, one of `front-matter-title`.</assert>
+      <assert id="vocab.front-matter.heading" role="failure" properties="citation.vocab.front-matter.heading check.vocab.front-matter.heading" test="exists((*[not(self::h:span[contains-token(@class, &quot;pagebreak&quot;)])][1] | *[not(self::h:span[contains-token(@class, &quot;pagebreak&quot;)])][1][self::h:header]/*[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6])[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6][tokenize(@class) = (&quot;title&quot;)])">`front-matter` (section.front-matter) opens with its heading, one of `front-matter-title`.</assert>
     </rule>
   </pattern>
   <pattern id="pattern.vocab.prologue.attribute.epub-type">
@@ -459,7 +459,7 @@
   </pattern>
   <pattern id="pattern.vocab.prologue.heading">
     <rule context="h:section[contains-token(@class, &quot;prologue&quot;)]">
-      <assert id="vocab.prologue.heading" role="failure" properties="citation.vocab.prologue.heading check.vocab.prologue.heading" test="exists((*[1] | *[1][self::h:header]/*[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6])[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6][tokenize(@class) = (&quot;title&quot;)])">`prologue` (section.prologue) opens with its heading, one of `prologue-title`.</assert>
+      <assert id="vocab.prologue.heading" role="failure" properties="citation.vocab.prologue.heading check.vocab.prologue.heading" test="exists((*[not(self::h:span[contains-token(@class, &quot;pagebreak&quot;)])][1] | *[not(self::h:span[contains-token(@class, &quot;pagebreak&quot;)])][1][self::h:header]/*[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6])[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6][tokenize(@class) = (&quot;title&quot;)])">`prologue` (section.prologue) opens with its heading, one of `prologue-title`.</assert>
     </rule>
   </pattern>
   <pattern id="pattern.vocab.part.attribute.epub-type">
@@ -479,7 +479,7 @@
   </pattern>
   <pattern id="pattern.vocab.part.heading">
     <rule context="h:section[contains-token(@class, &quot;part&quot;)]">
-      <assert id="vocab.part.heading" role="failure" properties="citation.vocab.part.heading check.vocab.part.heading" test="exists((*[1] | *[1][self::h:header]/*[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6])[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6][tokenize(@class) = (&quot;title&quot;)])">`part` (section.part) opens with its heading, one of `part-title`.</assert>
+      <assert id="vocab.part.heading" role="failure" properties="citation.vocab.part.heading check.vocab.part.heading" test="exists((*[not(self::h:span[contains-token(@class, &quot;pagebreak&quot;)])][1] | *[not(self::h:span[contains-token(@class, &quot;pagebreak&quot;)])][1][self::h:header]/*[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6])[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6][tokenize(@class) = (&quot;title&quot;)])">`part` (section.part) opens with its heading, one of `part-title`.</assert>
     </rule>
   </pattern>
   <pattern id="pattern.vocab.part-toc.labelled">
@@ -489,12 +489,12 @@
   </pattern>
   <pattern id="pattern.vocab.part-toc.allowed">
     <rule context="h:nav[contains-token(@class, &quot;part-toc&quot;)][ancestor::h:section[contains-token(@class, &quot;part&quot;)]]">
-      <assert id="vocab.part-toc.allowed" role="failure" properties="citation.vocab.part-toc.allowed check.vocab.part-toc.allowed" test="every $c in * satisfies ($c[self::h:header or self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6] or $c[self::h:ol[contains-token(@class, &quot;list&quot;)]])">`part-toc` (section.part nav.part-toc) holds only `toc-list`.</assert>
+      <assert id="vocab.part-toc.allowed" role="failure" properties="citation.vocab.part-toc.allowed check.vocab.part-toc.allowed" test="every $c in * satisfies ($c[self::h:header or self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6 or self::h:span[contains-token(@class, &quot;pagebreak&quot;)]] or $c[self::h:ol[contains-token(@class, &quot;list&quot;)]])">`part-toc` (section.part nav.part-toc) holds only `toc-list`.</assert>
     </rule>
   </pattern>
   <pattern id="pattern.vocab.part-toc.heading">
     <rule context="h:nav[contains-token(@class, &quot;part-toc&quot;)][ancestor::h:section[contains-token(@class, &quot;part&quot;)]]">
-      <assert id="vocab.part-toc.heading" role="failure" properties="citation.vocab.part-toc.heading check.vocab.part-toc.heading" test="empty((h:header/* | *)[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6]) or exists((*[1] | *[1][self::h:header]/*[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6])[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6][tokenize(@class) = (&quot;title&quot;)])">`part-toc` (section.part nav.part-toc) opens with its heading, one of `part-toc-title`, when it has one.</assert>
+      <assert id="vocab.part-toc.heading" role="failure" properties="citation.vocab.part-toc.heading check.vocab.part-toc.heading" test="empty((h:header/* | *)[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6]) or exists((*[not(self::h:span[contains-token(@class, &quot;pagebreak&quot;)])][1] | *[not(self::h:span[contains-token(@class, &quot;pagebreak&quot;)])][1][self::h:header]/*[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6])[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6][tokenize(@class) = (&quot;title&quot;)])">`part-toc` (section.part nav.part-toc) opens with its heading, one of `part-toc-title`, when it has one.</assert>
     </rule>
   </pattern>
   <pattern id="pattern.vocab.chapter.attribute.epub-type">
@@ -514,7 +514,7 @@
   </pattern>
   <pattern id="pattern.vocab.chapter.heading">
     <rule context="h:section[contains-token(@class, &quot;chapter&quot;)]">
-      <assert id="vocab.chapter.heading" role="failure" properties="citation.vocab.chapter.heading check.vocab.chapter.heading" test="exists((*[1] | *[1][self::h:header]/*[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6])[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6][tokenize(@class) = (&quot;title&quot;)])">`chapter` (section.chapter) opens with its heading, one of `chapter-title`.</assert>
+      <assert id="vocab.chapter.heading" role="failure" properties="citation.vocab.chapter.heading check.vocab.chapter.heading" test="exists((*[not(self::h:span[contains-token(@class, &quot;pagebreak&quot;)])][1] | *[not(self::h:span[contains-token(@class, &quot;pagebreak&quot;)])][1][self::h:header]/*[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6])[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6][tokenize(@class) = (&quot;title&quot;)])">`chapter` (section.chapter) opens with its heading, one of `chapter-title`.</assert>
     </rule>
   </pattern>
   <pattern id="pattern.vocab.epigraph.attribute.epub-type">
@@ -559,7 +559,7 @@
   </pattern>
   <pattern id="pattern.vocab.chapter-endnotes.heading">
     <rule context="h:section[contains-token(@class, &quot;chapter-endnotes&quot;)][ancestor::h:section[contains-token(@class, &quot;chapter&quot;)]]">
-      <assert id="vocab.chapter-endnotes.heading" role="failure" properties="citation.vocab.chapter-endnotes.heading check.vocab.chapter-endnotes.heading" test="exists((*[1] | *[1][self::h:header]/*[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6])[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6][tokenize(@class) = (&quot;title&quot;)])">`chapter-endnotes` (section.chapter section.chapter-endnotes) opens with its heading, one of `chapter-endnotes-title`.</assert>
+      <assert id="vocab.chapter-endnotes.heading" role="failure" properties="citation.vocab.chapter-endnotes.heading check.vocab.chapter-endnotes.heading" test="exists((*[not(self::h:span[contains-token(@class, &quot;pagebreak&quot;)])][1] | *[not(self::h:span[contains-token(@class, &quot;pagebreak&quot;)])][1][self::h:header]/*[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6])[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6][tokenize(@class) = (&quot;title&quot;)])">`chapter-endnotes` (section.chapter section.chapter-endnotes) opens with its heading, one of `chapter-endnotes-title`.</assert>
     </rule>
   </pattern>
   <pattern id="pattern.vocab.chapter-references.attribute.epub-type">
@@ -579,7 +579,7 @@
   </pattern>
   <pattern id="pattern.vocab.chapter-references.heading">
     <rule context="h:section[contains-token(@class, &quot;chapter-references&quot;)][ancestor::h:section[contains-token(@class, &quot;chapter&quot;)]]">
-      <assert id="vocab.chapter-references.heading" role="failure" properties="citation.vocab.chapter-references.heading check.vocab.chapter-references.heading" test="exists((*[1] | *[1][self::h:header]/*[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6])[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6][tokenize(@class) = (&quot;title&quot;)])">`chapter-references` (section.chapter section.chapter-references) opens with its heading, one of `chapter-references-title`.</assert>
+      <assert id="vocab.chapter-references.heading" role="failure" properties="citation.vocab.chapter-references.heading check.vocab.chapter-references.heading" test="exists((*[not(self::h:span[contains-token(@class, &quot;pagebreak&quot;)])][1] | *[not(self::h:span[contains-token(@class, &quot;pagebreak&quot;)])][1][self::h:header]/*[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6])[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6][tokenize(@class) = (&quot;title&quot;)])">`chapter-references` (section.chapter section.chapter-references) opens with its heading, one of `chapter-references-title`.</assert>
     </rule>
   </pattern>
   <pattern id="pattern.vocab.chapter-references-entry.attribute.epub-type">
@@ -604,7 +604,7 @@
   </pattern>
   <pattern id="pattern.vocab.conclusion.heading">
     <rule context="h:section[contains-token(@class, &quot;conclusion&quot;)]">
-      <assert id="vocab.conclusion.heading" role="failure" properties="citation.vocab.conclusion.heading check.vocab.conclusion.heading" test="exists((*[1] | *[1][self::h:header]/*[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6])[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6][tokenize(@class) = (&quot;title&quot;)])">`conclusion` (section.conclusion) opens with its heading, one of `conclusion-title`.</assert>
+      <assert id="vocab.conclusion.heading" role="failure" properties="citation.vocab.conclusion.heading check.vocab.conclusion.heading" test="exists((*[not(self::h:span[contains-token(@class, &quot;pagebreak&quot;)])][1] | *[not(self::h:span[contains-token(@class, &quot;pagebreak&quot;)])][1][self::h:header]/*[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6])[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6][tokenize(@class) = (&quot;title&quot;)])">`conclusion` (section.conclusion) opens with its heading, one of `conclusion-title`.</assert>
     </rule>
   </pattern>
   <pattern id="pattern.vocab.epilogue.attribute.epub-type">
@@ -624,7 +624,7 @@
   </pattern>
   <pattern id="pattern.vocab.epilogue.heading">
     <rule context="h:section[contains-token(@class, &quot;epilogue&quot;)]">
-      <assert id="vocab.epilogue.heading" role="failure" properties="citation.vocab.epilogue.heading check.vocab.epilogue.heading" test="exists((*[1] | *[1][self::h:header]/*[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6])[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6][tokenize(@class) = (&quot;title&quot;)])">`epilogue` (section.epilogue) opens with its heading, one of `epilogue-title`.</assert>
+      <assert id="vocab.epilogue.heading" role="failure" properties="citation.vocab.epilogue.heading check.vocab.epilogue.heading" test="exists((*[not(self::h:span[contains-token(@class, &quot;pagebreak&quot;)])][1] | *[not(self::h:span[contains-token(@class, &quot;pagebreak&quot;)])][1][self::h:header]/*[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6])[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6][tokenize(@class) = (&quot;title&quot;)])">`epilogue` (section.epilogue) opens with its heading, one of `epilogue-title`.</assert>
     </rule>
   </pattern>
   <pattern id="pattern.vocab.afterword.attribute.epub-type">
@@ -644,7 +644,7 @@
   </pattern>
   <pattern id="pattern.vocab.afterword.heading">
     <rule context="h:section[contains-token(@class, &quot;afterword&quot;)]">
-      <assert id="vocab.afterword.heading" role="failure" properties="citation.vocab.afterword.heading check.vocab.afterword.heading" test="exists((*[1] | *[1][self::h:header]/*[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6])[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6][tokenize(@class) = (&quot;title&quot;)])">`afterword` (section.afterword) opens with its heading, one of `afterword-title`.</assert>
+      <assert id="vocab.afterword.heading" role="failure" properties="citation.vocab.afterword.heading check.vocab.afterword.heading" test="exists((*[not(self::h:span[contains-token(@class, &quot;pagebreak&quot;)])][1] | *[not(self::h:span[contains-token(@class, &quot;pagebreak&quot;)])][1][self::h:header]/*[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6])[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6][tokenize(@class) = (&quot;title&quot;)])">`afterword` (section.afterword) opens with its heading, one of `afterword-title`.</assert>
     </rule>
   </pattern>
   <pattern id="pattern.vocab.appendix.attribute.epub-type">
@@ -664,7 +664,7 @@
   </pattern>
   <pattern id="pattern.vocab.appendix.heading">
     <rule context="h:section[contains-token(@class, &quot;appendix&quot;)]">
-      <assert id="vocab.appendix.heading" role="failure" properties="citation.vocab.appendix.heading check.vocab.appendix.heading" test="exists((*[1] | *[1][self::h:header]/*[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6])[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6][tokenize(@class) = (&quot;title&quot;)])">`appendix` (section.appendix) opens with its heading, one of `appendix-title`.</assert>
+      <assert id="vocab.appendix.heading" role="failure" properties="citation.vocab.appendix.heading check.vocab.appendix.heading" test="exists((*[not(self::h:span[contains-token(@class, &quot;pagebreak&quot;)])][1] | *[not(self::h:span[contains-token(@class, &quot;pagebreak&quot;)])][1][self::h:header]/*[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6])[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6][tokenize(@class) = (&quot;title&quot;)])">`appendix` (section.appendix) opens with its heading, one of `appendix-title`.</assert>
     </rule>
   </pattern>
   <pattern id="pattern.vocab.endnotes.attribute.epub-type">
@@ -689,7 +689,7 @@
   </pattern>
   <pattern id="pattern.vocab.endnotes.heading">
     <rule context="h:section[contains-token(@class, &quot;endnotes&quot;)]">
-      <assert id="vocab.endnotes.heading" role="failure" properties="citation.vocab.endnotes.heading check.vocab.endnotes.heading" test="exists((*[1] | *[1][self::h:header]/*[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6])[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6][tokenize(@class) = (&quot;title&quot;)])">`endnotes` (section.endnotes) opens with its heading, one of `endnotes-title`.</assert>
+      <assert id="vocab.endnotes.heading" role="failure" properties="citation.vocab.endnotes.heading check.vocab.endnotes.heading" test="exists((*[not(self::h:span[contains-token(@class, &quot;pagebreak&quot;)])][1] | *[not(self::h:span[contains-token(@class, &quot;pagebreak&quot;)])][1][self::h:header]/*[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6])[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6][tokenize(@class) = (&quot;title&quot;)])">`endnotes` (section.endnotes) opens with its heading, one of `endnotes-title`.</assert>
     </rule>
   </pattern>
   <pattern id="pattern.vocab.endnote.attribute.epub-type">
@@ -714,7 +714,7 @@
   </pattern>
   <pattern id="pattern.vocab.glossary.heading">
     <rule context="h:section[contains-token(@class, &quot;glossary&quot;)]">
-      <assert id="vocab.glossary.heading" role="failure" properties="citation.vocab.glossary.heading check.vocab.glossary.heading" test="exists((*[1] | *[1][self::h:header]/*[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6])[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6][tokenize(@class) = (&quot;title&quot;)])">`glossary` (section.glossary) opens with its heading, one of `glossary-title`.</assert>
+      <assert id="vocab.glossary.heading" role="failure" properties="citation.vocab.glossary.heading check.vocab.glossary.heading" test="exists((*[not(self::h:span[contains-token(@class, &quot;pagebreak&quot;)])][1] | *[not(self::h:span[contains-token(@class, &quot;pagebreak&quot;)])][1][self::h:header]/*[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6])[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6][tokenize(@class) = (&quot;title&quot;)])">`glossary` (section.glossary) opens with its heading, one of `glossary-title`.</assert>
     </rule>
   </pattern>
   <pattern id="pattern.vocab.glossary-term.attribute.role">
@@ -744,7 +744,7 @@
   </pattern>
   <pattern id="pattern.vocab.bibliography.heading">
     <rule context="h:section[contains-token(@class, &quot;bibliography&quot;)]">
-      <assert id="vocab.bibliography.heading" role="failure" properties="citation.vocab.bibliography.heading check.vocab.bibliography.heading" test="exists((*[1] | *[1][self::h:header]/*[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6])[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6][tokenize(@class) = (&quot;title&quot;)])">`bibliography` (section.bibliography) opens with its heading, one of `bibliography-title`.</assert>
+      <assert id="vocab.bibliography.heading" role="failure" properties="citation.vocab.bibliography.heading check.vocab.bibliography.heading" test="exists((*[not(self::h:span[contains-token(@class, &quot;pagebreak&quot;)])][1] | *[not(self::h:span[contains-token(@class, &quot;pagebreak&quot;)])][1][self::h:header]/*[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6])[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6][tokenize(@class) = (&quot;title&quot;)])">`bibliography` (section.bibliography) opens with its heading, one of `bibliography-title`.</assert>
     </rule>
   </pattern>
   <pattern id="pattern.vocab.bibliography-entry.attribute.epub-type">
@@ -764,7 +764,7 @@
   </pattern>
   <pattern id="pattern.vocab.contributors.heading">
     <rule context="h:section[contains-token(@class, &quot;contributors&quot;)]">
-      <assert id="vocab.contributors.heading" role="failure" properties="citation.vocab.contributors.heading check.vocab.contributors.heading" test="exists((*[1] | *[1][self::h:header]/*[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6])[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6][tokenize(@class) = (&quot;title&quot;)])">`contributors` (section.contributors) opens with its heading, one of `contributors-title`.</assert>
+      <assert id="vocab.contributors.heading" role="failure" properties="citation.vocab.contributors.heading check.vocab.contributors.heading" test="exists((*[not(self::h:span[contains-token(@class, &quot;pagebreak&quot;)])][1] | *[not(self::h:span[contains-token(@class, &quot;pagebreak&quot;)])][1][self::h:header]/*[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6])[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6][tokenize(@class) = (&quot;title&quot;)])">`contributors` (section.contributors) opens with its heading, one of `contributors-title`.</assert>
     </rule>
   </pattern>
   <pattern id="pattern.vocab.index.attribute.epub-type">
@@ -784,12 +784,12 @@
   </pattern>
   <pattern id="pattern.vocab.index.allowed">
     <rule context="h:section[contains-token(@class, &quot;index&quot;)]">
-      <assert id="vocab.index.allowed" role="failure" properties="citation.vocab.index.allowed check.vocab.index.allowed" test="every $c in * satisfies ($c[self::h:header or self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6] or $c[self::h:section[contains-token(@class, &quot;index-group&quot;)] or self::h:ul[contains-token(@class, &quot;list&quot;)] or self::h:span[contains-token(@class, &quot;pagebreak&quot;)]])">`index` (section.index) holds only `index-group` or `index-list` or `pagebreak`.</assert>
+      <assert id="vocab.index.allowed" role="failure" properties="citation.vocab.index.allowed check.vocab.index.allowed" test="every $c in * satisfies ($c[self::h:header or self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6 or self::h:span[contains-token(@class, &quot;pagebreak&quot;)]] or $c[self::h:section[contains-token(@class, &quot;index-group&quot;)] or self::h:ul[contains-token(@class, &quot;list&quot;)] or self::h:span[contains-token(@class, &quot;pagebreak&quot;)]])">`index` (section.index) holds only `index-group` or `index-list` or `pagebreak`.</assert>
     </rule>
   </pattern>
   <pattern id="pattern.vocab.index.heading">
     <rule context="h:section[contains-token(@class, &quot;index&quot;)]">
-      <assert id="vocab.index.heading" role="failure" properties="citation.vocab.index.heading check.vocab.index.heading" test="exists((*[1] | *[1][self::h:header]/*[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6])[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6][tokenize(@class) = (&quot;title&quot;)])">`index` (section.index) opens with its heading, one of `index-title`.</assert>
+      <assert id="vocab.index.heading" role="failure" properties="citation.vocab.index.heading check.vocab.index.heading" test="exists((*[not(self::h:span[contains-token(@class, &quot;pagebreak&quot;)])][1] | *[not(self::h:span[contains-token(@class, &quot;pagebreak&quot;)])][1][self::h:header]/*[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6])[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6][tokenize(@class) = (&quot;title&quot;)])">`index` (section.index) opens with its heading, one of `index-title`.</assert>
     </rule>
   </pattern>
   <pattern id="pattern.vocab.index-group.attribute.epub-type">
@@ -804,7 +804,7 @@
   </pattern>
   <pattern id="pattern.vocab.index-group.heading">
     <rule context="h:section[contains-token(@class, &quot;index-group&quot;)][ancestor::h:section[contains-token(@class, &quot;index&quot;)]]">
-      <assert id="vocab.index-group.heading" role="failure" properties="citation.vocab.index-group.heading check.vocab.index-group.heading" test="exists((*[1] | *[1][self::h:header]/*[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6])[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6][tokenize(@class) = (&quot;letter&quot;)])">`index-group` (section.index section.index-group) opens with its heading, one of `index-letter`.</assert>
+      <assert id="vocab.index-group.heading" role="failure" properties="citation.vocab.index-group.heading check.vocab.index-group.heading" test="exists((*[not(self::h:span[contains-token(@class, &quot;pagebreak&quot;)])][1] | *[not(self::h:span[contains-token(@class, &quot;pagebreak&quot;)])][1][self::h:header]/*[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6])[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6][tokenize(@class) = (&quot;letter&quot;)])">`index-group` (section.index section.index-group) opens with its heading, one of `index-letter`.</assert>
     </rule>
   </pattern>
   <pattern id="pattern.vocab.index-entry.attribute.epub-type">
@@ -824,7 +824,7 @@
   </pattern>
   <pattern id="pattern.vocab.about-the-author.heading">
     <rule context="h:section[contains-token(@class, &quot;about-the-author&quot;)]">
-      <assert id="vocab.about-the-author.heading" role="failure" properties="citation.vocab.about-the-author.heading check.vocab.about-the-author.heading" test="exists((*[1] | *[1][self::h:header]/*[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6])[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6][tokenize(@class) = (&quot;title&quot;)])">`about-the-author` (section.about-the-author) opens with its heading, one of `about-the-author-title`.</assert>
+      <assert id="vocab.about-the-author.heading" role="failure" properties="citation.vocab.about-the-author.heading check.vocab.about-the-author.heading" test="exists((*[not(self::h:span[contains-token(@class, &quot;pagebreak&quot;)])][1] | *[not(self::h:span[contains-token(@class, &quot;pagebreak&quot;)])][1][self::h:header]/*[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6])[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6][tokenize(@class) = (&quot;title&quot;)])">`about-the-author` (section.about-the-author) opens with its heading, one of `about-the-author-title`.</assert>
     </rule>
   </pattern>
   <pattern id="pattern.vocab.back-matter.attribute.epub-type">
@@ -839,7 +839,7 @@
   </pattern>
   <pattern id="pattern.vocab.back-matter.heading">
     <rule context="h:section[contains-token(@class, &quot;back-matter&quot;)]">
-      <assert id="vocab.back-matter.heading" role="failure" properties="citation.vocab.back-matter.heading check.vocab.back-matter.heading" test="exists((*[1] | *[1][self::h:header]/*[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6])[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6][tokenize(@class) = (&quot;title&quot;)])">`back-matter` (section.back-matter) opens with its heading, one of `back-matter-title`.</assert>
+      <assert id="vocab.back-matter.heading" role="failure" properties="citation.vocab.back-matter.heading check.vocab.back-matter.heading" test="exists((*[not(self::h:span[contains-token(@class, &quot;pagebreak&quot;)])][1] | *[not(self::h:span[contains-token(@class, &quot;pagebreak&quot;)])][1][self::h:header]/*[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6])[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6][tokenize(@class) = (&quot;title&quot;)])">`back-matter` (section.back-matter) opens with its heading, one of `back-matter-title`.</assert>
     </rule>
   </pattern>
   <pattern id="pattern.vocab.section.labelled">
@@ -849,7 +849,7 @@
   </pattern>
   <pattern id="pattern.vocab.section.heading">
     <rule context="h:section[contains-token(@class, &quot;section&quot;)]">
-      <assert id="vocab.section.heading" role="failure" properties="citation.vocab.section.heading check.vocab.section.heading" test="exists((*[1] | *[1][self::h:header]/*[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6])[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6][tokenize(@class) = (&quot;head-a&quot;, &quot;head-b&quot;, &quot;head-c&quot;, &quot;head-d&quot;)])">`section` (section.section) opens with its heading, one of `head-a` or `head-b` or `head-c` or `head-d`.</assert>
+      <assert id="vocab.section.heading" role="failure" properties="citation.vocab.section.heading check.vocab.section.heading" test="exists((*[not(self::h:span[contains-token(@class, &quot;pagebreak&quot;)])][1] | *[not(self::h:span[contains-token(@class, &quot;pagebreak&quot;)])][1][self::h:header]/*[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6])[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6][tokenize(@class) = (&quot;head-a&quot;, &quot;head-b&quot;, &quot;head-c&quot;, &quot;head-d&quot;)])">`section` (section.section) opens with its heading, one of `head-a` or `head-b` or `head-c` or `head-d`.</assert>
     </rule>
   </pattern>
   <pattern id="pattern.vocab.number.required">
@@ -894,7 +894,7 @@
   </pattern>
   <pattern id="pattern.vocab.box.heading">
     <rule context="h:aside[contains-token(@class, &quot;box&quot;)]">
-      <assert id="vocab.box.heading" role="warning" properties="citation.vocab.box.heading check.vocab.box.heading" test="empty((h:header/* | *)[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6]) or exists((*[1] | *[1][self::h:header]/*[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6])[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6][tokenize(@class) = (&quot;title&quot;)])">`box` (aside.box) opens with its heading, one of `box-title`, when it has one.</assert>
+      <assert id="vocab.box.heading" role="warning" properties="citation.vocab.box.heading check.vocab.box.heading" test="empty((h:header/* | *)[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6]) or exists((*[not(self::h:span[contains-token(@class, &quot;pagebreak&quot;)])][1] | *[not(self::h:span[contains-token(@class, &quot;pagebreak&quot;)])][1][self::h:header]/*[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6])[self::h:h1 or self::h:h2 or self::h:h3 or self::h:h4 or self::h:h5 or self::h:h6][tokenize(@class) = (&quot;title&quot;)])">`box` (aside.box) opens with its heading, one of `box-title`, when it has one.</assert>
     </rule>
   </pattern>
   <pattern id="pattern.vocab.pullquote.attribute.epub-type">
@@ -1287,7 +1287,7 @@
     <property id="check.vocab.endorsements.attribute.epub-type" role="check">struct.semantics.required</property>
     <property id="citation.vocab.endorsements.labelled" role="citation">WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections</property>
     <property id="check.vocab.endorsements.labelled" role="check">struct.section.labelled</property>
-    <property id="citation.vocab.endorsements.heading" role="citation">WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings</property>
+    <property id="citation.vocab.endorsements.heading" role="citation">WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings; DAISY Knowledge Base navigation/pagebreaks (a page marker stands before the heading its page begins with, and is passed over)</property>
     <property id="check.vocab.endorsements.heading" role="check">struct.heading.sequence</property>
     <property id="citation.vocab.endorsement-credits.attribute.epub-type" role="citation">EPUB 3 Structural Semantics Vocabulary 1.1; EPUB 3.3 Content Documents §2.4</property>
     <property id="check.vocab.endorsement-credits.attribute.epub-type" role="check">struct.semantics.required</property>
@@ -1303,21 +1303,21 @@
     <property id="check.vocab.series-page.attribute.epub-type" role="check">struct.semantics.required</property>
     <property id="citation.vocab.series-page.labelled" role="citation">WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections</property>
     <property id="check.vocab.series-page.labelled" role="check">struct.section.labelled</property>
-    <property id="citation.vocab.series-page.heading" role="citation">WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings</property>
+    <property id="citation.vocab.series-page.heading" role="citation">WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings; DAISY Knowledge Base navigation/pagebreaks (a page marker stands before the heading its page begins with, and is passed over)</property>
     <property id="check.vocab.series-page.heading" role="check">struct.heading.sequence</property>
     <property id="citation.vocab.title-page.attribute.epub-type" role="citation">EPUB 3 Structural Semantics Vocabulary 1.1; EPUB 3.3 Content Documents §2.4</property>
     <property id="check.vocab.title-page.attribute.epub-type" role="check">struct.semantics.required</property>
     <property id="citation.vocab.title-page.labelled" role="citation">WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections</property>
     <property id="check.vocab.title-page.labelled" role="check">struct.section.labelled</property>
-    <property id="citation.vocab.title-page.heading" role="citation">WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings</property>
+    <property id="citation.vocab.title-page.heading" role="citation">WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings; DAISY Knowledge Base navigation/pagebreaks (a page marker stands before the heading its page begins with, and is passed over)</property>
     <property id="check.vocab.title-page.heading" role="check">struct.heading.sequence</property>
     <property id="citation.vocab.copyright.attribute.epub-type" role="citation">EPUB 3 Structural Semantics Vocabulary 1.1; EPUB 3.3 Content Documents §2.4</property>
     <property id="check.vocab.copyright.attribute.epub-type" role="check">struct.semantics.required</property>
     <property id="citation.vocab.copyright.labelled" role="citation">WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections</property>
     <property id="check.vocab.copyright.labelled" role="check">struct.section.labelled</property>
-    <property id="citation.vocab.copyright.allowed" role="citation">Book Production Schema vocabulary (structure.allowed)</property>
+    <property id="citation.vocab.copyright.allowed" role="citation">Book Production Schema vocabulary (structure.allowed); DAISY Knowledge Base navigation/pagebreaks (a page marker stands where its page begins, in any section)</property>
     <property id="check.vocab.copyright.allowed" role="check">struct.grammar</property>
-    <property id="citation.vocab.copyright.heading" role="citation">WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings</property>
+    <property id="citation.vocab.copyright.heading" role="citation">WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings; DAISY Knowledge Base navigation/pagebreaks (a page marker stands before the heading its page begins with, and is passed over)</property>
     <property id="check.vocab.copyright.heading" role="check">struct.heading.sequence</property>
     <property id="citation.vocab.notice.attribute.epub-type" role="citation">EPUB 3 Structural Semantics Vocabulary 1.1; EPUB 3.3 Content Documents §2.4</property>
     <property id="check.vocab.notice.attribute.epub-type" role="check">struct.semantics.required</property>
@@ -1367,33 +1367,33 @@
     <property id="check.vocab.toc.labelled" role="check">struct.section.labelled</property>
     <property id="citation.vocab.toc.required" role="citation">Book Production Schema vocabulary (structure.required)</property>
     <property id="check.vocab.toc.required" role="check">struct.grammar</property>
-    <property id="citation.vocab.toc.allowed" role="citation">Book Production Schema vocabulary (structure.allowed)</property>
+    <property id="citation.vocab.toc.allowed" role="citation">Book Production Schema vocabulary (structure.allowed); DAISY Knowledge Base navigation/pagebreaks (a page marker stands where its page begins, in any section)</property>
     <property id="check.vocab.toc.allowed" role="check">struct.grammar</property>
-    <property id="citation.vocab.toc.heading" role="citation">WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings</property>
+    <property id="citation.vocab.toc.heading" role="citation">WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings; DAISY Knowledge Base navigation/pagebreaks (a page marker stands before the heading its page begins with, and is passed over)</property>
     <property id="check.vocab.toc.heading" role="check">struct.heading.sequence</property>
     <property id="citation.vocab.loi.attribute.epub-type" role="citation">EPUB 3 Structural Semantics Vocabulary 1.1; EPUB 3.3 Content Documents §2.4</property>
     <property id="check.vocab.loi.attribute.epub-type" role="check">struct.semantics.required</property>
     <property id="citation.vocab.loi.labelled" role="citation">WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections</property>
     <property id="check.vocab.loi.labelled" role="check">struct.section.labelled</property>
-    <property id="citation.vocab.loi.heading" role="citation">WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings</property>
+    <property id="citation.vocab.loi.heading" role="citation">WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings; DAISY Knowledge Base navigation/pagebreaks (a page marker stands before the heading its page begins with, and is passed over)</property>
     <property id="check.vocab.loi.heading" role="check">struct.heading.sequence</property>
     <property id="citation.vocab.lot.attribute.epub-type" role="citation">EPUB 3 Structural Semantics Vocabulary 1.1; EPUB 3.3 Content Documents §2.4</property>
     <property id="check.vocab.lot.attribute.epub-type" role="check">struct.semantics.required</property>
     <property id="citation.vocab.lot.labelled" role="citation">WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections</property>
     <property id="check.vocab.lot.labelled" role="check">struct.section.labelled</property>
-    <property id="citation.vocab.lot.heading" role="citation">WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings</property>
+    <property id="citation.vocab.lot.heading" role="citation">WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings; DAISY Knowledge Base navigation/pagebreaks (a page marker stands before the heading its page begins with, and is passed over)</property>
     <property id="check.vocab.lot.heading" role="check">struct.heading.sequence</property>
     <property id="citation.vocab.loa.attribute.epub-type" role="citation">EPUB 3 Structural Semantics Vocabulary 1.1; EPUB 3.3 Content Documents §2.4</property>
     <property id="check.vocab.loa.attribute.epub-type" role="check">struct.semantics.required</property>
     <property id="citation.vocab.loa.labelled" role="citation">WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections</property>
     <property id="check.vocab.loa.labelled" role="check">struct.section.labelled</property>
-    <property id="citation.vocab.loa.heading" role="citation">WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings</property>
+    <property id="citation.vocab.loa.heading" role="citation">WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings; DAISY Knowledge Base navigation/pagebreaks (a page marker stands before the heading its page begins with, and is passed over)</property>
     <property id="check.vocab.loa.heading" role="check">struct.heading.sequence</property>
     <property id="citation.vocab.lov.attribute.epub-type" role="citation">EPUB 3 Structural Semantics Vocabulary 1.1; EPUB 3.3 Content Documents §2.4</property>
     <property id="check.vocab.lov.attribute.epub-type" role="check">struct.semantics.required</property>
     <property id="citation.vocab.lov.labelled" role="citation">WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections</property>
     <property id="check.vocab.lov.labelled" role="check">struct.section.labelled</property>
-    <property id="citation.vocab.lov.heading" role="citation">WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings</property>
+    <property id="citation.vocab.lov.heading" role="citation">WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings; DAISY Knowledge Base navigation/pagebreaks (a page marker stands before the heading its page begins with, and is passed over)</property>
     <property id="check.vocab.lov.heading" role="check">struct.heading.sequence</property>
     <property id="citation.vocab.foreword.attribute.epub-type" role="citation">EPUB 3 Structural Semantics Vocabulary 1.1; EPUB 3.3 Content Documents §2.4</property>
     <property id="check.vocab.foreword.attribute.epub-type" role="check">struct.semantics.required</property>
@@ -1401,7 +1401,7 @@
     <property id="check.vocab.foreword.attribute.role" role="check">struct.semantics.required</property>
     <property id="citation.vocab.foreword.labelled" role="citation">WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections</property>
     <property id="check.vocab.foreword.labelled" role="check">struct.section.labelled</property>
-    <property id="citation.vocab.foreword.heading" role="citation">WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings</property>
+    <property id="citation.vocab.foreword.heading" role="citation">WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings; DAISY Knowledge Base navigation/pagebreaks (a page marker stands before the heading its page begins with, and is passed over)</property>
     <property id="check.vocab.foreword.heading" role="check">struct.heading.sequence</property>
     <property id="citation.vocab.preface.attribute.epub-type" role="citation">EPUB 3 Structural Semantics Vocabulary 1.1; EPUB 3.3 Content Documents §2.4</property>
     <property id="check.vocab.preface.attribute.epub-type" role="check">struct.semantics.required</property>
@@ -1409,7 +1409,7 @@
     <property id="check.vocab.preface.attribute.role" role="check">struct.semantics.required</property>
     <property id="citation.vocab.preface.labelled" role="citation">WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections</property>
     <property id="check.vocab.preface.labelled" role="check">struct.section.labelled</property>
-    <property id="citation.vocab.preface.heading" role="citation">WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings</property>
+    <property id="citation.vocab.preface.heading" role="citation">WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings; DAISY Knowledge Base navigation/pagebreaks (a page marker stands before the heading its page begins with, and is passed over)</property>
     <property id="check.vocab.preface.heading" role="check">struct.heading.sequence</property>
     <property id="citation.vocab.acknowledgements.attribute.epub-type" role="citation">EPUB 3 Structural Semantics Vocabulary 1.1; EPUB 3.3 Content Documents §2.4</property>
     <property id="check.vocab.acknowledgements.attribute.epub-type" role="check">struct.semantics.required</property>
@@ -1417,7 +1417,7 @@
     <property id="check.vocab.acknowledgements.attribute.role" role="check">struct.semantics.required</property>
     <property id="citation.vocab.acknowledgements.labelled" role="citation">WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections</property>
     <property id="check.vocab.acknowledgements.labelled" role="check">struct.section.labelled</property>
-    <property id="citation.vocab.acknowledgements.heading" role="citation">WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings</property>
+    <property id="citation.vocab.acknowledgements.heading" role="citation">WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings; DAISY Knowledge Base navigation/pagebreaks (a page marker stands before the heading its page begins with, and is passed over)</property>
     <property id="check.vocab.acknowledgements.heading" role="check">struct.heading.sequence</property>
     <property id="citation.vocab.introduction.attribute.epub-type" role="citation">EPUB 3 Structural Semantics Vocabulary 1.1; EPUB 3.3 Content Documents §2.4</property>
     <property id="check.vocab.introduction.attribute.epub-type" role="check">struct.semantics.required</property>
@@ -1425,7 +1425,7 @@
     <property id="check.vocab.introduction.attribute.role" role="check">struct.semantics.required</property>
     <property id="citation.vocab.introduction.labelled" role="citation">WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections</property>
     <property id="check.vocab.introduction.labelled" role="check">struct.section.labelled</property>
-    <property id="citation.vocab.introduction.heading" role="citation">WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings</property>
+    <property id="citation.vocab.introduction.heading" role="citation">WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings; DAISY Knowledge Base navigation/pagebreaks (a page marker stands before the heading its page begins with, and is passed over)</property>
     <property id="check.vocab.introduction.heading" role="check">struct.heading.sequence</property>
     <property id="citation.vocab.abbreviations.attribute.epub-type" role="citation">EPUB 3 Structural Semantics Vocabulary 1.1; EPUB 3.3 Content Documents §2.4</property>
     <property id="check.vocab.abbreviations.attribute.epub-type" role="check">struct.semantics.required</property>
@@ -1433,19 +1433,19 @@
     <property id="check.vocab.abbreviations.attribute.role" role="check">struct.semantics.required</property>
     <property id="citation.vocab.abbreviations.labelled" role="citation">WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections</property>
     <property id="check.vocab.abbreviations.labelled" role="check">struct.section.labelled</property>
-    <property id="citation.vocab.abbreviations.heading" role="citation">WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings</property>
+    <property id="citation.vocab.abbreviations.heading" role="citation">WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings; DAISY Knowledge Base navigation/pagebreaks (a page marker stands before the heading its page begins with, and is passed over)</property>
     <property id="check.vocab.abbreviations.heading" role="check">struct.heading.sequence</property>
     <property id="citation.vocab.chronology.attribute.epub-type" role="citation">EPUB 3 Structural Semantics Vocabulary 1.1; EPUB 3.3 Content Documents §2.4</property>
     <property id="check.vocab.chronology.attribute.epub-type" role="check">struct.semantics.required</property>
     <property id="citation.vocab.chronology.labelled" role="citation">WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections</property>
     <property id="check.vocab.chronology.labelled" role="check">struct.section.labelled</property>
-    <property id="citation.vocab.chronology.heading" role="citation">WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings</property>
+    <property id="citation.vocab.chronology.heading" role="citation">WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings; DAISY Knowledge Base navigation/pagebreaks (a page marker stands before the heading its page begins with, and is passed over)</property>
     <property id="check.vocab.chronology.heading" role="check">struct.heading.sequence</property>
     <property id="citation.vocab.front-matter.attribute.epub-type" role="citation">EPUB 3 Structural Semantics Vocabulary 1.1; EPUB 3.3 Content Documents §2.4</property>
     <property id="check.vocab.front-matter.attribute.epub-type" role="check">struct.semantics.required</property>
     <property id="citation.vocab.front-matter.labelled" role="citation">WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections</property>
     <property id="check.vocab.front-matter.labelled" role="check">struct.section.labelled</property>
-    <property id="citation.vocab.front-matter.heading" role="citation">WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings</property>
+    <property id="citation.vocab.front-matter.heading" role="citation">WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings; DAISY Knowledge Base navigation/pagebreaks (a page marker stands before the heading its page begins with, and is passed over)</property>
     <property id="check.vocab.front-matter.heading" role="check">struct.heading.sequence</property>
     <property id="citation.vocab.prologue.attribute.epub-type" role="citation">EPUB 3 Structural Semantics Vocabulary 1.1; EPUB 3.3 Content Documents §2.4</property>
     <property id="check.vocab.prologue.attribute.epub-type" role="check">struct.semantics.required</property>
@@ -1453,7 +1453,7 @@
     <property id="check.vocab.prologue.attribute.role" role="check">struct.semantics.required</property>
     <property id="citation.vocab.prologue.labelled" role="citation">WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections</property>
     <property id="check.vocab.prologue.labelled" role="check">struct.section.labelled</property>
-    <property id="citation.vocab.prologue.heading" role="citation">WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings</property>
+    <property id="citation.vocab.prologue.heading" role="citation">WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings; DAISY Knowledge Base navigation/pagebreaks (a page marker stands before the heading its page begins with, and is passed over)</property>
     <property id="check.vocab.prologue.heading" role="check">struct.heading.sequence</property>
     <property id="citation.vocab.part.attribute.epub-type" role="citation">EPUB 3 Structural Semantics Vocabulary 1.1; EPUB 3.3 Content Documents §2.4</property>
     <property id="check.vocab.part.attribute.epub-type" role="check">struct.semantics.required</property>
@@ -1461,13 +1461,13 @@
     <property id="check.vocab.part.attribute.role" role="check">struct.semantics.required</property>
     <property id="citation.vocab.part.labelled" role="citation">WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections</property>
     <property id="check.vocab.part.labelled" role="check">struct.section.labelled</property>
-    <property id="citation.vocab.part.heading" role="citation">WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings</property>
+    <property id="citation.vocab.part.heading" role="citation">WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings; DAISY Knowledge Base navigation/pagebreaks (a page marker stands before the heading its page begins with, and is passed over)</property>
     <property id="check.vocab.part.heading" role="check">struct.heading.sequence</property>
     <property id="citation.vocab.part-toc.labelled" role="citation">WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections</property>
     <property id="check.vocab.part-toc.labelled" role="check">struct.section.labelled</property>
-    <property id="citation.vocab.part-toc.allowed" role="citation">Book Production Schema vocabulary (structure.allowed)</property>
+    <property id="citation.vocab.part-toc.allowed" role="citation">Book Production Schema vocabulary (structure.allowed); DAISY Knowledge Base navigation/pagebreaks (a page marker stands where its page begins, in any section)</property>
     <property id="check.vocab.part-toc.allowed" role="check">struct.grammar</property>
-    <property id="citation.vocab.part-toc.heading" role="citation">WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings</property>
+    <property id="citation.vocab.part-toc.heading" role="citation">WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings; DAISY Knowledge Base navigation/pagebreaks (a page marker stands before the heading its page begins with, and is passed over)</property>
     <property id="check.vocab.part-toc.heading" role="check">struct.heading.sequence</property>
     <property id="citation.vocab.chapter.attribute.epub-type" role="citation">EPUB 3 Structural Semantics Vocabulary 1.1; EPUB 3.3 Content Documents §2.4</property>
     <property id="check.vocab.chapter.attribute.epub-type" role="check">struct.semantics.required</property>
@@ -1475,7 +1475,7 @@
     <property id="check.vocab.chapter.attribute.role" role="check">struct.semantics.required</property>
     <property id="citation.vocab.chapter.labelled" role="citation">WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections</property>
     <property id="check.vocab.chapter.labelled" role="check">struct.section.labelled</property>
-    <property id="citation.vocab.chapter.heading" role="citation">WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings</property>
+    <property id="citation.vocab.chapter.heading" role="citation">WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings; DAISY Knowledge Base navigation/pagebreaks (a page marker stands before the heading its page begins with, and is passed over)</property>
     <property id="check.vocab.chapter.heading" role="check">struct.heading.sequence</property>
     <property id="citation.vocab.epigraph.attribute.epub-type" role="citation">EPUB 3 Structural Semantics Vocabulary 1.1; EPUB 3.3 Content Documents §2.4</property>
     <property id="check.vocab.epigraph.attribute.epub-type" role="check">struct.semantics.required</property>
@@ -1493,7 +1493,7 @@
     <property id="check.vocab.chapter-endnotes.labelled" role="check">struct.section.labelled</property>
     <property id="citation.vocab.chapter-endnotes.required" role="citation">Book Production Schema vocabulary (structure.required)</property>
     <property id="check.vocab.chapter-endnotes.required" role="check">struct.grammar</property>
-    <property id="citation.vocab.chapter-endnotes.heading" role="citation">WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings</property>
+    <property id="citation.vocab.chapter-endnotes.heading" role="citation">WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings; DAISY Knowledge Base navigation/pagebreaks (a page marker stands before the heading its page begins with, and is passed over)</property>
     <property id="check.vocab.chapter-endnotes.heading" role="check">struct.heading.sequence</property>
     <property id="citation.vocab.chapter-references.attribute.epub-type" role="citation">EPUB 3 Structural Semantics Vocabulary 1.1; EPUB 3.3 Content Documents §2.4</property>
     <property id="check.vocab.chapter-references.attribute.epub-type" role="check">struct.semantics.required</property>
@@ -1501,7 +1501,7 @@
     <property id="check.vocab.chapter-references.attribute.role" role="check">struct.semantics.required</property>
     <property id="citation.vocab.chapter-references.labelled" role="citation">WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections</property>
     <property id="check.vocab.chapter-references.labelled" role="check">struct.section.labelled</property>
-    <property id="citation.vocab.chapter-references.heading" role="citation">WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings</property>
+    <property id="citation.vocab.chapter-references.heading" role="citation">WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings; DAISY Knowledge Base navigation/pagebreaks (a page marker stands before the heading its page begins with, and is passed over)</property>
     <property id="check.vocab.chapter-references.heading" role="check">struct.heading.sequence</property>
     <property id="citation.vocab.chapter-references-entry.attribute.epub-type" role="citation">EPUB 3 Structural Semantics Vocabulary 1.1; EPUB 3.3 Content Documents §2.4</property>
     <property id="check.vocab.chapter-references-entry.attribute.epub-type" role="check">struct.semantics.required</property>
@@ -1511,7 +1511,7 @@
     <property id="check.vocab.conclusion.attribute.role" role="check">struct.semantics.required</property>
     <property id="citation.vocab.conclusion.labelled" role="citation">WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections</property>
     <property id="check.vocab.conclusion.labelled" role="check">struct.section.labelled</property>
-    <property id="citation.vocab.conclusion.heading" role="citation">WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings</property>
+    <property id="citation.vocab.conclusion.heading" role="citation">WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings; DAISY Knowledge Base navigation/pagebreaks (a page marker stands before the heading its page begins with, and is passed over)</property>
     <property id="check.vocab.conclusion.heading" role="check">struct.heading.sequence</property>
     <property id="citation.vocab.epilogue.attribute.epub-type" role="citation">EPUB 3 Structural Semantics Vocabulary 1.1; EPUB 3.3 Content Documents §2.4</property>
     <property id="check.vocab.epilogue.attribute.epub-type" role="check">struct.semantics.required</property>
@@ -1519,7 +1519,7 @@
     <property id="check.vocab.epilogue.attribute.role" role="check">struct.semantics.required</property>
     <property id="citation.vocab.epilogue.labelled" role="citation">WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections</property>
     <property id="check.vocab.epilogue.labelled" role="check">struct.section.labelled</property>
-    <property id="citation.vocab.epilogue.heading" role="citation">WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings</property>
+    <property id="citation.vocab.epilogue.heading" role="citation">WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings; DAISY Knowledge Base navigation/pagebreaks (a page marker stands before the heading its page begins with, and is passed over)</property>
     <property id="check.vocab.epilogue.heading" role="check">struct.heading.sequence</property>
     <property id="citation.vocab.afterword.attribute.epub-type" role="citation">EPUB 3 Structural Semantics Vocabulary 1.1; EPUB 3.3 Content Documents §2.4</property>
     <property id="check.vocab.afterword.attribute.epub-type" role="check">struct.semantics.required</property>
@@ -1527,7 +1527,7 @@
     <property id="check.vocab.afterword.attribute.role" role="check">struct.semantics.required</property>
     <property id="citation.vocab.afterword.labelled" role="citation">WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections</property>
     <property id="check.vocab.afterword.labelled" role="check">struct.section.labelled</property>
-    <property id="citation.vocab.afterword.heading" role="citation">WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings</property>
+    <property id="citation.vocab.afterword.heading" role="citation">WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings; DAISY Knowledge Base navigation/pagebreaks (a page marker stands before the heading its page begins with, and is passed over)</property>
     <property id="check.vocab.afterword.heading" role="check">struct.heading.sequence</property>
     <property id="citation.vocab.appendix.attribute.epub-type" role="citation">EPUB 3 Structural Semantics Vocabulary 1.1; EPUB 3.3 Content Documents §2.4</property>
     <property id="check.vocab.appendix.attribute.epub-type" role="check">struct.semantics.required</property>
@@ -1535,7 +1535,7 @@
     <property id="check.vocab.appendix.attribute.role" role="check">struct.semantics.required</property>
     <property id="citation.vocab.appendix.labelled" role="citation">WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections</property>
     <property id="check.vocab.appendix.labelled" role="check">struct.section.labelled</property>
-    <property id="citation.vocab.appendix.heading" role="citation">WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings</property>
+    <property id="citation.vocab.appendix.heading" role="citation">WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings; DAISY Knowledge Base navigation/pagebreaks (a page marker stands before the heading its page begins with, and is passed over)</property>
     <property id="check.vocab.appendix.heading" role="check">struct.heading.sequence</property>
     <property id="citation.vocab.endnotes.attribute.epub-type" role="citation">EPUB 3 Structural Semantics Vocabulary 1.1; EPUB 3.3 Content Documents §2.4</property>
     <property id="check.vocab.endnotes.attribute.epub-type" role="check">struct.semantics.required</property>
@@ -1545,7 +1545,7 @@
     <property id="check.vocab.endnotes.labelled" role="check">struct.section.labelled</property>
     <property id="citation.vocab.endnotes.required" role="citation">Book Production Schema vocabulary (structure.required)</property>
     <property id="check.vocab.endnotes.required" role="check">struct.grammar</property>
-    <property id="citation.vocab.endnotes.heading" role="citation">WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings</property>
+    <property id="citation.vocab.endnotes.heading" role="citation">WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings; DAISY Knowledge Base navigation/pagebreaks (a page marker stands before the heading its page begins with, and is passed over)</property>
     <property id="check.vocab.endnotes.heading" role="check">struct.heading.sequence</property>
     <property id="citation.vocab.endnote.attribute.epub-type" role="citation">EPUB 3 Structural Semantics Vocabulary 1.1; EPUB 3.3 Content Documents §2.4</property>
     <property id="check.vocab.endnote.attribute.epub-type" role="check">struct.semantics.required</property>
@@ -1555,7 +1555,7 @@
     <property id="check.vocab.glossary.attribute.role" role="check">struct.semantics.required</property>
     <property id="citation.vocab.glossary.labelled" role="citation">WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections</property>
     <property id="check.vocab.glossary.labelled" role="check">struct.section.labelled</property>
-    <property id="citation.vocab.glossary.heading" role="citation">WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings</property>
+    <property id="citation.vocab.glossary.heading" role="citation">WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings; DAISY Knowledge Base navigation/pagebreaks (a page marker stands before the heading its page begins with, and is passed over)</property>
     <property id="check.vocab.glossary.heading" role="check">struct.heading.sequence</property>
     <property id="citation.vocab.glossary-term.attribute.role" role="citation">WAI-ARIA 1.2; DPUB-ARIA 1.1 §4</property>
     <property id="check.vocab.glossary-term.attribute.role" role="check">struct.semantics.required</property>
@@ -1567,7 +1567,7 @@
     <property id="check.vocab.bibliography.attribute.role" role="check">struct.semantics.required</property>
     <property id="citation.vocab.bibliography.labelled" role="citation">WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections</property>
     <property id="check.vocab.bibliography.labelled" role="check">struct.section.labelled</property>
-    <property id="citation.vocab.bibliography.heading" role="citation">WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings</property>
+    <property id="citation.vocab.bibliography.heading" role="citation">WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings; DAISY Knowledge Base navigation/pagebreaks (a page marker stands before the heading its page begins with, and is passed over)</property>
     <property id="check.vocab.bibliography.heading" role="check">struct.heading.sequence</property>
     <property id="citation.vocab.bibliography-entry.attribute.epub-type" role="citation">EPUB 3 Structural Semantics Vocabulary 1.1; EPUB 3.3 Content Documents §2.4</property>
     <property id="check.vocab.bibliography-entry.attribute.epub-type" role="check">struct.semantics.required</property>
@@ -1575,7 +1575,7 @@
     <property id="check.vocab.contributors.attribute.epub-type" role="check">struct.semantics.required</property>
     <property id="citation.vocab.contributors.labelled" role="citation">WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections</property>
     <property id="check.vocab.contributors.labelled" role="check">struct.section.labelled</property>
-    <property id="citation.vocab.contributors.heading" role="citation">WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings</property>
+    <property id="citation.vocab.contributors.heading" role="citation">WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings; DAISY Knowledge Base navigation/pagebreaks (a page marker stands before the heading its page begins with, and is passed over)</property>
     <property id="check.vocab.contributors.heading" role="check">struct.heading.sequence</property>
     <property id="citation.vocab.index.attribute.epub-type" role="citation">EPUB 3 Structural Semantics Vocabulary 1.1; EPUB 3.3 Content Documents §2.4</property>
     <property id="check.vocab.index.attribute.epub-type" role="check">struct.semantics.required</property>
@@ -1583,15 +1583,15 @@
     <property id="check.vocab.index.attribute.role" role="check">struct.semantics.required</property>
     <property id="citation.vocab.index.labelled" role="citation">WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections</property>
     <property id="check.vocab.index.labelled" role="check">struct.section.labelled</property>
-    <property id="citation.vocab.index.allowed" role="citation">Book Production Schema vocabulary (structure.allowed)</property>
+    <property id="citation.vocab.index.allowed" role="citation">Book Production Schema vocabulary (structure.allowed); DAISY Knowledge Base navigation/pagebreaks (a page marker stands where its page begins, in any section)</property>
     <property id="check.vocab.index.allowed" role="check">struct.grammar</property>
-    <property id="citation.vocab.index.heading" role="citation">WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings</property>
+    <property id="citation.vocab.index.heading" role="citation">WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings; DAISY Knowledge Base navigation/pagebreaks (a page marker stands before the heading its page begins with, and is passed over)</property>
     <property id="check.vocab.index.heading" role="check">struct.heading.sequence</property>
     <property id="citation.vocab.index-group.attribute.epub-type" role="citation">EPUB 3 Structural Semantics Vocabulary 1.1; EPUB 3.3 Content Documents §2.4</property>
     <property id="check.vocab.index-group.attribute.epub-type" role="check">struct.semantics.required</property>
     <property id="citation.vocab.index-group.labelled" role="citation">WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections</property>
     <property id="check.vocab.index-group.labelled" role="check">struct.section.labelled</property>
-    <property id="citation.vocab.index-group.heading" role="citation">WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings</property>
+    <property id="citation.vocab.index-group.heading" role="citation">WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings; DAISY Knowledge Base navigation/pagebreaks (a page marker stands before the heading its page begins with, and is passed over)</property>
     <property id="check.vocab.index-group.heading" role="check">struct.heading.sequence</property>
     <property id="citation.vocab.index-entry.attribute.epub-type" role="citation">EPUB 3 Structural Semantics Vocabulary 1.1; EPUB 3.3 Content Documents §2.4</property>
     <property id="check.vocab.index-entry.attribute.epub-type" role="check">struct.semantics.required</property>
@@ -1599,17 +1599,17 @@
     <property id="check.vocab.about-the-author.attribute.epub-type" role="check">struct.semantics.required</property>
     <property id="citation.vocab.about-the-author.labelled" role="citation">WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections</property>
     <property id="check.vocab.about-the-author.labelled" role="check">struct.section.labelled</property>
-    <property id="citation.vocab.about-the-author.heading" role="citation">WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings</property>
+    <property id="citation.vocab.about-the-author.heading" role="citation">WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings; DAISY Knowledge Base navigation/pagebreaks (a page marker stands before the heading its page begins with, and is passed over)</property>
     <property id="check.vocab.about-the-author.heading" role="check">struct.heading.sequence</property>
     <property id="citation.vocab.back-matter.attribute.epub-type" role="citation">EPUB 3 Structural Semantics Vocabulary 1.1; EPUB 3.3 Content Documents §2.4</property>
     <property id="check.vocab.back-matter.attribute.epub-type" role="check">struct.semantics.required</property>
     <property id="citation.vocab.back-matter.labelled" role="citation">WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections</property>
     <property id="check.vocab.back-matter.labelled" role="check">struct.section.labelled</property>
-    <property id="citation.vocab.back-matter.heading" role="citation">WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings</property>
+    <property id="citation.vocab.back-matter.heading" role="citation">WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings; DAISY Knowledge Base navigation/pagebreaks (a page marker stands before the heading its page begins with, and is passed over)</property>
     <property id="check.vocab.back-matter.heading" role="check">struct.heading.sequence</property>
     <property id="citation.vocab.section.labelled" role="citation">WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections</property>
     <property id="check.vocab.section.labelled" role="check">struct.section.labelled</property>
-    <property id="citation.vocab.section.heading" role="citation">WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings</property>
+    <property id="citation.vocab.section.heading" role="citation">WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings; DAISY Knowledge Base navigation/pagebreaks (a page marker stands before the heading its page begins with, and is passed over)</property>
     <property id="check.vocab.section.heading" role="check">struct.heading.sequence</property>
     <property id="citation.vocab.number.required" role="citation">Book Production Schema vocabulary (structure.required)</property>
     <property id="check.vocab.number.required" role="check">struct.grammar</property>
@@ -1627,7 +1627,7 @@
     <property id="check.vocab.authors.attribute.epub-type" role="check">struct.semantics.required</property>
     <property id="citation.vocab.box.labelled" role="citation">WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections</property>
     <property id="check.vocab.box.labelled" role="check">struct.section.labelled</property>
-    <property id="citation.vocab.box.heading" role="citation">WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings</property>
+    <property id="citation.vocab.box.heading" role="citation">WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings; DAISY Knowledge Base navigation/pagebreaks (a page marker stands before the heading its page begins with, and is passed over)</property>
     <property id="check.vocab.box.heading" role="check">struct.heading.sequence</property>
     <property id="citation.vocab.pullquote.attribute.epub-type" role="citation">EPUB 3 Structural Semantics Vocabulary 1.1; EPUB 3.3 Content Documents §2.4</property>
     <property id="check.vocab.pullquote.attribute.epub-type" role="check">struct.semantics.required</property>

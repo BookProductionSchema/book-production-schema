@@ -529,7 +529,7 @@
           "type": "array"
         },
         "required": {
-          "description": "Whether the section must open with a heading; `false` admits one without demanding it.",
+          "description": "Whether the section must open with a heading; `false` admits one without demanding it.\nA print page marker before the heading is passed over.",
           "type": "boolean"
         }
       },
@@ -1068,7 +1068,7 @@
       "description": "What is checked of an entry's contents. Every name is an entry name, never an element name.",
       "properties": {
         "allowed": {
-          "description": "The entries that may appear directly inside beside the `required` ones, which are\nadmitted without being listed. Absent, the entry admits what the hand-written grammar\nadmits for its element and kind; given, the required entries and exactly these; empty,\nthe required entries and nothing else.",
+          "description": "The entries that may appear directly inside beside the `required` ones, which are\nadmitted without being listed. Absent, the entry admits what the hand-written grammar\nadmits for its element and kind; given, the required entries and exactly these; empty,\nthe required entries and nothing else. A `section` also takes its heading and, wherever\na page begins in it, a print page marker, neither of them listed.",
           "items": {
             "type": "string"
           },

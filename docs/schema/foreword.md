@@ -17,7 +17,7 @@ A foreword.
 
 ## Structure
 
-- opens with a heading, one of [`foreword-title`](foreword-title.md)
+- opens with a heading, one of [`foreword-title`](foreword-title.md); a page marker ([`pagebreak`](pagebreak.md)) before the heading is passed over
 - within it: [`foreword-title`](foreword-title.md)
 
 ## Rules
@@ -27,7 +27,7 @@ A foreword.
 | `vocab.foreword.attribute.epub-type` | failure | `foreword` (section.foreword) carries epub:type `foreword`. | EPUB 3 Structural Semantics Vocabulary 1.1; EPUB 3.3 Content Documents §2.4 |
 | `vocab.foreword.attribute.role` | failure | `foreword` (section.foreword) carries role `doc-foreword`. | WAI-ARIA 1.2; DPUB-ARIA 1.1 §4 |
 | `vocab.foreword.labelled` | failure | `foreword` (section.foreword) carries aria-label, or an aria-labelledby that resolves inside it. | WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections |
-| `vocab.foreword.heading` | failure | `foreword` (section.foreword) opens with its heading, one of `foreword-title`. | WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings |
+| `vocab.foreword.heading` | failure | `foreword` (section.foreword) opens with its heading, one of `foreword-title`. | WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings; DAISY Knowledge Base navigation/pagebreaks (a page marker stands before the heading its page begins with, and is passed over) |
 
 ## Content model
 

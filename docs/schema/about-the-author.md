@@ -16,7 +16,7 @@ About the author.
 
 ## Structure
 
-- opens with a heading, one of [`about-the-author-title`](about-the-author-title.md)
+- opens with a heading, one of [`about-the-author-title`](about-the-author-title.md); a page marker ([`pagebreak`](pagebreak.md)) before the heading is passed over
 - within it: [`about-the-author-title`](about-the-author-title.md)
 
 ## Rules
@@ -25,7 +25,7 @@ About the author.
 |---|---|---|---|
 | `vocab.about-the-author.attribute.epub-type` | failure | `about-the-author` (section.about-the-author) carries epub:type `contributors`. | EPUB 3 Structural Semantics Vocabulary 1.1; EPUB 3.3 Content Documents §2.4 |
 | `vocab.about-the-author.labelled` | failure | `about-the-author` (section.about-the-author) carries aria-label, or an aria-labelledby that resolves inside it. | WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections |
-| `vocab.about-the-author.heading` | failure | `about-the-author` (section.about-the-author) opens with its heading, one of `about-the-author-title`. | WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings |
+| `vocab.about-the-author.heading` | failure | `about-the-author` (section.about-the-author) opens with its heading, one of `about-the-author-title`. | WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings; DAISY Knowledge Base navigation/pagebreaks (a page marker stands before the heading its page begins with, and is passed over) |
 
 ## Content model
 

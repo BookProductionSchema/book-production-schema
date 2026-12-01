@@ -13,6 +13,11 @@ The print page marker, empty, labelled with the bare folio. Produced by the retu
 | Labelled | `aria-label`, or `aria-labelledby` naming an id inside it |
 | Severity | warning |
 
+## Structure
+
+- stands at the beginning of the page it names, numbered as the page that is starting: before the first of that page's content, and before a heading where the page begins with one, as the first thing in the heading's section, never inside the heading (DAISY Knowledge Base, navigation/pagebreaks)
+- admitted in every section, wherever a page begins in it, whatever the section's own list of what it holds
+
 ## Rules
 
 | Rule | Severity | What it says | Citation |

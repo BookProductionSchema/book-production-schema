@@ -16,7 +16,7 @@ The copyright page; front or back by the house's choice.
 
 ## Structure
 
-- opens with a heading, one of [`copyright-title`](copyright-title.md)
+- opens with a heading, one of [`copyright-title`](copyright-title.md); a page marker ([`pagebreak`](pagebreak.md)) before the heading is passed over
 - holds only [`copyright-text`](copyright-text.md) or [`pagebreak`](pagebreak.md) (its own content model in the grammar)
 - within it: [`copyright-title`](copyright-title.md) or [`copyright-text`](copyright-text.md)
 
@@ -26,8 +26,8 @@ The copyright page; front or back by the house's choice.
 |---|---|---|---|
 | `vocab.copyright.attribute.epub-type` | failure | `copyright` (section.copyright) carries epub:type `copyright-page`. | EPUB 3 Structural Semantics Vocabulary 1.1; EPUB 3.3 Content Documents §2.4 |
 | `vocab.copyright.labelled` | failure | `copyright` (section.copyright) carries aria-label, or an aria-labelledby that resolves inside it. | WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections |
-| `vocab.copyright.allowed` | failure | `copyright` (section.copyright) holds only `copyright-text` or `pagebreak`. | Book Production Schema vocabulary (structure.allowed) |
-| `vocab.copyright.heading` | failure | `copyright` (section.copyright) opens with its heading, one of `copyright-title`. | WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings |
+| `vocab.copyright.allowed` | failure | `copyright` (section.copyright) holds only `copyright-text` or `pagebreak`. | Book Production Schema vocabulary (structure.allowed); DAISY Knowledge Base navigation/pagebreaks (a page marker stands where its page begins, in any section) |
+| `vocab.copyright.heading` | failure | `copyright` (section.copyright) opens with its heading, one of `copyright-title`. | WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings; DAISY Knowledge Base navigation/pagebreaks (a page marker stands before the heading its page begins with, and is passed over) |
 
 ## CSS
 

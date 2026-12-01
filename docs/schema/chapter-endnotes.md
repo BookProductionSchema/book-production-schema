@@ -18,7 +18,7 @@ A chapter's own notes, at its end.
 
 ## Structure
 
-- opens with a heading, one of [`chapter-endnotes-title`](chapter-endnotes-title.md)
+- opens with a heading, one of [`chapter-endnotes-title`](chapter-endnotes-title.md); a page marker ([`pagebreak`](pagebreak.md)) before the heading is passed over
 - contains [`chapter-endnotes-list`](chapter-endnotes-list.md)
 - within it: [`chapter-endnotes-title`](chapter-endnotes-title.md) or [`chapter-endnotes-list`](chapter-endnotes-list.md)
 
@@ -30,7 +30,7 @@ A chapter's own notes, at its end.
 | `vocab.chapter-endnotes.attribute.role` | failure | `chapter-endnotes` (section.chapter section.chapter-endnotes) carries role `doc-endnotes`. | WAI-ARIA 1.2; DPUB-ARIA 1.1 §4 |
 | `vocab.chapter-endnotes.labelled` | failure | `chapter-endnotes` (section.chapter section.chapter-endnotes) carries aria-label, or an aria-labelledby that resolves inside it. | WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections |
 | `vocab.chapter-endnotes.required` | failure | `chapter-endnotes` (section.chapter section.chapter-endnotes) holds `chapter-endnotes-list`. | Book Production Schema vocabulary (structure.required) |
-| `vocab.chapter-endnotes.heading` | failure | `chapter-endnotes` (section.chapter section.chapter-endnotes) opens with its heading, one of `chapter-endnotes-title`. | WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings |
+| `vocab.chapter-endnotes.heading` | failure | `chapter-endnotes` (section.chapter section.chapter-endnotes) opens with its heading, one of `chapter-endnotes-title`. | WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings; DAISY Knowledge Base navigation/pagebreaks (a page marker stands before the heading its page begins with, and is passed over) |
 
 ## Content model
 

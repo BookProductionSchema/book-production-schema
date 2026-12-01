@@ -16,7 +16,7 @@ Notes on the contributors.
 
 ## Structure
 
-- opens with a heading, one of [`contributors-title`](contributors-title.md)
+- opens with a heading, one of [`contributors-title`](contributors-title.md); a page marker ([`pagebreak`](pagebreak.md)) before the heading is passed over
 - within it: [`contributors-title`](contributors-title.md)
 
 ## Rules
@@ -25,7 +25,7 @@ Notes on the contributors.
 |---|---|---|---|
 | `vocab.contributors.attribute.epub-type` | failure | `contributors` (section.contributors) carries epub:type `contributors`. | EPUB 3 Structural Semantics Vocabulary 1.1; EPUB 3.3 Content Documents §2.4 |
 | `vocab.contributors.labelled` | failure | `contributors` (section.contributors) carries aria-label, or an aria-labelledby that resolves inside it. | WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections |
-| `vocab.contributors.heading` | failure | `contributors` (section.contributors) opens with its heading, one of `contributors-title`. | WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings |
+| `vocab.contributors.heading` | failure | `contributors` (section.contributors) opens with its heading, one of `contributors-title`. | WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings; DAISY Knowledge Base navigation/pagebreaks (a page marker stands before the heading its page begins with, and is passed over) |
 
 ## Content model
 

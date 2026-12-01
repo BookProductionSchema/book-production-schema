@@ -16,7 +16,7 @@ Any other back matter.
 
 ## Structure
 
-- opens with a heading, one of [`back-matter-title`](back-matter-title.md)
+- opens with a heading, one of [`back-matter-title`](back-matter-title.md); a page marker ([`pagebreak`](pagebreak.md)) before the heading is passed over
 - within it: [`back-matter-title`](back-matter-title.md)
 
 ## Rules
@@ -25,7 +25,7 @@ Any other back matter.
 |---|---|---|---|
 | `vocab.back-matter.attribute.epub-type` | failure | `back-matter` (section.back-matter) carries epub:type `backmatter`. | EPUB 3 Structural Semantics Vocabulary 1.1; EPUB 3.3 Content Documents §2.4 |
 | `vocab.back-matter.labelled` | failure | `back-matter` (section.back-matter) carries aria-label, or an aria-labelledby that resolves inside it. | WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections |
-| `vocab.back-matter.heading` | failure | `back-matter` (section.back-matter) opens with its heading, one of `back-matter-title`. | WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings |
+| `vocab.back-matter.heading` | failure | `back-matter` (section.back-matter) opens with its heading, one of `back-matter-title`. | WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings; DAISY Knowledge Base navigation/pagebreaks (a page marker stands before the heading its page begins with, and is passed over) |
 
 ## Content model
 

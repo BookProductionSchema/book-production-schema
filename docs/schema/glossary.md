@@ -17,7 +17,7 @@ The glossary.
 
 ## Structure
 
-- opens with a heading, one of [`glossary-title`](glossary-title.md)
+- opens with a heading, one of [`glossary-title`](glossary-title.md); a page marker ([`pagebreak`](pagebreak.md)) before the heading is passed over
 - within it: [`glossary-title`](glossary-title.md) or [`glossary-term`](glossary-term.md) or [`glossary-definition`](glossary-definition.md)
 
 ## Rules
@@ -27,7 +27,7 @@ The glossary.
 | `vocab.glossary.attribute.epub-type` | failure | `glossary` (section.glossary) carries epub:type `glossary`. | EPUB 3 Structural Semantics Vocabulary 1.1; EPUB 3.3 Content Documents §2.4 |
 | `vocab.glossary.attribute.role` | failure | `glossary` (section.glossary) carries role `doc-glossary`. | WAI-ARIA 1.2; DPUB-ARIA 1.1 §4 |
 | `vocab.glossary.labelled` | failure | `glossary` (section.glossary) carries aria-label, or an aria-labelledby that resolves inside it. | WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections |
-| `vocab.glossary.heading` | failure | `glossary` (section.glossary) opens with its heading, one of `glossary-title`. | WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings |
+| `vocab.glossary.heading` | failure | `glossary` (section.glossary) opens with its heading, one of `glossary-title`. | WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings; DAISY Knowledge Base navigation/pagebreaks (a page marker stands before the heading its page begins with, and is passed over) |
 
 ## Content model
 

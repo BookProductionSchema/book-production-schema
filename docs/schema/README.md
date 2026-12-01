@@ -4,6 +4,8 @@
 
 One page per entry of the vocabulary: its selector and attributes, how each tool spells its style, what it must contain, the rules that check it, its CSS and its content model. The profile's content address is `b91a6324c2688ab1999610e63e5fb7246b0052155ed6586a8e488174ca1b5c4a`.
 
+A print page marker (`pagebreak`) stands at the beginning of the page it names, before the first of that page's content: so a section opens with its heading once any page marker before the heading is passed over, and a section takes a page marker wherever a page begins in it, whether or not it is among what the section holds (DAISY Knowledge Base, navigation/pagebreaks: a marker is placed at the start of its page's content, and before a heading, never inside it).
+
 ## Cover
 
 | Entry | Selector | Kind | Style |

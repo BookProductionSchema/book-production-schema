@@ -17,7 +17,7 @@ The collected notes.
 
 ## Structure
 
-- opens with a heading, one of [`endnotes-title`](endnotes-title.md)
+- opens with a heading, one of [`endnotes-title`](endnotes-title.md); a page marker ([`pagebreak`](pagebreak.md)) before the heading is passed over
 - contains [`endnote-list`](endnote-list.md)
 - within it: [`endnotes-title`](endnotes-title.md) or [`endnote-list`](endnote-list.md)
 
@@ -29,7 +29,7 @@ The collected notes.
 | `vocab.endnotes.attribute.role` | failure | `endnotes` (section.endnotes) carries role `doc-endnotes`. | WAI-ARIA 1.2; DPUB-ARIA 1.1 §4 |
 | `vocab.endnotes.labelled` | failure | `endnotes` (section.endnotes) carries aria-label, or an aria-labelledby that resolves inside it. | WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections |
 | `vocab.endnotes.required` | failure | `endnotes` (section.endnotes) holds `endnote-list`. | Book Production Schema vocabulary (structure.required) |
-| `vocab.endnotes.heading` | failure | `endnotes` (section.endnotes) opens with its heading, one of `endnotes-title`. | WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings |
+| `vocab.endnotes.heading` | failure | `endnotes` (section.endnotes) opens with its heading, one of `endnotes-title`. | WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings; DAISY Knowledge Base navigation/pagebreaks (a page marker stands before the heading its page begins with, and is passed over) |
 
 ## Content model
 

@@ -16,7 +16,7 @@ The list of illustrations, required when numbered figures exist.
 
 ## Structure
 
-- opens with a heading, one of [`loi-title`](loi-title.md)
+- opens with a heading, one of [`loi-title`](loi-title.md); a page marker ([`pagebreak`](pagebreak.md)) before the heading is passed over
 - within it: [`loi-title`](loi-title.md)
 
 ## Rules
@@ -25,7 +25,7 @@ The list of illustrations, required when numbered figures exist.
 |---|---|---|---|
 | `vocab.loi.attribute.epub-type` | failure | `loi` (nav.loi) carries epub:type `loi`. | EPUB 3 Structural Semantics Vocabulary 1.1; EPUB 3.3 Content Documents §2.4 |
 | `vocab.loi.labelled` | failure | `loi` (nav.loi) carries aria-label, or an aria-labelledby that resolves inside it. | WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections |
-| `vocab.loi.heading` | failure | `loi` (nav.loi) opens with its heading, one of `loi-title`. | WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings |
+| `vocab.loi.heading` | failure | `loi` (nav.loi) opens with its heading, one of `loi-title`. | WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings; DAISY Knowledge Base navigation/pagebreaks (a page marker stands before the heading its page begins with, and is passed over) |
 
 ## Content model
 

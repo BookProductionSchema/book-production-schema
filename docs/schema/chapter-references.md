@@ -18,7 +18,7 @@ A chapter's references.
 
 ## Structure
 
-- opens with a heading, one of [`chapter-references-title`](chapter-references-title.md)
+- opens with a heading, one of [`chapter-references-title`](chapter-references-title.md); a page marker ([`pagebreak`](pagebreak.md)) before the heading is passed over
 - within it: [`chapter-references-title`](chapter-references-title.md) or [`chapter-references-entry`](chapter-references-entry.md)
 
 ## Rules
@@ -28,7 +28,7 @@ A chapter's references.
 | `vocab.chapter-references.attribute.epub-type` | failure | `chapter-references` (section.chapter section.chapter-references) carries epub:type `bibliography`. | EPUB 3 Structural Semantics Vocabulary 1.1; EPUB 3.3 Content Documents §2.4 |
 | `vocab.chapter-references.attribute.role` | failure | `chapter-references` (section.chapter section.chapter-references) carries role `doc-bibliography`. | WAI-ARIA 1.2; DPUB-ARIA 1.1 §4 |
 | `vocab.chapter-references.labelled` | failure | `chapter-references` (section.chapter section.chapter-references) carries aria-label, or an aria-labelledby that resolves inside it. | WAI-ARIA 1.2 §6.7; DAISY Knowledge Base html/sections |
-| `vocab.chapter-references.heading` | failure | `chapter-references` (section.chapter section.chapter-references) opens with its heading, one of `chapter-references-title`. | WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings |
+| `vocab.chapter-references.heading` | failure | `chapter-references` (section.chapter section.chapter-references) opens with its heading, one of `chapter-references-title`. | WCAG 2.2 1.3.1, 2.4.6; DAISY Knowledge Base html/headings; DAISY Knowledge Base navigation/pagebreaks (a page marker stands before the heading its page begins with, and is passed over) |
 
 ## Content model
 
