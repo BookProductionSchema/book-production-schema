@@ -1,10 +1,11 @@
 # Book Production Press: the Word templates
 
-The house's Word templates and their style manifest. Every file here is generated from the house profile, `../../book-production-press.yaml`; none is edited by hand, and the next release regenerates them. The templates are the standard's one saved skeleton (`templates/word/skeleton.dotx`, saved once in Word 16) with every style of the resolved profile added: the styles of the entries the house keeps, and no others.
+The house's Word templates and their style manifest. Every file here is generated from the house profile, `../../book-production-press.yaml`; none is edited by hand, and the next release regenerates them. The templates are generated from the standard's one skeleton (`templates/word/skeleton.dotx`), which carries every style of the base with its design; a template here has the styles of the entries the house keeps, each with that design, and no others. The design is made on the base exemplar's manuscript and reaches these templates through the skeleton (`templates/word/README.md`, "Where the design comes from"): a style is not designed here, and a template saved by hand in Word is written over at the next generation.
 
 | File | What it is |
 |---|---|
 | `manifest.yaml` | every Word style the house implies, its type, the style it is based on, the outline level of a section's opening style, the entry it carries and the section code beside it; and the house's keyboard shortcuts |
+| `styles.md` | the same styles as a map for a designer: what each base style is based on, the styles based directly on each, which base styles the styles pane does not show, and the order to design in |
 | `book-production-press.dotx` | the platform-neutral template, which the profile's `templates.word` names: every style, no shortcuts |
 | `book-production-press-windows.dotx` | the same styles, with the shortcuts for Word on Windows |
 | `book-production-press-mac.dotx` | the same styles, with the shortcuts for Word on a Mac |
