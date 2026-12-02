@@ -27,7 +27,7 @@
   <manifest>
     <item id="cover" href="text/cover.xhtml" media-type="application/xhtml+xml" sha256="73267a5bdd76a12608926810034a9f74ce18feccf1b937da8dbb277b0c0eba58"/>
     <item id="title-page" href="text/title-page.xhtml" media-type="application/xhtml+xml" sha256="345dec7f89b7bbc66a81a9753e9af6e085c0550544e05018c51559c587135490"/>
-    <item id="copyright" href="text/copyright.xhtml" media-type="application/xhtml+xml" sha256="e77a4084a81e7baf30b7bc3ae1f864ed6f417936cc6607540eb9fd3c5f242343"/>
+    <item id="copyright" href="text/copyright.xhtml" media-type="application/xhtml+xml" sha256="7c54cc8164bd0f62269e620344d3f15ca9f4a97acb821a6c1d94e6f99c613230"/>
     <item id="contents" href="text/contents.xhtml" media-type="application/xhtml+xml" sha256="96b8b62560533612bc2718cab7bfab7b359335475715930fd4b2eac98e794000"/>
     <item id="introduction" href="text/introduction.xhtml" media-type="application/xhtml+xml" sha256="5464853877310019a1648b7b09e0affb9b976f99ea37dd734cc36b31525a8e5b"/>
     <item id="ch01" href="text/ch01.xhtml" media-type="application/xhtml+xml" sha256="4d726918e29ab4c5bf0f30dbd3ed0c7a65504b86f419c4a74e8f797f21274975"/>

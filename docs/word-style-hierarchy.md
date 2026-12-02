@@ -1,6 +1,6 @@
 # The Word style hierarchy of the base
 
-*The design of which paragraph style of `bps-base` is based on which, agreed on 2 December 2026, with what was decided for the standard along the way. The base profile carries the hierarchy since that day (`docs/profile-format.md` §5.1 says how a profile states it), and `templates/word/styles.md`, generated from the profile, is the record of it as the templates have it; a check holds the tree below and the generated manifest to each other. This file stays as the account of why. Three things below are decided and not yet in the profile: `Half Title Text` keeps its name, and is based on `Title`, until it is renamed `Half Title`; the character style `Caption Title` and what is said of captions wait on the change that marks a caption's title; and a generated manuscript's lists still take a fixed indent.*
+*The design of which paragraph style of `bps-base` is based on which, agreed on 2 December 2026, with what was decided for the standard along the way. The base profile carries the hierarchy since that day (`docs/profile-format.md` §5.1 says how a profile states it), and `templates/word/styles.md`, generated from the profile, is the record of it as the templates have it; a check holds the tree below and the generated manifest to each other. This file stays as the account of why. Two things below are decided and not yet in the profile: `Half Title Text` keeps its name, and is based on `Title`, until it is renamed `Half Title`; and the character style `Caption Title` and what is said of captions wait on the change that marks a caption's title. A list of a generated manuscript is the template's own list begun again, so it has the indents that list is designed with in Word (`templates/word/README.md`, "Lists").*
 
 ## What the hierarchy is for
 
@@ -217,7 +217,7 @@ These came out of the work on the tree and reach beyond Word.
 - **Credits.** `Source` is the base credit paragraph and every credit line follows it.
 - **Notes.** `Footnote Text` is the base of the note styles: `Endnote Text` and the two endnote list levels follow it.
 - **Glossary.** `Glossary Term` follows `List Term` and `Glossary Definition` follows `List Definition`, a glossary being a definition list in a section of its own.
-- **Lists at the left margin.** A list's marker stands at the margin. The lists in a generated manuscript take their indent from the list as it is designed in Word, where the generator of 0.4.0 writes a fixed half inch a level whatever the design.
+- **Lists at the left margin.** A list's marker stands at the margin. The lists in a generated manuscript take their indent from the list as it is designed in Word, where the generator wrote a fixed half inch a level whatever the design. Where the design says nothing, a level's marker is at the indent of the text of the level above, and the first level's at the margin.
 - **Box styles carry no border.** Word joins the borders of consecutive paragraphs only while their edges agree, which a list inside the box breaks. The box is drawn in the typeset pages and the EPUB; in a manuscript the box styles and the box's codes mark it.
 
 ## Lists and their level styles
