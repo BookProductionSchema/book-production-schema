@@ -135,7 +135,7 @@
     },
     "BaseStyle": {
       "additionalProperties": false,
-      "description": "A base style of the templates: a paragraph style that other paragraph styles are based on.\nIts name is a role, or a role and a modifier, as a style name spells them (`Text`,\n`Text First`, `Title`, `List 1`), or the whole name of a style of the vocabulary that others\nare built on (`Table Head`). Where it is the style of an active entry it is that entry's\nstyle; where it is no entry's it is for design only: hidden from a writer's styles, and\nno paragraph of a manuscript may be left in it.",
+      "description": "A base style of the templates: a paragraph style that other paragraph styles are based on,\nor one stated so that it stands on the carrier's root. Its name is a style's whole name:\nmost often the first style of a group, which the rest of the group follows (`Text`,\n`Copyright Text`, `Figure Caption`, `Source`, `List 1`), or a role that is no entry's style\n(`Title`, `Section Title`, `Number`). Where it is the style of an active entry it is that\nentry's style; where it is no active entry's it is for design only: kept in a template\nwhile a style stands on it, hidden from a writer's styles, and no paragraph of a manuscript\nmay be left in it.",
       "properties": {
         "based_on": {
           "description": "The base style it is itself based on, by name; absent, the carrier's own root style\n(`Normal` in Word).",
@@ -1163,7 +1163,7 @@
       "description": "A style name as parts. On a container (`section`, `group`, `object`) only `feature`: the\napparatus name as Word and InDesign spell it, the prefix of every member's style name. On a\nmember: `role` and `modifier`, `outline_level` on a heading (or a paragraph whose style carries\none), `word` or `indesign` where one carrier's whole name differs from the composed one, and\n`based_on` where the based-on rule does not find the base style the style is built on. On a\n`cell`, and on an `object` beside its `feature`, `indesign` names the entry's InDesign cell\nstyle or object style, which Word has none for.",
       "properties": {
         "based_on": {
-          "description": "On a paragraph's, a heading's or a list level's style: the base style it is based on in\nthe templates, by the name `templates.base_styles` gives it, where the based-on rule\n(the base style of the same role and modifier, else of the role, else the default) does\nnot find the right one.",
+          "description": "On a paragraph's, a heading's or a list level's style: the base style it is based on in\nthe templates, by the name `templates.base_styles` gives it, where it follows another\nthan the based-on rule finds (the base style of the same role and modifier, else of the\nrole, else the default): a style of a group on the group's first style, a title inside\na section on that title's base style.",
           "type": [
             "string",
             "null"
@@ -1417,7 +1417,7 @@
       "description": "The Word and InDesign template manifests, and the base styles both templates are built on.",
       "properties": {
         "base_styles": {
-          "description": "The base styles: the paragraph styles a template's other paragraph styles are based on,\neach stated once with what it is itself based on, so that designing these designs the\ntemplate. A style is based on the base style named by its role and modifier where there\nis one, else on the one named by its role, else on `default_base_style`; a style states\n`based_on` where that is not the right one.",
+          "description": "The base styles: the paragraph styles a template's other paragraph styles are based on,\neach stated once with what it is itself based on, and the styles that stand alone on the\ncarrier's root. The hierarchy they make is about appearance: a style sits under the\nstyle it most looks like, so that a change to a template's design touches as few styles\nas it can. A style is based on the base style it states (`based_on`), else on the one\nnamed by its role and modifier where there is one, else on the one named by its role,\nelse on `default_base_style`.",
           "items": {
             "$ref": "#/$defs/BaseStyle"
           },

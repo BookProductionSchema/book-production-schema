@@ -10,27 +10,17 @@ styles:
   based_on: Normal
   base: true
   hidden: true
+- name: Section Title
+  type: paragraph
+  based_on: Normal
+  base: true
+  hidden: true
 - name: Number
   type: paragraph
   based_on: Normal
   base: true
   hidden: true
-- name: Caption
-  type: paragraph
-  based_on: Normal
-  base: true
-  hidden: true
-- name: Credits
-  type: paragraph
-  based_on: Normal
-  base: true
-  hidden: true
-- name: Note
-  type: paragraph
-  based_on: Normal
-  base: true
-  hidden: true
-- name: Entry
+- name: Source
   type: paragraph
   based_on: Normal
   base: true
@@ -43,11 +33,13 @@ styles:
   code: title-page
 - name: Title Page Edition
   type: paragraph
-  based_on: Text
+  based_on: Normal
+  base: true
   entry: title-page-edition
 - name: Title Page Publisher
   type: paragraph
-  based_on: Text
+  based_on: Normal
+  base: true
   entry: title-page-publisher
 - name: Copyright Title
   type: paragraph
@@ -58,6 +50,7 @@ styles:
 - name: Copyright Text
   type: paragraph
   based_on: Text
+  base: true
   entry: copyright-text
 - name: TOC Title
   type: paragraph
@@ -67,12 +60,13 @@ styles:
   code: toc
 - name: TOC Level 1
   type: paragraph
-  based_on: Text
+  based_on: Normal
+  base: true
   entry: toc-list
   level: 1
 - name: TOC Level 2
   type: paragraph
-  based_on: Text
+  based_on: TOC Level 1
   entry: toc-list
   level: 2
 - name: Introduction Title
@@ -99,7 +93,8 @@ styles:
   code: bibliography
 - name: Bibliography Entry
   type: paragraph
-  based_on: Entry
+  based_on: Normal
+  base: true
   entry: bibliography-entry
 - name: About the Author Title
   type: paragraph
@@ -126,21 +121,23 @@ styles:
   entry: subtitle
 - name: Authors
   type: paragraph
-  based_on: Text
+  based_on: Normal
+  base: true
   entry: authors
 - name: Box Title
   type: paragraph
-  based_on: Title
+  based_on: Section Title
   outline_level: 8
   entry: box-title
   code: box
 - name: Box Text First
   type: paragraph
-  based_on: Text First
+  based_on: Box Text
   entry: box-text-first
 - name: Box Text
   type: paragraph
   based_on: Text
+  base: true
   entry: box-text
 - name: Box List 1
   type: paragraph
@@ -150,11 +147,11 @@ styles:
 - name: Footnote Text
   type: paragraph
   based_on: Text
+  base: true
   entry: footnote-text
 - name: Text First
   type: paragraph
   based_on: Text
-  base: true
   entry: text-first
 - name: Text
   type: paragraph
@@ -164,15 +161,16 @@ styles:
 - name: Text Break
   type: paragraph
   based_on: Text
-  base: true
   entry: text-break
 - name: Quote Text
   type: paragraph
   based_on: Text
+  base: true
   entry: quote-text
 - name: List Head
   type: paragraph
-  based_on: Text
+  based_on: Normal
+  base: true
   outline_level: 9
   entry: list-head
 - name: List Number 1
@@ -198,13 +196,13 @@ styles:
   level: 1
 - name: List 2
   type: paragraph
-  based_on: Normal
+  based_on: List 1
   base: true
   entry: list
   level: 2
 - name: List 3
   type: paragraph
-  based_on: Normal
+  based_on: List 1
   base: true
   entry: list
   level: 3
@@ -225,24 +223,26 @@ styles:
   level: 3
 - name: Figure Caption
   type: paragraph
-  based_on: Caption
+  based_on: Normal
+  base: true
   outline_level: 9
   entry: figure-caption
 - name: Figure Media
   type: paragraph
-  based_on: Text
+  based_on: Figure Caption
   entry: figure-media
 - name: Figure Alt
   type: paragraph
-  based_on: Text
+  based_on: Figure Caption
+  base: true
   entry: figure-alt
 - name: Figure Credits
   type: paragraph
-  based_on: Credits
+  based_on: Source
   entry: figure-credits
 - name: Table Caption
   type: paragraph
-  based_on: Caption
+  based_on: Figure Caption
   outline_level: 9
   entry: table-caption
 - name: Table
@@ -261,7 +261,7 @@ styles:
   entry: table-text
 - name: Table Note
   type: paragraph
-  based_on: Note
+  based_on: Figure Caption
   entry: table-note
 - name: Emphasis
   type: character

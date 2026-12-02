@@ -86,7 +86,7 @@ vocabulary:
   description: Who gave an endorsement.
   within: endorsements
   xhtml: {element: p, class: credits, epub:type: credits, role: doc-credits}
-  style: {role: Credits}
+  style: {role: Credits, based_on: Source}
 # -- Half-title page --
 - name: half-title
   kind: section
@@ -98,7 +98,7 @@ vocabulary:
   within: half-title
   description: A paragraph of half title text.
   xhtml: {element: p, class: text}
-  style: {role: Text}
+  style: {role: Text, based_on: Title}
 # -- Series page --
 - name: series-page
   kind: section
@@ -171,13 +171,13 @@ vocabulary:
   description: A run-in head on the copyright page.
   within: copyright
   xhtml: {element: p, class: head}
-  style: {role: Head}
+  style: {role: Head, based_on: Copyright Text}
 - name: copyright-break
   kind: paragraph
   description: A copyright paragraph after a space break, full out.
   within: copyright
   xhtml: {element: p, class: break}
-  style: {role: Break}
+  style: {role: Break, based_on: Copyright Text}
 - name: notice
   kind: section
   description: The publisher's notice, within the copyright page.
@@ -188,7 +188,7 @@ vocabulary:
   within: copyright
   description: A paragraph of the copyright page's notice.
   xhtml: {element: p, class: notice}
-  style: {role: Notice}
+  style: {role: Notice, based_on: Copyright Text}
 - name: cip
   kind: section
   description: The cataloguing-in-publication data, within the copyright page.
@@ -199,7 +199,7 @@ vocabulary:
   within: copyright
   description: A paragraph of the copyright page's cataloguing-in-publication data.
   xhtml: {element: p, class: cip}
-  style: {role: CIP}
+  style: {role: CIP, based_on: Copyright Text}
 - name: colophon
   kind: section
   description: The colophon, within the copyright page.
@@ -210,7 +210,7 @@ vocabulary:
   within: copyright
   description: A paragraph of the copyright page's colophon.
   xhtml: {element: p, class: colophon}
-  style: {role: Colophon}
+  style: {role: Colophon, based_on: Copyright Text}
 # -- Dedication page --
 - name: dedication
   kind: section
@@ -234,13 +234,13 @@ vocabulary:
   within: epigraph-page
   description: A paragraph of the epigraph page.
   xhtml: {element: p, class: text}
-  style: {role: Text}
+  style: {role: Text, based_on: Epigraph Text}
 - name: epigraph-page-credits
   kind: paragraph
   within: epigraph-page
   description: The source of the epigraph page's quotation.
   xhtml: {element: p, class: credits, epub:type: credits, role: doc-credits}
-  style: {role: Credits}
+  style: {role: Credits, based_on: Source}
 # -- Contents page --
 - name: toc
   kind: section
@@ -271,19 +271,19 @@ vocabulary:
       style: {role: Level, modifier: '1'}
     2:
       text: ''
-      style: {role: Level, modifier: '2'}
+      style: {role: Level, modifier: '2', based_on: TOC Level 1}
 - name: toc-front
   kind: paragraph
   description: A front-matter item in the contents.
   within: toc
   xhtml: {element: li, class: front}
-  style: {role: Front}
+  style: {role: Front, based_on: TOC Level 1}
 - name: toc-part
   kind: paragraph
   description: A part in the contents.
   within: toc
   xhtml: {element: li, class: part}
-  style: {role: Part}
+  style: {role: Part, based_on: TOC Level 1}
 - name: toc-authors
   kind: character
   description: A chapter's authors, inside a contents item.
@@ -295,7 +295,7 @@ vocabulary:
   description: A back-matter item in the contents.
   within: toc
   xhtml: {element: li, class: back}
-  style: {role: Back}
+  style: {role: Back, based_on: TOC Level 1}
 # -- Lists of illustrations, tables, audio, video --
 - name: loi
   kind: section
@@ -528,7 +528,7 @@ vocabulary:
   within: part-toc
   description: The heading that opens part toc.
   xhtml: {class: title}
-  style: {role: Title, outline_level: 3}
+  style: {role: Title, outline_level: 3, based_on: Section Title}
 - name: part-toc-list
   kind: list
   within: part-toc
@@ -538,7 +538,7 @@ vocabulary:
   levels:
     1:
       text: ''
-      style: {role: Level, modifier: '1'}
+      style: {role: Level, modifier: '1', based_on: TOC Level 1}
 # -- Chapter --
 - name: chapter
   kind: section
@@ -580,7 +580,7 @@ vocabulary:
   within: epigraph
   description: The source of a chapter epigraph.
   xhtml: {element: p, class: credits, epub:type: credits, role: doc-credits}
-  style: {role: Credits}
+  style: {role: Credits, based_on: Source}
 # -- Chapter Endnotes --
 - name: chapter-endnotes
   kind: section
@@ -598,7 +598,7 @@ vocabulary:
   within: chapter-endnotes
   description: The heading that opens chapter endnotes.
   xhtml: {class: title}
-  style: {role: Title, outline_level: 3}
+  style: {role: Title, outline_level: 3, based_on: Section Title}
 - name: chapter-endnotes-list
   kind: list
   within: chapter-endnotes
@@ -609,7 +609,7 @@ vocabulary:
     1:
       number: decimal
       text: '%1.'
-      style: {role: Note, modifier: '1'}
+      style: {role: Note, modifier: '1', based_on: Footnote Text}
 # -- Chapter References --
 - name: chapter-references
   kind: section
@@ -627,13 +627,13 @@ vocabulary:
   within: chapter-references
   description: The heading that opens chapter references.
   xhtml: {class: title}
-  style: {role: Title, outline_level: 3}
+  style: {role: Title, outline_level: 3, based_on: Section Title}
 - name: chapter-references-entry
   kind: paragraph
   within: chapter-references
   description: One work in a chapter's references.
   xhtml: {element: p, class: entry, epub:type: biblioentry}
-  style: {role: Entry}
+  style: {role: Entry, based_on: Bibliography Entry}
 # -- Conclusion --
 - name: conclusion
   kind: section
@@ -732,7 +732,7 @@ vocabulary:
     1:
       number: decimal
       text: '%1.'
-      style: {role: Note, modifier: '1'}
+      style: {role: Note, modifier: '1', based_on: Footnote Text}
 - name: endnote
   kind: group
   description: >-
@@ -746,7 +746,7 @@ vocabulary:
   description: The text of an endnote.
   within: endnote
   xhtml: {element: p, class: text}
-  style: {role: Text}
+  style: {role: Text, based_on: Footnote Text}
 # -- Glossary --
 - name: glossary
   kind: section
@@ -768,13 +768,13 @@ vocabulary:
   description: A glossary term.
   within: glossary
   xhtml: {element: dt, class: term, role: term}
-  style: {role: Term}
+  style: {role: Term, based_on: List Term}
 - name: glossary-definition
   kind: paragraph
   description: A glossary term's definition.
   within: glossary
   xhtml: {element: dd, class: definition, role: definition}
-  style: {role: Definition}
+  style: {role: Definition, based_on: List Definition}
 # -- Bibliography --
 - name: bibliography
   kind: section
@@ -844,7 +844,7 @@ vocabulary:
   within: index
   description: The heading that opens index group.
   xhtml: {class: letter}
-  style: {role: Letter, outline_level: 3}
+  style: {role: Letter, outline_level: 3, based_on: Index Entry 1}
 - name: index-list
   kind: list
   description: A list of index entries at one level.
@@ -857,13 +857,13 @@ vocabulary:
       style: {role: Entry, modifier: '1'}
     2:
       text: ''
-      style: {role: Entry, modifier: '2'}
+      style: {role: Entry, modifier: '2', based_on: Index Entry 1}
     3:
       text: ''
-      style: {role: Entry, modifier: '3'}
+      style: {role: Entry, modifier: '3', based_on: Index Entry 1}
     4:
       text: ''
-      style: {role: Entry, modifier: '4'}
+      style: {role: Entry, modifier: '4', based_on: Index Entry 1}
 - name: index-entry
   kind: group
   within: index
@@ -988,13 +988,13 @@ vocabulary:
   within: box
   description: The heading that opens box.
   xhtml: {class: title}
-  style: {role: Title, outline_level: 8}
+  style: {role: Title, outline_level: 8, based_on: Section Title}
 - name: box-text-first
   kind: paragraph
   description: The first paragraph in a box, or after a heading in one.
   within: box
   xhtml: {element: p, class: text-first}
-  style: {role: Text, modifier: First}
+  style: {role: Text, modifier: First, based_on: Box Text}
 - name: box-text
   kind: paragraph
   description: A paragraph in a box.
@@ -1022,7 +1022,7 @@ vocabulary:
   within: pullquote
   description: A paragraph of pullquote text.
   xhtml: {element: p, class: text}
-  style: {role: Text}
+  style: {role: Text, based_on: Quote Text}
 # -- Footnotes --
 - name: footnote
   kind: section
@@ -1061,7 +1061,7 @@ vocabulary:
   kind: paragraph
   description: An indented block.
   xhtml: {element: p, class: block}
-  style: {role: Block}
+  style: {role: Block, based_on: Quote Text}
 - name: signature
   kind: paragraph
   description: A signature at the end of a section, lines by br.
@@ -1107,7 +1107,7 @@ vocabulary:
   within: poetry
   description: The title of a poem.
   xhtml: {element: p, class: title}
-  style: {role: Title, outline_level: 9}
+  style: {role: Title, outline_level: 9, based_on: Section Title}
 - name: poetry-line-1
   kind: paragraph
   within: poetry
@@ -1119,7 +1119,7 @@ vocabulary:
   within: poetry
   description: The first line of a stanza.
   xhtml: {element: p, class: line-1-break}
-  style: {role: Line, modifier: 1 Break}
+  style: {role: Line, modifier: 1 Break, based_on: Poetry Line 1}
 - name: poetry-line-2
   kind: paragraph
   within: poetry
@@ -1131,13 +1131,13 @@ vocabulary:
   within: poetry
   description: The first indented line of a stanza.
   xhtml: {element: p, class: line-2-break}
-  style: {role: Line, modifier: 2 Break}
+  style: {role: Line, modifier: 2 Break, based_on: Poetry Line 2}
 - name: poetry-credits
   kind: paragraph
   within: poetry
   description: The source of a poem.
   xhtml: {element: p, class: credits, epub:type: credits, role: doc-credits}
-  style: {role: Credits}
+  style: {role: Credits, based_on: Source}
 # -- Dialogue --
 - name: dialogue
   kind: group
@@ -1149,7 +1149,7 @@ vocabulary:
   within: dialogue
   description: The title of a dialogue.
   xhtml: {element: p, class: title}
-  style: {role: Title, outline_level: 9}
+  style: {role: Title, outline_level: 9, based_on: Section Title}
 - name: dialogue-speech-1
   kind: paragraph
   within: dialogue
@@ -1161,13 +1161,13 @@ vocabulary:
   within: dialogue
   description: An indented speech.
   xhtml: {element: p, class: speech-2}
-  style: {role: Speech, modifier: '2'}
+  style: {role: Speech, modifier: '2', based_on: Dialogue Speech 1}
 - name: dialogue-speech-break
   kind: paragraph
   within: dialogue
   description: A speech after a break.
   xhtml: {element: p, class: speech-break}
-  style: {role: Speech, modifier: Break}
+  style: {role: Speech, modifier: Break, based_on: Dialogue Speech 1}
 # -- Lists --
 - name: list-head
   kind: paragraph
@@ -1378,7 +1378,7 @@ vocabulary:
   description: The paragraph that holds the figure's image.
   within: figure
   xhtml: {element: p, class: media}
-  style: {role: Media}
+  style: {role: Media, based_on: Figure Caption}
 - name: figure-alt
   kind: paragraph
   description: The alternative text, as typed in the manuscript; the converter moves it to the image's
@@ -1391,13 +1391,13 @@ vocabulary:
   description: The credit line of a figure.
   within: figure
   xhtml: {element: p, class: credits, epub:type: credits, role: doc-credits}
-  style: {role: Credits}
+  style: {role: Credits, based_on: Source}
 - name: figure-note
   kind: paragraph
   description: A note under a figure.
   within: figure
   xhtml: {element: p, class: note}
-  style: {role: Note}
+  style: {role: Note, based_on: Figure Caption}
 - name: long-description
   kind: object
   description: A figure's long description, immediately after the figure, which points at it with aria-details.
@@ -1420,7 +1420,7 @@ vocabulary:
   within: long-description
   description: A paragraph of a long description.
   xhtml: {element: p, class: text}
-  style: {role: Text}
+  style: {role: Text, based_on: Figure Alt}
 # -- Images --
 # An image is an object: it has no style in Word, and in InDesign the frame it is placed in takes
 # the object style its entry names (`style.indesign`, docs/profile-format.md §3.1), as a table's
@@ -1471,7 +1471,7 @@ vocabulary:
   within: table-figure
   description: The caption of a table, with its label and number.
   xhtml: {element: figcaption, class: caption}
-  style: {role: Caption, outline_level: 9}
+  style: {role: Caption, outline_level: 9, based_on: Figure Caption}
 - name: table-wrapper
   kind: group
   description: The scrollable wrapper around a data table, focusable so it scrolls from the keyboard.
@@ -1523,13 +1523,13 @@ vocabulary:
   description: The credit line of a table.
   within: table-figure
   xhtml: {element: p, class: credits, epub:type: credits, role: doc-credits}
-  style: {role: Credits}
+  style: {role: Credits, based_on: Source}
 - name: table-note
   kind: paragraph
   description: A note under a table.
   within: table-figure
   xhtml: {element: p, class: note}
-  style: {role: Note}
+  style: {role: Note, based_on: Figure Caption}
 # -- Audio and Video --
 - name: audio-figure
   kind: object
@@ -1546,7 +1546,7 @@ vocabulary:
   within: audio-figure
   description: The caption of a recording, with its label and number.
   xhtml: {element: figcaption, class: caption}
-  style: {role: Caption, outline_level: 9}
+  style: {role: Caption, outline_level: 9, based_on: Figure Caption}
 - name: video-figure
   kind: object
   description: >-
@@ -1562,7 +1562,7 @@ vocabulary:
   within: video-figure
   description: The caption of a video, with its label and number.
   xhtml: {element: figcaption, class: caption}
-  style: {role: Caption, outline_level: 9}
+  style: {role: Caption, outline_level: 9, based_on: Figure Caption}
 - name: audio
   kind: object
   description: >-
@@ -1628,7 +1628,7 @@ vocabulary:
   kind: paragraph
   description: 'A display equation: a MathML math element, display block.'
   xhtml: {element: p, class: block-equation}
-  style: {role: Block Equation}
+  style: {role: Block Equation, based_on: Quote Text}
 - name: equation-inline
   kind: character
   description: 'An inline equation: a MathML math element, display inline.'
@@ -1819,43 +1819,73 @@ stylesheets:
     version: "bps-fonts.css 0.2.0 2026-11-02"
   vendor: null
 templates:
-  # The base styles (docs/profile-format.md §5.1): the paragraph styles a template's other
-  # paragraph styles are based on, in Word and in InDesign alike, so that designing these designs
-  # the template. A style is based on the base style named by its role and modifier where there
-  # is one (`Box Text First` on `Text First`), else on the one named by its role (`Chapter Title`
-  # on `Title`, `Figure Caption` on `Caption`), else on the default, `Text`; a style whose base
-  # is none of those states `based_on` (a numbered list's levels on `List 1` to `List 3`, the
-  # table's subhead on `Table Head`). The first-paragraph and after-a-break text are based on
-  # `Text` and a table's head on its text; every other base style is based on the carrier's own
-  # root style (`Normal` in Word), so that none takes the running text's indent. A base style
-  # that is no entry's own (`Title`, `Number`, `Caption`, `Credits`, `Note`, `Entry`, `Term`,
-  # `Definition`) is for design only: a template hides it from a writer's styles, and a
-  # paragraph left in one is reported as an unmapped style.
+  # The base styles (docs/profile-format.md §5.1, docs/word-style-hierarchy.md): the paragraph
+  # styles of the hierarchy that the templates are designed by, in Word and in InDesign alike.
+  # The hierarchy is about appearance: a style sits under the style it most looks like, so that
+  # a change to a template's design touches as few styles as it can. A style states `based_on`
+  # where it follows a base style (`Copyright Notice` on `Copyright Text`, `Figure Credits` on
+  # `Source`, `Box Title` on `Section Title`); one that states none is based on the base style
+  # named by its role where there is one (`Chapter Title` on `Title`, `Text First` on `Text`,
+  # `Chapter Number` on `Number`), and else on the default, `Text`. A base style states here
+  # what it is itself based on, and one that states nothing is based on the carrier's own root
+  # style (`Normal` in Word), which is the base of most styles.
+  #
+  # First, the styles that others follow. Three are no entry's own (`Title`, `Section Title`,
+  # `Number`) and are for design only: a template hides them from a writer's styles, and a
+  # paragraph left in one is reported as an unmapped style. Every other is the first style of
+  # its group, which a writer uses.
   base_styles:
   - name: Text
-  - name: Text First
+  - name: Copyright Text
     based_on: Text
-  - name: Text Break
+  - name: Epigraph Text
+    based_on: Text
+  - name: Quote Text
+    based_on: Text
+  - name: Box Text
+    based_on: Text
+  - name: Footnote Text
     based_on: Text
   - name: Title
-  - name: Subtitle
+  - name: Section Title
   - name: Number
+  - name: TOC Level 1
+  - name: Poetry Line 1
+  - name: Poetry Line 2
+    based_on: Poetry Line 1
+  - name: Dialogue Speech 1
+  - name: List 1
+  - name: List 2
+    based_on: List 1
+  - name: List 3
+    based_on: List 1
+  - name: List Term
+  - name: List Definition
+  - name: Table Text
+  - name: Table Head
+    based_on: Table Text
+  - name: Figure Caption
+  - name: Figure Alt
+    based_on: Figure Caption
+  - name: Source
+  - name: Bibliography Entry
+  - name: Index Entry 1
+  # Then the styles that stand alone on the root, with nothing based on them: each is stated
+  # so that it is based on the root and not on the default.
+  - name: Subtitle
   - name: Head A
   - name: Head B
   - name: Head C
   - name: Head D
-  - name: Caption
-  - name: Credits
-  - name: Note
-  - name: List 1
-  - name: List 2
-  - name: List 3
-  - name: Entry
-  - name: Term
-  - name: Definition
-  - name: Table Text
-  - name: Table Head
-    based_on: Table Text
+  - name: Authors
+  - name: Title Page Edition
+  - name: Title Page Publisher
+  - name: Endorsements Text
+  - name: Dedication Text
+  - name: Signature
+  - name: List Head
+  # The running text's style, and the base of a style that states none and whose role names no
+  # base style. No style of this profile falls to it; a house's own style may.
   default_base_style: Text
   word:
     path: templates/word/bps-base.dotx

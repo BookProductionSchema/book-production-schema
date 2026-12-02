@@ -9,61 +9,52 @@ styles:
   base: true
   entries:
   - text
-- name: Text First
+- name: Copyright Text
   kind: paragraph
   based_on: Text
   base: true
   entries:
-  - text-first
-- name: Text Break
+  - copyright-text
+- name: Quote Text
   kind: paragraph
   based_on: Text
   base: true
   entries:
-  - text-break
+  - quote-text
+- name: Box Text
+  kind: paragraph
+  based_on: Text
+  base: true
+  entries:
+  - box-text
+- name: Footnote Text
+  kind: paragraph
+  based_on: Text
+  base: true
+  entries:
+  - footnote-text
 - name: Title
   kind: paragraph
   based_on: '[No Paragraph Style]'
   base: true
   purpose: design
-- name: Subtitle
+- name: Section Title
   kind: paragraph
   based_on: '[No Paragraph Style]'
   base: true
-  entries:
-  - subtitle
+  purpose: design
 - name: Number
   kind: paragraph
   based_on: '[No Paragraph Style]'
   base: true
   purpose: design
-- name: Head A
+- name: TOC Level 1
   kind: paragraph
   based_on: '[No Paragraph Style]'
   base: true
   entries:
-  - head-a
-- name: Head B
-  kind: paragraph
-  based_on: '[No Paragraph Style]'
-  base: true
-  entries:
-  - head-b
-- name: Caption
-  kind: paragraph
-  based_on: '[No Paragraph Style]'
-  base: true
-  purpose: design
-- name: Credits
-  kind: paragraph
-  based_on: '[No Paragraph Style]'
-  base: true
-  purpose: design
-- name: Note
-  kind: paragraph
-  based_on: '[No Paragraph Style]'
-  base: true
-  purpose: design
+  - toc-list
+  level: 1
 - name: List 1
   kind: paragraph
   based_on: '[No Paragraph Style]'
@@ -74,7 +65,7 @@ styles:
   text: •
 - name: List 2
   kind: paragraph
-  based_on: '[No Paragraph Style]'
+  based_on: List 1
   base: true
   entries:
   - list
@@ -82,17 +73,12 @@ styles:
   text: –
 - name: List 3
   kind: paragraph
-  based_on: '[No Paragraph Style]'
+  based_on: List 1
   base: true
   entries:
   - list
   level: 3
   text: ▪
-- name: Entry
-  kind: paragraph
-  based_on: '[No Paragraph Style]'
-  base: true
-  purpose: design
 - name: Table Text
   kind: paragraph
   based_on: '[No Paragraph Style]'
@@ -105,45 +91,89 @@ styles:
   base: true
   entries:
   - table-head
+- name: Figure Caption
+  kind: paragraph
+  based_on: '[No Paragraph Style]'
+  base: true
+  entries:
+  - figure-caption
+- name: Figure Alt
+  kind: paragraph
+  based_on: Figure Caption
+  base: true
+  entries:
+  - figure-alt
+- name: Source
+  kind: paragraph
+  based_on: '[No Paragraph Style]'
+  base: true
+  purpose: design
+- name: Bibliography Entry
+  kind: paragraph
+  based_on: '[No Paragraph Style]'
+  base: true
+  entries:
+  - bibliography-entry
+- name: Subtitle
+  kind: paragraph
+  based_on: '[No Paragraph Style]'
+  base: true
+  entries:
+  - subtitle
+- name: Head A
+  kind: paragraph
+  based_on: '[No Paragraph Style]'
+  base: true
+  entries:
+  - head-a
+- name: Head B
+  kind: paragraph
+  based_on: '[No Paragraph Style]'
+  base: true
+  entries:
+  - head-b
+- name: Authors
+  kind: paragraph
+  based_on: '[No Paragraph Style]'
+  base: true
+  entries:
+  - authors
+- name: Title Page Edition
+  kind: paragraph
+  based_on: '[No Paragraph Style]'
+  base: true
+  entries:
+  - title-page-edition
+- name: Title Page Publisher
+  kind: paragraph
+  based_on: '[No Paragraph Style]'
+  base: true
+  entries:
+  - title-page-publisher
+- name: List Head
+  kind: paragraph
+  based_on: '[No Paragraph Style]'
+  base: true
+  entries:
+  - list-head
 - name: Title Page Title
   kind: paragraph
   based_on: Title
   entries:
   - title-page-title
-- name: Title Page Edition
-  kind: paragraph
-  based_on: Text
-  entries:
-  - title-page-edition
-- name: Title Page Publisher
-  kind: paragraph
-  based_on: Text
-  entries:
-  - title-page-publisher
 - name: Copyright Title
   kind: paragraph
   based_on: Title
   entries:
   - copyright-title
-- name: Copyright Text
-  kind: paragraph
-  based_on: Text
-  entries:
-  - copyright-text
 - name: TOC Title
   kind: paragraph
   based_on: Title
   entries:
   - toc-title
-- name: TOC Level 1
-  kind: paragraph
-  based_on: Text
-  entries:
-  - toc-list
-  level: 1
 - name: TOC Level 2
   kind: paragraph
-  based_on: Text
+  based_on: TOC Level 1
   entries:
   - toc-list
   level: 2
@@ -167,36 +197,21 @@ styles:
   based_on: Title
   entries:
   - bibliography-title
-- name: Bibliography Entry
-  kind: paragraph
-  based_on: Entry
-  entries:
-  - bibliography-entry
 - name: About the Author Title
   kind: paragraph
   based_on: Title
   entries:
   - about-the-author-title
-- name: Authors
-  kind: paragraph
-  based_on: Text
-  entries:
-  - authors
 - name: Box Title
   kind: paragraph
-  based_on: Title
+  based_on: Section Title
   entries:
   - box-title
 - name: Box Text First
   kind: paragraph
-  based_on: Text First
+  based_on: Box Text
   entries:
   - box-text-first
-- name: Box Text
-  kind: paragraph
-  based_on: Text
-  entries:
-  - box-text
 - name: Box List 1
   kind: paragraph
   based_on: List 1
@@ -204,21 +219,16 @@ styles:
   - box-list
   level: 1
   text: •
-- name: Footnote Text
+- name: Text First
   kind: paragraph
   based_on: Text
   entries:
-  - footnote-text
-- name: Quote Text
+  - text-first
+- name: Text Break
   kind: paragraph
   based_on: Text
   entries:
-  - quote-text
-- name: List Head
-  kind: paragraph
-  based_on: Text
-  entries:
-  - list-head
+  - text-break
 - name: List Number 1
   kind: paragraph
   based_on: List 1
@@ -267,34 +277,24 @@ styles:
   - list-bullet
   level: 3
   text: •
-- name: Figure Caption
-  kind: paragraph
-  based_on: Caption
-  entries:
-  - figure-caption
 - name: Figure Media
   kind: paragraph
-  based_on: Text
+  based_on: Figure Caption
   entries:
   - figure-media
-- name: Figure Alt
-  kind: paragraph
-  based_on: Text
-  entries:
-  - figure-alt
 - name: Figure Credits
   kind: paragraph
-  based_on: Credits
+  based_on: Source
   entries:
   - figure-credits
 - name: Table Caption
   kind: paragraph
-  based_on: Caption
+  based_on: Figure Caption
   entries:
   - table-caption
 - name: Table Note
   kind: paragraph
-  based_on: Note
+  based_on: Figure Caption
   entries:
   - table-note
 - name: ForceNextPage

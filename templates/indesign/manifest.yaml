@@ -9,34 +9,161 @@ styles:
   base: true
   entries:
   - text
-- name: Text First
+- name: Copyright Text
   kind: paragraph
   based_on: Text
   base: true
   entries:
-  - text-first
-- name: Text Break
+  - copyright-text
+- name: Epigraph Text
   kind: paragraph
   based_on: Text
   base: true
   entries:
-  - text-break
+  - epigraph-text
+- name: Quote Text
+  kind: paragraph
+  based_on: Text
+  base: true
+  entries:
+  - quote-text
+- name: Box Text
+  kind: paragraph
+  based_on: Text
+  base: true
+  entries:
+  - box-text
+- name: Footnote Text
+  kind: paragraph
+  based_on: Text
+  base: true
+  entries:
+  - footnote-text
 - name: Title
   kind: paragraph
   based_on: '[No Paragraph Style]'
   base: true
   purpose: design
+- name: Section Title
+  kind: paragraph
+  based_on: '[No Paragraph Style]'
+  base: true
+  purpose: design
+- name: Number
+  kind: paragraph
+  based_on: '[No Paragraph Style]'
+  base: true
+  purpose: design
+- name: TOC Level 1
+  kind: paragraph
+  based_on: '[No Paragraph Style]'
+  base: true
+  entries:
+  - toc-list
+  level: 1
+- name: Poetry Line 1
+  kind: paragraph
+  based_on: '[No Paragraph Style]'
+  base: true
+  entries:
+  - poetry-line-1
+- name: Poetry Line 2
+  kind: paragraph
+  based_on: Poetry Line 1
+  base: true
+  entries:
+  - poetry-line-2
+- name: Dialogue Speech 1
+  kind: paragraph
+  based_on: '[No Paragraph Style]'
+  base: true
+  entries:
+  - dialogue-speech-1
+- name: List 1
+  kind: paragraph
+  based_on: '[No Paragraph Style]'
+  base: true
+  entries:
+  - list
+  level: 1
+  text: •
+- name: List 2
+  kind: paragraph
+  based_on: List 1
+  base: true
+  entries:
+  - list
+  level: 2
+  text: –
+- name: List 3
+  kind: paragraph
+  based_on: List 1
+  base: true
+  entries:
+  - list
+  level: 3
+  text: ▪
+- name: List Term
+  kind: paragraph
+  based_on: '[No Paragraph Style]'
+  base: true
+  entries:
+  - list-definition-term
+- name: List Definition
+  kind: paragraph
+  based_on: '[No Paragraph Style]'
+  base: true
+  entries:
+  - list-definition-definition
+- name: Table Text
+  kind: paragraph
+  based_on: '[No Paragraph Style]'
+  base: true
+  entries:
+  - table-text
+- name: Table Head
+  kind: paragraph
+  based_on: Table Text
+  base: true
+  entries:
+  - table-head
+- name: Figure Caption
+  kind: paragraph
+  based_on: '[No Paragraph Style]'
+  base: true
+  entries:
+  - figure-caption
+- name: Figure Alt
+  kind: paragraph
+  based_on: Figure Caption
+  base: true
+  entries:
+  - figure-alt
+- name: Source
+  kind: paragraph
+  based_on: '[No Paragraph Style]'
+  base: true
+  entries:
+  - source
+- name: Bibliography Entry
+  kind: paragraph
+  based_on: '[No Paragraph Style]'
+  base: true
+  entries:
+  - bibliography-entry
+- name: Index Entry 1
+  kind: paragraph
+  based_on: '[No Paragraph Style]'
+  base: true
+  entries:
+  - index-list
+  level: 1
 - name: Subtitle
   kind: paragraph
   based_on: '[No Paragraph Style]'
   base: true
   entries:
   - subtitle
-- name: Number
-  kind: paragraph
-  based_on: '[No Paragraph Style]'
-  base: true
-  purpose: design
 - name: Head A
   kind: paragraph
   based_on: '[No Paragraph Style]'
@@ -61,90 +188,61 @@ styles:
   base: true
   entries:
   - head-d
-- name: Caption
-  kind: paragraph
-  based_on: '[No Paragraph Style]'
-  base: true
-  purpose: design
-- name: Credits
-  kind: paragraph
-  based_on: '[No Paragraph Style]'
-  base: true
-  purpose: design
-- name: Note
-  kind: paragraph
-  based_on: '[No Paragraph Style]'
-  base: true
-  purpose: design
-- name: List 1
+- name: Authors
   kind: paragraph
   based_on: '[No Paragraph Style]'
   base: true
   entries:
-  - list
-  level: 1
-  text: •
-- name: List 2
+  - authors
+- name: Title Page Edition
   kind: paragraph
   based_on: '[No Paragraph Style]'
   base: true
   entries:
-  - list
-  level: 2
-  text: –
-- name: List 3
+  - title-page-edition
+- name: Title Page Publisher
   kind: paragraph
   based_on: '[No Paragraph Style]'
   base: true
   entries:
-  - list
-  level: 3
-  text: ▪
-- name: Entry
-  kind: paragraph
-  based_on: '[No Paragraph Style]'
-  base: true
-  purpose: design
-- name: Term
-  kind: paragraph
-  based_on: '[No Paragraph Style]'
-  base: true
-  purpose: design
-- name: Definition
-  kind: paragraph
-  based_on: '[No Paragraph Style]'
-  base: true
-  purpose: design
-- name: Table Text
+  - title-page-publisher
+- name: Endorsements Text
   kind: paragraph
   based_on: '[No Paragraph Style]'
   base: true
   entries:
-  - table-text
-- name: Table Head
+  - endorsement-text
+- name: Dedication Text
   kind: paragraph
-  based_on: Table Text
+  based_on: '[No Paragraph Style]'
   base: true
   entries:
-  - table-head
+  - dedication-text
+- name: Signature
+  kind: paragraph
+  based_on: '[No Paragraph Style]'
+  base: true
+  entries:
+  - signature
+- name: List Head
+  kind: paragraph
+  based_on: '[No Paragraph Style]'
+  base: true
+  entries:
+  - list-head
 - name: Endorsements Title
   kind: paragraph
   based_on: Title
   entries:
   - endorsements-title
-- name: Endorsements Text
-  kind: paragraph
-  based_on: Text
-  entries:
-  - endorsement-text
 - name: Endorsements Credits
   kind: paragraph
-  based_on: Credits
+  based_on: Source
   entries:
   - endorsement-credits
 - name: Half Title Text
   kind: paragraph
-  based_on: Text
+  based_on: Title
   entries:
   - half-title-text
 - name: Series Page Title
@@ -157,64 +255,44 @@ styles:
   based_on: Title
   entries:
   - title-page-title
-- name: Title Page Edition
-  kind: paragraph
-  based_on: Text
-  entries:
-  - title-page-edition
-- name: Title Page Publisher
-  kind: paragraph
-  based_on: Text
-  entries:
-  - title-page-publisher
 - name: Copyright Title
   kind: paragraph
   based_on: Title
   entries:
   - copyright-title
-- name: Copyright Text
-  kind: paragraph
-  based_on: Text
-  entries:
-  - copyright-text
 - name: Copyright Head
   kind: paragraph
-  based_on: Text
+  based_on: Copyright Text
   entries:
   - copyright-head
 - name: Copyright Break
   kind: paragraph
-  based_on: Text
+  based_on: Copyright Text
   entries:
   - copyright-break
 - name: Copyright Notice
   kind: paragraph
-  based_on: Text
+  based_on: Copyright Text
   entries:
   - copyright-notice
 - name: Copyright CIP
   kind: paragraph
-  based_on: Text
+  based_on: Copyright Text
   entries:
   - copyright-cip
 - name: Copyright Colophon
   kind: paragraph
-  based_on: Text
+  based_on: Copyright Text
   entries:
   - copyright-colophon
-- name: Dedication Text
-  kind: paragraph
-  based_on: Text
-  entries:
-  - dedication-text
 - name: Epigraph Page Text
   kind: paragraph
-  based_on: Text
+  based_on: Epigraph Text
   entries:
   - epigraph-page-text
 - name: Epigraph Page Credits
   kind: paragraph
-  based_on: Credits
+  based_on: Source
   entries:
   - epigraph-page-credits
 - name: TOC Title
@@ -222,31 +300,25 @@ styles:
   based_on: Title
   entries:
   - toc-title
-- name: TOC Level 1
-  kind: paragraph
-  based_on: Text
-  entries:
-  - toc-list
-  level: 1
 - name: TOC Level 2
   kind: paragraph
-  based_on: Text
+  based_on: TOC Level 1
   entries:
   - toc-list
   level: 2
 - name: TOC Front
   kind: paragraph
-  based_on: Text
+  based_on: TOC Level 1
   entries:
   - toc-front
 - name: TOC Part
   kind: paragraph
-  based_on: Text
+  based_on: TOC Level 1
   entries:
   - toc-part
 - name: TOC Back
   kind: paragraph
-  based_on: Text
+  based_on: TOC Level 1
   entries:
   - toc-back
 - name: LOI Title
@@ -321,12 +393,12 @@ styles:
   - part-number
 - name: Part TOC Title
   kind: paragraph
-  based_on: Title
+  based_on: Section Title
   entries:
   - part-toc-title
 - name: Part TOC Level 1
   kind: paragraph
-  based_on: Text
+  based_on: TOC Level 1
   entries:
   - part-toc-list
   level: 1
@@ -340,24 +412,19 @@ styles:
   based_on: Number
   entries:
   - chapter-number
-- name: Epigraph Text
-  kind: paragraph
-  based_on: Text
-  entries:
-  - epigraph-text
 - name: Epigraph Credits
   kind: paragraph
-  based_on: Credits
+  based_on: Source
   entries:
   - epigraph-credits
 - name: Chapter Endnotes Title
   kind: paragraph
-  based_on: Title
+  based_on: Section Title
   entries:
   - chapter-endnotes-title
 - name: Chapter Endnotes Note 1
   kind: paragraph
-  based_on: Note
+  based_on: Footnote Text
   entries:
   - chapter-endnotes-list
   level: 1
@@ -366,12 +433,12 @@ styles:
   text: '%1.'
 - name: Chapter References Title
   kind: paragraph
-  based_on: Title
+  based_on: Section Title
   entries:
   - chapter-references-title
 - name: Chapter References Entry
   kind: paragraph
-  based_on: Entry
+  based_on: Bibliography Entry
   entries:
   - chapter-references-entry
 - name: Conclusion Title
@@ -406,7 +473,7 @@ styles:
   - endnotes-title
 - name: Endnotes Note 1
   kind: paragraph
-  based_on: Note
+  based_on: Footnote Text
   entries:
   - endnote-list
   level: 1
@@ -415,7 +482,7 @@ styles:
   text: '%1.'
 - name: Endnote Text
   kind: paragraph
-  based_on: Text
+  based_on: Footnote Text
   entries:
   - endnote-text
 - name: Glossary Title
@@ -425,12 +492,12 @@ styles:
   - glossary-title
 - name: Glossary Term
   kind: paragraph
-  based_on: Term
+  based_on: List Term
   entries:
   - glossary-term
 - name: Glossary Definition
   kind: paragraph
-  based_on: Definition
+  based_on: List Definition
   entries:
   - glossary-definition
 - name: Bibliography Title
@@ -438,11 +505,6 @@ styles:
   based_on: Title
   entries:
   - bibliography-title
-- name: Bibliography Entry
-  kind: paragraph
-  based_on: Entry
-  entries:
-  - bibliography-entry
 - name: Contributors Title
   kind: paragraph
   based_on: Title
@@ -455,30 +517,24 @@ styles:
   - index-title
 - name: Index Letter
   kind: paragraph
-  based_on: Text
+  based_on: Index Entry 1
   entries:
   - index-letter
-- name: Index Entry 1
-  kind: paragraph
-  based_on: Entry
-  entries:
-  - index-list
-  level: 1
 - name: Index Entry 2
   kind: paragraph
-  based_on: Entry
+  based_on: Index Entry 1
   entries:
   - index-list
   level: 2
 - name: Index Entry 3
   kind: paragraph
-  based_on: Entry
+  based_on: Index Entry 1
   entries:
   - index-list
   level: 3
 - name: Index Entry 4
   kind: paragraph
-  based_on: Entry
+  based_on: Index Entry 1
   entries:
   - index-list
   level: 4
@@ -492,26 +548,16 @@ styles:
   based_on: Title
   entries:
   - back-matter-title
-- name: Authors
-  kind: paragraph
-  based_on: Text
-  entries:
-  - authors
 - name: Box Title
   kind: paragraph
-  based_on: Title
+  based_on: Section Title
   entries:
   - box-title
 - name: Box Text First
   kind: paragraph
-  based_on: Text First
+  based_on: Box Text
   entries:
   - box-text-first
-- name: Box Text
-  kind: paragraph
-  based_on: Text
-  entries:
-  - box-text
 - name: Box List 1
   kind: paragraph
   based_on: List 1
@@ -521,89 +567,59 @@ styles:
   text: •
 - name: Pull Quote Text
   kind: paragraph
-  based_on: Text
+  based_on: Quote Text
   entries:
   - pullquote-text
-- name: Footnote Text
+- name: Text First
   kind: paragraph
   based_on: Text
   entries:
-  - footnote-text
+  - text-first
+- name: Text Break
+  kind: paragraph
+  based_on: Text
+  entries:
+  - text-break
 - name: Block
   kind: paragraph
-  based_on: Text
+  based_on: Quote Text
   entries:
   - block
-- name: Signature
-  kind: paragraph
-  based_on: Text
-  entries:
-  - signature
-- name: Source
-  kind: paragraph
-  based_on: Text
-  entries:
-  - source
-- name: Quote Text
-  kind: paragraph
-  based_on: Text
-  entries:
-  - quote-text
 - name: Poetry Title
   kind: paragraph
-  based_on: Title
+  based_on: Section Title
   entries:
   - poetry-title
-- name: Poetry Line 1
-  kind: paragraph
-  based_on: Text
-  entries:
-  - poetry-line-1
 - name: Poetry Line 1 Break
   kind: paragraph
-  based_on: Text
+  based_on: Poetry Line 1
   entries:
   - poetry-line-1-break
-- name: Poetry Line 2
-  kind: paragraph
-  based_on: Text
-  entries:
-  - poetry-line-2
 - name: Poetry Line 2 Break
   kind: paragraph
-  based_on: Text
+  based_on: Poetry Line 2
   entries:
   - poetry-line-2-break
 - name: Poetry Credits
   kind: paragraph
-  based_on: Credits
+  based_on: Source
   entries:
   - poetry-credits
 - name: Dialogue Title
   kind: paragraph
-  based_on: Title
+  based_on: Section Title
   entries:
   - dialogue-title
-- name: Dialogue Speech 1
-  kind: paragraph
-  based_on: Text
-  entries:
-  - dialogue-speech-1
 - name: Dialogue Speech 2
   kind: paragraph
-  based_on: Text
+  based_on: Dialogue Speech 1
   entries:
   - dialogue-speech-2
 - name: Dialogue Speech Break
   kind: paragraph
-  based_on: Text
+  based_on: Dialogue Speech 1
   entries:
   - dialogue-speech-break
-- name: List Head
-  kind: paragraph
-  based_on: Text
-  entries:
-  - list-head
 - name: List Number 1
   kind: paragraph
   based_on: List 1
@@ -805,49 +821,29 @@ styles:
   - list-bullet
   level: 3
   text: •
-- name: List Term
-  kind: paragraph
-  based_on: Term
-  entries:
-  - list-definition-term
-- name: List Definition
-  kind: paragraph
-  based_on: Definition
-  entries:
-  - list-definition-definition
-- name: Figure Caption
-  kind: paragraph
-  based_on: Caption
-  entries:
-  - figure-caption
 - name: Figure Media
   kind: paragraph
-  based_on: Text
+  based_on: Figure Caption
   entries:
   - figure-media
-- name: Figure Alt
-  kind: paragraph
-  based_on: Text
-  entries:
-  - figure-alt
 - name: Figure Credits
   kind: paragraph
-  based_on: Credits
+  based_on: Source
   entries:
   - figure-credits
 - name: Figure Note
   kind: paragraph
-  based_on: Note
+  based_on: Figure Caption
   entries:
   - figure-note
 - name: Long Description Text
   kind: paragraph
-  based_on: Text
+  based_on: Figure Alt
   entries:
   - long-description-text
 - name: Table Caption
   kind: paragraph
-  based_on: Caption
+  based_on: Figure Caption
   entries:
   - table-caption
 - name: Table Subhead
@@ -857,27 +853,27 @@ styles:
   - table-subhead
 - name: Table Credits
   kind: paragraph
-  based_on: Credits
+  based_on: Source
   entries:
   - table-credits
 - name: Table Note
   kind: paragraph
-  based_on: Note
+  based_on: Figure Caption
   entries:
   - table-note
 - name: Audio Caption
   kind: paragraph
-  based_on: Caption
+  based_on: Figure Caption
   entries:
   - audio-caption
 - name: Video Caption
   kind: paragraph
-  based_on: Caption
+  based_on: Figure Caption
   entries:
   - video-caption
 - name: Block Equation
   kind: paragraph
-  based_on: Text
+  based_on: Quote Text
   entries:
   - block-equation
 - name: ForceNextPage

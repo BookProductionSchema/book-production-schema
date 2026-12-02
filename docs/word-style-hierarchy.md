@@ -1,0 +1,263 @@
+# The Word style hierarchy of the base
+
+*The design of which paragraph style of `bps-base` is based on which, agreed on 2 December 2026, with what was decided for the standard along the way. The base profile carries the hierarchy since that day (`docs/profile-format.md` §5.1 says how a profile states it), and `templates/word/styles.md`, generated from the profile, is the record of it as the templates have it; a check holds the tree below and the generated manifest to each other. This file stays as the account of why. Three things below are decided and not yet in the profile: `Half Title Text` keeps its name, and is based on `Title`, until it is renamed `Half Title`; the character style `Caption Title` and what is said of captions wait on the change that marks a caption's title; and a generated manuscript's lists still take a fixed indent.*
+
+## What the hierarchy is for
+
+A style takes everything from the style it is based on and adds only what is set on it. The hierarchy is about appearance: it is arranged so that a change to the design of the template touches as few styles as it can. A style sits under the style it most looks like, which is often not the style it is most like in meaning.
+
+## The rules
+
+1. **`Normal` is the base of most styles.** `Text` is the base only of the body paragraph's variants and of the styles named for a kind of text.
+2. **A style named for a kind of text stays under `Text`:** `Copyright Text`, `Epigraph Text`, `Quote Text`, `Box Text`, `Footnote Text`. Three are settled exceptions, on `Normal`: `Endorsements Text`, `Dedication Text` and `Table Text`.
+3. **Each group of styles follows one base style of its own**, which is one of the group's own styles and not a hidden one: the copyright page on `Copyright Text`, figures, tables, audio and video on `Figure Caption`, credit lines on `Source`, notes on `Footnote Text`, and so on.
+4. **Titles divide in two.** `Title` is the hidden base of the title of a section of the book, where a page break before belongs. `Section Title` is the hidden base of a title inside a section, where it does not.
+5. **The list levels follow `List 1`.** `List 2` and `List 3` are each based on `List 1`, and every kind of list at a level is based on that level.
+6. **A style that is no list level is based on a list level only with its numbering cut** (`profile-format.md` §5.1). Left alone it would take the level's place in the list, and so its marker and the list's indent; with the numbering cut it takes the level's look and nothing of the list. Generation writes the cut, and refuses nothing for it. Four styles are so: `TOC Front`, `TOC Part` and `TOC Back` under `TOC Level 1`, and `Index Letter` under `Index Entry 1`. `List Head`, `List Term` and `List Definition` look like no level, and are on `Normal`.
+7. **A hidden base style with nothing under it is dropped.** `Entry`, `Term`, `Definition`, `Caption`, `Credits` and `Note` go; `Title`, `Section Title` and `Number` remain.
+8. **No chain runs deeper than three steps below `Normal`.**
+
+## The tree
+
+Every paragraph style, under the style it is based on: 148 styles under `Normal`, 28 of them directly on it. A style in bold has styles under it. *Hidden* styles are for design only and are not in a writer's list of styles. *New* marks a style the base does not have yet.
+
+- **Normal** (148 under it)
+  - **Text** (20 under it)
+    - Text First
+    - Text Break
+    - **Copyright Text** (5 under it)
+      - Copyright Head
+      - Copyright Break
+      - Copyright Notice
+      - Copyright CIP
+      - Copyright Colophon
+    - **Epigraph Text** (1 under it)
+      - Epigraph Page Text
+    - **Quote Text** (3 under it)
+      - Block
+      - Block Equation
+      - Pull Quote Text
+    - **Box Text** (1 under it)
+      - Box Text First
+    - **Footnote Text** (3 under it)
+      - Endnote Text
+      - Chapter Endnotes Note 1
+      - Endnotes Note 1
+  - **Title** (31 under it, hidden)
+    - Half Title (renamed from Half Title Text)
+    - Endorsements Title
+    - Series Page Title
+    - Title Page Title
+    - Copyright Title
+    - TOC Title
+    - LOI Title
+    - LOT Title
+    - LOA Title
+    - LOV Title
+    - Foreword Title
+    - Preface Title
+    - Acknowledgements Title
+    - Introduction Title
+    - Abbreviations Title
+    - Chronology Title
+    - Front Matter Title
+    - Prologue Title
+    - Part Title
+    - Chapter Title
+    - Conclusion Title
+    - Epilogue Title
+    - Afterword Title
+    - Appendix Title
+    - Endnotes Title
+    - Glossary Title
+    - Bibliography Title
+    - Contributors Title
+    - Index Title
+    - About the Author Title
+    - Back Matter Title
+  - **Section Title** (6 under it, hidden, new)
+    - Part TOC Title
+    - Chapter Endnotes Title
+    - Chapter References Title
+    - Box Title
+    - Poetry Title
+    - Dialogue Title
+  - Subtitle
+  - **Number** (3 under it, hidden)
+    - Part Number
+    - Chapter Number
+    - Appendix Number
+  - Head A
+  - Head B
+  - Head C
+  - Head D
+  - Section
+  - Authors
+  - Title Page Edition
+  - Title Page Publisher
+  - Endorsements Text
+  - Dedication Text
+  - **TOC Level 1** (5 under it)
+    - TOC Level 2
+    - TOC Front
+    - TOC Part
+    - TOC Back
+    - Part TOC Level 1
+  - Signature
+  - **Poetry Line 1** (3 under it)
+    - Poetry Line 1 Break
+    - **Poetry Line 2** (1 under it)
+      - Poetry Line 2 Break
+  - **Dialogue Speech 1** (2 under it)
+    - Dialogue Speech 2
+    - Dialogue Speech Break
+  - **List 1** (27 under it)
+    - List Number 1
+    - List Alpha Upper 1
+    - List Alpha Lower 1
+    - List Roman Upper 1
+    - List Roman Lower 1
+    - List Legal 1
+    - List Unnumbered 1
+    - List Bullet 1
+    - Box List 1
+    - **List 2** (8 under it)
+      - List Number 2
+      - List Alpha Upper 2
+      - List Alpha Lower 2
+      - List Roman Upper 2
+      - List Roman Lower 2
+      - List Legal 2
+      - List Unnumbered 2
+      - List Bullet 2
+    - **List 3** (8 under it)
+      - List Number 3
+      - List Alpha Upper 3
+      - List Alpha Lower 3
+      - List Roman Upper 3
+      - List Roman Lower 3
+      - List Legal 3
+      - List Unnumbered 3
+      - List Bullet 3
+  - List Head
+  - **List Term** (1 under it)
+    - Glossary Term
+  - **List Definition** (1 under it)
+    - Glossary Definition
+  - **Table Text** (2 under it)
+    - **Table Head** (1 under it)
+      - Table Subhead
+  - **Figure Caption** (8 under it)
+    - Audio Caption
+    - Figure Media
+    - **Figure Alt** (1 under it)
+      - Long Description Text
+    - Table Caption
+    - Figure Note
+    - Table Note
+    - Video Caption
+  - **Source** (6 under it)
+    - Endorsements Credits
+    - Poetry Credits
+    - Figure Credits
+    - Table Credits
+    - Epigraph Credits
+    - Epigraph Page Credits
+  - **Bibliography Entry** (1 under it)
+    - Chapter References Entry
+  - **Index Entry 1** (4 under it)
+    - Index Entry 2
+    - Index Entry 3
+    - Index Entry 4
+    - Index Letter
+
+## What changes from 0.4.0 as it is generated
+
+A style not named here stays on the style it is based on now.
+
+| Styles | Based on now | To be based on |
+|---|---|---|
+| Copyright Head, Copyright Break, Copyright Notice, Copyright CIP, Copyright Colophon | Text | Copyright Text |
+| Epigraph Page Text | Text | Epigraph Text |
+| Block, Block Equation, Pull Quote Text | Text | Quote Text |
+| Box Text First | Text First | Box Text |
+| Endnote Text | Text | Footnote Text |
+| Chapter Endnotes Note 1, Endnotes Note 1 | Note | Footnote Text |
+| Half Title, renamed from Half Title Text | Text | Title |
+| Part TOC Title, Chapter Endnotes Title, Chapter References Title, Box Title, Poetry Title, Dialogue Title | Title | Section Title, which is new, hidden and on Normal |
+| Authors, Title Page Edition, Title Page Publisher, Endorsements Text, Dedication Text, TOC Level 1, Signature, Poetry Line 1, Dialogue Speech 1, List Head, Source | Text | Normal |
+| TOC Level 2, TOC Front, TOC Part, TOC Back, Part TOC Level 1 | Text | TOC Level 1 |
+| Poetry Line 1 Break, Poetry Line 2 | Text | Poetry Line 1 |
+| Poetry Line 2 Break | Text | Poetry Line 2 |
+| Dialogue Speech 2, Dialogue Speech Break | Text | Dialogue Speech 1 |
+| List 2, List 3 | Normal | List 1 |
+| List Term, List Definition | Term, Definition | Normal |
+| Glossary Term, Glossary Definition | Term, Definition | List Term, List Definition |
+| Figure Caption | Caption | Normal |
+| Table Caption, Audio Caption, Video Caption | Caption | Figure Caption |
+| Figure Media, Figure Alt | Text | Figure Caption |
+| Figure Note, Table Note | Note | Figure Caption |
+| Long Description Text | Text | Figure Alt |
+| Endorsements Credits, Poetry Credits, Figure Credits, Table Credits, Epigraph Credits, Epigraph Page Credits | Credits | Source |
+| Bibliography Entry | Entry | Normal |
+| Chapter References Entry | Entry | Bibliography Entry |
+| Index Entry 1 | Entry | Normal |
+| Index Entry 2, Index Entry 3, Index Entry 4 | Entry | Index Entry 1 |
+| Index Letter | Text | Index Entry 1 |
+
+## Decided for the standard
+
+These came out of the work on the tree and reach beyond Word.
+
+- **Half Title.** `Half Title Text` is renamed `Half Title` and becomes the half-title page's heading, where it is a plain paragraph now.
+- **Section Title.** A new hidden base style for a title inside a section, beside `Title` for a section of the book.
+- **Captions.** The four Caption styles keep their names. A caption's title is marked inside it by a new character style, `Caption Title`, shared by figures, tables, audio and video. The lists of illustrations, tables, audio and video take the label, the number and the marked title; a caption with no title marked is listed whole. A house that sets the title on a line of its own does so in its stylesheet or at typesetting, from the same manuscript and the same markup.
+- **The caption in the EPUB.** The `figcaption` holds the caption as paragraphs, so a caption may run to more than one. The title is a span inside the first.
+- **Figure Note and Table Note** are the figure's or table's own footnotes, not the body of its caption.
+- **Credits.** `Source` is the base credit paragraph and every credit line follows it.
+- **Notes.** `Footnote Text` is the base of the note styles: `Endnote Text` and the two endnote list levels follow it.
+- **Glossary.** `Glossary Term` follows `List Term` and `Glossary Definition` follows `List Definition`, a glossary being a definition list in a section of its own.
+- **Lists at the left margin.** A list's marker stands at the margin. The lists in a generated manuscript take their indent from the list as it is designed in Word, where the generator of 0.4.0 writes a fixed half inch a level whatever the design.
+- **Box styles carry no border.** Word joins the borders of consecutive paragraphs only while their edges agree, which a list inside the box breaks. The box is drawn in the typeset pages and the EPUB; in a manuscript the box styles and the box's codes mark it.
+
+## Lists and their level styles
+
+A list level depends on its parent in the tree and also on its list. The list sets the marker and the indent of each level, and the level's paragraph style sets everything else. A marker or an indent is changed on the list, not on the paragraph. A style under a level that is no level itself (rule 6) is in no list: it has what the level's paragraph style sets, and its own indent is set on the style.
+
+| List | Level 1 | Level 2 | Level 3 | Level 4 |
+|---|---|---|---|---|
+| TOC List | TOC Level 1 (no marker) | TOC Level 2 (no marker) | | |
+| Part TOC List | Part TOC Level 1 (no marker) | | | |
+| Chapter Endnotes List | Chapter Endnotes Note 1 (1, 2, 3) | | | |
+| Endnotes List | Endnotes Note 1 (1, 2, 3) | | | |
+| Index List | Index Entry 1 (no marker) | Index Entry 2 (no marker) | Index Entry 3 (no marker) | Index Entry 4 (no marker) |
+| Box List | Box List 1 (•) | | | |
+| List Number | List Number 1 (1, 2, 3) | List Number 2 (a, b, c) | List Number 3 (i, ii, iii) | |
+| List Alpha Upper | List Alpha Upper 1 (A, B, C) | List Alpha Upper 2 (1, 2, 3) | List Alpha Upper 3 (i, ii, iii) | |
+| List Alpha Lower | List Alpha Lower 1 (a, b, c) | List Alpha Lower 2 (i, ii, iii) | List Alpha Lower 3 (1, 2, 3) | |
+| List Roman Upper | List Roman Upper 1 (I, II, III) | List Roman Upper 2 (A, B, C) | List Roman Upper 3 (1, 2, 3) | |
+| List Roman Lower | List Roman Lower 1 (i, ii, iii) | List Roman Lower 2 (a, b, c) | List Roman Lower 3 (1, 2, 3) | |
+| List Legal | List Legal 1 (1.) | List Legal 2 (1.1.) | List Legal 3 (1.1.1.) | |
+| List Unnumbered | List Unnumbered 1 (no marker) | List Unnumbered 2 (no marker) | List Unnumbered 3 (no marker) | |
+| List | List 1 (•) | List 2 (–) | List 3 (▪) | |
+| List Bullet | List Bullet 1 (•) | List Bullet 2 (•) | List Bullet 3 (•) | |
+
+## Styles outside the chain
+
+| Kind | Styles | Based on |
+|---|---|---|
+| Paragraph, for section codes | Section | Normal. It is no base style and nothing follows it |
+| Character (11) | Emphasis, Strong, Small Caps, Superscript, Subscript, Citation, URL, Note Reference, TOC Authors, Equation Inline, and Caption Title, which is new | Default Paragraph Font. Each stands alone |
+| Table (1) | Table | Normal Table |
+
+## The order to design in
+
+Work from the parent down, and give a child only what it has of its own.
+
+1. **Normal.** The typeface, size and line spacing of everything. It is the direct parent of 28 styles.
+2. **Text, then the styles under it.** Text First and Text Break, then the five styles named for a kind of text, 20 styles in all. Indent, alignment and spacing set on Text reach every one of them.
+3. **Title, Section Title, Subtitle and Number.**
+4. **Head A to Head D.** Each stands alone on Normal.
+5. **The base style of each group.** Figure Caption (8 follow it), Source (6), Copyright Text (5), TOC Level 1 (5), Index Entry 1 (4), Footnote Text (3), Quote Text (3), Poetry Line 1 (3), Dialogue Speech 1 (2), Table Text (2), Bibliography Entry (1), Box Text (1), Epigraph Text (1), List Term (1), List Definition (1), Figure Alt (1).
+6. **List 1, then List 2 and List 3.**
+7. **The 13 styles that stand alone on Normal.**

@@ -73,7 +73,7 @@ The audit section. Everything here is a delta over the parent's, like the rest o
 
 ## BaseStyle
 
-A base style of the templates: a paragraph style that other paragraph styles are based on. Its name is a role, or a role and a modifier, as a style name spells them (`Text`, `Text First`, `Title`, `List 1`), or the whole name of a style of the vocabulary that others are built on (`Table Head`). Where it is the style of an active entry it is that entry's style; where it is no entry's it is for design only: hidden from a writer's styles, and no paragraph of a manuscript may be left in it.
+A base style of the templates: a paragraph style that other paragraph styles are based on, or one stated so that it stands on the carrier's root. Its name is a style's whole name: most often the first style of a group, which the rest of the group follows (`Text`, `Copyright Text`, `Figure Caption`, `Source`, `List 1`), or a role that is no entry's style (`Title`, `Section Title`, `Number`). Where it is the style of an active entry it is that entry's style; where it is no active entry's it is for design only: kept in a template while a style stands on it, hidden from a writer's styles, and no paragraph of a manuscript may be left in it.
 
 | Field | Type | Required | Description |
 |---|---|---|---|
@@ -424,7 +424,7 @@ A style name as parts. On a container (`section`, `group`, `object`) only `featu
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `based_on` | string |  | On a paragraph's, a heading's or a list level's style: the base style it is based on in the templates, by the name `templates.base_styles` gives it, where the based-on rule (the base style of the same role and modifier, else of the role, else the default) does not find the right one. |
+| `based_on` | string |  | On a paragraph's, a heading's or a list level's style: the base style it is based on in the templates, by the name `templates.base_styles` gives it, where it follows another than the based-on rule finds (the base style of the same role and modifier, else of the role, else the default): a style of a group on the group's first style, a title inside a section on that title's base style. |
 | `feature` | string |  | On a container: the feature's name as the tools spell it, such as `Case Study`. |
 | `indesign` | string |  | The whole InDesign style name, when it is not the composed one. On a `cell` or an `object` entry, which have a style in InDesign alone and no parts to compose its name from, the name of its InDesign cell style or object style. |
 | `modifier` | string |  | On a member: a modifier, such as `First` or `Continued`, or a list level's `'2'`. |
@@ -494,7 +494,7 @@ The Word and InDesign template manifests, and the base styles both templates are
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `base_styles` | list of [BaseStyle](#basestyle) |  | The base styles: the paragraph styles a template's other paragraph styles are based on, each stated once with what it is itself based on, so that designing these designs the template. A style is based on the base style named by its role and modifier where there is one, else on the one named by its role, else on `default_base_style`; a style states `based_on` where that is not the right one. |
+| `base_styles` | list of [BaseStyle](#basestyle) |  | The base styles: the paragraph styles a template's other paragraph styles are based on, each stated once with what it is itself based on, and the styles that stand alone on the carrier's root. The hierarchy they make is about appearance: a style sits under the style it most looks like, so that a change to a template's design touches as few styles as it can. A style is based on the base style it states (`based_on`), else on the one named by its role and modifier where there is one, else on the one named by its role, else on `default_base_style`. |
 | `default_base_style` | string |  | The base style a paragraph style is based on when no base style has its role's name and it states none: the running text's. Absent, such a style is based on the carrier's own root style (`Normal` in Word). |
 | `indesign` | [TemplateManifest](#templatemanifest) |  | The InDesign template. |
 | `word` | [TemplateManifest](#templatemanifest) |  | The Word template. |
