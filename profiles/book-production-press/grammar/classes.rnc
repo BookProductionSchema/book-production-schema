@@ -22,6 +22,7 @@ bps.class.p =
   | "head"
   | "head-a"
   | "head-b"
+  | "list-head"
   | "media"
   | "note"
   | "number"

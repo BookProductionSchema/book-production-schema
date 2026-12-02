@@ -214,6 +214,11 @@ styles:
   based_on: Text
   entries:
   - quote-text
+- name: List Head
+  kind: paragraph
+  based_on: Text
+  entries:
+  - list-head
 - name: List Number 1
   kind: paragraph
   based_on: List 1

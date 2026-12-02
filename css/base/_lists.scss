@@ -2,11 +2,22 @@
 // the list it sits in, so depth is nesting (profile-format.md §3.5), and each kind states its
 // markers by depth here in the order its profile entry's `levels` give them.
 @use "settings" as *;
+@use "mixins" as *;
 
 ol,
 ul {
   margin: 0.7em 0;
   padding: 0 0 0 2em;
+}
+
+// The head of a list: a paragraph of its own above the list, full out, in bold, and kept with
+// the list it heads.
+p.list-head {
+  @include full-out;
+  font-weight: bold;
+  margin: 0.7em 0 0 0;
+  page-break-after: avoid;
+  break-after: avoid;
 }
 
 // A nested list of the same kind keeps its margin inside its item.
@@ -109,8 +120,7 @@ ul.list-bullet {
   list-style-type: disc;
 }
 
-dl.list-definition,
-dl.list-term {
+dl.list-definition {
   margin: 0.7em 0;
 
   > dt {

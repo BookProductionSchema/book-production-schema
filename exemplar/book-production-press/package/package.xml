@@ -27,11 +27,11 @@
   <manifest>
     <item id="cover" href="text/cover.xhtml" media-type="application/xhtml+xml" sha256="73267a5bdd76a12608926810034a9f74ce18feccf1b937da8dbb277b0c0eba58"/>
     <item id="title-page" href="text/title-page.xhtml" media-type="application/xhtml+xml" sha256="345dec7f89b7bbc66a81a9753e9af6e085c0550544e05018c51559c587135490"/>
-    <item id="copyright" href="text/copyright.xhtml" media-type="application/xhtml+xml" sha256="042ff329a8a5c16cf24528244e4ab220e424ad64cc2ca26f0cd357970953e88a"/>
+    <item id="copyright" href="text/copyright.xhtml" media-type="application/xhtml+xml" sha256="a6cc72fb423d0dc0143e4d216aef8bdbd6da8ab624638ae531058530864ea359"/>
     <item id="contents" href="text/contents.xhtml" media-type="application/xhtml+xml" sha256="96b8b62560533612bc2718cab7bfab7b359335475715930fd4b2eac98e794000"/>
     <item id="introduction" href="text/introduction.xhtml" media-type="application/xhtml+xml" sha256="5464853877310019a1648b7b09e0affb9b976f99ea37dd734cc36b31525a8e5b"/>
     <item id="ch01" href="text/ch01.xhtml" media-type="application/xhtml+xml" sha256="4d726918e29ab4c5bf0f30dbd3ed0c7a65504b86f419c4a74e8f797f21274975"/>
-    <item id="ch02" href="text/ch02.xhtml" media-type="application/xhtml+xml" sha256="acced6c60edaa71efb310d4e740e4598076646115b06b7373e38a9595f7fdf78"/>
+    <item id="ch02" href="text/ch02.xhtml" media-type="application/xhtml+xml" sha256="3b328a9c8d3501178148cda260051b899daf351ae0132c18cff8f98b143ab8bb"/>
     <item id="ch03" href="text/ch03.xhtml" media-type="application/xhtml+xml" sha256="fe394075e4e94e43c33963ff67c06c2ca106bc94df8779d9a8e49885c997b804"/>
     <item id="bibliography" href="text/bibliography.xhtml" media-type="application/xhtml+xml" sha256="161127381dbdda39a33a646a313cf2f14c97874d0c757d6ecee282e3535f5327"/>
     <item id="about-the-author" href="text/about-the-author.xhtml" media-type="application/xhtml+xml" sha256="b834f03e4d7d9022174838a2c5bff03b69f09f92402bc15beb6c04448d3aa77d"/>
@@ -44,7 +44,7 @@
     <item id="css-fonts-SourceSerif4-BoldIt-woff2" href="css/fonts/SourceSerif4-BoldIt.woff2" media-type="font/woff2" sha256="738ded930ea75d50331c43390217282f212419e8bf0d42932771de8047c8e404"/>
     <item id="css-fonts-SourceSerif4-It-woff2" href="css/fonts/SourceSerif4-It.woff2" media-type="font/woff2" sha256="ca3b17ed1e3e668ffd9e03385cfd46e1b095df783de53710d25d41241496026b"/>
     <item id="css-fonts-SourceSerif4-Regular-woff2" href="css/fonts/SourceSerif4-Regular.woff2" media-type="font/woff2" sha256="6b053e98f0838afe81f3e784727be4583a7c13bb42f198dc5202ecffee0aaee0"/>
-    <item id="css-house-css" href="css/house.css" media-type="text/css" sha256="f4493f3d14dcdc656a445664130f6320f454e4eae1943019c3e50b01801adf0f"/>
+    <item id="css-house-css" href="css/house.css" media-type="text/css" sha256="ff7f9e9251c4fba0babed16eedbcc1a9a12dd5b3fb529a1d80f9cf9c5ebaf499"/>
     <item id="images-cover-png" href="images/cover.png" media-type="image/png" sha256="c6e61188e98d1315c0847a8d1e1083c996929267d29c542e0e05da776c29a1d9"/>
     <item id="images-figure-png" href="images/figure.png" media-type="image/png" sha256="503d7d8db49d9b15d45f9c9e2d8af45b6089d7e90b664f889bbd4cd06b43d3aa"/>
     <item id="images-mark-png" href="images/mark.png" media-type="image/png" sha256="88554007801df1cf098ae517b06514036b67013d3032c723375906592ee983eb"/>

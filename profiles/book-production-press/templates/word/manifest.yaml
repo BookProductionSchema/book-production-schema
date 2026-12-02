@@ -170,6 +170,11 @@ styles:
   type: paragraph
   based_on: Text
   entry: quote-text
+- name: List Head
+  type: paragraph
+  based_on: Text
+  outline_level: 9
+  entry: list-head
 - name: List Number 1
   type: paragraph
   based_on: List 1

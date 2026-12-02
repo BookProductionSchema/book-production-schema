@@ -2,19 +2,17 @@
 
 # list-definition
 
-A stacked term list.
+A definition list: terms, each followed by its definition.
 
 | | |
 |---|---|
 | Selector | `dl.list-definition` |
 | Kind | list |
-| Word and InDesign style | `List Definition` (the list style; its levels' paragraph styles are below) |
 
 ## CSS
 
 ```css
-dl.list-definition,
-dl.list-term {
+dl.list-definition {
   margin: 0.7em 0;
 }
 ```

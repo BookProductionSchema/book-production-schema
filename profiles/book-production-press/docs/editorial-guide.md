@@ -16,7 +16,8 @@ A section opens with its title in the section's title style: `Introduction Title
 
 - **A chapter** is its number line in `Chapter Number`, its title in `Chapter Title`, and everything up to the next chapter's.
 - **A section of a chapter** is its head, `Head A`, and everything up to the next `Head A`; a `Head B` opens a section inside it. Once a chapter has a head, every paragraph after it belongs to a section, so put what the whole chapter has to say before its first head.
-- **A box** is its title in `Box Title` and the paragraphs in the box's own styles after it (`Box Text First`, `Box Text`, `Box List 1`). It ends at the first paragraph that is not in them, so give every box a title, and keep a figure, a table or a quotation outside it.
+- **A box** is its title in `Box Title` and the paragraphs in the box's own styles after it (`Box Text First`, `Box Text`, `Box List 1`). It ends at the first paragraph that is not in them, so give every box a title, and keep a figure, a table or a quotation outside it. Two boxes do not stand one straight after the other: a paragraph of text goes between, since nothing but a code could say where the first ends.
+- **A list** is its paragraphs in the list's level styles (`List Number 1`, `List Bullet 1`, `List 1`, and the deeper levels'). A list that has a head has it in a paragraph of its own directly above, in `List Head`.
 - **A quotation, a figure and a table** are the paragraphs in their own styles (`Quote Text`; `Figure Caption`, `Figure Media`, `Figure Alt`, `Figure Credits`; `Table Caption`, the table, `Table Note`), and each ends at the first paragraph that is not. Two quotations do not stand one straight after the other: a paragraph of text goes between.
 
 The base has section codes, a section's name in angle brackets in a paragraph of the `Section` style, for what a title style cannot say. This house's books are written so that none is needed, and a manuscript of the house has no paragraph in `Section` but a condition's.
@@ -140,6 +141,7 @@ Some text belongs in one edition or one medium only: a page reference only in pr
 
 | Use | For |
 |---|---|
+| `List Head` | The head of a list, in a paragraph of its own directly above the list. |
 | `List Number 1`, `List Number 2`, `List Number 3` (the list style `List Number`) | A numbered list. |
 | `List 1`, `List 2`, `List 3` (the list style `List`) | An unordered list with no marker. |
 | `List Bullet 1`, `List Bullet 2`, `List Bullet 3` (the list style `List Bullet`) | A bulleted list. |

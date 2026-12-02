@@ -539,6 +539,11 @@ styles:
   type: paragraph
   based_on: Text
   entry: dialogue-speech-break
+- name: List Head
+  type: paragraph
+  based_on: Text
+  outline_level: 9
+  entry: list-head
 - name: List Number 1
   type: paragraph
   based_on: List 1
@@ -677,14 +682,14 @@ styles:
   based_on: List 3
   entry: list-bullet
   level: 3
-- name: List Definition
-  type: paragraph
-  based_on: Text
-  entry: list-definition
 - name: List Term
   type: paragraph
-  based_on: Text
-  entry: list-term
+  based_on: Term
+  entry: list-definition-term
+- name: List Definition
+  type: paragraph
+  based_on: Definition
+  entry: list-definition-definition
 - name: Figure Caption
   type: paragraph
   based_on: Caption

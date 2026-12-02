@@ -342,6 +342,7 @@ A section (a chapter, a box) opens with the style of its heading, `Chapter Title
 
 | Use | For |
 |---|---|
+| `List Head` | The head of a list, in a paragraph of its own directly above the list. |
 | `List Number 1`, `List Number 2`, `List Number 3` (the list style `List Number`) | A numbered list. |
 | `List Alpha Upper 1`, `List Alpha Upper 2`, `List Alpha Upper 3` (the list style `List Alpha Upper`) | A list lettered A, B, C. |
 | `List Alpha Lower 1`, `List Alpha Lower 2`, `List Alpha Lower 3` (the list style `List Alpha Lower`) | A list lettered a, b, c. |
@@ -351,8 +352,8 @@ A section (a chapter, a box) opens with the style of its heading, `Chapter Title
 | `List Unnumbered 1`, `List Unnumbered 2`, `List Unnumbered 3` (the list style `List Unnumbered`) | An ordered list whose numbers are not shown. |
 | `List 1`, `List 2`, `List 3` (the list style `List`) | An unordered list with no marker. |
 | `List Bullet 1`, `List Bullet 2`, `List Bullet 3` (the list style `List Bullet`) | A bulleted list. |
-| `List Definition` | A stacked term list. |
-| `List Term` | A two-column term list. |
+| `List Term` | A term in a definition list. |
+| `List Definition` | The definition of a term in a definition list. |
 
 ### Figures
 

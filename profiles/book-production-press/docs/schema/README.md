@@ -2,7 +2,7 @@
 
 # The schema of book-production-press 0.2.0
 
-One page per entry of the vocabulary: its selector and attributes, how each tool spells its style, what it must contain, the rules that check it, its CSS and its content model. The profile's content address is `7fccc8774649d0bc77b1d469c01b3d0faaa7ae35c216a382b6877a21ac1669ed`.
+One page per entry of the vocabulary: its selector and attributes, how each tool spells its style, what it must contain, the rules that check it, its CSS and its content model. The profile's content address is `ae39cb60cbaadcb3df236fe7b5c532ad3c0573fe0a1efe06de41ac4dac2b6983`.
 
 A print page marker (`pagebreak`) stands at the beginning of the page it names, before the first of that page's content: so a section opens with its heading once any page marker before the heading is passed over, and a section takes a page marker wherever a page begins in it, whether or not it is among what the section holds (DAISY Knowledge Base, navigation/pagebreaks: a marker is placed at the start of its page's content, and before a heading, never inside it).
 
@@ -123,6 +123,7 @@ A print page marker (`pagebreak`) stands at the beginning of the page it names, 
 
 | Entry | Selector | Kind | Style |
 |---|---|---|---|
+| [list-head](list-head.md) | `p.list-head` | paragraph | `List Head` |
 | [list-number](list-number.md) | `ol.list-number` | list | `List Number` |
 | [list](list.md) | `ul.list` | list | `List` |
 | [list-bullet](list-bullet.md) | `ul.list-bullet` | list | `List Bullet` |

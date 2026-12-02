@@ -2,7 +2,7 @@
 
 # The schema of bps-base 0.4.0
 
-One page per entry of the vocabulary: its selector and attributes, how each tool spells its style, what it must contain, the rules that check it, its CSS and its content model. The profile's content address is `b91a6324c2688ab1999610e63e5fb7246b0052155ed6586a8e488174ca1b5c4a`.
+One page per entry of the vocabulary: its selector and attributes, how each tool spells its style, what it must contain, the rules that check it, its CSS and its content model. The profile's content address is `23f92c3283b63f9aeefd9d9b4845d1df3378e7f9d0c90024003e36179f882af0`.
 
 A print page marker (`pagebreak`) stands at the beginning of the page it names, before the first of that page's content: so a section opens with its heading once any page marker before the heading is passed over, and a section takes a page marker wherever a page begins in it, whether or not it is among what the section holds (DAISY Knowledge Base, navigation/pagebreaks: a marker is placed at the start of its page's content, and before a heading, never inside it).
 
@@ -379,6 +379,7 @@ A print page marker (`pagebreak`) stands at the beginning of the page it names, 
 
 | Entry | Selector | Kind | Style |
 |---|---|---|---|
+| [list-head](list-head.md) | `p.list-head` | paragraph | `List Head` |
 | [list-number](list-number.md) | `ol.list-number` | list | `List Number` |
 | [list-alpha-upper](list-alpha-upper.md) | `ol.list-alpha-upper` | list | `List Alpha Upper` |
 | [list-alpha-lower](list-alpha-lower.md) | `ol.list-alpha-lower` | list | `List Alpha Lower` |
@@ -389,8 +390,9 @@ A print page marker (`pagebreak`) stands at the beginning of the page it names, 
 | [list-unnumbered](list-unnumbered.md) | `ol.list-unnumbered` | list | `List Unnumbered` |
 | [list](list.md) | `ul.list` | list | `List` |
 | [list-bullet](list-bullet.md) | `ul.list-bullet` | list | `List Bullet` |
-| [list-definition](list-definition.md) | `dl.list-definition` | list | `List Definition` |
-| [list-term](list-term.md) | `dl.list-term` | list | `List Term` |
+| [list-definition](list-definition.md) | `dl.list-definition` | list |  |
+| [list-definition-term](list-definition-term.md) | `dt.term` | paragraph | `List Term` |
+| [list-definition-definition](list-definition-definition.md) | `dd.definition` | paragraph | `List Definition` |
 
 ## Figures
 

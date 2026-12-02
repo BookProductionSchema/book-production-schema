@@ -155,7 +155,8 @@ vocabulary_patches:
   - { name: dialogue-speech-break, disabled: true }
 
   # ------------------------------------------------------------------ lists
-  # A numbered list, a bulleted list and a list with no marker.
+  # A numbered list, a bulleted list and a list with no marker, and the head over a list. No
+  # definition list: the list and its two styles, the term's and the definition's.
   - { name: list-alpha-upper, disabled: true }
   - { name: list-alpha-lower, disabled: true }
   - { name: list-roman-upper, disabled: true }
@@ -164,7 +165,8 @@ vocabulary_patches:
   - { name: list-legal-number, disabled: true }
   - { name: list-unnumbered, disabled: true }
   - { name: list-definition, disabled: true }
-  - { name: list-term, disabled: true }
+  - { name: list-definition-term, disabled: true }
+  - { name: list-definition-definition, disabled: true }
 
   # ------------------------------------------------------------------ figures and tables
   # A figure is its caption, its image, its alternative text and its credit; a table its
@@ -215,8 +217,8 @@ stylesheets:
   # comment, recorded whenever the stylesheet is built.
   house:
     path: profiles/book-production-press/css/house.css
-    sha256: f4493f3d14dcdc656a445664130f6320f454e4eae1943019c3e50b01801adf0f
-    version: "book-production-press.css 0.2.0 2026-11-28"
+    sha256: ff7f9e9251c4fba0babed16eedbcc1a9a12dd5b3fb529a1d80f9cf9c5ebaf499
+    version: "book-production-press.css 0.2.0 2026-12-01"
   fonts:
     path: profiles/book-production-press/css/fonts.css
     sha256: 002c13f5392f5fc40d7625138d2ca24ed9b25fb6feb934aecef69b0526702248

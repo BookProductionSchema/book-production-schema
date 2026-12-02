@@ -121,6 +121,7 @@ Every part of a book the profile names. **Selector** is how it is written in a c
 
 | Name | Selector | Meaning | Word | Code | Within | What it is |
 |---|---|---|---|---|---|---|
+| list-head | `p.list-head` |  | `List Head` |  |  | The head of a list, in a paragraph of its own directly above the list. |
 | list-number | `ol.list-number` |  | `List Number`: `List Number 1`, `List Number 2`, `List Number 3` |  |  | A numbered list. |
 | list | `ul.list` |  | `List`: `List 1`, `List 2`, `List 3` |  |  | An unordered list with no marker. |
 | list-bullet | `ul.list-bullet` |  | `List Bullet`: `List Bullet 1`, `List Bullet 2`, `List Bullet 3` |  |  | A bulleted list. |

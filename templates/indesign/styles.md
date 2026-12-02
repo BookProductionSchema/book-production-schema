@@ -2,11 +2,11 @@
 
 *Generated from `bps-base 0.4.0`; the profile is the source, and the next release regenerates this file. The same list as data is `manifest.yaml` beside it.*
 
-A template for this profile has these 181 styles, named exactly so, each at the root of its panel and not in a style group: an exported document applies each by name, and a style it does not find is made new, with no design. Check a template with its copy saved as IDML (File, Save As, InDesign Markup).
+A template for this profile has these 182 styles, named exactly so, each at the root of its panel and not in a style group: an exported document applies each by name, and a style it does not find is made new, with no design. Check a template with its copy saved as IDML (File, Save As, InDesign Markup).
 
 | Kind | Styles |
 |---|---|
-| paragraph | 154 (21 base styles, 130 built on them, 3 for breaks) |
+| paragraph | 155 (21 base styles, 131 built on them, 3 for breaks) |
 | character | 10 |
 | table | 1 |
 | cell | 2 |
@@ -138,6 +138,7 @@ Set "Based On" as the table says and leave the rest to the base style until the 
 | `Dialogue Speech 1` | `Text` | `dialogue-speech-1`: A speech. |
 | `Dialogue Speech 2` | `Text` | `dialogue-speech-2`: An indented speech. |
 | `Dialogue Speech Break` | `Text` | `dialogue-speech-break`: A speech after a break. |
+| `List Head` | `Text` | `list-head`: The head of a list, in a paragraph of its own directly above the list. |
 | `List Number 1` | `List 1` | `list-number`: A numbered list. (level 1: numbered `decimal`, as `%1.`, in the list `List Number`) |
 | `List Number 2` | `List 2` | `list-number`: A numbered list. (level 2: numbered `lower-alpha`, as `%2.`, in the list `List Number`) |
 | `List Number 3` | `List 3` | `list-number`: A numbered list. (level 3: numbered `lower-roman`, as `%3.`, in the list `List Number`) |
@@ -162,8 +163,8 @@ Set "Based On" as the table says and leave the rest to the base style until the 
 | `List Bullet 1` | `List 1` | `list-bullet`: A bulleted list. (level 1: marked `•`) |
 | `List Bullet 2` | `List 2` | `list-bullet`: A bulleted list. (level 2: marked `•`) |
 | `List Bullet 3` | `List 3` | `list-bullet`: A bulleted list. (level 3: marked `•`) |
-| `List Definition` | `Text` | `list-definition`: A stacked term list. |
-| `List Term` | `Text` | `list-term`: A two-column term list. |
+| `List Term` | `Term` | `list-definition-term`: A term in a definition list. |
+| `List Definition` | `Definition` | `list-definition-definition`: The definition of a term in a definition list. |
 | `Figure Caption` | `Caption` | `figure-caption`: The caption of a figure, with its label and number. |
 | `Figure Media` | `Text` | `figure-media`: The paragraph that holds the figure's image. |
 | `Figure Alt` | `Text` | `figure-alt`: The alternative text, as typed in the manuscript; the converter moves it to the image's alt. |

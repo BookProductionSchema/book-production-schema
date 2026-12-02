@@ -377,6 +377,7 @@ Every part of a book the profile names. **Selector** is how it is written in a c
 
 | Name | Selector | Meaning | Word | Code | Within | What it is |
 |---|---|---|---|---|---|---|
+| list-head | `p.list-head` |  | `List Head` |  |  | The head of a list, in a paragraph of its own directly above the list. |
 | list-number | `ol.list-number` |  | `List Number`: `List Number 1`, `List Number 2`, `List Number 3` |  |  | A numbered list. |
 | list-alpha-upper | `ol.list-alpha-upper` |  | `List Alpha Upper`: `List Alpha Upper 1`, `List Alpha Upper 2`, `List Alpha Upper 3` |  |  | A list lettered A, B, C. |
 | list-alpha-lower | `ol.list-alpha-lower` |  | `List Alpha Lower`: `List Alpha Lower 1`, `List Alpha Lower 2`, `List Alpha Lower 3` |  |  | A list lettered a, b, c. |
@@ -387,8 +388,9 @@ Every part of a book the profile names. **Selector** is how it is written in a c
 | list-unnumbered | `ol.list-unnumbered` |  | `List Unnumbered`: `List Unnumbered 1`, `List Unnumbered 2`, `List Unnumbered 3` |  |  | An ordered list whose numbers are not shown. |
 | list | `ul.list` |  | `List`: `List 1`, `List 2`, `List 3` |  |  | An unordered list with no marker. |
 | list-bullet | `ul.list-bullet` |  | `List Bullet`: `List Bullet 1`, `List Bullet 2`, `List Bullet 3` |  |  | A bulleted list. |
-| list-definition | `dl.list-definition` |  | `List Definition` |  |  | A stacked term list. |
-| list-term | `dl.list-term` |  | `List Term` |  |  | A two-column term list. |
+| list-definition | `dl.list-definition` |  |  |  |  | A definition list: terms, each followed by its definition. |
+| list-definition-term | `dt.term` |  | `List Term` |  |  | A term in a definition list. |
+| list-definition-definition | `dd.definition` |  | `List Definition` |  |  | The definition of a term in a definition list. |
 
 ## Figures
 

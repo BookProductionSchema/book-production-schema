@@ -11,7 +11,7 @@ This is the skill of Book Production Press, a house of the Book Production Schem
 
 The Book Production Schema (BPS) is an open standard for producing books. It names every part of a book once - a chapter, a footnote, a figure's caption, an index entry - and says how each is carried: as an XHTML element and class in the canonical XML, as a Word style, and as an EPUB `epub:type` and ARIA role. A publisher's house states what it requires in a profile, which extends the base.
 
-This skill follows the profile `book-production-press 0.2.0` (hash `7fccc8774649d0bc77b1d469c01b3d0faaa7ae35c216a382b6877a21ac1669ed`): 75 entries, 11 of them sections.
+This skill follows the profile `book-production-press 0.2.0` (hash `ae39cb60cbaadcb3df236fe7b5c532ad3c0573fe0a1efe06de41ac4dac2b6983`): 76 entries, 11 of them sections.
 
 ## The loop
 

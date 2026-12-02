@@ -379,6 +379,7 @@ The parts of a book that `bps-base 0.4.0` names: what each means, how it is carr
 
 | Name | What it is | Selector | Word style | InDesign style | `epub:type` | `role` | Attributes | Structure | Within | Levels |
 |---|---|---|---|---|---|---|---|---|---|---|
+| list-head | The head of a list, in a paragraph of its own directly above the list. | `p.list-head` | `List Head` | `List Head` |  |  |  |  |  |  |
 | list-number | A numbered list. | `ol.list-number` | `List Number` | `List Number` |  |  |  |  |  | 1: `List Number 1` (decimal `%1.`); 2: `List Number 2` (lower-alpha `%2.`); 3: `List Number 3` (lower-roman `%3.`) |
 | list-alpha-upper | A list lettered A, B, C. | `ol.list-alpha-upper` | `List Alpha Upper` | `List Alpha Upper` |  |  |  |  |  | 1: `List Alpha Upper 1` (upper-alpha `%1.`); 2: `List Alpha Upper 2` (decimal `%2.`); 3: `List Alpha Upper 3` (lower-roman `%3.`) |
 | list-alpha-lower | A list lettered a, b, c. | `ol.list-alpha-lower` | `List Alpha Lower` | `List Alpha Lower` |  |  |  |  |  | 1: `List Alpha Lower 1` (lower-alpha `%1.`); 2: `List Alpha Lower 2` (lower-roman `%2.`); 3: `List Alpha Lower 3` (decimal `%3.`) |
@@ -389,8 +390,9 @@ The parts of a book that `bps-base 0.4.0` names: what each means, how it is carr
 | list-unnumbered | An ordered list whose numbers are not shown. | `ol.list-unnumbered` | `List Unnumbered` | `List Unnumbered` |  |  |  |  |  | 1: `List Unnumbered 1` (``); 2: `List Unnumbered 2` (``); 3: `List Unnumbered 3` (``) |
 | list | An unordered list with no marker. | `ul.list` | `List` | `List` |  |  |  |  |  | 1: `List 1` (`•`); 2: `List 2` (`–`); 3: `List 3` (`▪`) |
 | list-bullet | A bulleted list. | `ul.list-bullet` | `List Bullet` | `List Bullet` |  |  |  |  |  | 1: `List Bullet 1` (`•`); 2: `List Bullet 2` (`•`); 3: `List Bullet 3` (`•`) |
-| list-definition | A stacked term list. | `dl.list-definition` | `List Definition` | `List Definition` |  |  |  |  |  |  |
-| list-term | A two-column term list. | `dl.list-term` | `List Term` | `List Term` |  |  |  |  |  |  |
+| list-definition | A definition list: terms, each followed by its definition. | `dl.list-definition` |  |  |  |  |  |  |  |  |
+| list-definition-term | A term in a definition list. | `dt.term` | `List Term` | `List Term` |  |  |  |  |  |  |
+| list-definition-definition | The definition of a term in a definition list. | `dd.definition` | `List Definition` | `List Definition` |  |  |  |  |  |  |
 
 ## Figures
 

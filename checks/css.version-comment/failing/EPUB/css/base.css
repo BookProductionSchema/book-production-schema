@@ -520,6 +520,14 @@ ul {
   padding: 0 0 0 2em;
 }
 
+p.list-head {
+  text-indent: 0;
+  font-weight: bold;
+  margin: 0.7em 0 0 0;
+  page-break-after: avoid;
+  break-after: avoid;
+}
+
 li > ol,
 li > ul {
   margin: 0.2em 0;
@@ -602,16 +610,13 @@ ul.list-bullet {
   list-style-type: disc;
 }
 
-dl.list-definition,
-dl.list-term {
+dl.list-definition {
   margin: 0.7em 0;
 }
-dl.list-definition > dt,
-dl.list-term > dt {
+dl.list-definition > dt {
   font-weight: bold;
 }
-dl.list-definition > dd,
-dl.list-term > dd {
+dl.list-definition > dd {
   margin: 0 0 0.5em 1.5em;
 }
 

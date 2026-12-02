@@ -2,11 +2,11 @@
 
 *Generated from `book-production-press 0.2.0`; the profile is the source, and the next release regenerates this file. The same list as data is `manifest.yaml` beside it.*
 
-A template for this profile has these 60 paragraph, character and table styles, and its lists, beside the four defaults Word requires (`Normal`, `Default Paragraph Font`, `Normal Table`, `No List`). Every paragraph style is based on a base style of the profile, and a base style on another or on Word's `Normal`; so the template is designed from the top of that chain down, each thing once, on the highest style that it is true of.
+A template for this profile has these 61 paragraph, character and table styles, and its lists, beside the four defaults Word requires (`Normal`, `Default Paragraph Font`, `Normal Table`, `No List`). Every paragraph style is based on a base style of the profile, and a base style on another or on Word's `Normal`; so the template is designed from the top of that chain down, each thing once, on the highest style that it is true of.
 
 | Kind | Styles |
 |---|---|
-| paragraph | 51 (17 base styles, 33 built on them, 1 outside the chain) |
+| paragraph | 52 (17 base styles, 34 built on them, 1 outside the chain) |
 | character | 8 |
 | table | 1 |
 | list (a numbering definition) | 5 |
@@ -14,7 +14,7 @@ A template for this profile has these 60 paragraph, character and table styles, 
 ## The order to design in
 
 1. **`Normal`, and the document's defaults.** Every paragraph style is based on `Normal`, at one step or more: its typeface, size and line spacing are every style's until a style says otherwise. Set here what is true of the whole book.
-2. **`Text`.** 14 styles stand on it, more than on any other base style: 13 directly, the rest through the base styles based on it.
+2. **`Text`.** 15 styles stand on it, more than on any other base style: 14 directly, the rest through the base styles based on it.
 3. **The other base styles**, in the table below: first those based on `Normal`, then those based on another base style, which take that style's design and add their own.
 4. **A style built on a base style**, only for what it has of its own. Left alone, it follows its base style, and a change to the base style reaches it.
 5. **The styles outside the chain**, each by itself: they follow no base style.
@@ -34,7 +34,7 @@ Normal
     Head A (0)
     Head B (0)
     Subtitle (0)
-    Text (13)
+    Text (14)
         Text First (1)
         Text Break (0)
     List 1 (3)
@@ -61,7 +61,7 @@ The 17 styles the others follow: 14 based on `Normal`, 3 on another base style.
 | `Head A` | `Normal` | shown | 0 | `head-a`: An interior head of rank A; which rank a section takes is the editor's choice, and its depth is its nesting. |
 | `Head B` | `Normal` | shown | 0 | `head-b`: An interior head of rank B; which rank a section takes is the editor's choice, and its depth is its nesting. |
 | `Subtitle` | `Normal` | shown | 0 | `subtitle`: A section subtitle, inside the section's header. |
-| `Text` | `Normal` | shown | 13 | `text`: An indented body paragraph. |
+| `Text` | `Normal` | shown | 14 | `text`: An indented body paragraph. |
 | `List 1` | `Normal` | shown | 3 | `list`: An unordered list with no marker. (its level 1) |
 | `List 2` | `Normal` | shown | 2 | `list`: An unordered list with no marker. (its level 2) |
 | `List 3` | `Normal` | shown | 2 | `list`: An unordered list with no marker. (its level 3) |
@@ -116,9 +116,9 @@ No other style is based on it.
 
 `Box Text First`
 
-### `Text` (13)
+### `Text` (14)
 
-`Title Page Edition`, `Title Page Publisher`, `Copyright Text`, `TOC Level 1`, `TOC Level 2`, `Authors`, `Box Text`, `Footnote Text`, `Text First` (a base style), `Text Break` (a base style), `Quote Text`, `Figure Media`, `Figure Alt`
+`Title Page Edition`, `Title Page Publisher`, `Copyright Text`, `TOC Level 1`, `TOC Level 2`, `Authors`, `Box Text`, `Footnote Text`, `Text First` (a base style), `Text Break` (a base style), `Quote Text`, `List Head`, `Figure Media`, `Figure Alt`
 
 ### `Text Break` (0)
 

@@ -26,6 +26,8 @@ A section is opened in a manuscript by any of three marks, recognised in any doc
 | `<box>` | `Box Title` (8) | `aside.box` | `h*.title` | `aria-label` or `aria-labelledby` | anywhere sections may be |
 | `<footnote>` | none: the code, or a break | `aside.footnote` |  | `epub:type="footnote"`, `role="doc-footnote"` | anywhere sections may be |
 
+**When a box takes its codes.** A box needs no code where its title opens it and every paragraph in it is in one of the box's own styles (`Box Title`, then the styles spelled `Box …`): the title's style opens the box, and the first paragraph in any other style closes it. A box with no title opens in the same way, at its first paragraph. One arrangement of such boxes needs the codes: **two boxes that touch**. With nothing between them the styles cannot say where the first ends, so the first stands between `<box>` and `</box>`, whether the second has a title or none; without the codes the two are read as one box, or the first's paragraphs as the second's. A paragraph of running text between the two does the same with no code. The codes are also the mark for a box that holds something in another feature's styles (a figure, a table, a paragraph of running text), and for a box that is conditional.
+
 ## 2. Groups and objects
 
 A group (paragraphs held together, with no place in the outline and no heading) and an object (a figure, a table with its caption) are features too, and a manuscript marks one as it marks a section, with no heading: by its code, `<name>` opening and `</name>` closing, or by its members' styles, spelled under its feature, so that it opens with its first member's style and closes at the first paragraph not in its styles. An object that holds no styled paragraph (an image, a media track) comes from Word's own content (§6).
@@ -56,6 +58,7 @@ Each paragraph styled with one of these becomes the element and class given, ins
 | `Text` | `p.text` |  |  |
 | `Text Break` | `p.text-break` |  |  |
 | `Quote Text` | `p.text` | `blockquote` |  |
+| `List Head` | `p.list-head` |  |  |
 | `Figure Caption` | `figcaption.caption` | `figure.figure` |  |
 | `Figure Media` | `p.media` | `figure.figure` |  |
 | `Figure Alt` | `p.alt` | `figure.figure` |  |
@@ -83,6 +86,8 @@ A list is a run of paragraphs in the list's level styles. Each paragraph is a `l
 | `List Bullet` | 1 | `List Bullet 1` | none | `•` | a `li` of `ul.list-bullet` |
 | `List Bullet` | 2 | `List Bullet 2` | none | `•` | a `li` of `ul.list-bullet` inside the `li` at level 1 |
 | `List Bullet` | 3 | `List Bullet 3` | none | `•` | a `li` of `ul.list-bullet` inside the `li` at level 2 |
+
+**The head of a list** is a paragraph of its own in `List Head`, directly above the list: a `p.list-head` before the list's element. It is no part of the list, it is not numbered with it, and it opens no section.
 
 ## 5. Character and table styles
 
@@ -152,7 +157,7 @@ A manuscript says what each paragraph is. The rest of a package is settled by ru
 
 **Headers.** A section's number line and its heading stand together in the section's `header`, and a subtitle straight after the heading joins them.
 
-**Objects.** A figure that holds only its caption takes the preformatted block that stands before it, or after it: a listing is its code and its caption. A line break in preformatted text is a new line. A list entry with no level styles of its own (a definition list) takes its paragraphs in turn, a term and then its definition.
+**Objects.** A figure that holds only its caption takes the preformatted block that stands before it, or after it: a listing is its code and its caption. A line break in preformatted text is a new line. A definition list's terms and definitions are told by their styles (§4); one whose terms and definitions share a single style (a list entry with a style of its own and no levels, which the base has none of) takes its paragraphs in turn, a term and then its definition.
 
 **What is generated is never typed, and what is typed of it is not kept.** A manuscript carries the heading of its contents, of each list and of its index, and nothing under them.
 

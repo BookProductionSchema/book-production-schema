@@ -2,11 +2,11 @@
 
 *Generated from `bps-base 0.4.0`; the profile is the source, and the next release regenerates this file. The same list as data is `manifest.yaml` beside it.*
 
-A template for this profile has these 163 paragraph, character and table styles, and its lists, beside the four defaults Word requires (`Normal`, `Default Paragraph Font`, `Normal Table`, `No List`). Every paragraph style is based on a base style of the profile, and a base style on another or on Word's `Normal`; so the template is designed from the top of that chain down, each thing once, on the highest style that it is true of.
+A template for this profile has these 164 paragraph, character and table styles, and its lists, beside the four defaults Word requires (`Normal`, `Default Paragraph Font`, `Normal Table`, `No List`). Every paragraph style is based on a base style of the profile, and a base style on another or on Word's `Normal`; so the template is designed from the top of that chain down, each thing once, on the highest style that it is true of.
 
 | Kind | Styles |
 |---|---|
-| paragraph | 152 (21 base styles, 130 built on them, 1 outside the chain) |
+| paragraph | 153 (21 base styles, 131 built on them, 1 outside the chain) |
 | character | 10 |
 | table | 1 |
 | list (a numbering definition) | 15 |
@@ -14,7 +14,7 @@ A template for this profile has these 163 paragraph, character and table styles,
 ## The order to design in
 
 1. **`Normal`, and the document's defaults.** Every paragraph style is based on `Normal`, at one step or more: its typeface, size and line spacing are every style's until a style says otherwise. Set here what is true of the whole book.
-2. **`Text`.** 45 styles stand on it, more than on any other base style: 44 directly, the rest through the base styles based on it.
+2. **`Text`.** 44 styles stand on it, more than on any other base style: 43 directly, the rest through the base styles based on it.
 3. **The other base styles**, in the table below: first those based on `Normal`, then those based on another base style, which take that style's design and add their own.
 4. **A style built on a base style**, only for what it has of its own. Left alone, it follows its base style, and a change to the base style reaches it.
 5. **The styles outside the chain**, each by itself: they follow no base style.
@@ -31,14 +31,14 @@ Normal
     Credits (6)
     Note (4)
     Entry (6)
-    Term (1)
-    Definition (1)
+    Term (2)
+    Definition (2)
     Head A (0)
     Head B (0)
     Head C (0)
     Head D (0)
     Subtitle (0)
-    Text (44)
+    Text (43)
         Text First (1)
         Text Break (0)
     List 1 (9)
@@ -62,14 +62,14 @@ The 21 styles the others follow: 18 based on `Normal`, 3 on another base style.
 | `Credits` | `Normal` | hidden | 6 | design only: no paragraph is left in it; the styles based on it follow it |
 | `Note` | `Normal` | hidden | 4 | design only: no paragraph is left in it; the styles based on it follow it |
 | `Entry` | `Normal` | hidden | 6 | design only: no paragraph is left in it; the styles based on it follow it |
-| `Term` | `Normal` | hidden | 1 | design only: no paragraph is left in it; the styles based on it follow it |
-| `Definition` | `Normal` | hidden | 1 | design only: no paragraph is left in it; the styles based on it follow it |
+| `Term` | `Normal` | hidden | 2 | design only: no paragraph is left in it; the styles based on it follow it |
+| `Definition` | `Normal` | hidden | 2 | design only: no paragraph is left in it; the styles based on it follow it |
 | `Head A` | `Normal` | shown | 0 | `head-a`: An interior head of rank A; which rank a section takes is the editor's choice, and its depth is its nesting. |
 | `Head B` | `Normal` | shown | 0 | `head-b`: An interior head of rank B; which rank a section takes is the editor's choice, and its depth is its nesting. |
 | `Head C` | `Normal` | shown | 0 | `head-c`: An interior head of rank C; which rank a section takes is the editor's choice, and its depth is its nesting. |
 | `Head D` | `Normal` | shown | 0 | `head-d`: An interior head of rank D; which rank a section takes is the editor's choice, and its depth is its nesting. |
 | `Subtitle` | `Normal` | shown | 0 | `subtitle`: A section subtitle, inside the section's header. |
-| `Text` | `Normal` | shown | 44 | `text`: An indented body paragraph. |
+| `Text` | `Normal` | shown | 43 | `text`: An indented body paragraph. |
 | `List 1` | `Normal` | shown | 9 | `list`: An unordered list with no marker. (its level 1) |
 | `List 2` | `Normal` | shown | 8 | `list`: An unordered list with no marker. (its level 2) |
 | `List 3` | `Normal` | shown | 8 | `list`: An unordered list with no marker. (its level 3) |
@@ -108,13 +108,13 @@ The styles based directly on each, in the profile's order. A base style among th
 
 `Chapter References Entry`, `Bibliography Entry`, `Index Entry 1`, `Index Entry 2`, `Index Entry 3`, `Index Entry 4`
 
-### `Term` (1)
+### `Term` (2)
 
-`Glossary Term`
+`Glossary Term`, `List Term`
 
-### `Definition` (1)
+### `Definition` (2)
 
-`Glossary Definition`
+`Glossary Definition`, `List Definition`
 
 ### `Head A` (0)
 
@@ -140,9 +140,9 @@ No other style is based on it.
 
 `Box Text First`
 
-### `Text` (44)
+### `Text` (43)
 
-`Endorsements Text`, `Half Title Text`, `Title Page Edition`, `Title Page Publisher`, `Copyright Text`, `Copyright Head`, `Copyright Break`, `Copyright Notice`, `Copyright CIP`, `Copyright Colophon`, `Dedication Text`, `Epigraph Page Text`, `TOC Level 1`, `TOC Level 2`, `TOC Front`, `TOC Part`, `TOC Back`, `Part TOC Level 1`, `Epigraph Text`, `Endnote Text`, `Index Letter`, `Authors`, `Box Text`, `Pull Quote Text`, `Footnote Text`, `Text First` (a base style), `Text Break` (a base style), `Block`, `Signature`, `Source`, `Quote Text`, `Poetry Line 1`, `Poetry Line 1 Break`, `Poetry Line 2`, `Poetry Line 2 Break`, `Dialogue Speech 1`, `Dialogue Speech 2`, `Dialogue Speech Break`, `List Definition`, `List Term`, `Figure Media`, `Figure Alt`, `Long Description Text`, `Block Equation`
+`Endorsements Text`, `Half Title Text`, `Title Page Edition`, `Title Page Publisher`, `Copyright Text`, `Copyright Head`, `Copyright Break`, `Copyright Notice`, `Copyright CIP`, `Copyright Colophon`, `Dedication Text`, `Epigraph Page Text`, `TOC Level 1`, `TOC Level 2`, `TOC Front`, `TOC Part`, `TOC Back`, `Part TOC Level 1`, `Epigraph Text`, `Endnote Text`, `Index Letter`, `Authors`, `Box Text`, `Pull Quote Text`, `Footnote Text`, `Text First` (a base style), `Text Break` (a base style), `Block`, `Signature`, `Source`, `Quote Text`, `Poetry Line 1`, `Poetry Line 1 Break`, `Poetry Line 2`, `Poetry Line 2 Break`, `Dialogue Speech 1`, `Dialogue Speech 2`, `Dialogue Speech Break`, `List Head`, `Figure Media`, `Figure Alt`, `Long Description Text`, `Block Equation`
 
 ### `Text Break` (0)
 

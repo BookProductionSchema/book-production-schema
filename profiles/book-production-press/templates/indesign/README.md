@@ -11,7 +11,7 @@ The house's InDesign style manifest, and the place of its InDesign template. The
 
 ## Building it
 
-1. **The styles.** Make every style `styles.md` lists, named exactly so, of the kind it says, at the root of its panel and not in a style group: 53 paragraph styles, 8 character styles, 1 table style, 2 cell styles, 3 object styles and 1 named list.
+1. **The styles.** Make every style `styles.md` lists, named exactly so, of the kind it says, at the root of its panel and not in a style group: 54 paragraph styles, 8 character styles, 1 table style, 2 cell styles, 3 object styles and 1 named list.
 2. **The design, on the base styles.** Seventeen of the paragraph styles are base styles: `Text`, `Text First`, `Text Break`, `Title`, `Subtitle`, `Number`, `Head A`, `Head B`, `Caption`, `Credits`, `Note`, `List 1` to `List 3`, `Entry`, `Table Text` and `Table Head`. Design these. Set every other paragraph style's "Based On" as `styles.md` says and give it only what it has of its own: `Chapter Title` follows `Title`, `Box Text First` follows `Text First`, `Figure Caption` follows `Caption`. Six of the base styles (`Title`, `Number`, `Caption`, `Credits`, `Note`, `Entry`) are for design only: no paragraph of a book is set in one.
 3. **The lists.** A list's level carries its bullet or its numbering in its paragraph style. Define the list `List Number`, and have `List Number 1` to `List Number 3` refer to it at levels 1 to 3.
 4. **The breaks.** `ForceNextPage`, `ForceOddPage` and `ForceEvenPage` each start their paragraph on the next page, the next odd page and the next even page.

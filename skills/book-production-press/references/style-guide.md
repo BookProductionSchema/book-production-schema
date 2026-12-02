@@ -19,7 +19,7 @@ The base holds what most publishers are likely to need, and a plain nonfiction b
 | two levels of head | `section`, with `head-a` and `head-b` |
 | text | `text-first`, `text`, `text-break` |
 | a quotation | `quote` with `quote-text` |
-| lists | `list-number`, `list-bullet`, and `list`, which has no marker |
+| lists | `list-number`, `list-bullet`, and `list`, which has no marker; `list-head`, the head over a list |
 | a figure | `figure` with its caption, `figure-media`, `figure-alt` and `figure-credits`; `image`, and `image-inline` in a line of text |
 | a table | `table-figure` with its caption, `table-wrapper`, `table`, `header-cell`, `data-cell`, `table-head`, `table-text`, `table-note`, and the generated `table-skip` |
 | a box with a title | `box` with `box-title`, `box-text-first`, `box-text` and `box-list` |
@@ -30,7 +30,7 @@ The base holds what most publishers are likely to need, and a plain nonfiction b
 | a bibliography | `bibliography` with its title and `bibliography-entry` |
 | a page about the author | `about-the-author` with its title |
 
-That is 75 of the base's 214 entries. Everything else is off: parts, the half title, the dedication and the epigraph page, the other sections of the front and back matter, the lists of illustrations and tables, endnotes, the glossary and the index, Heads C and D, verse, dialogue and pull quotes, the other lists, long descriptions, recordings and mathematics.
+That is 76 of the base's 216 entries. Everything else is off: parts, the half title, the dedication and the epigraph page, the other sections of the front and back matter, the lists of illustrations and tables, endnotes, the glossary and the index, Heads C and D, verse, dialogue and pull quotes, the other lists, long descriptions, recordings and mathematics.
 
 Four of the entries the house keeps name, in their structure, an entry it has switched off, and the profile mends each with a patch of its own (never by changing the base): the copyright page admits its paragraphs and a page marker, a section's heading is `head-a` or `head-b`, and a figure and a table are in no list, since the house has no list of illustrations or of tables.
 

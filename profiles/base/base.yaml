@@ -1169,6 +1169,11 @@ vocabulary:
   xhtml: {element: p, class: speech-break}
   style: {role: Speech, modifier: Break}
 # -- Lists --
+- name: list-head
+  kind: paragraph
+  description: The head of a list, in a paragraph of its own directly above the list.
+  xhtml: {element: p, class: list-head}
+  style: {role: List Head, outline_level: 9}
 - name: list-number
   kind: list
   description: A numbered list.
@@ -1328,16 +1333,24 @@ vocabulary:
     3:
       text: •
       style: {role: List Bullet, modifier: '3', based_on: List 3}
+# A definition list has no style of its own: it is the run of its terms and definitions, each
+# in its own style, `List Term` and `List Definition`, built on the base styles `Term` and
+# `Definition` as a glossary's are. How it is laid out, stacked or in two columns, is a house's
+# design.
 - name: list-definition
   kind: list
-  description: A stacked term list.
+  description: 'A definition list: terms, each followed by its definition.'
   xhtml: {element: dl, class: list-definition}
-  style: {role: List Definition}
-- name: list-term
-  kind: list
-  description: A two-column term list.
-  xhtml: {element: dl, class: list-term}
-  style: {role: List Term}
+- name: list-definition-term
+  kind: paragraph
+  description: A term in a definition list.
+  xhtml: {element: dt, class: term}
+  style: {role: Term, word: List Term, indesign: List Term}
+- name: list-definition-definition
+  kind: paragraph
+  description: The definition of a term in a definition list.
+  xhtml: {element: dd, class: definition}
+  style: {role: Definition, word: List Definition, indesign: List Definition}
 # -- Figures --
 - name: figure
   kind: object
@@ -1798,8 +1811,8 @@ metadata_policy:
 stylesheets:
   house:
     path: css/base.css
-    sha256: a28d5e11405a019cbef7b8d29495ffe3c122600e279d6448dfc5db45a458abd8
-    version: "bps-base.css 0.4.0 2026-11-08"
+    sha256: 2b5aabd55694de79f3b6f1c271b6b39dfdd6a1c62db6c13cdbb78e4de4f031de
+    version: "bps-base.css 0.4.0 2026-12-01"
   fonts:
     path: css/fonts.css
     sha256: 835c71336fe90495ab9d524929d1599e033c0df9928eed66a2ce71c5601aef84
