@@ -82,7 +82,7 @@ The parts of a book that `bps-base 0.4.0` names: what each means, how it is carr
 |---|---|---|---|---|---|---|---|---|---|---|
 | toc | The contents. | `nav.toc` | feature `TOC` | feature `TOC` | `toc` | `doc-toc` | `aria-label` or `aria-labelledby` | opens with `toc-title`; contains `toc-list`; holds only `toc-list` |  |  |
 | toc-title | The heading that opens toc. | `nav.toc h*.title` | `TOC Title` | `TOC Title` |  |  |  |  | `toc` |  |
-| toc-list | The ordered list of contents items. | `nav.toc ol.list` | `TOC List` | `TOC List` |  |  |  |  | `toc` | 1: `TOC Level 1` (``); 2: `TOC Level 2` (``) |
+| toc-list | The ordered list of contents items. | `nav.toc ol.list` | `TOC List` | `TOC List` |  |  |  |  | `toc` | 1: `TOC 1` (``); 2: `TOC 2` (``) |
 | toc-front | A front-matter item in the contents. | `nav.toc li.front` | `TOC Front` | `TOC Front` |  |  |  |  | `toc` |  |
 | toc-part | A part in the contents. | `nav.toc li.part` | `TOC Part` | `TOC Part` |  |  |  |  | `toc` |  |
 | toc-authors | A chapter's authors, inside a contents item. | `nav.toc span.authors` | `TOC Authors` | `TOC Authors` |  |  |  |  | `toc` |  |
@@ -94,12 +94,16 @@ The parts of a book that `bps-base 0.4.0` names: what each means, how it is carr
 |---|---|---|---|---|---|---|---|---|---|---|
 | loi | The list of illustrations, required when numbered figures exist. It lists each figure by its label, its number and its caption's title, and a caption with no title marked by its first paragraph. | `nav.loi` | feature `LOI` | feature `LOI` | `loi` |  | `aria-label` or `aria-labelledby` | opens with `loi-title` |  |  |
 | loi-title | The heading that opens loi. | `nav.loi h*.title` | `LOI Title` | `LOI Title` |  |  |  |  | `loi` |  |
+| loi-list | The list's items, one to each figure: its label, its number and its caption's title, as words. An item has no marker of its own. | `nav.loi ol.list` | `LOI List` | `LOI List` |  |  |  |  | `loi` | 1: `Table of Figures` (``) |
 | lot | The list of tables, required when numbered tables exist. It lists each table by its label, its number and its caption's title, and a caption with no title marked by its first paragraph. | `nav.lot` | feature `LOT` | feature `LOT` | `lot` |  | `aria-label` or `aria-labelledby` | opens with `lot-title` |  |  |
 | lot-title | The heading that opens lot. | `nav.lot h*.title` | `LOT Title` | `LOT Title` |  |  |  |  | `lot` |  |
+| lot-list | The list's items, one to each table: its label, its number and its caption's title, as words. An item has no marker of its own. | `nav.lot ol.list` | `LOT List` | `LOT List` |  |  |  |  | `lot` | 1: `Table of Figures` (``) |
 | loa | The list of audio. | `nav.loa` | feature `LOA` | feature `LOA` | `loa` |  | `aria-label` or `aria-labelledby` | opens with `loa-title` |  |  |
 | loa-title | The heading that opens loa. | `nav.loa h*.title` | `LOA Title` | `LOA Title` |  |  |  |  | `loa` |  |
+| loa-list | The list's items, one to each recording: its label, its number and its caption's title, as words. An item has no marker of its own. | `nav.loa ol.list` | `LOA List` | `LOA List` |  |  |  |  | `loa` | 1: `Table of Figures` (``) |
 | lov | The list of video. | `nav.lov` | feature `LOV` | feature `LOV` | `lov` |  | `aria-label` or `aria-labelledby` | opens with `lov-title` |  |  |
 | lov-title | The heading that opens lov. | `nav.lov h*.title` | `LOV Title` | `LOV Title` |  |  |  |  | `lov` |  |
+| lov-list | The list's items, one to each video: its label, its number and its caption's title, as words. An item has no marker of its own. | `nav.lov ol.list` | `LOV List` | `LOV List` |  |  |  |  | `lov` | 1: `Table of Figures` (``) |
 
 ## Foreword
 
@@ -270,8 +274,8 @@ The parts of a book that `bps-base 0.4.0` names: what each means, how it is carr
 | index | The index. | `section.index` | feature `Index` | feature `Index` | `index` | `doc-index` | `aria-label` or `aria-labelledby` | opens with `index-title`; holds only `index-group`, `index-list`, `pagebreak` |  |  |
 | index-title | The heading that opens index. | `section.index h*.title` | `Index Title` | `Index Title` |  |  |  |  | `index` |  |
 | index-group | One letter of the index, labelled. | `section.index section.index-group` |  |  | `index-group` |  | `aria-label` or `aria-labelledby` | opens with `index-letter` | `index` |  |
-| index-letter | The heading that opens index group. | `section.index h*.letter` | `Index Letter` | `Index Letter` |  |  |  |  | `index` |  |
-| index-list | A list of index entries at one level. | `section.index ul.list` | `Index List` | `Index List` |  |  |  |  | `index` | 1: `Index Entry 1` (``); 2: `Index Entry 2` (``); 3: `Index Entry 3` (``); 4: `Index Entry 4` (``) |
+| index-letter | The heading that opens index group. | `section.index h*.letter` | `Index Heading` | `Index Letter` |  |  |  |  | `index` |  |
+| index-list | A list of index entries at one level. | `section.index ul.list` | `Index List` | `Index List` |  |  |  |  | `index` | 1: `Index 1` (``); 2: `Index 2` (``); 3: `Index 3` (``); 4: `Index 4` (``) |
 | index-entry | An index entry: its text, its locators, and the subentries nested in it as a list. | `section.index li.entry` |  |  | `index-entry` |  |  |  | `index` |  |
 
 ## About the Author

@@ -52,7 +52,7 @@ A section is opened in a manuscript by any of three marks, recognised in any doc
 | `<bibliography>` | `Bibliography Title` (2) | `section.bibliography` | `h*.title` | `epub:type="bibliography"`, `role="doc-bibliography"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
 | `<contributors>` | `Contributors Title` (2) | `section.contributors` | `h*.title` | `epub:type="contributors"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
 | `<index>` | `Index Title` (2) | `section.index` | `h*.title` | `epub:type="index"`, `role="doc-index"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
-| `<index-group>` | `Index Letter` (3) | `section.index-group` | `h*.letter` | `epub:type="index-group"`, `aria-label` or `aria-labelledby` | `index` |
+| `<index-group>` | `Index Heading` (3) | `section.index-group` | `h*.letter` | `epub:type="index-group"`, `aria-label` or `aria-labelledby` | `index` |
 | `<about-the-author>` | `About the Author Title` (2) | `section.about-the-author` | `h*.title` | `epub:type="contributors"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
 | `<back-matter>` | `Back Matter Title` (1) | `section.back-matter` | `h*.title` | `epub:type="backmatter"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
 | `<section>` | `Head A` (4), `Head B` (5), `Head C` (6) or `Head D` (7) | `section.section` | `h*.head-a`, `h*.head-b`, `h*.head-c`, `h*.head-d` | `aria-label` or `aria-labelledby` | anywhere sections may be |
@@ -162,15 +162,19 @@ A list is a run of paragraphs in the list's level styles. Each paragraph is a `l
 
 | List style | Level | Paragraph style | Numbering | Number text | Produces |
 |---|---|---|---|---|---|
-| `TOC List` | 1 | `TOC Level 1` | none | none | a `li` of `nav.toc ol.list` |
-| `TOC List` | 2 | `TOC Level 2` | none | none | a `li` of `ol.list` inside the `li` at level 1 |
+| `TOC List` | 1 | `TOC 1` | none | none | a `li` of `nav.toc ol.list` |
+| `TOC List` | 2 | `TOC 2` | none | none | a `li` of `ol.list` inside the `li` at level 1 |
+| `LOI List` | 1 | `Table of Figures` | none | none | a `li` of `nav.loi ol.list` |
+| `LOT List` | 1 | `Table of Figures` | none | none | a `li` of `nav.lot ol.list` |
+| `LOA List` | 1 | `Table of Figures` | none | none | a `li` of `nav.loa ol.list` |
+| `LOV List` | 1 | `Table of Figures` | none | none | a `li` of `nav.lov ol.list` |
 | `Part TOC List` | 1 | `Part TOC Level 1` | none | none | a `li` of `section.part nav.part-toc ol.list` |
 | `Chapter Endnotes List` | 1 | `Chapter Endnotes Note 1` | decimal | `%1.` | a `li` of `section.chapter section.chapter-endnotes ol.list` |
 | `Endnotes List` | 1 | `Endnotes Note 1` | decimal | `%1.` | a `li` of `section.endnotes ol.list` |
-| `Index List` | 1 | `Index Entry 1` | none | none | a `li` of `section.index ul.list` |
-| `Index List` | 2 | `Index Entry 2` | none | none | a `li` of `ul.list` inside the `li` at level 1 |
-| `Index List` | 3 | `Index Entry 3` | none | none | a `li` of `ul.list` inside the `li` at level 2 |
-| `Index List` | 4 | `Index Entry 4` | none | none | a `li` of `ul.list` inside the `li` at level 3 |
+| `Index List` | 1 | `Index 1` | none | none | a `li` of `section.index ul.list` |
+| `Index List` | 2 | `Index 2` | none | none | a `li` of `ul.list` inside the `li` at level 1 |
+| `Index List` | 3 | `Index 3` | none | none | a `li` of `ul.list` inside the `li` at level 2 |
+| `Index List` | 4 | `Index 4` | none | none | a `li` of `ul.list` inside the `li` at level 3 |
 | `Box List` | 1 | `Box List 1` | none | `•` | a `li` of `aside.box ul.list` |
 | `List Number` | 1 | `List Number 1` | decimal | `%1.` | a `li` of `ol.list-number` |
 | `List Number` | 2 | `List Number 2` | lower-alpha | `%2.` | a `li` of `ol.list-number` inside the `li` at level 1 |
@@ -200,6 +204,8 @@ A list is a run of paragraphs in the list's level styles. Each paragraph is a `l
 | `List Bullet` | 2 | `List Bullet 2` | none | `•` | a `li` of `ul.list-bullet` inside the `li` at level 1 |
 | `List Bullet` | 3 | `List Bullet 3` | none | `•` | a `li` of `ul.list-bullet` inside the `li` at level 2 |
 
+One style may be the level of several lists, each within a section of its own: `Table of Figures`, the item of `nav.loi ol.list`, `nav.lot ol.list`, `nav.loa ol.list` and `nav.lov ol.list`. Such a style does not say by itself which list a paragraph is an item of: the paragraph is an item of the list whose section it stands in. Where it stands in none of those sections the style names no entry at that place: the paragraph is carried as a bare one, and `ingest.style.unmapped` says where the style belongs.
+
 **A definition list** has no level styles and no style of its own. A term and a definition are paragraphs with styles of their own: a paragraph in `List Term` is a `dt.term` and one in `List Definition` is a `dd.definition`, and a run of them is one `dl.list-definition`, which the first paragraph in any other style ends. Nothing is read from the order but the order: a term may have several definitions, and several terms one. Inside `section.glossary` the styles are the container's own, `Glossary Term` is a `dt.term` and `Glossary Definition` is a `dd.definition`, gathered in the same way.
 
 **The head of a list** is a paragraph of its own in `List Head`, directly above the list: a `p.list-head` before the list's element. It is no part of the list, it is not numbered with it, and it opens no section.
@@ -227,7 +233,7 @@ A list is a run of paragraphs in the list's level styles. Each paragraph is a `l
 |---|---|
 | a footnote | `span.note-reference > a[role=doc-noteref]` at the reference, and `aside.footnote[epub:type=footnote][role=doc-footnote]` whose first link is a `doc-backlink` |
 | an endnote | the reference as above, and an `li.endnote` in the collected `section.endnotes` |
-| a bookmark | an `id` on the element it marks (an empty `span.anchor` carrying the `id` where it marks no element) |
+| a bookmark | an `id` on the element it marks (an empty `span.anchor` carrying the `id` where it marks no element). One of Word's own (a name that begins with `_`) is carried only where something that is carried refers to it |
 | a run's proofing language | `lang` and `xml:lang` on the run's element (a `span.lang` where the run has no character style), only where it differs from the document's language |
 | a right-to-left run | `dir="rtl"` on the run's element (a `span.rtl` where the run has no character style) |
 | a cross-reference field (`REF`, `PAGEREF`) | `a[href]` to the bookmark's `id`, with `bps:format` (`text`, `number`, `page`) saying how its text is filled from the target |
@@ -238,7 +244,7 @@ A list is a run of paragraphs in the list's level styles. Each paragraph is a `l
 | an equation | MathML `math`, display block or inline |
 | a section break, page break | `bps:section-break`, `bps:page-break` with the break type |
 | a column break, a tab | `bps:column-break`, `bps:tab`: hints for a typesetter, which a digital rendering leaves out (a tab is then a space) |
-| a contents field (`TOC`), an index field (`INDEX`) | nothing of what Word last showed: the contents and the index are generated again (section 8) |
+| a contents field (`TOC`, which Word's table of figures is too), an index field (`INDEX`) | nothing of what Word last showed, with a notice that it was there: the contents, the lists and the index are generated again (section 8) |
 | a `SEQ`, `STYLEREF`, `DATE`, `TIME` or `DOCPROPERTY` field | the text Word last showed |
 | any other field | the text Word last showed, and `ingest.word.field-unsupported` |
 | a table | `table` with `thead` for its header rows, `colspan` and `rowspan` from its merged cells, each cell's paragraphs by their styles, and its caption paragraph with it in the table's figure. A table laid out at fixed widths states its columns' widths for print (`bps:widths`, in points); one fitted to its contents states none. A row's header cell is not marked: Word marks header rows only |
@@ -252,7 +258,7 @@ Each finding names a style, a field or a construct, with a count where the thing
 
 | Rule | When | Severity |
 |---|---|---|
-| `ingest.style.unmapped` | a paragraph or run style the profile does not name, with its count; a base style of the template that is no entry's own is such a style, whatever is built on it | failure |
+| `ingest.style.unmapped` | a paragraph or run style the profile does not name, with its count; a base style of the template that is no entry's own is such a style, whatever is built on it; so is a style that is an entry's only within certain sections, on a paragraph that stands in none of them (section 4); and so is a name a style had in an earlier template (section 8) | failure |
 | `ingest.code.malformed` | a code that is unknown, malformed, states an attribute its entry does not ask for, or is not closed where nesting requires | failure |
 | `ingest.format.direct` | formatting by hand that no character entry carries (a colour, a size, a font), by kind with its count | warning |
 | `ingest.para.empty` | empty paragraphs, counted and left out | notice |
@@ -277,13 +283,19 @@ A manuscript says what each paragraph is. The rest of a package is settled by ru
 
 **Objects.** A figure that holds only its caption takes the preformatted block that stands before it, or after it: a listing is its code and its caption. A line break in preformatted text is a new line. A definition list's terms and definitions are told by their styles (§4); one whose terms and definitions share a single style (a list entry with a style of its own and no levels, which the base has none of) takes its paragraphs in turn, a term and then its definition.
 
-**What is generated is never typed, and what is typed of it is not kept.** A manuscript needs the heading of its contents, of each list and of its index, and nothing under them. What stands under the heading of a section that is made from the book is set aside when the manuscript is read: it is not read, nothing is reported of it, and the section is made again from the book. A manuscript written from a package shows those entries all the same, each a paragraph in the style of its level or its kind, in plain words, with no page number, link or field, so that every such style can be seen and designed on the book's own entries. They are for the eye: a manuscript with them and the same manuscript without them give the same package.
+**What is generated is never typed, and what is typed of it is not kept.** A manuscript needs the heading of its contents, of each list and of its index, and nothing under them. What stands under the heading of a section that is made from the book is that section's entries, and they are set aside when the manuscript is read: they are not read, nothing is reported of them, and the section is made again from the book. Only the section's own entries are set aside: the paragraphs in the styles the profile gives the entries within that section (a contents line in a contents, an index entry and a letter in an index, a note in a section of notes), as far as the next heading or the next section. A paragraph among them that is none of them (running text, a table, a paragraph in a style of no entry, another section's entry) is not the converter's to make again: it stays where it is, as a second heading or a section of the book does with all that follows it, and the package's validation says what does not belong there.
+
+A manuscript written from a package shows those entries all the same, each a paragraph in the style of its level or its kind, with no page number, so that every such style can be seen and designed on the book's own entries. A contents, a part's contents and a list of figures or of tables are typed and linked, as a house makes one in Word: each entry is a hyperlink to a bookmark on the heading it lists, or round the object it lists, and no `TOC` field stands under the heading. An index is the result of its `INDEX` field: the field begins in a paragraph of its own under the heading, the entries follow, and it ends after the last, so that updating the field in Word puts Word's index in their place and not beside them. The notes a section collects are shown in plain words. All are for the eye: a manuscript with them and the same manuscript without them give the same package. A link in an entry goes with the entry, and so does a page reference beside it (a `PAGEREF` field). The bookmark the link named stays, as the `id` of its heading or its object; one of Word's own (a name that begins with `_`) that nothing else refers to is not carried, with or without the entry.
+
+**Word may generate a contents, a list or an index for a draft.** A `TOC` field (Word's table of figures is one) or an `INDEX` field in a submitted manuscript is read as any field of its kind is: what Word last showed for it is dropped, with a notice that it was there (`ingest.word.ignored-part`), and the contents, the list or the index is made again from the book, a contents and a list by the profile's rules and not by the field's switches. So is the index a manuscript written from a package shows, which is such a field's result. The contents of the typeset pages and of the EPUB is never the one Word generated nor one that was typed: it is the one made from the book.
 
 - *Numbers.* A section's number is read from its number line (its last word the ordinal, the rest the label) and written into its title for a reader who hears the title. A caption's label is its object's feature in the profile and its ordinal its count within the nearest numbered section (`Figure 1.1`). A note's mark is its place, in the format the manuscript's notes are numbered in. A cross-reference's text is filled from its target.
-- *The contents* lists every top-level section that follows it and has a heading, to the depth the profile's `generated.contents` states: a part's item holds the chapters that follow the part; a numbered section's item gives its label, ordinal and title, a chapter's its ordinal and title; a section's author lines follow its link. Whatever stands under the contents' heading, or under the heading of a part's contents, is set aside.
-- *The lists* of figures, tables, audio and video list every such object by its caption. Whatever stands under a list's heading is set aside.
-- *The index* is compiled from its entries: one anchor where entries were marked together, entries nested by level and sorted as the profile's `generated.index` states, each located by the label of the numbered object or section its anchor is in until the book has pages, and a cross-reference linked to the entry it names. Where a manuscript marks an entry or asks for its index with the field, whatever stands under the index's heading is set aside; an index with neither is its author's own text, and is read as any section is.
-- *The notes a section collects* are Word's own endnotes, each collected into the notes of the section that holds its reference (a chapter's own notes), else the book's, and whatever stands under that notes section's heading is then set aside; a notes section that no note of Word's is collected into is its author's own text, and is read as any section is.
+- *The contents* lists every top-level section that follows it and has a heading, to the depth the profile's `generated.contents` states: a part's item holds the chapters that follow the part; a numbered section's item gives its label, ordinal and title, a chapter's its ordinal and title; a section's author lines follow its link. The contents' own entries under its heading, and those of a part's contents under its heading, are set aside.
+- *The lists* of figures, tables, audio and video list every such object by its caption. A list's own entries under its heading are set aside.
+- *The index* is compiled from its entries: one anchor where entries were marked together, entries nested by level and sorted as the profile's `generated.index` states, each located by the label of the numbered object or section its anchor is in until the book has pages, and a cross-reference linked to the entry it names. Where a manuscript marks an entry or asks for its index with the field, the index's own entries under its heading, its letters among them, are set aside; an index with neither is its author's own text, and is read as any section is.
+- *The notes a section collects* are Word's own endnotes, each collected into the notes of the section that holds its reference (a chapter's own notes), else the book's, and the notes typed under that notes section's heading are then set aside; a notes section that no note of Word's is collected into is its author's own text, and is read as any section is.
+
+**A style that is Word's own.** Some styles have Word's own name in Word, so that what Word generates for a draft and what a manuscript shows wear the same styles and are designed once; in InDesign each keeps the name its parts compose, given here after it: `TOC 1` (`TOC Level 1`), `TOC 2` (`TOC Level 2`), `Index Heading` (`Index Letter`), `Index 1` (`Index Entry 1`), `Index 2` (`Index Entry 2`), `Index 3` (`Index Entry 3`) and `Index 4` (`Index Entry 4`). Only the name in Word is read from a manuscript. A manuscript made with a template in which such a style still had the other name, as a template generated before 3 December 2026 had, is not read by that name: each paragraph in it is in a style the profile does not name, and the conversion fails with `ingest.style.unmapped` for each such style. That holds of the entries shown under the heading of a contents or an index too, since a paragraph's style is judged before anything is set aside. The repair is in Word: attach the current template and give each such paragraph the style that has taken the old one's place, or take out the entries under those headings, which are made again from the book.
 
 **The package.** One content document for each top-level section, in reading order, named by the section's entry (numbered where an entry repeats). A link to a unit in another document names that document. A document's title is the profile's fixed text for its section, else its heading, else its label, else the paragraph that names it. Every section, box and listed object has an `id`, the same on every run: an `id` the manuscript carries (a bookmark's name) is kept, and any other is made from the document's name and the unit's place in it, never from its text. Each document's head states the manuscript it came from, by name and hash, and the converter that wrote it.
 

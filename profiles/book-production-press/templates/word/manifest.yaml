@@ -58,15 +58,15 @@ styles:
   outline_level: 2
   entry: toc-title
   code: toc
-- name: TOC Level 1
+- name: TOC 1
   type: paragraph
   based_on: Normal
   base: true
   entry: toc-list
   level: 1
-- name: TOC Level 2
+- name: TOC 2
   type: paragraph
-  based_on: TOC Level 1
+  based_on: TOC 1
   entry: toc-list
   level: 2
 - name: Introduction Title

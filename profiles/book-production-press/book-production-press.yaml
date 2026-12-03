@@ -57,12 +57,16 @@ vocabulary_patches:
   # No lists of illustrations, tables, audio or video (see `figure` and `table-figure` below).
   - { name: loi, disabled: true }
   - { name: loi-title, disabled: true }
+  - { name: loi-list, disabled: true }
   - { name: lot, disabled: true }
   - { name: lot-title, disabled: true }
+  - { name: lot-list, disabled: true }
   - { name: loa, disabled: true }
   - { name: loa-title, disabled: true }
+  - { name: loa-list, disabled: true }
   - { name: lov, disabled: true }
   - { name: lov-title, disabled: true }
+  - { name: lov-list, disabled: true }
   # Of the sections before the body, the introduction alone.
   - { name: foreword, disabled: true }
   - { name: foreword-title, disabled: true }

@@ -2,11 +2,11 @@
 
 *Generated from `bps-base 0.4.0`; the profile is the source, and the next release regenerates this file. The same list as data is `manifest.yaml` beside it.*
 
-A template for this profile has these 178 styles, named exactly so, each at the root of its panel and not in a style group: an exported document applies each by name, and a style it does not find is made new, with no design. Check a template with its copy saved as IDML (File, Save As, InDesign Markup).
+A template for this profile has these 179 styles, named exactly so, each at the root of its panel and not in a style group: an exported document applies each by name, and a style it does not find is made new, with no design. Check a template with its copy saved as IDML (File, Save As, InDesign Markup).
 
 | Kind | Styles |
 |---|---|
-| paragraph | 150 (37 base styles, 110 others, 3 for breaks) |
+| paragraph | 151 (38 base styles, 110 others, 3 for breaks) |
 | character | 11 |
 | table | 1 |
 | cell | 2 |
@@ -15,7 +15,7 @@ A template for this profile has these 178 styles, named exactly so, each at the 
 
 ## Design these first: the base styles
 
-A paragraph style that is based on another is based on one of these 37, so what is set on one reaches every style under it. A style sits under the style it most looks like, so that a change to the design touches as few styles as it can. Set each one's type, then give a style based on one only what it has of its own. A style based on `[No Paragraph Style]` takes nothing from another style.
+A paragraph style that is based on another is based on one of these 38, so what is set on one reaches every style under it. A style sits under the style it most looks like, so that a change to the design touches as few styles as it can. Set each one's type, then give a style based on one only what it has of its own. A style based on `[No Paragraph Style]` takes nothing from another style.
 
 | Style | Based on | What it is for |
 |---|---|---|
@@ -56,6 +56,7 @@ A paragraph style that is based on another is based on one of these 37, so what 
 | `Dedication Text` | `[No Paragraph Style]` | `dedication-text`: A paragraph of dedication text. |
 | `Signature` | `[No Paragraph Style]` | `signature`: A signature at the end of a section, lines by br. |
 | `List Head` | `[No Paragraph Style]` | `list-head`: The head of a list, in a paragraph of its own directly above the list. |
+| `Table of Figures` | `[No Paragraph Style]` | `loi-list`: The list's items, one to each figure: its label, its number and its caption's title, as words. An item has no marker of its own.; `lot-list`: The list's items, one to each table: its label, its number and its caption's title, as words. An item has no marker of its own.; `loa-list`: The list's items, one to each recording: its label, its number and its caption's title, as words. An item has no marker of its own.; `lov-list`: The list's items, one to each video: its label, its number and its caption's title, as words. An item has no marker of its own. (level 1: no marker) |
 
 ## The other paragraph styles
 

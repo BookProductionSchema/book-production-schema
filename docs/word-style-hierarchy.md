@@ -13,15 +13,16 @@ A style takes everything from the style it is based on and adds only what is set
 3. **Each group of styles follows one base style of its own**, which is one of the group's own styles and not a hidden one: the copyright page on `Copyright Text`, figures, tables, audio and video on `Figure Caption`, credit lines on `Source`, notes on `Footnote Text`, and so on.
 4. **Titles divide in two.** `Title` is the hidden base of the title of a section of the book, where a page break before belongs. `Section Title` is the hidden base of a title inside a section, where it does not.
 5. **The list levels follow `List 1`.** `List 2` and `List 3` are each based on `List 1`, and every kind of list at a level is based on that level.
-6. **A level of a list with no marker names no list, and no style of the base has its numbering cut** (`profile-format.md` §5.1). A contents line and an index entry have no marker, so in Word they are plain paragraphs: `TOC Level 1` and `2`, `Part TOC Level 1` and `Index Entry 1` to `4` name no list, the templates hold no list definition for them, and each stands where its own style puts it. So `TOC Front`, `TOC Part` and `TOC Back` under `TOC Level 1`, and `Index Letter` under `Index Entry 1`, are plain styles on plain bases, and nothing has to be taken off them. As first built, on 2 December 2026, those levels were Word lists with an empty marker, and the four styles under them had their numbering cut; Word showed an empty number and the list's indent before each entry, and the cut was a style that removes something from its base, which is a mistake in a base. The cut remains the rule for a style that is no level and is based on a level that does have a marker, which a house may write: left alone it would take the level's place in the list, and so its marker and the list's indent; with the numbering cut it takes the level's look and nothing of the list. Generation writes the cut, and refuses nothing for it. One list with no marker keeps a list in Word: the unnumbered list, whose levels are under the plain list's (rule 5), which have bullets; a list of its own with no marker is what keeps the bullet off, and nothing follows the empty marker. `List Head`, `List Term` and `List Definition` look like no level, and are on `Normal`.
+6. **A level of a list with no marker names no list, and no style of the base has its numbering cut** (`profile-format.md` §5.1). A contents line, an index entry and an entry of a list of illustrations or of tables have no marker, so in Word they are plain paragraphs: `TOC 1` and `TOC 2`, `Part TOC Level 1`, `Table of Figures` and `Index 1` to `Index 4` name no list, the templates hold no list definition for them, and each stands where its own style puts it. So `TOC Front`, `TOC Part` and `TOC Back` under `TOC 1`, and `Index Heading` under `Index 1`, are plain styles on plain bases, and nothing has to be taken off them. As first built, on 2 December 2026, those levels were Word lists with an empty marker, and the four styles under them had their numbering cut; Word showed an empty number and the list's indent before each entry, and the cut was a style that removes something from its base, which is a mistake in a base. The cut remains the rule for a style that is no level and is based on a level that does have a marker, which a house may write: left alone it would take the level's place in the list, and so its marker and the list's indent; with the numbering cut it takes the level's look and nothing of the list. Generation writes the cut, and refuses nothing for it. One list with no marker keeps a list in Word: the unnumbered list, whose levels are under the plain list's (rule 5), which have bullets; a list of its own with no marker is what keeps the bullet off, and nothing follows the empty marker. `List Head`, `List Term` and `List Definition` look like no level, and are on `Normal`.
 7. **A hidden base style with nothing under it is dropped.** `Entry`, `Term`, `Definition`, `Caption`, `Credits` and `Note` go; `Title`, `Section Title` and `Number` remain.
 8. **No chain runs deeper than three steps below `Normal`.**
+9. **Where Word has a style of its own for what a style is, the style is Word's.** The index wears Word's index styles, `Index 1` to `Index 4` for an entry at each level and `Index Heading` for a letter, and the two levels of the contents are Word's `TOC 1` and `TOC 2`. They are the styles an index or a contents that Word generates wears, so the one a manuscript shows and the one Word makes for a draft are designed once. Each is Word's own style, by Word's name and Word's id, and no custom style beside it. The names are Word's alone: the profile composes `Index Entry 1` to `4`, `Index Letter`, `TOC Level 1` and `TOC Level 2` as before, which are the styles' names in InDesign and the names its base styles go by (`profile-format.md` §5.1). `TOC Front`, `TOC Part` and `TOC Back` keep their names in both, since a contents Word generates cannot tell the front matter and the back matter from the body, and neither can it tell a part; `Part TOC Level 1` is as it was. An entry of a list of illustrations, of tables, of audio or of video is in Word's `Table of Figures`, the style a list of figures or of tables that Word generates wears, whichever of the four lists it is in; it has that name in InDesign too, stands alone on `Normal`, and has no marker and names no list (rule 6). The four lists' entries are alike, each its object's label, its number and its caption's title as words, so one style serves the four; which list a paragraph in it is an entry of is said by the list it stands in. Decided on 2 December 2026.
 
 ## The tree
 
-Every paragraph style, under the style it is based on: 148 styles under `Normal`, 28 of them directly on it. A style in bold has styles under it. *Hidden* styles are for design only and are not in a writer's list of styles. *New* marks a style the base does not have yet.
+Every paragraph style, under the style it is based on: 149 styles under `Normal`, 29 of them directly on it. A style in bold has styles under it. *Hidden* styles are for design only and are not in a writer's list of styles. *New* marks a style the base does not have yet.
 
-- **Normal** (148 under it)
+- **Normal** (149 under it)
   - **Text** (20 under it)
     - Text First
     - Text Break
@@ -97,12 +98,13 @@ Every paragraph style, under the style it is based on: 148 styles under `Normal`
   - Title Page Publisher
   - Endorsements Text
   - Dedication Text
-  - **TOC Level 1** (5 under it)
-    - TOC Level 2
+  - **TOC 1** (5 under it; `TOC Level 1` in InDesign)
+    - TOC 2 (`TOC Level 2` in InDesign)
     - TOC Front
     - TOC Part
     - TOC Back
     - Part TOC Level 1
+  - Table of Figures (new)
   - Signature
   - **Poetry Line 1** (3 under it)
     - Poetry Line 1 Break
@@ -165,11 +167,11 @@ Every paragraph style, under the style it is based on: 148 styles under `Normal`
     - Epigraph Page Credits
   - **Bibliography Entry** (1 under it)
     - Chapter References Entry
-  - **Index Entry 1** (4 under it)
-    - Index Entry 2
-    - Index Entry 3
-    - Index Entry 4
-    - Index Letter
+  - **Index 1** (4 under it; `Index Entry 1` in InDesign)
+    - Index 2 (`Index Entry 2` in InDesign)
+    - Index 3 (`Index Entry 3` in InDesign)
+    - Index 4 (`Index Entry 4` in InDesign)
+    - Index Heading (`Index Letter` in InDesign)
 
 ## What changes from 0.4.0 as it is generated
 
@@ -185,8 +187,8 @@ A style not named here stays on the style it is based on now.
 | Chapter Endnotes Note 1, Endnotes Note 1 | Note | Footnote Text |
 | Half Title, renamed from Half Title Text | Text | Title |
 | Part TOC Title, Chapter Endnotes Title, Chapter References Title, Box Title, Poetry Title, Dialogue Title | Title | Section Title, which is new, hidden and on Normal |
-| Authors, Title Page Edition, Title Page Publisher, Endorsements Text, Dedication Text, TOC Level 1, Signature, Poetry Line 1, Dialogue Speech 1, List Head, Source | Text | Normal |
-| TOC Level 2, TOC Front, TOC Part, TOC Back, Part TOC Level 1 | Text | TOC Level 1 |
+| Authors, Title Page Edition, Title Page Publisher, Endorsements Text, Dedication Text, TOC 1 (in Word; it was TOC Level 1), Signature, Poetry Line 1, Dialogue Speech 1, List Head, Source | Text | Normal |
+| TOC 2 (in Word; it was TOC Level 2), TOC Front, TOC Part, TOC Back, Part TOC Level 1 | Text | TOC 1 |
 | Poetry Line 1 Break, Poetry Line 2 | Text | Poetry Line 1 |
 | Poetry Line 2 Break | Text | Poetry Line 2 |
 | Dialogue Speech 2, Dialogue Speech Break | Text | Dialogue Speech 1 |
@@ -201,9 +203,10 @@ A style not named here stays on the style it is based on now.
 | Endorsements Credits, Poetry Credits, Figure Credits, Table Credits, Epigraph Credits, Epigraph Page Credits | Credits | Source |
 | Bibliography Entry | Entry | Normal |
 | Chapter References Entry | Entry | Bibliography Entry |
-| Index Entry 1 | Entry | Normal |
-| Index Entry 2, Index Entry 3, Index Entry 4 | Entry | Index Entry 1 |
-| Index Letter | Text | Index Entry 1 |
+| Index 1 (in Word; it was Index Entry 1) | Entry | Normal |
+| Index 2, Index 3, Index 4 (in Word; they were Index Entry 2, 3 and 4) | Entry | Index 1 |
+| Index Heading (in Word; it was Index Letter) | Text | Index 1 |
+| Table of Figures, which is new: an entry of a list of illustrations, tables, audio or video was an item of the unnumbered list | List Unnumbered 1 | Normal |
 
 ## Decided for the standard
 
@@ -226,11 +229,12 @@ A list level depends on its parent in the tree and also on its list. Where the l
 
 | List | Level 1 | Level 2 | Level 3 | Level 4 |
 |---|---|---|---|---|
-| TOC List | TOC Level 1 (no marker, no list in Word) | TOC Level 2 (no marker, no list in Word) | | |
+| TOC List | TOC 1 (no marker, no list in Word) | TOC 2 (no marker, no list in Word) | | |
 | Part TOC List | Part TOC Level 1 (no marker, no list in Word) | | | |
+| LOI List, LOT List, LOA List, LOV List | Table of Figures (no marker, no list in Word; the one style of the four lists) | | | |
 | Chapter Endnotes List | Chapter Endnotes Note 1 (1, 2, 3) | | | |
 | Endnotes List | Endnotes Note 1 (1, 2, 3) | | | |
-| Index List | Index Entry 1 (no marker, no list in Word) | Index Entry 2 (no marker, no list in Word) | Index Entry 3 (no marker, no list in Word) | Index Entry 4 (no marker, no list in Word) |
+| Index List | Index 1 (no marker, no list in Word) | Index 2 (no marker, no list in Word) | Index 3 (no marker, no list in Word) | Index 4 (no marker, no list in Word) |
 | Box List | Box List 1 (•) | | | |
 | List Number | List Number 1 (1, 2, 3) | List Number 2 (a, b, c) | List Number 3 (i, ii, iii) | |
 | List Alpha Upper | List Alpha Upper 1 (A, B, C) | List Alpha Upper 2 (1, 2, 3) | List Alpha Upper 3 (i, ii, iii) | |
@@ -254,10 +258,10 @@ A list level depends on its parent in the tree and also on its list. Where the l
 
 Work from the parent down, and give a child only what it has of its own.
 
-1. **Normal.** The typeface, size and line spacing of everything. It is the direct parent of 28 styles.
+1. **Normal.** The typeface, size and line spacing of everything. It is the direct parent of 29 styles.
 2. **Text, then the styles under it.** Text First and Text Break, then the five styles named for a kind of text, 20 styles in all. Indent, alignment and spacing set on Text reach every one of them.
 3. **Title, Section Title, Subtitle and Number.**
 4. **Head A to Head D.** Each stands alone on Normal.
-5. **The base style of each group.** Figure Caption (8 follow it), Source (6), Copyright Text (5), TOC Level 1 (5), Index Entry 1 (4), Footnote Text (3), Quote Text (3), Poetry Line 1 (3), Dialogue Speech 1 (2), Table Text (2), Bibliography Entry (1), Box Text (1), Epigraph Text (1), List Term (1), List Definition (1), Figure Alt (1).
+5. **The base style of each group.** Figure Caption (8 follow it), Source (6), Copyright Text (5), TOC 1 (5), Index 1 (4), Footnote Text (3), Quote Text (3), Poetry Line 1 (3), Dialogue Speech 1 (2), Table Text (2), Bibliography Entry (1), Box Text (1), Epigraph Text (1), List Term (1), List Definition (1), Figure Alt (1).
 6. **List 1, then List 2 and List 3.**
-7. **The 13 styles that stand alone on Normal.**
+7. **The 14 styles that stand alone on Normal.**

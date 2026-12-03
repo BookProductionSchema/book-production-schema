@@ -16,7 +16,7 @@ A template for this profile has these 60 paragraph, character and table styles, 
 Work from the parent down, and give a child only what it has of its own.
 
 1. **`Normal`, and the document's defaults.** Every paragraph style is based on `Normal`, at one step or more: its typeface, size and line spacing are every style's until a style says otherwise. It is the direct parent of 18 styles. Set here what is true of the whole book.
-2. **The styles on `Normal` that others follow**, each with the number of styles under it: `List 1` (9), `Title` (7), `Text` (7), `Figure Caption` (4), `Section Title` (1), `Number` (1), `Source` (1), `TOC Level 1` (1), `Table Text` (1). What is set on one reaches every style under it.
+2. **The styles on `Normal` that others follow**, each with the number of styles under it: `List 1` (9), `Title` (7), `Text` (7), `Figure Caption` (4), `Section Title` (1), `Number` (1), `Source` (1), `TOC 1` (1), `Table Text` (1). What is set on one reaches every style under it.
 3. **The styles lower down that others follow**, each after the style it is based on: `Box Text` (1), `List 2` (2), `List 3` (2).
 4. **A style under another**, only for what it has of its own. Left alone, it follows the style it is based on, and a change there reaches it.
 5. **The 9 styles that stand alone on `Normal`**, each by itself: `Section`, `Title Page Edition`, `Title Page Publisher`, `Bibliography Entry`, `Head A`, `Head B`, `Subtitle`, `Authors`, `List Head`.
@@ -44,8 +44,8 @@ Every paragraph style, under the style it is based on: 50 styles under `Normal`,
     - Figure Credits
   - Title Page Edition
   - Title Page Publisher
-  - **TOC Level 1** (1 under it)
-    - TOC Level 2
+  - **TOC 1** (1 under it)
+    - TOC 2
   - Bibliography Entry
   - Head A
   - Head B
@@ -90,7 +90,7 @@ The 12 styles that have styles under them, in the profile's order.
 | `Section Title` | `Normal` | hidden | 1 | 1 | design only: no paragraph is left in it; the styles under it follow it |
 | `Number` | `Normal` | hidden | 1 | 1 | design only: no paragraph is left in it; the styles under it follow it |
 | `Source` | `Normal` | hidden | 1 | 1 | design only: no paragraph is left in it; the styles under it follow it |
-| `TOC Level 1` | `Normal` | shown | 1 | 1 | `toc-list`: The ordered list of contents items. (its level 1) |
+| `TOC 1` | `Normal` | shown | 1 | 1 | `toc-list`: The ordered list of contents items. (its level 1) |
 | `Box Text` | `Text` | shown | 1 | 1 | `box-text`: A paragraph in a box. |
 | `Text` | `Normal` | shown | 6 | 7 | `text`: An indented body paragraph. |
 | `List 1` | `Normal` | shown | 5 | 9 | `list`: An unordered list with no marker. (its level 1) |
@@ -112,7 +112,7 @@ A list level depends on its parent in the tree and also on its list. The list (a
 | `List` | 1: `List 1` (`•`); 2: `List 2` (`–`); 3: `List 3` (`▪`) |
 | `List Bullet` | 1: `List Bullet 1` (`•`); 2: `List Bullet 2` (`•`); 3: `List Bullet 3` (`•`) |
 
-**The levels of a list with no marker:** `TOC Level 1`, `TOC Level 2`. A contents line and an index entry have no marker, so each of these is a plain paragraph style: it names no list, the template holds no list definition for it, and Word shows no empty number before it. It stands where its own style puts it, and its indent is designed on the style; where the style says nothing, a first level is at the margin and each level below it a quarter of an inch further in.
+**The levels of a list with no marker:** `TOC 1`, `TOC 2`. A contents line and an index entry have no marker, so each of these is a plain paragraph style: it names no list, the template holds no list definition for it, and Word shows no empty number before it. It stands where its own style puts it, and its indent is designed on the style; where the style says nothing, a first level is at the margin and each level below it a quarter of an inch further in.
 
 ## Outside the tree
 

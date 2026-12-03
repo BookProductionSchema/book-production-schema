@@ -17,7 +17,7 @@ The list of illustrations, required when numbered figures exist. It lists each f
 ## Structure
 
 - opens with a heading, one of [`loi-title`](loi-title.md); a page marker ([`pagebreak`](pagebreak.md)) before the heading is passed over
-- within it: [`loi-title`](loi-title.md)
+- within it: [`loi-title`](loi-title.md) or [`loi-list`](loi-list.md)
 
 ## Rules
 

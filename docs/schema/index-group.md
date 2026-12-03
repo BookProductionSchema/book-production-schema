@@ -12,7 +12,7 @@ One letter of the index, labelled.
 | `epub:type` | `index-group` |
 | Labelled | `aria-label`, or `aria-labelledby` naming an id inside it |
 | Code | `<index-group>` |
-| In a manuscript | `Index Letter`, or the code `<index-group>` |
+| In a manuscript | `Index Heading`, or the code `<index-group>` |
 
 ## Structure
 

@@ -113,24 +113,24 @@ styles:
   outline_level: 2
   entry: toc-title
   code: toc
-- name: TOC Level 1
+- name: TOC 1
   type: paragraph
   based_on: Normal
   base: true
   entry: toc-list
   level: 1
-- name: TOC Level 2
+- name: TOC 2
   type: paragraph
-  based_on: TOC Level 1
+  based_on: TOC 1
   entry: toc-list
   level: 2
 - name: TOC Front
   type: paragraph
-  based_on: TOC Level 1
+  based_on: TOC 1
   entry: toc-front
 - name: TOC Part
   type: paragraph
-  based_on: TOC Level 1
+  based_on: TOC 1
   entry: toc-part
 - name: TOC Authors
   type: character
@@ -138,7 +138,7 @@ styles:
   entry: toc-authors
 - name: TOC Back
   type: paragraph
-  based_on: TOC Level 1
+  based_on: TOC 1
   entry: toc-back
 - name: LOI Title
   type: paragraph
@@ -146,6 +146,16 @@ styles:
   outline_level: 2
   entry: loi-title
   code: loi
+- name: Table of Figures
+  type: paragraph
+  based_on: Normal
+  base: true
+  entry: loi-list
+  level: 1
+  also:
+  - lot-list
+  - loa-list
+  - lov-list
 - name: LOT Title
   type: paragraph
   based_on: Title
@@ -230,7 +240,7 @@ styles:
   code: part-toc
 - name: Part TOC Level 1
   type: paragraph
-  based_on: TOC Level 1
+  based_on: TOC 1
   entry: part-toc-list
   level: 1
 - name: Chapter Title
@@ -353,31 +363,31 @@ styles:
   outline_level: 2
   entry: index-title
   code: index
-- name: Index Letter
+- name: Index Heading
   type: paragraph
-  based_on: Index Entry 1
+  based_on: Index 1
   outline_level: 3
   entry: index-letter
   code: index
-- name: Index Entry 1
+- name: Index 1
   type: paragraph
   based_on: Normal
   base: true
   entry: index-list
   level: 1
-- name: Index Entry 2
+- name: Index 2
   type: paragraph
-  based_on: Index Entry 1
+  based_on: Index 1
   entry: index-list
   level: 2
-- name: Index Entry 3
+- name: Index 3
   type: paragraph
-  based_on: Index Entry 1
+  based_on: Index 1
   entry: index-list
   level: 3
-- name: Index Entry 4
+- name: Index 4
   type: paragraph
-  based_on: Index Entry 1
+  based_on: Index 1
   entry: index-list
   level: 4
 - name: About the Author Title
@@ -1139,7 +1149,7 @@ sections:
 - code: index-group
   kind: section
   headings:
-  - Index Letter
+  - Index Heading
 - code: index-entry
   kind: group
 - code: about-the-author

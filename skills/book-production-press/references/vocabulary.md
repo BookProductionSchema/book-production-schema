@@ -34,7 +34,7 @@ Every part of a book the profile names. **Selector** is how it is written in a c
 |---|---|---|---|---|---|---|
 | toc | `nav.toc` | `toc` / `doc-toc` | `TOC Title`, or the code `<toc>` | `<toc>` |  | The contents. |
 | toc-title | `nav.toc h*.title` |  | `TOC Title` |  | `toc` | The heading that opens toc. |
-| toc-list | `nav.toc ol.list` |  | `TOC List`: `TOC Level 1`, `TOC Level 2` |  | `toc` | The ordered list of contents items. |
+| toc-list | `nav.toc ol.list` |  | `TOC List`: `TOC 1`, `TOC 2` |  | `toc` | The ordered list of contents items. |
 
 ## Introduction
 

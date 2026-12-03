@@ -17,7 +17,7 @@ The list of audio.
 ## Structure
 
 - opens with a heading, one of [`loa-title`](loa-title.md); a page marker ([`pagebreak`](pagebreak.md)) before the heading is passed over
-- within it: [`loa-title`](loa-title.md)
+- within it: [`loa-title`](loa-title.md) or [`loa-list`](loa-list.md)
 
 ## Rules
 

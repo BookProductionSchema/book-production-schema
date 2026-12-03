@@ -66,7 +66,7 @@ Some text belongs in one edition or one medium only: a page reference only in pr
 | Use | For |
 |---|---|
 | `TOC Title`, or the code `<toc>` | The contents. |
-| `TOC Level 1`, `TOC Level 2` (the list style `TOC List`) | The ordered list of contents items. |
+| `TOC 1`, `TOC 2` (the list style `TOC List`) | The ordered list of contents items. |
 
 ### Introduction
 
@@ -208,7 +208,9 @@ A query is a Word comment on the words it concerns, never text typed into the ma
 - Chapter, figure and table numbers, and the words "Chapter", "Figure", "Table" before them: they are generated.
 - Page numbers, and "see page": a cross-reference field does it.
 - List numbers and bullets: a list style does it.
-- The entries of the contents, of a list of figures or tables and of the index, and the notes under a notes heading: they are made from the book. A manuscript written from a package shows them, each in its own style, for whoever designs the template; a conversion sets them aside and makes them again, so they are not kept right by hand.
+- The entries of the contents, of a list of figures or tables and of the index, and the notes under a notes heading: they are made from the book. A manuscript written from a package shows them, each in its own style, for whoever designs the template: the contents and the lists typed and linked to what they list, the index as the result of its field. A conversion sets them aside and makes them again, so they are not kept right by hand; anything else typed among them is not theirs, stays where it is, and is refused when the package is validated.
+- A contents, a list of figures or an index that Word generates (a `TOC` or an `INDEX` field) may be made for a draft. What Word shows for it is dropped when the manuscript is converted, with a notice that it was there, and the book's own is made by the profile's rules: the contents of the typeset pages and of the EPUB is never the one Word made.
+- A style name from an earlier template: `TOC Level 1` (now `TOC 1`) and `TOC Level 2` (now `TOC 2`). Each is Word's own style now, and a manuscript that still has the old name is not converted: every paragraph in it is reported as a style the profile does not name (`ingest.style.unmapped`), the entries under the contents' or the index's heading among them. Attach the current template and give those paragraphs the new style, or delete the entries, which are made again.
 - Blank paragraphs for space: a style's spacing, or `Text Break` after a space break.
 
 In this house, also:

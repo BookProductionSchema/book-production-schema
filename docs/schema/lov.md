@@ -17,7 +17,7 @@ The list of video.
 ## Structure
 
 - opens with a heading, one of [`lov-title`](lov-title.md); a page marker ([`pagebreak`](pagebreak.md)) before the heading is passed over
-- within it: [`lov-title`](lov-title.md)
+- within it: [`lov-title`](lov-title.md) or [`lov-list`](lov-list.md)
 
 ## Rules
 

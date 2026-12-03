@@ -272,13 +272,15 @@ vocabulary:
   within: toc
   xhtml: {element: ol, class: list}
   style: {role: List}
+  # In Word the two levels are Word's own contents styles, `TOC 1` and `TOC 2`, which a contents
+  # Word generates for a draft wears too; in InDesign they keep their composed names.
   levels:
     1:
       text: ''
-      style: {role: Level, modifier: '1'}
+      style: {role: Level, modifier: '1', word: TOC 1}
     2:
       text: ''
-      style: {role: Level, modifier: '2', based_on: TOC Level 1}
+      style: {role: Level, modifier: '2', based_on: TOC Level 1, word: TOC 2}
 - name: toc-front
   kind: paragraph
   description: A front-matter item in the contents.
@@ -307,6 +309,10 @@ vocabulary:
 # Each list is generated. It lists an object by its caption's label, its number and its title, the
 # title being what the caption marks as its title; a caption with no title marked is listed by its
 # first paragraph whole. What else a caption says, and a note under the object, are not listed.
+# An item of any of the four lists is in one style, `Table of Figures`, which is Word's own style
+# for an entry of such a list and has that name in InDesign too: each list has a list entry of its
+# own, and the four name the one style. Which list a paragraph in that style is an item of is said
+# by the list it stands in.
 - name: loi
   kind: section
   description: >-
@@ -324,6 +330,18 @@ vocabulary:
   description: The heading that opens loi.
   xhtml: {class: title}
   style: {role: Title, outline_level: 2}
+- name: loi-list
+  kind: list
+  within: loi
+  description: >-
+    The list's items, one to each figure: its label, its number and its caption's title, as words. An
+    item has no marker of its own.
+  xhtml: {element: ol, class: list}
+  style: {role: List}
+  levels:
+    1:
+      text: ''
+      style: {role: Entry, word: Table of Figures, indesign: Table of Figures}
 - name: lot
   kind: section
   description: >-
@@ -341,6 +359,18 @@ vocabulary:
   description: The heading that opens lot.
   xhtml: {class: title}
   style: {role: Title, outline_level: 2}
+- name: lot-list
+  kind: list
+  within: lot
+  description: >-
+    The list's items, one to each table: its label, its number and its caption's title, as words. An
+    item has no marker of its own.
+  xhtml: {element: ol, class: list}
+  style: {role: List}
+  levels:
+    1:
+      text: ''
+      style: {role: Entry, word: Table of Figures, indesign: Table of Figures}
 - name: loa
   kind: section
   description: The list of audio.
@@ -356,6 +386,18 @@ vocabulary:
   description: The heading that opens loa.
   xhtml: {class: title}
   style: {role: Title, outline_level: 2}
+- name: loa-list
+  kind: list
+  within: loa
+  description: >-
+    The list's items, one to each recording: its label, its number and its caption's title, as words. An
+    item has no marker of its own.
+  xhtml: {element: ol, class: list}
+  style: {role: List}
+  levels:
+    1:
+      text: ''
+      style: {role: Entry, word: Table of Figures, indesign: Table of Figures}
 - name: lov
   kind: section
   description: The list of video.
@@ -371,6 +413,18 @@ vocabulary:
   description: The heading that opens lov.
   xhtml: {class: title}
   style: {role: Title, outline_level: 2}
+- name: lov-list
+  kind: list
+  within: lov
+  description: >-
+    The list's items, one to each video: its label, its number and its caption's title, as words. An
+    item has no marker of its own.
+  xhtml: {element: ol, class: list}
+  style: {role: List}
+  levels:
+    1:
+      text: ''
+      style: {role: Entry, word: Table of Figures, indesign: Table of Figures}
 # -- Foreword --
 - name: foreword
   kind: section
@@ -858,7 +912,10 @@ vocabulary:
   within: index
   description: The heading that opens index group.
   xhtml: {class: letter}
-  style: {role: Letter, outline_level: 3, based_on: Index Entry 1}
+  # In Word the index wears Word's own index styles, which the index Word generates from the
+  # marks wears too: `Index Heading` for a letter and `Index 1` to `Index 4` for the entries. In
+  # InDesign they keep their composed names.
+  style: {role: Letter, outline_level: 3, based_on: Index Entry 1, word: Index Heading}
 - name: index-list
   kind: list
   description: A list of index entries at one level.
@@ -868,16 +925,16 @@ vocabulary:
   levels:
     1:
       text: ''
-      style: {role: Entry, modifier: '1'}
+      style: {role: Entry, modifier: '1', word: Index 1}
     2:
       text: ''
-      style: {role: Entry, modifier: '2', based_on: Index Entry 1}
+      style: {role: Entry, modifier: '2', based_on: Index Entry 1, word: Index 2}
     3:
       text: ''
-      style: {role: Entry, modifier: '3', based_on: Index Entry 1}
+      style: {role: Entry, modifier: '3', based_on: Index Entry 1, word: Index 3}
     4:
       text: ''
-      style: {role: Entry, modifier: '4', based_on: Index Entry 1}
+      style: {role: Entry, modifier: '4', based_on: Index Entry 1, word: Index 4}
 - name: index-entry
   kind: group
   within: index
@@ -1925,6 +1982,7 @@ templates:
   - name: Dedication Text
   - name: Signature
   - name: List Head
+  - name: Table of Figures
   # The running text's style, and the base of a style that states none and whose role names no
   # base style. No style of this profile falls to it; a house's own style may.
   default_base_style: Text

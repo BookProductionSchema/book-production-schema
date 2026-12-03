@@ -36,7 +36,7 @@ The parts of a book that `book-production-press 0.2.0` names: what each means, h
 |---|---|---|---|---|---|---|---|---|---|---|
 | toc | The contents. | `nav.toc` | feature `TOC` | feature `TOC` | `toc` | `doc-toc` | `aria-label` or `aria-labelledby` | opens with `toc-title`; contains `toc-list`; holds only `toc-list` |  |  |
 | toc-title | The heading that opens toc. | `nav.toc h*.title` | `TOC Title` | `TOC Title` |  |  |  |  | `toc` |  |
-| toc-list | The ordered list of contents items. | `nav.toc ol.list` | `TOC List` | `TOC List` |  |  |  |  | `toc` | 1: `TOC Level 1` (``); 2: `TOC Level 2` (``) |
+| toc-list | The ordered list of contents items. | `nav.toc ol.list` | `TOC List` | `TOC List` |  |  |  |  | `toc` | 1: `TOC 1` (``); 2: `TOC 2` (``) |
 
 ## Introduction
 

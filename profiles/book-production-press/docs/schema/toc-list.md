@@ -15,8 +15,8 @@ The ordered list of contents items.
 
 | Level | Numbering | Number text | Word style | InDesign style |
 |---|---|---|---|---|
-| 1 | none | `` | `TOC Level 1` | `TOC Level 1` |
-| 2 | none | `` | `TOC Level 2` | `TOC Level 2` |
+| 1 | none | `` | `TOC 1` | `TOC Level 1` |
+| 2 | none | `` | `TOC 2` | `TOC Level 2` |
 
 ## CSS
 

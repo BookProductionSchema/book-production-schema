@@ -17,7 +17,7 @@ The list of tables, required when numbered tables exist. It lists each table by 
 ## Structure
 
 - opens with a heading, one of [`lot-title`](lot-title.md); a page marker ([`pagebreak`](pagebreak.md)) before the heading is passed over
-- within it: [`lot-title`](lot-title.md)
+- within it: [`lot-title`](lot-title.md) or [`lot-list`](lot-list.md)
 
 ## Rules
 

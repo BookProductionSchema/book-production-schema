@@ -2,7 +2,7 @@
 
 # The schema of bps-base 0.4.0
 
-One page per entry of the vocabulary: its selector and attributes, how each tool spells its style, what it must contain, the rules that check it, its CSS and its content model. The profile's content address is `764b78561d03f5cc8bddb8828fa4959d62a75bee2d301b5650980f7e49887f0e`.
+One page per entry of the vocabulary: its selector and attributes, how each tool spells its style, what it must contain, the rules that check it, its CSS and its content model. The profile's content address is `92af19b38c0e3ac9e867592fb18343f0414b1c0aeee88176a31d66f78c9133c5`.
 
 A print page marker (`pagebreak`) stands at the beginning of the page it names, before the first of that page's content: so a section opens with its heading once any page marker before the heading is passed over, and a section takes a page marker wherever a page begins in it, whether or not it is among what the section holds (DAISY Knowledge Base, navigation/pagebreaks: a marker is placed at the start of its page's content, and before a heading, never inside it).
 
@@ -94,12 +94,16 @@ A print page marker (`pagebreak`) stands at the beginning of the page it names, 
 |---|---|---|---|
 | [loi](loi.md) | `nav.loi` | section |  |
 | [loi-title](loi-title.md) | `nav.loi h*.title` | heading | `LOI Title` |
+| [loi-list](loi-list.md) | `nav.loi ol.list` | list | `LOI List` |
 | [lot](lot.md) | `nav.lot` | section |  |
 | [lot-title](lot-title.md) | `nav.lot h*.title` | heading | `LOT Title` |
+| [lot-list](lot-list.md) | `nav.lot ol.list` | list | `LOT List` |
 | [loa](loa.md) | `nav.loa` | section |  |
 | [loa-title](loa-title.md) | `nav.loa h*.title` | heading | `LOA Title` |
+| [loa-list](loa-list.md) | `nav.loa ol.list` | list | `LOA List` |
 | [lov](lov.md) | `nav.lov` | section |  |
 | [lov-title](lov-title.md) | `nav.lov h*.title` | heading | `LOV Title` |
+| [lov-list](lov-list.md) | `nav.lov ol.list` | list | `LOV List` |
 
 ## Foreword
 
@@ -270,7 +274,7 @@ A print page marker (`pagebreak`) stands at the beginning of the page it names, 
 | [index](index.md) | `section.index` | section |  |
 | [index-title](index-title.md) | `section.index h*.title` | heading | `Index Title` |
 | [index-group](index-group.md) | `section.index section.index-group` | section |  |
-| [index-letter](index-letter.md) | `section.index h*.letter` | heading | `Index Letter` |
+| [index-letter](index-letter.md) | `section.index h*.letter` | heading | `Index Heading` (InDesign `Index Letter`) |
 | [index-list](index-list.md) | `section.index ul.list` | list | `Index List` |
 | [index-entry](index-entry.md) | `section.index li.entry` | group |  |
 

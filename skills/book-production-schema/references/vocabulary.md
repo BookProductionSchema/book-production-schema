@@ -80,7 +80,7 @@ Every part of a book the profile names. **Selector** is how it is written in a c
 |---|---|---|---|---|---|---|
 | toc | `nav.toc` | `toc` / `doc-toc` | `TOC Title`, or the code `<toc>` | `<toc>` |  | The contents. |
 | toc-title | `nav.toc h*.title` |  | `TOC Title` |  | `toc` | The heading that opens toc. |
-| toc-list | `nav.toc ol.list` |  | `TOC List`: `TOC Level 1`, `TOC Level 2` |  | `toc` | The ordered list of contents items. |
+| toc-list | `nav.toc ol.list` |  | `TOC List`: `TOC 1`, `TOC 2` |  | `toc` | The ordered list of contents items. |
 | toc-front | `nav.toc li.front` |  | `TOC Front` |  | `toc` | A front-matter item in the contents. |
 | toc-part | `nav.toc li.part` |  | `TOC Part` |  | `toc` | A part in the contents. |
 | toc-authors | `nav.toc span.authors` |  | `TOC Authors` |  | `toc` | A chapter's authors, inside a contents item. |
@@ -92,12 +92,16 @@ Every part of a book the profile names. **Selector** is how it is written in a c
 |---|---|---|---|---|---|---|
 | loi | `nav.loi` | `loi` | `LOI Title`, or the code `<loi>` | `<loi>` |  | The list of illustrations, required when numbered figures exist. It lists each figure by its label, its number and its caption's title, and a caption with no title marked by its first paragraph. |
 | loi-title | `nav.loi h*.title` |  | `LOI Title` |  | `loi` | The heading that opens loi. |
+| loi-list | `nav.loi ol.list` |  | `LOI List`: `Table of Figures` |  | `loi` | The list's items, one to each figure: its label, its number and its caption's title, as words. An item has no marker of its own. |
 | lot | `nav.lot` | `lot` | `LOT Title`, or the code `<lot>` | `<lot>` |  | The list of tables, required when numbered tables exist. It lists each table by its label, its number and its caption's title, and a caption with no title marked by its first paragraph. |
 | lot-title | `nav.lot h*.title` |  | `LOT Title` |  | `lot` | The heading that opens lot. |
+| lot-list | `nav.lot ol.list` |  | `LOT List`: `Table of Figures` |  | `lot` | The list's items, one to each table: its label, its number and its caption's title, as words. An item has no marker of its own. |
 | loa | `nav.loa` | `loa` | `LOA Title`, or the code `<loa>` | `<loa>` |  | The list of audio. |
 | loa-title | `nav.loa h*.title` |  | `LOA Title` |  | `loa` | The heading that opens loa. |
+| loa-list | `nav.loa ol.list` |  | `LOA List`: `Table of Figures` |  | `loa` | The list's items, one to each recording: its label, its number and its caption's title, as words. An item has no marker of its own. |
 | lov | `nav.lov` | `lov` | `LOV Title`, or the code `<lov>` | `<lov>` |  | The list of video. |
 | lov-title | `nav.lov h*.title` |  | `LOV Title` |  | `lov` | The heading that opens lov. |
+| lov-list | `nav.lov ol.list` |  | `LOV List`: `Table of Figures` |  | `lov` | The list's items, one to each video: its label, its number and its caption's title, as words. An item has no marker of its own. |
 
 ## Foreword
 
@@ -267,9 +271,9 @@ Every part of a book the profile names. **Selector** is how it is written in a c
 |---|---|---|---|---|---|---|
 | index | `section.index` | `index` / `doc-index` | `Index Title`, or the code `<index>` | `<index>` |  | The index. |
 | index-title | `section.index h*.title` |  | `Index Title` |  | `index` | The heading that opens index. |
-| index-group | `section.index section.index-group` | `index-group` | `Index Letter`, or the code `<index-group>` | `<index-group>` | `index` | One letter of the index, labelled. |
-| index-letter | `section.index h*.letter` |  | `Index Letter` |  | `index` | The heading that opens index group. |
-| index-list | `section.index ul.list` |  | `Index List`: `Index Entry 1`, `Index Entry 2`, `Index Entry 3`, `Index Entry 4` |  | `index` | A list of index entries at one level. |
+| index-group | `section.index section.index-group` | `index-group` | `Index Heading`, or the code `<index-group>` | `<index-group>` | `index` | One letter of the index, labelled. |
+| index-letter | `section.index h*.letter` |  | `Index Heading` (InDesign `Index Letter`) |  | `index` | The heading that opens index group. |
+| index-list | `section.index ul.list` |  | `Index List`: `Index 1`, `Index 2`, `Index 3`, `Index 4` |  | `index` | A list of index entries at one level. |
 | index-entry | `section.index li.entry` | `index-entry` | the code `<index-entry>` | `<index-entry>` | `index` | An index entry: its text, its locators, and the subentries nested in it as a list. |
 
 ## About the Author

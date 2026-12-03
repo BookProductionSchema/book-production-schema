@@ -230,6 +230,16 @@ styles:
   base: true
   entries:
   - list-head
+- name: Table of Figures
+  kind: paragraph
+  based_on: '[No Paragraph Style]'
+  base: true
+  entries:
+  - loi-list
+  - lot-list
+  - loa-list
+  - lov-list
+  level: 1
 - name: Endorsements Title
   kind: paragraph
   based_on: Title

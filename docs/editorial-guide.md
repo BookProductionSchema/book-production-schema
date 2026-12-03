@@ -84,7 +84,7 @@ A section (a chapter, a box) opens with the style of its heading, `Chapter Title
 | Use | For |
 |---|---|
 | `TOC Title`, or the code `<toc>` | The contents. |
-| `TOC Level 1`, `TOC Level 2` (the list style `TOC List`) | The ordered list of contents items. |
+| `TOC 1`, `TOC 2` (the list style `TOC List`) | The ordered list of contents items. |
 | `TOC Front` | A front-matter item in the contents. |
 | `TOC Part` | A part in the contents. |
 | `TOC Authors` | A chapter's authors, inside a contents item. |
@@ -95,9 +95,13 @@ A section (a chapter, a box) opens with the style of its heading, `Chapter Title
 | Use | For |
 |---|---|
 | `LOI Title`, or the code `<loi>` | The list of illustrations, required when numbered figures exist. It lists each figure by its label, its number and its caption's title, and a caption with no title marked by its first paragraph. |
+| `Table of Figures` (the list style `LOI List`) | The list's items, one to each figure: its label, its number and its caption's title, as words. An item has no marker of its own. |
 | `LOT Title`, or the code `<lot>` | The list of tables, required when numbered tables exist. It lists each table by its label, its number and its caption's title, and a caption with no title marked by its first paragraph. |
+| `Table of Figures` (the list style `LOT List`) | The list's items, one to each table: its label, its number and its caption's title, as words. An item has no marker of its own. |
 | `LOA Title`, or the code `<loa>` | The list of audio. |
+| `Table of Figures` (the list style `LOA List`) | The list's items, one to each recording: its label, its number and its caption's title, as words. An item has no marker of its own. |
 | `LOV Title`, or the code `<lov>` | The list of video. |
+| `Table of Figures` (the list style `LOV List`) | The list's items, one to each video: its label, its number and its caption's title, as words. An item has no marker of its own. |
 
 ### Foreword
 
@@ -245,8 +249,8 @@ A section (a chapter, a box) opens with the style of its heading, `Chapter Title
 | Use | For |
 |---|---|
 | `Index Title`, or the code `<index>` | The index. |
-| `Index Letter`, or the code `<index-group>` | One letter of the index, labelled. |
-| `Index Entry 1`, `Index Entry 2`, `Index Entry 3`, `Index Entry 4` (the list style `Index List`) | A list of index entries at one level. |
+| `Index Heading`, or the code `<index-group>` | One letter of the index, labelled. |
+| `Index 1`, `Index 2`, `Index 3`, `Index 4` (the list style `Index List`) | A list of index entries at one level. |
 
 ### About the Author
 
@@ -426,7 +430,9 @@ Use Word's footnotes and endnotes, bookmarks for anything a cross-reference poin
 - Chapter, figure and table numbers, and the words "Part", "Chapter", "Figure", "Table" before them: they are generated.
 - Page numbers, and "see page": a cross-reference field does it.
 - List numbers and bullets: a list style does it.
-- The entries of the contents, of a list of figures or tables and of the index, and the notes under a notes heading: they are made from the book. A manuscript written from a package shows them, each in its own style, for whoever designs the template; a conversion sets them aside and makes them again, so they are not kept right by hand.
+- The entries of the contents, of a list of figures or tables and of the index, and the notes under a notes heading: they are made from the book. A manuscript written from a package shows them, each in its own style, for whoever designs the template: the contents and the lists typed and linked to what they list, the index as the result of its field. A conversion sets them aside and makes them again, so they are not kept right by hand; anything else typed among them is not theirs, stays where it is, and is refused when the package is validated.
+- A contents, a list of figures or an index that Word generates (a `TOC` or an `INDEX` field) may be made for a draft. What Word shows for it is dropped when the manuscript is converted, with a notice that it was there, and the book's own is made by the profile's rules: the contents of the typeset pages and of the EPUB is never the one Word made.
+- A style name from an earlier template: `TOC Level 1` (now `TOC 1`), `TOC Level 2` (now `TOC 2`), `Index Letter` (now `Index Heading`), `Index Entry 1` (now `Index 1`), `Index Entry 2` (now `Index 2`), `Index Entry 3` (now `Index 3`) and `Index Entry 4` (now `Index 4`). Each is Word's own style now, and a manuscript that still has the old name is not converted: every paragraph in it is reported as a style the profile does not name (`ingest.style.unmapped`), the entries under the contents' or the index's heading among them. Attach the current template and give those paragraphs the new style, or delete the entries, which are made again.
 - Blank paragraphs for space: a style's spacing, or `Text Break` after a space break.
 
 *To be completed by a working editor.*

@@ -15,10 +15,10 @@ A list of index entries at one level.
 
 | Level | Numbering | Number text | Word style | InDesign style |
 |---|---|---|---|---|
-| 1 | none | `` | `Index Entry 1` | `Index Entry 1` |
-| 2 | none | `` | `Index Entry 2` | `Index Entry 2` |
-| 3 | none | `` | `Index Entry 3` | `Index Entry 3` |
-| 4 | none | `` | `Index Entry 4` | `Index Entry 4` |
+| 1 | none | `` | `Index 1` | `Index Entry 1` |
+| 2 | none | `` | `Index 2` | `Index Entry 2` |
+| 3 | none | `` | `Index 3` | `Index Entry 3` |
+| 4 | none | `` | `Index 4` | `Index Entry 4` |
 
 ## CSS
 

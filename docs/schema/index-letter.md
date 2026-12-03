@@ -9,7 +9,8 @@ The heading that opens index group.
 | Selector | `section.index h*.letter` |
 | Kind | heading |
 | Within | [`index`](index.md) |
-| Word and InDesign style | `Index Letter` |
+| Word style | `Index Heading` |
+| InDesign style | `Index Letter` |
 | Outline level | 3 |
 
 ## Structure
