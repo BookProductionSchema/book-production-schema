@@ -2,7 +2,7 @@
 
 # table-note
 
-A note under a table.
+A footnote of the table's own, on something in the table, set under it. It is no part of the caption and is not in the list of tables.
 
 | | |
 |---|---|

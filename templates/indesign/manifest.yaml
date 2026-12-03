@@ -896,6 +896,11 @@ styles:
   based_on: '[None]'
   entries:
   - toc-authors
+- name: Caption Title
+  kind: character
+  based_on: '[None]'
+  entries:
+  - title-proper
 - name: Equation Inline
   kind: character
   based_on: '[None]'

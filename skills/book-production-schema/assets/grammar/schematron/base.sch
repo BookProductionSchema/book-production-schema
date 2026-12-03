@@ -1006,7 +1006,7 @@
   </pattern>
   <pattern id="pattern.table.caption">
     <rule context="h:figure[contains-token(@class, &quot;table&quot;)]">
-      <assert id="table.caption" role="warning" properties="citation.table.caption" test="exists(h:figcaption[h:span[contains-token(@class, &quot;label&quot;)] and h:span[contains-token(@class, &quot;ordinal&quot;)]])">A table figure's caption carries its label and its ordinal, each in its span.</assert>
+      <assert id="table.caption" role="warning" properties="citation.table.caption" test="exists(h:figcaption/h:p[1][h:span[contains-token(@class, &quot;label&quot;)] and h:span[contains-token(@class, &quot;ordinal&quot;)]])">A table figure's caption carries its label and its ordinal, each in its span, in its first paragraph.</assert>
     </rule>
   </pattern>
   <pattern id="pattern.table.wrapper">

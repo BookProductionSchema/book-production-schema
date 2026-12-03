@@ -38,6 +38,8 @@ A group (paragraphs held together, with no place in the outline and no heading) 
 | `<figure>` | `figure.figure` | `Figure Caption`, `Figure Media`, `Figure Alt`, `Figure Credits` |  | anywhere |
 | `<table-figure>` | `figure.table` | `Table Caption`, `Table Head`, `Table Text`, `Table Note` |  | anywhere |
 
+**Captions.** A caption is its paragraphs. Each paragraph in a caption's style (`Figure Caption`, `Table Caption`) is a `p` in its object's `figcaption`, and consecutive paragraphs in the style are the paragraphs of the one caption, so a caption may run to more than one. The label and the number of a numbered object are generated at the head of the first paragraph and are never typed. A caption's title is marked in that first paragraph with the character style `Caption Title` (`span.title`); a caption need have none. A list of the book's figures, tables, recordings or videos lists a caption by its label, its number and its marked title, and a caption with no title marked by its first paragraph whole.
+
 ## 3. Paragraph styles
 
 Each paragraph styled with one of these becomes the element and class given, inside its container's element where it has one (a `Box Text` paragraph outside a box is a finding). A heading's style is in §1, a list level's in §4.
@@ -93,6 +95,7 @@ A list is a run of paragraphs in the list's level styles. Each paragraph is a `l
 
 | Word style | Produces |
 |---|---|
+| `Caption Title` | `span.title` |
 | `Table` | `table` |
 | `Emphasis` | `i` |
 | `Strong` | `b` |

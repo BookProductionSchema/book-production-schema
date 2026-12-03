@@ -304,9 +304,14 @@ vocabulary:
   xhtml: {element: li, class: back}
   style: {role: Back, based_on: TOC Level 1}
 # -- Lists of illustrations, tables, audio, video --
+# Each list is generated. It lists an object by its caption's label, its number and its title, the
+# title being what the caption marks as its title; a caption with no title marked is listed by its
+# first paragraph whole. What else a caption says, and a note under the object, are not listed.
 - name: loi
   kind: section
-  description: The list of illustrations, required when numbered figures exist.
+  description: >-
+    The list of illustrations, required when numbered figures exist. It lists each figure by its label,
+    its number and its caption's title, and a caption with no title marked by its first paragraph.
   style: {feature: LOI}
   xhtml: {element: nav, class: loi, epub:type: loi, labelled: true}
   structure:
@@ -321,7 +326,9 @@ vocabulary:
   style: {role: Title, outline_level: 2}
 - name: lot
   kind: section
-  description: The list of tables, required when numbered tables exist.
+  description: >-
+    The list of tables, required when numbered tables exist. It lists each table by its label, its
+    number and its caption's title, and a caption with no title marked by its first paragraph.
   style: {feature: LOT}
   xhtml: {element: nav, class: lot, epub:type: lot, labelled: true}
   structure:
@@ -963,10 +970,19 @@ vocabulary:
   kind: character
   description: The generated number of a title or caption. Generated, never typed.
   xhtml: {element: span, class: ordinal, epub:type: ordinal}
+# The title proper is one thing in two places. Beside a heading's number it is generated with the
+# number and is never typed. In a caption it is the caption's title, which an editor marks with the
+# character style `Caption Title` after the label and the number that are generated before it; a
+# caption need have none. The style is named whole for both carriers, since its role, `Title`, gives
+# its class and is the name of a paragraph style.
 - name: title-proper
   kind: character
-  description: The title proper inside a numbered title, beside its number.
+  description: >-
+    A caption's title, marked in the caption after its label and its number, which are generated; a
+    caption need have none. The same element is the title proper beside a numbered title's number,
+    where it is generated and never typed.
   xhtml: {element: span, class: title, epub:type: title}
+  style: {role: Title, word: Caption Title, indesign: Caption Title}
 - name: subtitle
   kind: paragraph
   description: A section subtitle, inside the section's header.
@@ -1374,10 +1390,15 @@ vocabulary:
     message: 'A figure holds one image and a caption, and never a table.'
     severity: failure
     citation: DAISY Knowledge Base html/figures; HTML figure element
+# A caption is the paragraphs of its object's `figcaption`: one paragraph or more in the caption's
+# style, each a `p` there. The first has the label and the number, which are generated, then the
+# caption's title where one is marked (`title-proper`), then whatever more the caption says.
 - name: figure-caption
   kind: paragraph
   within: figure
-  description: The caption of a figure, with its label and number.
+  description: >-
+    The caption of a figure: its paragraphs, the first with the label, the number and, where one is
+    marked, the title.
   xhtml: {element: figcaption, class: caption}
   style: {role: Caption, outline_level: 9}
 - name: figure-media
@@ -1401,7 +1422,9 @@ vocabulary:
   style: {role: Credits, based_on: Source}
 - name: figure-note
   kind: paragraph
-  description: A note under a figure.
+  description: >-
+    A footnote of the figure's own, on something in the figure, set under it. It is no part of the
+    caption and is not in the list of illustrations.
   within: figure
   xhtml: {element: p, class: note}
   style: {role: Note, based_on: Figure Caption}
@@ -1469,14 +1492,19 @@ vocabulary:
   assertions:
   - id: table.caption
     test: >-
-      exists(h:figcaption[h:span[contains-token(@class, "label")] and h:span[contains-token(@class, "ordinal")]])
-    message: A table figure's caption carries its label and its ordinal, each in its span.
+      exists(h:figcaption/h:p[1][h:span[contains-token(@class, "label")] and h:span[contains-token(@class,
+      "ordinal")]])
+    message: >-
+      A table figure's caption carries its label and its ordinal, each in its span, in its first
+      paragraph.
     severity: warning
     citation: EPUB Structural Semantics Vocabulary lot; DAISY Knowledge Base navigation/toc
 - name: table-caption
   kind: paragraph
   within: table-figure
-  description: The caption of a table, with its label and number.
+  description: >-
+    The caption of a table: its paragraphs, the first with the label, the number and, where one is
+    marked, the title.
   xhtml: {element: figcaption, class: caption}
   style: {role: Caption, outline_level: 9, based_on: Figure Caption}
 - name: table-wrapper
@@ -1533,7 +1561,9 @@ vocabulary:
   style: {role: Credits, based_on: Source}
 - name: table-note
   kind: paragraph
-  description: A note under a table.
+  description: >-
+    A footnote of the table's own, on something in the table, set under it. It is no part of the
+    caption and is not in the list of tables.
   within: table-figure
   xhtml: {element: p, class: note}
   style: {role: Note, based_on: Figure Caption}
@@ -1551,7 +1581,9 @@ vocabulary:
 - name: audio-caption
   kind: paragraph
   within: audio-figure
-  description: The caption of a recording, with its label and number.
+  description: >-
+    The caption of a recording: its paragraphs, the first with the label, the number and, where one
+    is marked, the title.
   xhtml: {element: figcaption, class: caption}
   style: {role: Caption, outline_level: 9, based_on: Figure Caption}
 - name: video-figure
@@ -1567,7 +1599,9 @@ vocabulary:
 - name: video-caption
   kind: paragraph
   within: video-figure
-  description: The caption of a video, with its label and number.
+  description: >-
+    The caption of a video: its paragraphs, the first with the label, the number and, where one is
+    marked, the title.
   xhtml: {element: figcaption, class: caption}
   style: {role: Caption, outline_level: 9, based_on: Figure Caption}
 - name: audio
@@ -1818,7 +1852,7 @@ metadata_policy:
 stylesheets:
   house:
     path: css/base.css
-    sha256: 8d7d15948305037b3b1b4f7f3eb6e50ec7df0be2db055f3d0a6b08cc53af6088
+    sha256: 3d9831e832dc893eae334b18462a4a8181a9839e8772743590726ceda9c5b376
     version: "bps-base.css 0.4.0 2026-12-02"
   fonts:
     path: css/fonts.css

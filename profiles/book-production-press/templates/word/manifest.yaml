@@ -114,6 +114,10 @@ styles:
   base: true
   outline_level: 5
   entry: head-b
+- name: Caption Title
+  type: character
+  based_on: Default Paragraph Font
+  entry: title-proper
 - name: Subtitle
   type: paragraph
   based_on: Normal

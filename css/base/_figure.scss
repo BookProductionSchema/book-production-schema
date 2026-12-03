@@ -23,6 +23,29 @@ figure.table {
   }
 }
 
+// A caption is its paragraphs, set as one block, of a figure, a table, a recording or a video:
+// the first stands where the caption stands, and each further one a little below the one
+// before it.
+figcaption.caption > p {
+  margin: 0;
+  text-indent: 0;
+}
+
+figcaption.caption > p + p {
+  margin-top: 0.25em;
+}
+
+// A caption's title runs in at the head of its first paragraph, after the label and the
+// number: in bold, at the caption's own size and in its line. A house that sets the title on
+// a line of its own says so in its stylesheet, from the same markup:
+// `figcaption.caption span.title { display: block; }`.
+figcaption.caption span.title {
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  font-weight: bold;
+}
+
 figure.figure > p.media {
   text-align: center;
 }

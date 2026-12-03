@@ -2,12 +2,12 @@
 
 *Generated from `bps-base 0.4.0`; the profile is the source, and the next release regenerates this file. The same list as data is `manifest.yaml` beside it.*
 
-A template for this profile has these 159 paragraph, character and table styles, and its lists, beside the four defaults Word requires (`Normal`, `Default Paragraph Font`, `Normal Table`, `No List`). A style takes everything from the style it is based on and adds only what is set on it. The tree below is about appearance: a style sits under the style it most looks like, so that a change to the design touches as few styles as it can. So the template is designed from the top of the tree down, each thing once, on the highest style that it is true of.
+A template for this profile has these 160 paragraph, character and table styles, and its lists, beside the four defaults Word requires (`Normal`, `Default Paragraph Font`, `Normal Table`, `No List`). A style takes everything from the style it is based on and adds only what is set on it. The tree below is about appearance: a style sits under the style it most looks like, so that a change to the design touches as few styles as it can. So the template is designed from the top of the tree down, each thing once, on the highest style that it is true of.
 
 | Kind | Styles |
 |---|---|
 | paragraph | 148 (28 directly on `Normal`; 25 that others follow; 3 hidden, for design only) |
-| character | 10 |
+| character | 11 |
 | table | 1 |
 | list (a numbering definition) | 15 |
 
@@ -205,7 +205,7 @@ The 25 styles that have styles under them, in the profile's order.
 | `List 3` | `List 1` | shown | 8 | 8 | `list`: An unordered list with no marker. (its level 3) |
 | `List Term` | `Normal` | shown | 1 | 1 | `list-definition-term`: A term in a definition list. |
 | `List Definition` | `Normal` | shown | 1 | 1 | `list-definition-definition`: The definition of a term in a definition list. |
-| `Figure Caption` | `Normal` | shown | 7 | 8 | `figure-caption`: The caption of a figure, with its label and number. |
+| `Figure Caption` | `Normal` | shown | 7 | 8 | `figure-caption`: The caption of a figure: its paragraphs, the first with the label, the number and, where one is marked, the title. |
 | `Figure Alt` | `Figure Caption` | shown | 1 | 1 | `figure-alt`: The alternative text, as typed in the manuscript; the converter moves it to the image's alt. |
 | `Table Head` | `Table Text` | shown | 1 | 1 | `table-head`: A paragraph in a header cell. |
 | `Table Text` | `Normal` | shown | 1 | 2 | `table-text`: A paragraph in a data cell. |
@@ -242,6 +242,6 @@ These follow no other style of the profile: each is designed by itself.
 
 **`Section`**, based on `Normal`: the paragraph style of a section code, which is read by the conversion and never printed. Nothing follows it.
 
-**Character styles** (10), each based on `Default Paragraph Font` and setting only what it changes in the paragraph it is in: `TOC Authors`, `Equation Inline`, `Emphasis`, `Strong`, `Superscript`, `Subscript`, `Small Caps`, `Citation`, `URL`, `Note Reference`.
+**Character styles** (11), each based on `Default Paragraph Font` and setting only what it changes in the paragraph it is in: `TOC Authors`, `Caption Title`, `Equation Inline`, `Emphasis`, `Strong`, `Superscript`, `Subscript`, `Small Caps`, `Citation`, `URL`, `Note Reference`.
 
 **Table styles** (1), based on `Normal Table`: `Table`. The paragraphs in a table's cells are in paragraph styles of the tree.

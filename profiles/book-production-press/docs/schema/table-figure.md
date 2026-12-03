@@ -23,7 +23,7 @@ A table with its caption.
 | Rule | Severity | What it says | Citation |
 |---|---|---|---|
 | `vocab.table-figure.required` | failure | `table-figure` (figure.table) holds `table-caption`. | Book Production Schema vocabulary (structure.required) |
-| `table.caption` | warning | A table figure's caption carries its label and its ordinal, each in its span. | EPUB Structural Semantics Vocabulary lot; DAISY Knowledge Base navigation/toc |
+| `table.caption` | warning | A table figure's caption carries its label and its ordinal, each in its span, in its first paragraph. | EPUB Structural Semantics Vocabulary lot; DAISY Knowledge Base navigation/toc |
 
 ## CSS
 

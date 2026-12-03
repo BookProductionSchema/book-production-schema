@@ -19,6 +19,7 @@ A section opens with its title in the section's title style: `Introduction Title
 - **A box** is its title in `Box Title` and the paragraphs in the box's own styles after it (`Box Text First`, `Box Text`, `Box List 1`). It ends at the first paragraph that is not in them, so give every box a title, and keep a figure, a table or a quotation outside it. Two boxes do not stand one straight after the other: a paragraph of text goes between, since nothing but a code could say where the first ends.
 - **A list** is its paragraphs in the list's level styles (`List Number 1`, `List Bullet 1`, `List 1`, and the deeper levels'). A list that has a head has it in a paragraph of its own directly above, in `List Head`.
 - **A quotation, a figure and a table** are the paragraphs in their own styles (`Quote Text`; `Figure Caption`, `Figure Media`, `Figure Alt`, `Figure Credits`; `Table Caption`, the table, `Table Note`), and each ends at the first paragraph that is not. Two quotations do not stand one straight after the other: a paragraph of text goes between.
+- **A caption's title** is marked with the character style `Caption Title`, at the head of the caption; the caption's other words follow it in the same paragraph, with no line break typed between, and a caption need have no title. A second paragraph in the caption's style, straight after the first, is a second paragraph of the same caption. The lists of a book's figures and tables take a caption's title, and a caption with no title marked is listed by its first paragraph whole.
 
 The base has section codes, a section's name in angle brackets in a paragraph of the `Section` style, for what a title style cannot say. This house's books are written so that none is needed, and a manuscript of the house has no paragraph in `Section` but a condition's.
 
@@ -103,6 +104,7 @@ Some text belongs in one edition or one medium only: a page reference only in pr
 
 | Use | For |
 |---|---|
+| `Caption Title` | A caption's title, marked in the caption after its label and its number, which are generated; a caption need have none. The same element is the title proper beside a numbered title's number, where it is generated and never typed. |
 | `Subtitle` | A section subtitle, inside the section's header. |
 | `Authors` | One author line of a section or the title page. |
 
@@ -151,7 +153,7 @@ Some text belongs in one edition or one medium only: a page reference only in pr
 | Use | For |
 |---|---|
 | the code `<figure>`, or the styles spelled `Figure …` | A figure: one image and its caption; never a table. |
-| `Figure Caption` | The caption of a figure, with its label and number. |
+| `Figure Caption` | The caption of a figure: its paragraphs, the first with the label, the number and, where one is marked, the title. |
 | `Figure Media` | The paragraph that holds the figure's image. |
 | `Figure Alt` | The alternative text, as typed in the manuscript; the converter moves it to the image's alt. |
 | `Figure Credits` | The credit line of a figure. |
@@ -161,11 +163,11 @@ Some text belongs in one edition or one medium only: a page reference only in pr
 | Use | For |
 |---|---|
 | the code `<table-figure>`, or the styles spelled `Table …` | A table with its caption. |
-| `Table Caption` | The caption of a table, with its label and number. |
+| `Table Caption` | The caption of a table: its paragraphs, the first with the label, the number and, where one is marked, the title. |
 | `Table` | A data table, in its wrapper; thead and tbody as row groups; header cells scoped. |
 | `Table Head` | A paragraph in a header cell. |
 | `Table Text` | A paragraph in a data cell. |
-| `Table Note` | A note under a table. |
+| `Table Note` | A footnote of the table's own, on something in the table, set under it. It is no part of the caption and is not in the list of tables. |
 
 ### Inline styles
 

@@ -312,6 +312,11 @@ styles:
   based_on: '[No Paragraph Style]'
   purpose: break
   forces: even
+- name: Caption Title
+  kind: character
+  based_on: '[None]'
+  entries:
+  - title-proper
 - name: Emphasis
   kind: character
   based_on: '[None]'

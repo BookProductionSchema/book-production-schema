@@ -90,9 +90,9 @@ Every part of a book the profile names. **Selector** is how it is written in a c
 
 | Name | Selector | Meaning | Word | Code | Within | What it is |
 |---|---|---|---|---|---|---|
-| loi | `nav.loi` | `loi` | `LOI Title`, or the code `<loi>` | `<loi>` |  | The list of illustrations, required when numbered figures exist. |
+| loi | `nav.loi` | `loi` | `LOI Title`, or the code `<loi>` | `<loi>` |  | The list of illustrations, required when numbered figures exist. It lists each figure by its label, its number and its caption's title, and a caption with no title marked by its first paragraph. |
 | loi-title | `nav.loi h*.title` |  | `LOI Title` |  | `loi` | The heading that opens loi. |
-| lot | `nav.lot` | `lot` | `LOT Title`, or the code `<lot>` | `<lot>` |  | The list of tables, required when numbered tables exist. |
+| lot | `nav.lot` | `lot` | `LOT Title`, or the code `<lot>` | `<lot>` |  | The list of tables, required when numbered tables exist. It lists each table by its label, its number and its caption's title, and a caption with no title marked by its first paragraph. |
 | lot-title | `nav.lot h*.title` |  | `LOT Title` |  | `lot` | The heading that opens lot. |
 | loa | `nav.loa` | `loa` | `LOA Title`, or the code `<loa>` | `<loa>` |  | The list of audio. |
 | loa-title | `nav.loa h*.title` |  | `LOA Title` |  | `loa` | The heading that opens loa. |
@@ -303,7 +303,7 @@ Every part of a book the profile names. **Selector** is how it is written in a c
 | number | `span.number` |  |  |  |  | The label and ordinal together, inside a title. |
 | label | `span.label` | `label` |  |  |  | The generated word of a title or caption: Chapter, Figure, Table. Generated, never typed. |
 | ordinal | `span.ordinal` | `ordinal` |  |  |  | The generated number of a title or caption. Generated, never typed. |
-| title-proper | `span.title` | `title` |  |  |  | The title proper inside a numbered title, beside its number. |
+| title-proper | `span.title` | `title` | `Caption Title` |  |  | A caption's title, marked in the caption after its label and its number, which are generated; a caption need have none. The same element is the title proper beside a numbered title's number, where it is generated and never typed. |
 | subtitle | `p.subtitle` | `subtitle` / `doc-subtitle` | `Subtitle` |  |  | A section subtitle, inside the section's header. |
 | authors | `p.authors` | `contributors` | `Authors` |  |  | One author line of a section or the title page. |
 
@@ -397,11 +397,11 @@ Every part of a book the profile names. **Selector** is how it is written in a c
 | Name | Selector | Meaning | Word | Code | Within | What it is |
 |---|---|---|---|---|---|---|
 | figure | `figure.figure` |  | the code `<figure>`, or its members' styles (`Figure Caption`, `Figure Media`, `Figure Alt`, `Figure Credits`, `Figure Note`) | `<figure>` |  | A figure: one image and its caption; never a table. |
-| figure-caption | `figure.figure figcaption.caption` |  | `Figure Caption` |  | `figure` | The caption of a figure, with its label and number. |
+| figure-caption | `figure.figure figcaption.caption` |  | `Figure Caption` |  | `figure` | The caption of a figure: its paragraphs, the first with the label, the number and, where one is marked, the title. |
 | figure-media | `figure.figure p.media` |  | `Figure Media` |  | `figure` | The paragraph that holds the figure's image. |
 | figure-alt | `figure.figure p.alt` |  | `Figure Alt` |  | `figure` | The alternative text, as typed in the manuscript; the converter moves it to the image's alt. |
 | figure-credits | `figure.figure p.credits` | `credits` / `doc-credits` | `Figure Credits` |  | `figure` | The credit line of a figure. |
-| figure-note | `figure.figure p.note` |  | `Figure Note` |  | `figure` | A note under a figure. |
+| figure-note | `figure.figure p.note` |  | `Figure Note` |  | `figure` | A footnote of the figure's own, on something in the figure, set under it. It is no part of the caption and is not in the list of illustrations. |
 | long-description | `details` |  | the code `<long-description>`, or its members' styles (`Long Description Text`) | `<long-description>` |  | A figure's long description, immediately after the figure, which points at it with aria-details. |
 | long-description-text | `details p.text` |  | `Long Description Text` |  | `long-description` | A paragraph of a long description. |
 
@@ -420,7 +420,7 @@ Every part of a book the profile names. **Selector** is how it is written in a c
 |---|---|---|---|---|---|---|
 | table-skip | `p.table-skip` |  |  |  |  | The skip link before a table, to an id after it. Generated. |
 | table-figure | `figure.table` |  | the code `<table-figure>`, or its members' styles (`Table Caption`, `Table Head`, `Table Subhead`, `Table Text`, `Table Credits`, `Table Note`) | `<table-figure>` |  | A table with its caption. |
-| table-caption | `figure.table figcaption.caption` |  | `Table Caption` |  | `table-figure` | The caption of a table, with its label and number. |
+| table-caption | `figure.table figcaption.caption` |  | `Table Caption` |  | `table-figure` | The caption of a table: its paragraphs, the first with the label, the number and, where one is marked, the title. |
 | table-wrapper | `figure.table div.table` |  | the code `<table-wrapper>` | `<table-wrapper>` | `table-figure` | The scrollable wrapper around a data table, focusable so it scrolls from the keyboard. |
 | table | `table` | `table` | `Table` |  |  | A data table, in its wrapper; thead and tbody as row groups; header cells scoped. |
 | header-cell | `th` |  |  |  |  | A header cell, scoped by the algorithm: colgroup, rowgroup, row or col. |
@@ -429,16 +429,16 @@ Every part of a book the profile names. **Selector** is how it is written in a c
 | table-subhead | `figure.table p.subhead` |  | `Table Subhead` |  | `table-figure` | A subheading paragraph in a cell. |
 | table-text | `figure.table p.text` |  | `Table Text` |  | `table-figure` | A paragraph in a data cell. |
 | table-credits | `figure.table p.credits` | `credits` / `doc-credits` | `Table Credits` |  | `table-figure` | The credit line of a table. |
-| table-note | `figure.table p.note` |  | `Table Note` |  | `table-figure` | A note under a table. |
+| table-note | `figure.table p.note` |  | `Table Note` |  | `table-figure` | A footnote of the table's own, on something in the table, set under it. It is no part of the caption and is not in the list of tables. |
 
 ## Audio and Video
 
 | Name | Selector | Meaning | Word | Code | Within | What it is |
 |---|---|---|---|---|---|---|
 | audio-figure | `figure.audio` |  | the code `<audio-figure>`, or its members' styles (`Audio Caption`) | `<audio-figure>` |  | A sound recording with its caption, listed in the list of audio; the recording's transcript follows it inside the figure. |
-| audio-caption | `figure.audio figcaption.caption` |  | `Audio Caption` |  | `audio-figure` | The caption of a recording, with its label and number. |
+| audio-caption | `figure.audio figcaption.caption` |  | `Audio Caption` |  | `audio-figure` | The caption of a recording: its paragraphs, the first with the label, the number and, where one is marked, the title. |
 | video-figure | `figure.video` |  | the code `<video-figure>`, or its members' styles (`Video Caption`) | `<video-figure>` |  | A video with its caption, listed in the list of video; the video's transcript follows it inside the figure. |
-| video-caption | `figure.video figcaption.caption` |  | `Video Caption` |  | `video-figure` | The caption of a video, with its label and number. |
+| video-caption | `figure.video figcaption.caption` |  | `Video Caption` |  | `video-figure` | The caption of a video: its paragraphs, the first with the label, the number and, where one is marked, the title. |
 | audio | `audio` |  | the code `<audio>` | `<audio>` |  | A sound recording with the reading system's controls; its transcript follows it, named by aria-details, and the list of audio links it. |
 | video | `video` |  | the code `<video>` | `<video>` |  | A video with the reading system's controls, a poster and captions; its transcript follows it, named by aria-details, and the list of video links it. |
 | media-track | `track` |  | the code `<media-track>` | `<media-track>` |  | A video's timed text track: WebVTT, kind captions, with srclang and label. |

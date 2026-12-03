@@ -81,7 +81,7 @@ Every part of a book the profile names. **Selector** is how it is written in a c
 | number | `span.number` |  |  |  |  | The label and ordinal together, inside a title. |
 | label | `span.label` | `label` |  |  |  | The generated word of a title or caption: Chapter, Figure, Table. Generated, never typed. |
 | ordinal | `span.ordinal` | `ordinal` |  |  |  | The generated number of a title or caption. Generated, never typed. |
-| title-proper | `span.title` | `title` |  |  |  | The title proper inside a numbered title, beside its number. |
+| title-proper | `span.title` | `title` | `Caption Title` |  |  | A caption's title, marked in the caption after its label and its number, which are generated; a caption need have none. The same element is the title proper beside a numbered title's number, where it is generated and never typed. |
 | subtitle | `p.subtitle` | `subtitle` / `doc-subtitle` | `Subtitle` |  |  | A section subtitle, inside the section's header. |
 | authors | `p.authors` | `contributors` | `Authors` |  |  | One author line of a section or the title page. |
 
@@ -131,7 +131,7 @@ Every part of a book the profile names. **Selector** is how it is written in a c
 | Name | Selector | Meaning | Word | Code | Within | What it is |
 |---|---|---|---|---|---|---|
 | figure | `figure.figure` |  | the code `<figure>`, or its members' styles (`Figure Caption`, `Figure Media`, `Figure Alt`, `Figure Credits`) | `<figure>` |  | A figure: one image and its caption; never a table. |
-| figure-caption | `figure.figure figcaption.caption` |  | `Figure Caption` |  | `figure` | The caption of a figure, with its label and number. |
+| figure-caption | `figure.figure figcaption.caption` |  | `Figure Caption` |  | `figure` | The caption of a figure: its paragraphs, the first with the label, the number and, where one is marked, the title. |
 | figure-media | `figure.figure p.media` |  | `Figure Media` |  | `figure` | The paragraph that holds the figure's image. |
 | figure-alt | `figure.figure p.alt` |  | `Figure Alt` |  | `figure` | The alternative text, as typed in the manuscript; the converter moves it to the image's alt. |
 | figure-credits | `figure.figure p.credits` | `credits` / `doc-credits` | `Figure Credits` |  | `figure` | The credit line of a figure. |
@@ -149,14 +149,14 @@ Every part of a book the profile names. **Selector** is how it is written in a c
 |---|---|---|---|---|---|---|
 | table-skip | `p.table-skip` |  |  |  |  | The skip link before a table, to an id after it. Generated. |
 | table-figure | `figure.table` |  | the code `<table-figure>`, or its members' styles (`Table Caption`, `Table Head`, `Table Text`, `Table Note`) | `<table-figure>` |  | A table with its caption. |
-| table-caption | `figure.table figcaption.caption` |  | `Table Caption` |  | `table-figure` | The caption of a table, with its label and number. |
+| table-caption | `figure.table figcaption.caption` |  | `Table Caption` |  | `table-figure` | The caption of a table: its paragraphs, the first with the label, the number and, where one is marked, the title. |
 | table-wrapper | `figure.table div.table` |  | the code `<table-wrapper>` | `<table-wrapper>` | `table-figure` | The scrollable wrapper around a data table, focusable so it scrolls from the keyboard. |
 | table | `table` | `table` | `Table` |  |  | A data table, in its wrapper; thead and tbody as row groups; header cells scoped. |
 | header-cell | `th` |  |  |  |  | A header cell, scoped by the algorithm: colgroup, rowgroup, row or col. |
 | data-cell | `td` |  |  |  |  | A data cell. |
 | table-head | `figure.table p.head` |  | `Table Head` |  | `table-figure` | A paragraph in a header cell. |
 | table-text | `figure.table p.text` |  | `Table Text` |  | `table-figure` | A paragraph in a data cell. |
-| table-note | `figure.table p.note` |  | `Table Note` |  | `table-figure` | A note under a table. |
+| table-note | `figure.table p.note` |  | `Table Note` |  | `table-figure` | A footnote of the table's own, on something in the table, set under it. It is no part of the caption and is not in the list of tables. |
 
 ## Inline styles
 

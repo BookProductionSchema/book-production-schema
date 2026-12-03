@@ -2,12 +2,12 @@
 
 *Generated from `bps-base 0.4.0`; the profile is the source, and the next release regenerates this file. The same list as data is `manifest.yaml` beside it.*
 
-A template for this profile has these 177 styles, named exactly so, each at the root of its panel and not in a style group: an exported document applies each by name, and a style it does not find is made new, with no design. Check a template with its copy saved as IDML (File, Save As, InDesign Markup).
+A template for this profile has these 178 styles, named exactly so, each at the root of its panel and not in a style group: an exported document applies each by name, and a style it does not find is made new, with no design. Check a template with its copy saved as IDML (File, Save As, InDesign Markup).
 
 | Kind | Styles |
 |---|---|
 | paragraph | 150 (37 base styles, 110 others, 3 for breaks) |
-| character | 10 |
+| character | 11 |
 | table | 1 |
 | cell | 2 |
 | object | 6 |
@@ -39,7 +39,7 @@ A paragraph style that is based on another is based on one of these 37, so what 
 | `List Definition` | `[No Paragraph Style]` | `list-definition-definition`: The definition of a term in a definition list. |
 | `Table Text` | `[No Paragraph Style]` | `table-text`: A paragraph in a data cell. |
 | `Table Head` | `Table Text` | `table-head`: A paragraph in a header cell. |
-| `Figure Caption` | `[No Paragraph Style]` | `figure-caption`: The caption of a figure, with its label and number. |
+| `Figure Caption` | `[No Paragraph Style]` | `figure-caption`: The caption of a figure: its paragraphs, the first with the label, the number and, where one is marked, the title. |
 | `Figure Alt` | `Figure Caption` | `figure-alt`: The alternative text, as typed in the manuscript; the converter moves it to the image's alt. |
 | `Source` | `[No Paragraph Style]` | `source`: A source line. |
 | `Bibliography Entry` | `[No Paragraph Style]` | `bibliography-entry`: One work cited. |
@@ -164,14 +164,14 @@ Set "Based On" as the table says and leave the rest to the style it names until 
 | `List Bullet 3` | `List 3` | `list-bullet`: A bulleted list. (level 3: marked `•`) |
 | `Figure Media` | `Figure Caption` | `figure-media`: The paragraph that holds the figure's image. |
 | `Figure Credits` | `Source` | `figure-credits`: The credit line of a figure. |
-| `Figure Note` | `Figure Caption` | `figure-note`: A note under a figure. |
+| `Figure Note` | `Figure Caption` | `figure-note`: A footnote of the figure's own, on something in the figure, set under it. It is no part of the caption and is not in the list of illustrations. |
 | `Long Description Text` | `Figure Alt` | `long-description-text`: A paragraph of a long description. |
-| `Table Caption` | `Figure Caption` | `table-caption`: The caption of a table, with its label and number. |
+| `Table Caption` | `Figure Caption` | `table-caption`: The caption of a table: its paragraphs, the first with the label, the number and, where one is marked, the title. |
 | `Table Subhead` | `Table Head` | `table-subhead`: A subheading paragraph in a cell. |
 | `Table Credits` | `Source` | `table-credits`: The credit line of a table. |
-| `Table Note` | `Figure Caption` | `table-note`: A note under a table. |
-| `Audio Caption` | `Figure Caption` | `audio-caption`: The caption of a recording, with its label and number. |
-| `Video Caption` | `Figure Caption` | `video-caption`: The caption of a video, with its label and number. |
+| `Table Note` | `Figure Caption` | `table-note`: A footnote of the table's own, on something in the table, set under it. It is no part of the caption and is not in the list of tables. |
+| `Audio Caption` | `Figure Caption` | `audio-caption`: The caption of a recording: its paragraphs, the first with the label, the number and, where one is marked, the title. |
+| `Video Caption` | `Figure Caption` | `video-caption`: The caption of a video: its paragraphs, the first with the label, the number and, where one is marked, the title. |
 | `Block Equation` | `Quote Text` | `block-equation`: A display equation: a MathML math element, display block. |
 
 ## Break styles
@@ -191,6 +191,7 @@ Each is based on `[None]`, and sets only what it changes.
 | Style | Based on | What it is for |
 |---|---|---|
 | `TOC Authors` | `[None]` | `toc-authors`: A chapter's authors, inside a contents item. |
+| `Caption Title` | `[None]` | `title-proper`: A caption's title, marked in the caption after its label and its number, which are generated; a caption need have none. The same element is the title proper beside a numbered title's number, where it is generated and never typed. |
 | `Equation Inline` | `[None]` | `equation-inline`: An inline equation: a MathML math element, display inline. |
 | `Emphasis` | `[None]` | `emphasis`: Emphasis (italic). |
 | `Strong` | `[None]` | `strong`: Strong (bold). |

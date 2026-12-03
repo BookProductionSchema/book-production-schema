@@ -83,7 +83,7 @@ The parts of a book that `book-production-press 0.2.0` names: what each means, h
 | number | The label and ordinal together, inside a title. | `span.number` |  |  |  |  |  | contains `ordinal` |  |  |
 | label | The generated word of a title or caption: Chapter, Figure, Table. Generated, never typed. | `span.label` |  |  | `label` |  |  |  |  |  |
 | ordinal | The generated number of a title or caption. Generated, never typed. | `span.ordinal` |  |  | `ordinal` |  |  |  |  |  |
-| title-proper | The title proper inside a numbered title, beside its number. | `span.title` |  |  | `title` |  |  |  |  |  |
+| title-proper | A caption's title, marked in the caption after its label and its number, which are generated; a caption need have none. The same element is the title proper beside a numbered title's number, where it is generated and never typed. | `span.title` | `Caption Title` | `Caption Title` | `title` |  |  |  |  |  |
 | subtitle | A section subtitle, inside the section's header. | `p.subtitle` | `Subtitle` | `Subtitle` | `subtitle` | `doc-subtitle` |  |  |  |  |
 | authors | One author line of a section or the title page. | `p.authors` | `Authors` | `Authors` | `contributors` |  |  |  |  |  |
 
@@ -133,7 +133,7 @@ The parts of a book that `book-production-press 0.2.0` names: what each means, h
 | Name | What it is | Selector | Word style | InDesign style | `epub:type` | `role` | Attributes | Structure | Within | Levels |
 |---|---|---|---|---|---|---|---|---|---|---|
 | figure | A figure: one image and its caption; never a table. | `figure.figure` | feature `Figure` | feature `Figure` |  |  |  | contains `figure-caption` |  |  |
-| figure-caption | The caption of a figure, with its label and number. | `figure.figure figcaption.caption` | `Figure Caption` | `Figure Caption` |  |  |  |  | `figure` |  |
+| figure-caption | The caption of a figure: its paragraphs, the first with the label, the number and, where one is marked, the title. | `figure.figure figcaption.caption` | `Figure Caption` | `Figure Caption` |  |  |  |  | `figure` |  |
 | figure-media | The paragraph that holds the figure's image. | `figure.figure p.media` | `Figure Media` | `Figure Media` |  |  |  |  | `figure` |  |
 | figure-alt | The alternative text, as typed in the manuscript; the converter moves it to the image's alt. | `figure.figure p.alt` | `Figure Alt` | `Figure Alt` |  |  |  |  | `figure` |  |
 | figure-credits | The credit line of a figure. | `figure.figure p.credits` | `Figure Credits` | `Figure Credits` | `credits` | `doc-credits` |  |  | `figure` |  |
@@ -151,14 +151,14 @@ The parts of a book that `book-production-press 0.2.0` names: what each means, h
 |---|---|---|---|---|---|---|---|---|---|---|
 | table-skip | The skip link before a table, to an id after it. Generated. | `p.table-skip` |  |  |  |  |  |  |  |  |
 | table-figure | A table with its caption. | `figure.table` | feature `Table` | feature `Table` |  |  |  | contains `table-caption` |  |  |
-| table-caption | The caption of a table, with its label and number. | `figure.table figcaption.caption` | `Table Caption` | `Table Caption` |  |  |  |  | `table-figure` |  |
+| table-caption | The caption of a table: its paragraphs, the first with the label, the number and, where one is marked, the title. | `figure.table figcaption.caption` | `Table Caption` | `Table Caption` |  |  |  |  | `table-figure` |  |
 | table-wrapper | The scrollable wrapper around a data table, focusable so it scrolls from the keyboard. | `figure.table div.table` |  |  |  |  |  |  | `table-figure` |  |
 | table | A data table, in its wrapper; thead and tbody as row groups; header cells scoped. | `table` | `Table` | `Table` |  | `table` |  |  |  |  |
 | header-cell | A header cell, scoped by the algorithm: colgroup, rowgroup, row or col. | `th` |  | `Header Cell` (cell style) |  |  | `scope` one of `col`, `row`, `colgroup`, `rowgroup` |  |  |  |
 | data-cell | A data cell. | `td` |  | `Data Cell` (cell style) |  |  |  |  |  |  |
 | table-head | A paragraph in a header cell. | `figure.table p.head` | `Table Head` | `Table Head` |  |  |  |  | `table-figure` |  |
 | table-text | A paragraph in a data cell. | `figure.table p.text` | `Table Text` | `Table Text` |  |  |  |  | `table-figure` |  |
-| table-note | A note under a table. | `figure.table p.note` | `Table Note` | `Table Note` |  |  |  |  | `table-figure` |  |
+| table-note | A footnote of the table's own, on something in the table, set under it. It is no part of the caption and is not in the list of tables. | `figure.table p.note` | `Table Note` | `Table Note` |  |  |  |  | `table-figure` |  |
 
 ## Inline styles
 

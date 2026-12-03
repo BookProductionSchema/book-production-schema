@@ -222,6 +222,22 @@ figure.table > p.note {
   margin: 0.5em 0 0 0;
 }
 
+figcaption.caption > p {
+  margin: 0;
+  text-indent: 0;
+}
+
+figcaption.caption > p + p {
+  margin-top: 0.25em;
+}
+
+figcaption.caption span.title {
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  font-weight: bold;
+}
+
 figure.figure > p.media {
   text-align: center;
 }

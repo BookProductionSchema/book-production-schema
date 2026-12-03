@@ -2,7 +2,7 @@
 
 # lot
 
-The list of tables, required when numbered tables exist.
+The list of tables, required when numbered tables exist. It lists each table by its label, its number and its caption's title, and a caption with no title marked by its first paragraph.
 
 | | |
 |---|---|

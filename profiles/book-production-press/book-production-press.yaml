@@ -217,7 +217,7 @@ stylesheets:
   # comment, recorded whenever the stylesheet is built.
   house:
     path: profiles/book-production-press/css/house.css
-    sha256: 0ae60be0a0526890bbd7c3ce1fb7176f1ef2dc7900c2063296a96f40e6cfc2e1
+    sha256: f85541b9b19741c801ff1b89abe32c3a1e398c31e2a4d42948454d6cd7fa7553
     version: "book-production-press.css 0.2.0 2026-12-02"
   fonts:
     path: profiles/book-production-press/css/fonts.css

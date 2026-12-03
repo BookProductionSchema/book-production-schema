@@ -2,7 +2,7 @@
 
 # video-caption
 
-The caption of a video, with its label and number.
+The caption of a video: its paragraphs, the first with the label, the number and, where one is marked, the title.
 
 | | |
 |---|---|
@@ -21,6 +21,6 @@ figcaption =
   element figcaption {
     attr.common,
     attribute class { bps.class.figcaption }?,
-    mixed { (inline.element | p)* }
+    p+
   }
 ```

@@ -2,7 +2,7 @@
 
 # figure-note
 
-A note under a figure.
+A footnote of the figure's own, on something in the figure, set under it. It is no part of the caption and is not in the list of illustrations.
 
 | | |
 |---|---|

@@ -2,12 +2,12 @@
 
 *Generated from `book-production-press 0.2.0`; the profile is the source, and the next release regenerates this file. The same list as data is `manifest.yaml` beside it.*
 
-A template for this profile has these 67 styles, named exactly so, each at the root of its panel and not in a style group: an exported document applies each by name, and a style it does not find is made new, with no design. Check a template with its copy saved as IDML (File, Save As, InDesign Markup).
+A template for this profile has these 68 styles, named exactly so, each at the root of its panel and not in a style group: an exported document applies each by name, and a style it does not find is made new, with no design. Check a template with its copy saved as IDML (File, Save As, InDesign Markup).
 
 | Kind | Styles |
 |---|---|
 | paragraph | 52 (25 base styles, 24 others, 3 for breaks) |
-| character | 8 |
+| character | 9 |
 | table | 1 |
 | cell | 2 |
 | object | 3 |
@@ -33,7 +33,7 @@ A paragraph style that is based on another is based on one of these 25, so what 
 | `List 3` | `List 1` | `list`: An unordered list with no marker. (level 3: marked `▪`) |
 | `Table Text` | `[No Paragraph Style]` | `table-text`: A paragraph in a data cell. |
 | `Table Head` | `Table Text` | `table-head`: A paragraph in a header cell. |
-| `Figure Caption` | `[No Paragraph Style]` | `figure-caption`: The caption of a figure, with its label and number. |
+| `Figure Caption` | `[No Paragraph Style]` | `figure-caption`: The caption of a figure: its paragraphs, the first with the label, the number and, where one is marked, the title. |
 | `Figure Alt` | `Figure Caption` | `figure-alt`: The alternative text, as typed in the manuscript; the converter moves it to the image's alt. |
 | `Source` | `[No Paragraph Style]` | design only: no paragraph is set in it; the styles based on it follow it |
 | `Bibliography Entry` | `[No Paragraph Style]` | `bibliography-entry`: One work cited. |
@@ -73,8 +73,8 @@ Set "Based On" as the table says and leave the rest to the style it names until 
 | `List Bullet 3` | `List 3` | `list-bullet`: A bulleted list. (level 3: marked `•`) |
 | `Figure Media` | `Figure Caption` | `figure-media`: The paragraph that holds the figure's image. |
 | `Figure Credits` | `Source` | `figure-credits`: The credit line of a figure. |
-| `Table Caption` | `Figure Caption` | `table-caption`: The caption of a table, with its label and number. |
-| `Table Note` | `Figure Caption` | `table-note`: A note under a table. |
+| `Table Caption` | `Figure Caption` | `table-caption`: The caption of a table: its paragraphs, the first with the label, the number and, where one is marked, the title. |
+| `Table Note` | `Figure Caption` | `table-note`: A footnote of the table's own, on something in the table, set under it. It is no part of the caption and is not in the list of tables. |
 
 ## Break styles
 
@@ -92,6 +92,7 @@ Each is based on `[None]`, and sets only what it changes.
 
 | Style | Based on | What it is for |
 |---|---|---|
+| `Caption Title` | `[None]` | `title-proper`: A caption's title, marked in the caption after its label and its number, which are generated; a caption need have none. The same element is the title proper beside a numbered title's number, where it is generated and never typed. |
 | `Emphasis` | `[None]` | `emphasis`: Emphasis (italic). |
 | `Strong` | `[None]` | `strong`: Strong (bold). |
 | `Superscript` | `[None]` | `superscript`: Superscript. |

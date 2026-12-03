@@ -2,12 +2,12 @@
 
 *Generated from `book-production-press 0.2.0`; the profile is the source, and the next release regenerates this file. The same list as data is `manifest.yaml` beside it.*
 
-A template for this profile has these 59 paragraph, character and table styles, and its lists, beside the four defaults Word requires (`Normal`, `Default Paragraph Font`, `Normal Table`, `No List`). A style takes everything from the style it is based on and adds only what is set on it. The tree below is about appearance: a style sits under the style it most looks like, so that a change to the design touches as few styles as it can. So the template is designed from the top of the tree down, each thing once, on the highest style that it is true of.
+A template for this profile has these 60 paragraph, character and table styles, and its lists, beside the four defaults Word requires (`Normal`, `Default Paragraph Font`, `Normal Table`, `No List`). A style takes everything from the style it is based on and adds only what is set on it. The tree below is about appearance: a style sits under the style it most looks like, so that a change to the design touches as few styles as it can. So the template is designed from the top of the tree down, each thing once, on the highest style that it is true of.
 
 | Kind | Styles |
 |---|---|
 | paragraph | 50 (18 directly on `Normal`; 12 that others follow; 4 hidden, for design only) |
-| character | 8 |
+| character | 9 |
 | table | 1 |
 | list (a numbering definition) | 5 |
 
@@ -96,7 +96,7 @@ The 12 styles that have styles under them, in the profile's order.
 | `List 1` | `Normal` | shown | 5 | 9 | `list`: An unordered list with no marker. (its level 1) |
 | `List 2` | `List 1` | shown | 2 | 2 | `list`: An unordered list with no marker. (its level 2) |
 | `List 3` | `List 1` | shown | 2 | 2 | `list`: An unordered list with no marker. (its level 3) |
-| `Figure Caption` | `Normal` | shown | 4 | 4 | `figure-caption`: The caption of a figure, with its label and number. |
+| `Figure Caption` | `Normal` | shown | 4 | 4 | `figure-caption`: The caption of a figure: its paragraphs, the first with the label, the number and, where one is marked, the title. |
 | `Table Text` | `Normal` | shown | 1 | 1 | `table-text`: A paragraph in a data cell. |
 
 **Hidden from the styles pane:** `Title`, `Section Title`, `Number`, `Source`. Each is a style that is no paragraph's own in this profile: it is there to be designed, and the styles under it are what a writer applies. Word keeps it out of the styles pane and the gallery, and shows it in the full list of styles (Format, Style), where it is changed like any other.
@@ -119,6 +119,6 @@ These follow no other style of the profile: each is designed by itself.
 
 **`Section`**, based on `Normal`: the paragraph style of a section code, which is read by the conversion and never printed. Nothing follows it.
 
-**Character styles** (8), each based on `Default Paragraph Font` and setting only what it changes in the paragraph it is in: `Emphasis`, `Strong`, `Superscript`, `Subscript`, `Small Caps`, `Citation`, `URL`, `Note Reference`.
+**Character styles** (9), each based on `Default Paragraph Font` and setting only what it changes in the paragraph it is in: `Caption Title`, `Emphasis`, `Strong`, `Superscript`, `Subscript`, `Small Caps`, `Citation`, `URL`, `Note Reference`.
 
 **Table styles** (1), based on `Normal Table`: `Table`. The paragraphs in a table's cells are in paragraph styles of the tree.

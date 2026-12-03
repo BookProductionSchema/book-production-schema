@@ -94,8 +94,8 @@ A section (a chapter, a box) opens with the style of its heading, `Chapter Title
 
 | Use | For |
 |---|---|
-| `LOI Title`, or the code `<loi>` | The list of illustrations, required when numbered figures exist. |
-| `LOT Title`, or the code `<lot>` | The list of tables, required when numbered tables exist. |
+| `LOI Title`, or the code `<loi>` | The list of illustrations, required when numbered figures exist. It lists each figure by its label, its number and its caption's title, and a caption with no title marked by its first paragraph. |
+| `LOT Title`, or the code `<lot>` | The list of tables, required when numbered tables exist. It lists each table by its label, its number and its caption's title, and a caption with no title marked by its first paragraph. |
 | `LOA Title`, or the code `<loa>` | The list of audio. |
 | `LOV Title`, or the code `<lov>` | The list of video. |
 
@@ -270,6 +270,7 @@ A section (a chapter, a box) opens with the style of its heading, `Chapter Title
 
 | Use | For |
 |---|---|
+| `Caption Title` | A caption's title, marked in the caption after its label and its number, which are generated; a caption need have none. The same element is the title proper beside a numbered title's number, where it is generated and never typed. |
 | `Subtitle` | A section subtitle, inside the section's header. |
 | `Authors` | One author line of a section or the title page. |
 
@@ -359,11 +360,11 @@ A section (a chapter, a box) opens with the style of its heading, `Chapter Title
 | Use | For |
 |---|---|
 | the code `<figure>`, or the styles spelled `Figure …` | A figure: one image and its caption; never a table. |
-| `Figure Caption` | The caption of a figure, with its label and number. |
+| `Figure Caption` | The caption of a figure: its paragraphs, the first with the label, the number and, where one is marked, the title. |
 | `Figure Media` | The paragraph that holds the figure's image. |
 | `Figure Alt` | The alternative text, as typed in the manuscript; the converter moves it to the image's alt. |
 | `Figure Credits` | The credit line of a figure. |
-| `Figure Note` | A note under a figure. |
+| `Figure Note` | A footnote of the figure's own, on something in the figure, set under it. It is no part of the caption and is not in the list of illustrations. |
 | the code `<long-description>`, or the styles spelled `Long Description …` | A figure's long description, immediately after the figure, which points at it with aria-details. |
 | `Long Description Text` | A paragraph of a long description. |
 
@@ -372,22 +373,22 @@ A section (a chapter, a box) opens with the style of its heading, `Chapter Title
 | Use | For |
 |---|---|
 | the code `<table-figure>`, or the styles spelled `Table …` | A table with its caption. |
-| `Table Caption` | The caption of a table, with its label and number. |
+| `Table Caption` | The caption of a table: its paragraphs, the first with the label, the number and, where one is marked, the title. |
 | `Table` | A data table, in its wrapper; thead and tbody as row groups; header cells scoped. |
 | `Table Head` | A paragraph in a header cell. |
 | `Table Subhead` | A subheading paragraph in a cell. |
 | `Table Text` | A paragraph in a data cell. |
 | `Table Credits` | The credit line of a table. |
-| `Table Note` | A note under a table. |
+| `Table Note` | A footnote of the table's own, on something in the table, set under it. It is no part of the caption and is not in the list of tables. |
 
 ### Audio and Video
 
 | Use | For |
 |---|---|
 | the code `<audio-figure>`, or the styles spelled `Audio …` | A sound recording with its caption, listed in the list of audio; the recording's transcript follows it inside the figure. |
-| `Audio Caption` | The caption of a recording, with its label and number. |
+| `Audio Caption` | The caption of a recording: its paragraphs, the first with the label, the number and, where one is marked, the title. |
 | the code `<video-figure>`, or the styles spelled `Video …` | A video with its caption, listed in the list of video; the video's transcript follows it inside the figure. |
-| `Video Caption` | The caption of a video, with its label and number. |
+| `Video Caption` | The caption of a video: its paragraphs, the first with the label, the number and, where one is marked, the title. |
 
 ### Equations
 

@@ -2,7 +2,7 @@
 
 # loi
 
-The list of illustrations, required when numbered figures exist.
+The list of illustrations, required when numbered figures exist. It lists each figure by its label, its number and its caption's title, and a caption with no title marked by its first paragraph.
 
 | | |
 |---|---|
