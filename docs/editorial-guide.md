@@ -426,6 +426,7 @@ Use Word's footnotes and endnotes, bookmarks for anything a cross-reference poin
 - Chapter, figure and table numbers, and the words "Part", "Chapter", "Figure", "Table" before them: they are generated.
 - Page numbers, and "see page": a cross-reference field does it.
 - List numbers and bullets: a list style does it.
+- The entries of the contents, of a list of figures or tables and of the index, and the notes under a notes heading: they are made from the book. A manuscript written from a package shows them, each in its own style, for whoever designs the template; a conversion sets them aside and makes them again, so they are not kept right by hand.
 - Blank paragraphs for space: a style's spacing, or `Text Break` after a space break.
 
 *To be completed by a working editor.*

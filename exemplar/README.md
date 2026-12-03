@@ -13,6 +13,8 @@ A specimen takes one of two forms, which its profile states (`specimen.form`, `d
 | `corpus/` | the filler: Moxon's text, with its provenance |
 | `assets/media/` | the recording, the video and its captions the specimens embed |
 
+**A manuscript is where a template is designed**, so a specimen's manuscript shows every style it can, and no more of one style than shows it. In a full specimen no more than five paragraphs of running text (`Text First` and `Text` together) stand in a row: a longer run is cut, not padded with other matter. A plain specimen is a book, and its text runs as a book's does. And in every specimen's manuscript the sections that are made from the book show what was made for this book, each entry a paragraph in the style of its level or its kind: the contents, a part's contents, the lists of figures and of tables, the index under its letters, and the notes a section collects. An entry is plain words, with no page number, since a manuscript has no pages, and no link or field; an index entry is located as the package locates it until the book has pages, by the label of the section its term is in (`Chapter 1`). These entries are for the eye. A conversion sets them aside and makes each section again from the book (`docs/conversion-spec.md` §8), so the manuscript with them and without them is the same book. What a manuscript cannot show is what it cannot carry: a recording and a video, their captions, and the lists of them.
+
 Every file under `base/` and `book-production-press/` is generated; none is edited by hand, and the next generation replaces it. A manuscript saved once in Word is kept as `<name>.docx` beside the generated `<name>.generated.docx`.
 
 ## Checking a specimen
