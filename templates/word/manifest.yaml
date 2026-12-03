@@ -799,24 +799,6 @@ styles:
   based_on: Default Paragraph Font
   entry: note-ref
 numbering:
-- name: TOC List
-  entry: toc-list
-  levels:
-  - level: 1
-    format: none
-    text: ''
-    style: TOC Level 1
-  - level: 2
-    format: none
-    text: ''
-    style: TOC Level 2
-- name: Part TOC List
-  entry: part-toc-list
-  levels:
-  - level: 1
-    format: none
-    text: ''
-    style: Part TOC Level 1
 - name: Chapter Endnotes List
   entry: chapter-endnotes-list
   levels:
@@ -831,25 +813,6 @@ numbering:
     format: decimal
     text: '%1.'
     style: Endnotes Note 1
-- name: Index List
-  entry: index-list
-  levels:
-  - level: 1
-    format: none
-    text: ''
-    style: Index Entry 1
-  - level: 2
-    format: none
-    text: ''
-    style: Index Entry 2
-  - level: 3
-    format: none
-    text: ''
-    style: Index Entry 3
-  - level: 4
-    format: none
-    text: ''
-    style: Index Entry 4
 - name: Box List
   entry: box-list
   levels:

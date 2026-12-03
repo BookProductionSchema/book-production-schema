@@ -300,17 +300,6 @@ styles:
   based_on: Default Paragraph Font
   entry: note-ref
 numbering:
-- name: TOC List
-  entry: toc-list
-  levels:
-  - level: 1
-    format: none
-    text: ''
-    style: TOC Level 1
-  - level: 2
-    format: none
-    text: ''
-    style: TOC Level 2
 - name: Box List
   entry: box-list
   levels:

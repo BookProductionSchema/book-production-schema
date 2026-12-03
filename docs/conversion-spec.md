@@ -158,7 +158,7 @@ Each paragraph styled with one of these becomes the element and class given, ins
 
 ## 4. Lists
 
-A list is a run of paragraphs in the list's level styles. Each paragraph is a `li` of the list element, its depth the level its style names: a run at one level is one list, a paragraph at a deeper level opens a list inside the item before it, and a heading never opens or closes a list. The list's own style is the numbering style; the element and class are the same at every level.
+A list is a run of paragraphs in the list's level styles. Each paragraph is a `li` of the list element, its depth the level its style names: a run at one level is one list, a paragraph at a deeper level opens a list inside the item before it, and a heading never opens or closes a list. The list's own style is the numbering style; the element and class are the same at every level. A list is read by its paragraphs' styles, whether or not Word numbers it. Where a list has a marker, each list of a manuscript is a numbering instance of its own, and a new instance at the first level starts a new list, so two lists of a kind may stand together. A list with no marker (numbering none and no number text below) is no list in Word, and its paragraphs are plain: a run of them is one list, and two lists of such a kind are told apart by what stands between them, a heading, the head over a list or any paragraph in another style.
 
 | List style | Level | Paragraph style | Numbering | Number text | Produces |
 |---|---|---|---|---|---|

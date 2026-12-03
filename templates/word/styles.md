@@ -9,7 +9,7 @@ A template for this profile has these 160 paragraph, character and table styles,
 | paragraph | 148 (28 directly on `Normal`; 25 that others follow; 3 hidden, for design only) |
 | character | 11 |
 | table | 1 |
-| list (a numbering definition) | 15 |
+| list (a numbering definition) | 12 |
 
 ## The order to design in
 
@@ -214,15 +214,12 @@ The 25 styles that have styles under them, in the profile's order.
 
 ## The lists and their level styles
 
-A list level depends on its parent in the tree and also on its list. The list (a numbering definition) sets the marker and the indent of each level, and the level's paragraph style sets everything else. A marker or an indent is changed on the list, not on the paragraph.
+A list level depends on its parent in the tree and also on its list. The list (a numbering definition) sets the marker and the indent of each level, and the level's paragraph style sets everything else. A marker or an indent is changed on the list, not on the paragraph. These are the lists that are lists in Word; a list with no marker is not one, and its levels are below.
 
 | List | Its levels, each with its marker |
 |---|---|
-| `TOC List` | 1: `TOC Level 1` (no marker); 2: `TOC Level 2` (no marker) |
-| `Part TOC List` | 1: `Part TOC Level 1` (no marker) |
 | `Chapter Endnotes List` | 1: `Chapter Endnotes Note 1` (`%1.`, decimal) |
 | `Endnotes List` | 1: `Endnotes Note 1` (`%1.`, decimal) |
-| `Index List` | 1: `Index Entry 1` (no marker); 2: `Index Entry 2` (no marker); 3: `Index Entry 3` (no marker); 4: `Index Entry 4` (no marker) |
 | `Box List` | 1: `Box List 1` (`•`) |
 | `List Number` | 1: `List Number 1` (`%1.`, decimal); 2: `List Number 2` (`%2.`, lowerLetter); 3: `List Number 3` (`%3.`, lowerRoman) |
 | `List Alpha Upper` | 1: `List Alpha Upper 1` (`%1.`, upperLetter); 2: `List Alpha Upper 2` (`%2.`, decimal); 3: `List Alpha Upper 3` (`%3.`, lowerRoman) |
@@ -234,7 +231,9 @@ A list level depends on its parent in the tree and also on its list. The list (a
 | `List` | 1: `List 1` (`•`); 2: `List 2` (`–`); 3: `List 3` (`▪`) |
 | `List Bullet` | 1: `List Bullet 1` (`•`); 2: `List Bullet 2` (`•`); 3: `List Bullet 3` (`•`) |
 
-**With their numbering cut:** `TOC Front` (on `TOC Level 1`), `TOC Part` (on `TOC Level 1`), `TOC Back` (on `TOC Level 1`), `Index Letter` (on `Index Entry 1`). Each is no level of a list and is based on a style that is one. The template writes on it that it is in no list, so it has the look of the level it follows, and neither the level's marker nor the list's indent. Its own indent is set on the style.
+**The levels of a list with no marker:** `TOC Level 1`, `TOC Level 2`, `Part TOC Level 1`, `Index Entry 1`, `Index Entry 2`, `Index Entry 3`, `Index Entry 4`. A contents line and an index entry have no marker, so each of these is a plain paragraph style: it names no list, the template holds no list definition for it, and Word shows no empty number before it. It stands where its own style puts it, and its indent is designed on the style; where the style says nothing, a first level is at the margin and each level below it a quarter of an inch further in.
+
+**A list with no marker that is a list in Word:** `List Unnumbered`. Its levels are based on levels that have a marker, so it names a list of its own with no marker, which keeps the other's marker off; nothing follows the empty marker.
 
 ## Outside the tree
 
