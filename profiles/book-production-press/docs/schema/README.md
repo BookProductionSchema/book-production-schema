@@ -2,7 +2,7 @@
 
 # The schema of book-production-press 0.2.0
 
-One page per entry of the vocabulary: its selector and attributes, how each tool spells its style, what it must contain, the rules that check it, its CSS and its content model. The profile's content address is `71107378f2c43e76672846fbabdd3ac6816e0e744971a036b991717d7928234d`.
+One page per entry of the vocabulary: its selector and attributes, how each tool spells its style, what it must contain, the rules that check it, its CSS and its content model. The profile's content address is `31fd4f3ebaa8e0e6d6764865d380d275440e1c9bfdb768a4431f2e1f10b77855`.
 
 A print page marker (`pagebreak`) stands at the beginning of the page it names, before the first of that page's content: so a section opens with its heading once any page marker before the heading is passed over, and a section takes a page marker wherever a page begins in it, whether or not it is among what the section holds (DAISY Knowledge Base, navigation/pagebreaks: a marker is placed at the start of its page's content, and before a heading, never inside it).
 

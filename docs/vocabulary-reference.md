@@ -26,8 +26,8 @@ The parts of a book that `bps-base 0.4.0` names: what each means, how it is carr
 
 | Name | What it is | Selector | Word style | InDesign style | `epub:type` | `role` | Attributes | Structure | Within | Levels |
 |---|---|---|---|---|---|---|---|---|---|---|
-| half-title | The half-title page. | `section.half-title` | feature `Half Title` | feature `Half Title` | `halftitlepage` |  | `aria-label` or `aria-labelledby` |  |  |  |
-| half-title-text | A paragraph of half title text. | `section.half-title p.text` | `Half Title Text` | `Half Title Text` |  |  |  |  | `half-title` |  |
+| half-title | The half-title page. | `section.half-title` | feature `Half Title` | feature `Half Title` | `halftitlepage` |  | `aria-label` or `aria-labelledby` | opens with `half-title-title` |  |  |
+| half-title-title | The heading that opens half title: the book's title, alone on its page. | `section.half-title h*.title` | `Half Title` | `Half Title` |  |  |  |  | `half-title` |  |
 
 ## Series page
 

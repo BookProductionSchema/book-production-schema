@@ -24,8 +24,8 @@ Every part of a book the profile names. **Selector** is how it is written in a c
 
 | Name | Selector | Meaning | Word | Code | Within | What it is |
 |---|---|---|---|---|---|---|
-| half-title | `section.half-title` | `halftitlepage` | the code `<half-title>`, or a break | `<half-title>` |  | The half-title page. |
-| half-title-text | `section.half-title p.text` |  | `Half Title Text` |  | `half-title` | A paragraph of half title text. |
+| half-title | `section.half-title` | `halftitlepage` | `Half Title`, or the code `<half-title>` | `<half-title>` |  | The half-title page. |
+| half-title-title | `section.half-title h*.title` |  | `Half Title` |  | `half-title` | The heading that opens half title: the book's title, alone on its page. |
 
 ## Series page
 

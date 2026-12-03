@@ -255,7 +255,7 @@ section.appendix > header > p.number {
   font-style: italic;
 }
 
-section.half-title > p.text,
+section.half-title > h1.title,
 section.title-page > h1.title {
   font-family: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
   font-weight: bold;

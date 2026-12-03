@@ -2,7 +2,7 @@
 
 # The schema of bps-base 0.4.0
 
-One page per entry of the vocabulary: its selector and attributes, how each tool spells its style, what it must contain, the rules that check it, its CSS and its content model. The profile's content address is `1be04617471c1eefeb547cdcc67d65d4862d1114a80ddb43f6795f690daa1bce`.
+One page per entry of the vocabulary: its selector and attributes, how each tool spells its style, what it must contain, the rules that check it, its CSS and its content model. The profile's content address is `dca149468bf43a8f8b2289e3bec2d33a19cfa0f1b2be5b70a6a5830cfcef0c7a`.
 
 A print page marker (`pagebreak`) stands at the beginning of the page it names, before the first of that page's content: so a section opens with its heading once any page marker before the heading is passed over, and a section takes a page marker wherever a page begins in it, whether or not it is among what the section holds (DAISY Knowledge Base, navigation/pagebreaks: a marker is placed at the start of its page's content, and before a heading, never inside it).
 
@@ -27,7 +27,7 @@ A print page marker (`pagebreak`) stands at the beginning of the page it names, 
 | Entry | Selector | Kind | Style |
 |---|---|---|---|
 | [half-title](half-title.md) | `section.half-title` | section |  |
-| [half-title-text](half-title-text.md) | `section.half-title p.text` | paragraph | `Half Title Text` |
+| [half-title-title](half-title-title.md) | `section.half-title h*.title` | heading | `Half Title` |
 
 ## Series page
 

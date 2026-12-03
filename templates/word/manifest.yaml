@@ -35,10 +35,12 @@ styles:
   type: paragraph
   based_on: Source
   entry: endorsement-credits
-- name: Half Title Text
+- name: Half Title
   type: paragraph
   based_on: Title
-  entry: half-title-text
+  outline_level: 2
+  entry: half-title-title
+  code: half-title
 - name: Series Page Title
   type: paragraph
   based_on: Title
@@ -997,6 +999,8 @@ sections:
 - code: half-title
   kind: section
   feature: Half Title
+  headings:
+  - Half Title
 - code: series-page
   kind: section
   feature: Series Page

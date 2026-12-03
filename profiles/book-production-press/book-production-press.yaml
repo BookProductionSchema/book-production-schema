@@ -29,7 +29,7 @@ vocabulary_patches:
   - { name: endorsement-text, disabled: true }
   - { name: endorsement-credits, disabled: true }
   - { name: half-title, disabled: true }
-  - { name: half-title-text, disabled: true }
+  - { name: half-title-title, disabled: true }
   - { name: series-page, disabled: true }
   - { name: series-page-title, disabled: true }
   # The copyright page is plain: its title and its paragraphs.
@@ -217,8 +217,8 @@ stylesheets:
   # comment, recorded whenever the stylesheet is built.
   house:
     path: profiles/book-production-press/css/house.css
-    sha256: ff7f9e9251c4fba0babed16eedbcc1a9a12dd5b3fb529a1d80f9cf9c5ebaf499
-    version: "book-production-press.css 0.2.0 2026-12-01"
+    sha256: 0ae60be0a0526890bbd7c3ce1fb7176f1ef2dc7900c2063296a96f40e6cfc2e1
+    version: "book-production-press.css 0.2.0 2026-12-02"
   fonts:
     path: profiles/book-production-press/css/fonts.css
     sha256: 002c13f5392f5fc40d7625138d2ca24ed9b25fb6feb934aecef69b0526702248

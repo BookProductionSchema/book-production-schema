@@ -30,7 +30,7 @@ Every paragraph style, under the style it is based on: 148 styles under `Normal`
   - Section
   - **Title** (31 under it, hidden)
     - Endorsements Title
-    - Half Title Text
+    - Half Title
     - Series Page Title
     - Title Page Title
     - Copyright Title

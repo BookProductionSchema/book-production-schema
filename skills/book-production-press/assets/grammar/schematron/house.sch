@@ -393,7 +393,7 @@
   </pattern>
   <pattern id="pattern.struct.heading.format">
     <rule context="h:h1 | h:h2 | h:h3 | h:h4 | h:h5 | h:h6">
-      <assert id="struct.heading.format" role="warning" properties="citation.struct.heading.format" test="(empty(.//text()[normalize-space()]) or exists(.//text()[normalize-space()][empty(ancestor::*[self::h:i or self::h:b or self::h:em or self::h:strong])])) and (exists(following-sibling::*[not(self::h:span[contains-token(@class, &quot;pagebreak&quot;)])]) or exists(parent::h:header/following-sibling::*))">A heading is not wholly italic or bold by inline markup, and has content after it.</assert>
+      <assert id="struct.heading.format" role="warning" properties="citation.struct.heading.format" test="(empty(.//text()[normalize-space()]) or exists(.//text()[normalize-space()][empty(ancestor::*[self::h:i or self::h:b or self::h:em or self::h:strong])])) and (exists(following-sibling::*[not(self::h:span[contains-token(@class, &quot;pagebreak&quot;)])]) or exists(parent::h:header/following-sibling::*) or exists(ancestor::h:section[1][tokenize(@epub:type) = &quot;halftitlepage&quot;]))">A heading is not wholly italic or bold by inline markup, and has content after it; the heading of a half-title page, which is all that page holds, need have none.</assert>
     </rule>
   </pattern>
   <pattern id="pattern.struct.heading.as-paragraph">
@@ -626,7 +626,7 @@
     <property id="citation.fig.img.alt" role="citation">WCAG 2.2 1.1.1; DAISY Knowledge Base html/images</property>
     <property id="citation.link.cross-reference.target" role="citation">DAISY Knowledge Base html/links</property>
     <property id="citation.struct.semantics.prohibited" role="citation">ARIA in HTML (W3C Recommendation), allowed roles per element (no doc-tip on a section, no doc-notice on an aside, no implicit role restated); DPUB-ARIA 1.1 (doc-endnote deprecated); EPUB 3 Structural Semantics Vocabulary 1.1 (noteref, pagebreak); DAISY Knowledge Base html/roles</property>
-    <property id="citation.struct.heading.format" role="citation">WCAG 2.2 1.3.1 (presentation is not structure); DAISY Knowledge Base html/headings</property>
+    <property id="citation.struct.heading.format" role="citation">WCAG 2.2 1.3.1 (presentation is not structure); DAISY Knowledge Base html/headings; EPUB 3 Structural Semantics Vocabulary 1.1 (halftitlepage)</property>
     <property id="citation.struct.heading.as-paragraph" role="citation">WCAG 2.2 1.3.1; DAISY Knowledge Base html/headings</property>
     <property id="citation.struct.list.as-divs" role="citation">WCAG 2.2 1.3.1; DAISY Knowledge Base html/lists</property>
     <property id="citation.struct.title.matches" role="citation">WCAG 2.2 2.4.2 (page titled); DAISY Knowledge Base html/title</property>

@@ -33,8 +33,7 @@ A section (a chapter, a box) opens with the style of its heading, `Chapter Title
 
 | Use | For |
 |---|---|
-| the code `<half-title>`, or a break | The half-title page. |
-| `Half Title Text` | A paragraph of half title text. |
+| `Half Title`, or the code `<half-title>` | The half-title page. |
 
 ### Series page
 

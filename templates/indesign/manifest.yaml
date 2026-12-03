@@ -240,11 +240,11 @@ styles:
   based_on: Source
   entries:
   - endorsement-credits
-- name: Half Title Text
+- name: Half Title
   kind: paragraph
   based_on: Title
   entries:
-  - half-title-text
+  - half-title-title
 - name: Series Page Title
   kind: paragraph
   based_on: Title

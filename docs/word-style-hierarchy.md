@@ -1,6 +1,6 @@
 # The Word style hierarchy of the base
 
-*The design of which paragraph style of `bps-base` is based on which, agreed on 2 December 2026, with what was decided for the standard along the way. The base profile carries the hierarchy since that day (`docs/profile-format.md` §5.1 says how a profile states it), and `templates/word/styles.md`, generated from the profile, is the record of it as the templates have it; a check holds the tree below and the generated manifest to each other. This file stays as the account of why. Two things below are decided and not yet in the profile: `Half Title Text` keeps its name, and is based on `Title`, until it is renamed `Half Title`; and the character style `Caption Title` and what is said of captions wait on the change that marks a caption's title. A list of a generated manuscript is the template's own list begun again, so it has the indents that list is designed with in Word (`templates/word/README.md`, "Lists").*
+*The design of which paragraph style of `bps-base` is based on which, agreed on 2 December 2026, with what was decided for the standard along the way. The base profile carries the hierarchy since that day (`docs/profile-format.md` §5.1 says how a profile states it), and `templates/word/styles.md`, generated from the profile, is the record of it as the templates have it; a check holds the tree below and the generated manifest to each other. This file stays as the account of why. One thing below is decided and not yet in the profile: the character style `Caption Title`, and what is said of captions, wait on the change that marks a caption's title. `Half Title` is the half-title page's heading, as decided below. A list of a generated manuscript is the template's own list begun again, so it has the indents that list is designed with in Word (`templates/word/README.md`, "Lists").*
 
 ## What the hierarchy is for
 
@@ -209,7 +209,7 @@ A style not named here stays on the style it is based on now.
 
 These came out of the work on the tree and reach beyond Word.
 
-- **Half Title.** `Half Title Text` is renamed `Half Title` and becomes the half-title page's heading, where it is a plain paragraph now.
+- **Half Title.** `Half Title Text` is renamed `Half Title` and becomes the half-title page's heading, where it was a plain paragraph. The page's one line is the book's title, and is designed with the titles.
 - **Section Title.** A new hidden base style for a title inside a section, beside `Title` for a section of the book.
 - **Captions.** The four Caption styles keep their names. A caption's title is marked inside it by a new character style, `Caption Title`, shared by figures, tables, audio and video. The lists of illustrations, tables, audio and video take the label, the number and the marked title; a caption with no title marked is listed whole. A house that sets the title on a line of its own does so in its stylesheet or at typesetting, from the same manuscript and the same markup.
 - **The caption in the EPUB.** The `figcaption` holds the caption as paragraphs, so a caption may run to more than one. The title is a span inside the first.

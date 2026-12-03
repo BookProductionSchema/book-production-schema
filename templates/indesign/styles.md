@@ -65,7 +65,7 @@ Set "Based On" as the table says and leave the rest to the style it names until 
 |---|---|---|
 | `Endorsements Title` | `Title` | `endorsements-title`: The heading that opens endorsements. |
 | `Endorsements Credits` | `Source` | `endorsement-credits`: Who gave an endorsement. |
-| `Half Title Text` | `Title` | `half-title-text`: A paragraph of half title text. |
+| `Half Title` | `Title` | `half-title-title`: The heading that opens half title: the book's title, alone on its page. |
 | `Series Page Title` | `Title` | `series-page-title`: The heading that opens series page. |
 | `Title Page Title` | `Title` | `title-page-title`: The heading that opens title page. |
 | `Copyright Title` | `Title` | `copyright-title`: The heading that opens copyright. |

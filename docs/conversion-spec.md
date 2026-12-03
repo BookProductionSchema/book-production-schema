@@ -16,7 +16,7 @@ A section is opened in a manuscript by any of three marks, recognised in any doc
 |---|---|---|---|---|---|
 | `<cover>` | none: the code, or a break | `section.cover` |  | `aria-label` or `aria-labelledby` | anywhere sections may be |
 | `<endorsements>` | `Endorsements Title` (2) | `section.endorsements` | `h*.title` | `epub:type="frontmatter"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
-| `<half-title>` | none: the code, or a break | `section.half-title` |  | `epub:type="halftitlepage"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
+| `<half-title>` | `Half Title` (2) | `section.half-title` | `h*.title` | `epub:type="halftitlepage"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
 | `<series-page>` | `Series Page Title` (2) | `section.series-page` | `h*.title` | `epub:type="seriespage"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
 | `<title-page>` | `Title Page Title` (2) | `section.title-page` | `h*.title` | `epub:type="titlepage"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
 | `<copyright>` | `Copyright Title` (2) | `section.copyright` | `h*.title` | `epub:type="copyright-page"`, `aria-label` or `aria-labelledby` | anywhere sections may be |
@@ -88,7 +88,6 @@ Each paragraph styled with one of these becomes the element and class given, ins
 |---|---|---|---|
 | `Endorsements Text` | `p.text` | `section.endorsements` |  |
 | `Endorsements Credits` | `p.credits` | `section.endorsements` | `epub:type="credits"`, `role="doc-credits"` |
-| `Half Title Text` | `p.text` | `section.half-title` |  |
 | `Title Page Edition` | `p.edition` | `section.title-page` |  |
 | `Title Page Publisher` | `p.publisher` | `section.title-page` |  |
 | `Copyright Text` | `p.text` | `section.copyright` |  |

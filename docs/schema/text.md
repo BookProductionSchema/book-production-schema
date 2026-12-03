@@ -25,23 +25,6 @@ blockquote > p.text + p.text {
   text-indent: 1.5em;
 }
 
-section.half-title > p.text,
-section.title-page > h1.title {
-  font-family: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
-  font-weight: bold;
-  font-size: 1.728em;
-  line-height: 1.2;
-  text-align: left;
-  text-indent: 0;
-  margin: 1.5em 0 0.5em 0;
-  page-break-after: avoid;
-  break-after: avoid;
-  -webkit-hyphens: manual;
-  hyphens: manual;
-  text-align: center;
-  margin-top: 3em;
-}
-
 section.copyright > p.text,
 section.copyright > p.head,
 section.copyright > section > p {
