@@ -158,7 +158,7 @@ Each paragraph styled with one of these becomes the element and class given, ins
 
 ## 4. Lists
 
-A list is a run of paragraphs in the list's level styles. Each paragraph is a `li` of the list element, its depth the level its style names: a run at one level is one list, a paragraph at a deeper level opens a list inside the item before it, and a heading never opens or closes a list. The list's own style is the numbering style; the element and class are the same at every level. A list is read by its paragraphs' styles, whether or not Word numbers it. Where a list has a marker, each list of a manuscript is a numbering instance of its own, and a new instance at the first level starts a new list, so two lists of a kind may stand together. A list with no marker (numbering none and no number text below) is no list in Word, and its paragraphs are plain: a run of them is one list, and two lists of such a kind are told apart by what stands between them, a heading, the head over a list or any paragraph in another style.
+A list is a run of paragraphs in the list's level styles. Each paragraph is a `li` of the list element, its depth the level its style names: a run at one level is one list, a paragraph at a deeper level opens a list inside the item before it, and a heading never opens or closes a list. The list's own style is the numbering style; the element and class are the same at every level. A list is read by its paragraphs' styles, whether or not Word numbers it. Where a list has a marker, each list of a manuscript is a numbering instance of its own, and a new instance at the first level starts a new list, so two lists of a kind may stand together. A list with no marker (numbering none and no number text below) is no list in Word, and its paragraphs are plain: a run of them is one list, and two lists of such a kind are told apart by what stands between them, a heading, the head over a list or any paragraph in another style. Lists of different kinds are told apart by their styles, with a marker or without: where a profile has more than one list with no marker (a plain list and an unnumbered one, say), a paragraph in a level style of the one is an item of that one, and each is read as its own even where one follows the other with nothing between. A level that shows a marker in the manuscript where the profile's has none, or another than the profile's, is read by its style all the same: the profile's is used, and the conversion says so (`ingest.word.numbering-unsupported`, section 7).
 
 | List style | Level | Paragraph style | Numbering | Number text | Produces |
 |---|---|---|---|---|---|
@@ -197,9 +197,9 @@ A list is a run of paragraphs in the list's level styles. Each paragraph is a `l
 | `List Unnumbered` | 1 | `List Unnumbered 1` | none | none | a `li` of `ol.list-unnumbered` |
 | `List Unnumbered` | 2 | `List Unnumbered 2` | none | none | a `li` of `ol.list-unnumbered` inside the `li` at level 1 |
 | `List Unnumbered` | 3 | `List Unnumbered 3` | none | none | a `li` of `ol.list-unnumbered` inside the `li` at level 2 |
-| `List` | 1 | `List 1` | none | `•` | a `li` of `ul.list` |
-| `List` | 2 | `List 2` | none | `–` | a `li` of `ul.list` inside the `li` at level 1 |
-| `List` | 3 | `List 3` | none | `▪` | a `li` of `ul.list` inside the `li` at level 2 |
+| `List` | 1 | `List 1` | none | none | a `li` of `ul.list` |
+| `List` | 2 | `List 2` | none | none | a `li` of `ul.list` inside the `li` at level 1 |
+| `List` | 3 | `List 3` | none | none | a `li` of `ul.list` inside the `li` at level 2 |
 | `List Bullet` | 1 | `List Bullet 1` | none | `•` | a `li` of `ul.list-bullet` |
 | `List Bullet` | 2 | `List Bullet 2` | none | `•` | a `li` of `ul.list-bullet` inside the `li` at level 1 |
 | `List Bullet` | 3 | `List Bullet 3` | none | `•` | a `li` of `ul.list-bullet` inside the `li` at level 2 |

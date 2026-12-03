@@ -125,7 +125,7 @@ The parts of a book that `book-production-press 0.2.0` names: what each means, h
 |---|---|---|---|---|---|---|---|---|---|---|
 | list-head | The head of a list, in a paragraph of its own directly above the list. | `p.list-head` | `List Head` | `List Head` |  |  |  |  |  |  |
 | list-number | A numbered list. | `ol.list-number` | `List Number` | `List Number` |  |  |  |  |  | 1: `List Number 1` (decimal `%1.`); 2: `List Number 2` (lower-alpha `%2.`); 3: `List Number 3` (lower-roman `%3.`) |
-| list | An unordered list with no marker. | `ul.list` | `List` | `List` |  |  |  |  |  | 1: `List 1` (`•`); 2: `List 2` (`–`); 3: `List 3` (`▪`) |
+| list | An unordered list with no marker. | `ul.list` | `List` | `List` |  |  |  |  |  | 1: `List 1` (``); 2: `List 2` (``); 3: `List 3` (``) |
 | list-bullet | A bulleted list. | `ul.list-bullet` | `List Bullet` | `List Bullet` |  |  |  |  |  | 1: `List Bullet 1` (`•`); 2: `List Bullet 2` (`•`); 3: `List Bullet 3` (`•`) |
 
 ## Figures

@@ -28,9 +28,9 @@ A paragraph style that is based on another is based on one of these 25, so what 
 | `Section Title` | `[No Paragraph Style]` | design only: no paragraph is set in it; the styles based on it follow it |
 | `Number` | `[No Paragraph Style]` | design only: no paragraph is set in it; the styles based on it follow it |
 | `TOC Level 1` | `[No Paragraph Style]` | `toc-list`: The ordered list of contents items. (level 1: no marker) |
-| `List 1` | `[No Paragraph Style]` | `list`: An unordered list with no marker. (level 1: marked `•`) |
-| `List 2` | `List 1` | `list`: An unordered list with no marker. (level 2: marked `–`) |
-| `List 3` | `List 1` | `list`: An unordered list with no marker. (level 3: marked `▪`) |
+| `List 1` | `[No Paragraph Style]` | `list`: An unordered list with no marker. (level 1: no marker) |
+| `List 2` | `List 1` | `list`: An unordered list with no marker. (level 2: no marker) |
+| `List 3` | `List 1` | `list`: An unordered list with no marker. (level 3: no marker) |
 | `Table Text` | `[No Paragraph Style]` | `table-text`: A paragraph in a data cell. |
 | `Table Head` | `Table Text` | `table-head`: A paragraph in a header cell. |
 | `Figure Caption` | `[No Paragraph Style]` | `figure-caption`: The caption of a figure: its paragraphs, the first with the label, the number and, where one is marked, the title. |

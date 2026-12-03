@@ -322,21 +322,6 @@ numbering:
     format: lowerRoman
     text: '%3.'
     style: List Number 3
-- name: List
-  entry: list
-  levels:
-  - level: 1
-    format: bullet
-    text: •
-    style: List 1
-  - level: 2
-    format: bullet
-    text: –
-    style: List 2
-  - level: 3
-    format: bullet
-    text: ▪
-    style: List 3
 - name: List Bullet
   entry: list-bullet
   levels:

@@ -1390,13 +1390,13 @@ vocabulary:
   style: {role: List}
   levels:
     1:
-      text: •
+      text: ''
       style: {role: List, modifier: '1'}
     2:
-      text: –
+      text: ''
       style: {role: List, modifier: '2'}
     3:
-      text: ▪
+      text: ''
       style: {role: List, modifier: '3'}
 - name: list-bullet
   kind: list

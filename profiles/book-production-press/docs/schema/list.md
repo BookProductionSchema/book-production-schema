@@ -14,9 +14,9 @@ An unordered list with no marker.
 
 | Level | Numbering | Number text | Word style | InDesign style |
 |---|---|---|---|---|
-| 1 | none | `•` | `List 1` | `List 1` |
-| 2 | none | `–` | `List 2` | `List 2` |
-| 3 | none | `▪` | `List 3` | `List 3` |
+| 1 | none | `` | `List 1` | `List 1` |
+| 2 | none | `` | `List 2` | `List 2` |
+| 3 | none | `` | `List 3` | `List 3` |
 
 ## CSS
 

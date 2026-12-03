@@ -920,36 +920,6 @@ numbering:
     format: decimal
     text: '%1.%2.%3.'
     style: List Legal 3
-- name: List Unnumbered
-  entry: list-unnumbered
-  levels:
-  - level: 1
-    format: none
-    text: ''
-    style: List Unnumbered 1
-  - level: 2
-    format: none
-    text: ''
-    style: List Unnumbered 2
-  - level: 3
-    format: none
-    text: ''
-    style: List Unnumbered 3
-- name: List
-  entry: list
-  levels:
-  - level: 1
-    format: bullet
-    text: •
-    style: List 1
-  - level: 2
-    format: bullet
-    text: –
-    style: List 2
-  - level: 3
-    format: bullet
-    text: ▪
-    style: List 3
 - name: List Bullet
   entry: list-bullet
   levels:

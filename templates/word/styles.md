@@ -9,7 +9,7 @@ A template for this profile has these 161 paragraph, character and table styles,
 | paragraph | 149 (29 directly on `Normal`; 25 that others follow; 3 hidden, for design only) |
 | character | 11 |
 | table | 1 |
-| list (a numbering definition) | 12 |
+| list (a numbering definition) | 10 |
 
 ## The order to design in
 
@@ -228,13 +228,11 @@ A list level depends on its parent in the tree and also on its list. The list (a
 | `List Roman Upper` | 1: `List Roman Upper 1` (`%1.`, upperRoman); 2: `List Roman Upper 2` (`%2.`, upperLetter); 3: `List Roman Upper 3` (`%3.`, decimal) |
 | `List Roman Lower` | 1: `List Roman Lower 1` (`%1.`, lowerRoman); 2: `List Roman Lower 2` (`%2.`, lowerLetter); 3: `List Roman Lower 3` (`%3.`, decimal) |
 | `List Legal` | 1: `List Legal 1` (`%1.`, decimal); 2: `List Legal 2` (`%1.%2.`, decimal); 3: `List Legal 3` (`%1.%2.%3.`, decimal) |
-| `List Unnumbered` | 1: `List Unnumbered 1` (no marker); 2: `List Unnumbered 2` (no marker); 3: `List Unnumbered 3` (no marker) |
-| `List` | 1: `List 1` (`•`); 2: `List 2` (`–`); 3: `List 3` (`▪`) |
 | `List Bullet` | 1: `List Bullet 1` (`•`); 2: `List Bullet 2` (`•`); 3: `List Bullet 3` (`•`) |
 
-**The levels of a list with no marker:** `TOC 1`, `TOC 2`, `Table of Figures`, `Part TOC Level 1`, `Index 1`, `Index 2`, `Index 3`, `Index 4`. A contents line and an index entry have no marker, so each of these is a plain paragraph style: it names no list, the template holds no list definition for it, and Word shows no empty number before it. It stands where its own style puts it, and its indent is designed on the style; where the style says nothing, a first level is at the margin and each level below it a quarter of an inch further in.
+**The levels of a list with no marker:** `TOC 1`, `TOC 2`, `Table of Figures`, `Part TOC Level 1`, `Index 1`, `Index 2`, `Index 3`, `Index 4`, `List Unnumbered 1`, `List Unnumbered 2`, `List Unnumbered 3`, `List 1`, `List 2`, `List 3`. A list with no marker (a contents, an index, a plain list) is not a list in Word, so each of these is a plain paragraph style: it names no list, the template holds no list definition for it, and Word shows no marker and no empty number before it. It stands where its own style puts it, and its indent is designed on the style; where the style says nothing, a first level is at the margin and each level below it a quarter of an inch further in.
 
-**A list with no marker that is a list in Word:** `List Unnumbered`. Its levels are based on levels that have a marker, so it names a list of its own with no marker, which keeps the other's marker off; nothing follows the empty marker.
+**Levels that stand where their base does:** `Part TOC Level 1` (on `TOC 1`), `List Unnumbered 1` (on `List 1`), `List Unnumbered 2` (on `List 2`), `List Unnumbered 3` (on `List 3`). Each is based on a level of another list with no marker, at its own depth, and has that level's indent with the rest of its paragraph format: the template gives it none of its own, so moving the one moves the other.
 
 ## Outside the tree
 

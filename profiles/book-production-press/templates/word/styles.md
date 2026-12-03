@@ -9,7 +9,7 @@ A template for this profile has these 60 paragraph, character and table styles, 
 | paragraph | 50 (18 directly on `Normal`; 12 that others follow; 4 hidden, for design only) |
 | character | 9 |
 | table | 1 |
-| list (a numbering definition) | 4 |
+| list (a numbering definition) | 3 |
 
 ## The order to design in
 
@@ -109,10 +109,9 @@ A list level depends on its parent in the tree and also on its list. The list (a
 |---|---|
 | `Box List` | 1: `Box List 1` (`•`) |
 | `List Number` | 1: `List Number 1` (`%1.`, decimal); 2: `List Number 2` (`%2.`, lowerLetter); 3: `List Number 3` (`%3.`, lowerRoman) |
-| `List` | 1: `List 1` (`•`); 2: `List 2` (`–`); 3: `List 3` (`▪`) |
 | `List Bullet` | 1: `List Bullet 1` (`•`); 2: `List Bullet 2` (`•`); 3: `List Bullet 3` (`•`) |
 
-**The levels of a list with no marker:** `TOC 1`, `TOC 2`. A contents line and an index entry have no marker, so each of these is a plain paragraph style: it names no list, the template holds no list definition for it, and Word shows no empty number before it. It stands where its own style puts it, and its indent is designed on the style; where the style says nothing, a first level is at the margin and each level below it a quarter of an inch further in.
+**The levels of a list with no marker:** `TOC 1`, `TOC 2`, `List 1`, `List 2`, `List 3`. A list with no marker (a contents, an index, a plain list) is not a list in Word, so each of these is a plain paragraph style: it names no list, the template holds no list definition for it, and Word shows no marker and no empty number before it. It stands where its own style puts it, and its indent is designed on the style; where the style says nothing, a first level is at the margin and each level below it a quarter of an inch further in.
 
 ## Outside the tree
 

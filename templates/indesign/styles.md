@@ -32,9 +32,9 @@ A paragraph style that is based on another is based on one of these 38, so what 
 | `Poetry Line 1` | `[No Paragraph Style]` | `poetry-line-1`: A line of verse. |
 | `Poetry Line 2` | `Poetry Line 1` | `poetry-line-2`: An indented line of verse. |
 | `Dialogue Speech 1` | `[No Paragraph Style]` | `dialogue-speech-1`: A speech. |
-| `List 1` | `[No Paragraph Style]` | `list`: An unordered list with no marker. (level 1: marked `•`) |
-| `List 2` | `List 1` | `list`: An unordered list with no marker. (level 2: marked `–`) |
-| `List 3` | `List 1` | `list`: An unordered list with no marker. (level 3: marked `▪`) |
+| `List 1` | `[No Paragraph Style]` | `list`: An unordered list with no marker. (level 1: no marker) |
+| `List 2` | `List 1` | `list`: An unordered list with no marker. (level 2: no marker) |
+| `List 3` | `List 1` | `list`: An unordered list with no marker. (level 3: no marker) |
 | `List Term` | `[No Paragraph Style]` | `list-definition-term`: A term in a definition list. |
 | `List Definition` | `[No Paragraph Style]` | `list-definition-definition`: The definition of a term in a definition list. |
 | `Table Text` | `[No Paragraph Style]` | `table-text`: A paragraph in a data cell. |

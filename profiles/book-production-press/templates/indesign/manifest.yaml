@@ -62,7 +62,6 @@ styles:
   entries:
   - list
   level: 1
-  text: •
 - name: List 2
   kind: paragraph
   based_on: List 1
@@ -70,7 +69,6 @@ styles:
   entries:
   - list
   level: 2
-  text: –
 - name: List 3
   kind: paragraph
   based_on: List 1
@@ -78,7 +76,6 @@ styles:
   entries:
   - list
   level: 3
-  text: ▪
 - name: Table Text
   kind: paragraph
   based_on: '[No Paragraph Style]'
