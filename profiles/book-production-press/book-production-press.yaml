@@ -167,7 +167,6 @@ vocabulary_patches:
   - { name: list-roman-lower, disabled: true }
   - { name: list-legal, disabled: true }
   - { name: list-legal-number, disabled: true }
-  - { name: list-unnumbered, disabled: true }
   - { name: list-definition, disabled: true }
   - { name: list-definition-term, disabled: true }
   - { name: list-definition-definition, disabled: true }

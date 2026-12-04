@@ -2,11 +2,11 @@
 
 *Generated from `bps-base 0.4.0`; the profile is the source, and the next release regenerates this file. The same list as data is `manifest.yaml` beside it.*
 
-A template for this profile has these 161 paragraph, character and table styles, and its lists, beside the four defaults Word requires (`Normal`, `Default Paragraph Font`, `Normal Table`, `No List`). A style takes everything from the style it is based on and adds only what is set on it. The tree below is about appearance: a style sits under the style it most looks like, so that a change to the design touches as few styles as it can. So the template is designed from the top of the tree down, each thing once, on the highest style that it is true of.
+A template for this profile has these 158 paragraph, character and table styles, and its lists, beside the four defaults Word requires (`Normal`, `Default Paragraph Font`, `Normal Table`, `No List`). A style takes everything from the style it is based on and adds only what is set on it. The tree below is about appearance: a style sits under the style it most looks like, so that a change to the design touches as few styles as it can. So the template is designed from the top of the tree down, each thing once, on the highest style that it is true of.
 
 | Kind | Styles |
 |---|---|
-| paragraph | 149 (29 directly on `Normal`; 25 that others follow; 3 hidden, for design only) |
+| paragraph | 146 (29 directly on `Normal`; 25 that others follow; 3 hidden, for design only) |
 | character | 11 |
 | table | 1 |
 | list (a numbering definition) | 10 |
@@ -16,17 +16,17 @@ A template for this profile has these 161 paragraph, character and table styles,
 Work from the parent down, and give a child only what it has of its own.
 
 1. **`Normal`, and the document's defaults.** Every paragraph style is based on `Normal`, at one step or more: its typeface, size and line spacing are every style's until a style says otherwise. It is the direct parent of 29 styles. Set here what is true of the whole book.
-2. **The styles on `Normal` that others follow**, each with the number of styles under it: `Title` (31), `List 1` (27), `Text` (20), `Figure Caption` (8), `Section Title` (6), `Source` (6), `TOC 1` (5), `Index 1` (4), `Number` (3), `Poetry Line 1` (3), `Dialogue Speech 1` (2), `Table Text` (2), `Bibliography Entry` (1), `List Term` (1), `List Definition` (1). What is set on one reaches every style under it.
-3. **The styles lower down that others follow**, each after the style it is based on: `Copyright Text` (5), `Epigraph Text` (1), `Box Text` (1), `Footnote Text` (3), `Quote Text` (3), `Poetry Line 2` (1), `List 2` (8), `List 3` (8), `Figure Alt` (1), `Table Head` (1).
+2. **The styles on `Normal` that others follow**, each with the number of styles under it: `Title` (31), `List 1` (24), `Text` (20), `Figure Caption` (8), `Section Title` (6), `Source` (6), `TOC 1` (5), `Index 1` (4), `Number` (3), `Poetry Line 1` (3), `Dialogue Speech 1` (2), `Table Text` (2), `Bibliography Entry` (1), `List Term` (1), `List Definition` (1). What is set on one reaches every style under it.
+3. **The styles lower down that others follow**, each after the style it is based on: `Copyright Text` (5), `Epigraph Text` (1), `Box Text` (1), `Footnote Text` (3), `Quote Text` (3), `Poetry Line 2` (1), `List 2` (7), `List 3` (7), `Figure Alt` (1), `Table Head` (1).
 4. **A style under another**, only for what it has of its own. Left alone, it follows the style it is based on, and a change there reaches it.
 5. **The 14 styles that stand alone on `Normal`**, each by itself: `Section`, `Endorsements Text`, `Title Page Edition`, `Title Page Publisher`, `Dedication Text`, `Table of Figures`, `Head A`, `Head B`, `Head C`, `Head D`, `Subtitle`, `Authors`, `Signature`, `List Head`.
 6. **What is outside the tree**: the character styles and the table's, and each list's markers and indents, which are set on the list and not on a paragraph style.
 
 ## The tree
 
-Every paragraph style, under the style it is based on: 149 styles under `Normal`, 29 of them directly on it. A style in bold has styles under it. A *hidden* style is for design only and is not in a writer's list of styles.
+Every paragraph style, under the style it is based on: 146 styles under `Normal`, 29 of them directly on it. A style in bold has styles under it. A *hidden* style is for design only and is not in a writer's list of styles.
 
-- **Normal** (149 under it)
+- **Normal** (146 under it)
   - Section
   - **Title** (31 under it, hidden)
     - Endorsements Title
@@ -132,7 +132,7 @@ Every paragraph style, under the style it is based on: 149 styles under `Normal`
     - Dialogue Speech 2
     - Dialogue Speech Break
   - List Head
-  - **List 1** (27 under it)
+  - **List 1** (24 under it)
     - Box List 1
     - List Number 1
     - List Alpha Upper 1
@@ -140,24 +140,21 @@ Every paragraph style, under the style it is based on: 149 styles under `Normal`
     - List Roman Upper 1
     - List Roman Lower 1
     - List Legal 1
-    - List Unnumbered 1
-    - **List 2** (8 under it)
+    - **List 2** (7 under it)
       - List Number 2
       - List Alpha Upper 2
       - List Alpha Lower 2
       - List Roman Upper 2
       - List Roman Lower 2
       - List Legal 2
-      - List Unnumbered 2
       - List Bullet 2
-    - **List 3** (8 under it)
+    - **List 3** (7 under it)
       - List Number 3
       - List Alpha Upper 3
       - List Alpha Lower 3
       - List Roman Upper 3
       - List Roman Lower 3
       - List Legal 3
-      - List Unnumbered 3
       - List Bullet 3
     - List Bullet 1
   - **List Term** (1 under it)
@@ -201,9 +198,9 @@ The 25 styles that have styles under them, in the profile's order.
 | `Poetry Line 1` | `Normal` | shown | 2 | 3 | `poetry-line-1`: A line of verse. |
 | `Poetry Line 2` | `Poetry Line 1` | shown | 1 | 1 | `poetry-line-2`: An indented line of verse. |
 | `Dialogue Speech 1` | `Normal` | shown | 2 | 2 | `dialogue-speech-1`: A speech. |
-| `List 1` | `Normal` | shown | 11 | 27 | `list`: An unordered list with no marker. (its level 1) |
-| `List 2` | `List 1` | shown | 8 | 8 | `list`: An unordered list with no marker. (its level 2) |
-| `List 3` | `List 1` | shown | 8 | 8 | `list`: An unordered list with no marker. (its level 3) |
+| `List 1` | `Normal` | shown | 10 | 24 | `list`: An unordered list with no marker. (its level 1) |
+| `List 2` | `List 1` | shown | 7 | 7 | `list`: An unordered list with no marker. (its level 2) |
+| `List 3` | `List 1` | shown | 7 | 7 | `list`: An unordered list with no marker. (its level 3) |
 | `List Term` | `Normal` | shown | 1 | 1 | `list-definition-term`: A term in a definition list. |
 | `List Definition` | `Normal` | shown | 1 | 1 | `list-definition-definition`: The definition of a term in a definition list. |
 | `Figure Caption` | `Normal` | shown | 7 | 8 | `figure-caption`: The caption of a figure: its paragraphs, the first with the label, the number and, where one is marked, the title. |
@@ -230,9 +227,9 @@ A list level depends on its parent in the tree and also on its list. The list (a
 | `List Legal` | 1: `List Legal 1` (`%1.`, decimal); 2: `List Legal 2` (`%1.%2.`, decimal); 3: `List Legal 3` (`%1.%2.%3.`, decimal) |
 | `List Bullet` | 1: `List Bullet 1` (`•`); 2: `List Bullet 2` (`•`); 3: `List Bullet 3` (`•`) |
 
-**The levels of a list with no marker:** `TOC 1`, `TOC 2`, `Table of Figures`, `Part TOC Level 1`, `Index 1`, `Index 2`, `Index 3`, `Index 4`, `List Unnumbered 1`, `List Unnumbered 2`, `List Unnumbered 3`, `List 1`, `List 2`, `List 3`. A list with no marker (a contents, an index, a plain list) is not a list in Word, so each of these is a plain paragraph style: it names no list, the template holds no list definition for it, and Word shows no marker and no empty number before it. It stands where its own style puts it, and its indent is designed on the style; where the style says nothing, a first level is at the margin and each level below it a quarter of an inch further in.
+**The levels of a list with no marker:** `TOC 1`, `TOC 2`, `Table of Figures`, `Part TOC Level 1`, `Index 1`, `Index 2`, `Index 3`, `Index 4`, `List 1`, `List 2`, `List 3`. A list with no marker (a contents, an index, a plain list) is not a list in Word, so each of these is a plain paragraph style: it names no list, the template holds no list definition for it, and Word shows no marker and no empty number before it. It stands where its own style puts it, and its indent is designed on the style; where the style says nothing, a first level is at the margin and each level below it a quarter of an inch further in.
 
-**Levels that stand where their base does:** `Part TOC Level 1` (on `TOC 1`), `List Unnumbered 1` (on `List 1`), `List Unnumbered 2` (on `List 2`), `List Unnumbered 3` (on `List 3`). Each is based on a level of another list with no marker, at its own depth, and has that level's indent with the rest of its paragraph format: the template gives it none of its own, so moving the one moves the other.
+**Levels that stand where their base does:** `Part TOC Level 1` (on `TOC 1`). Each is based on a level of another list with no marker, at its own depth, and has that level's indent with the rest of its paragraph format: the template gives it none of its own, so moving the one moves the other.
 
 ## Outside the tree
 

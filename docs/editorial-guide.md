@@ -353,7 +353,6 @@ A section (a chapter, a box) opens with the style of its heading, `Chapter Title
 | `List Roman Upper 1`, `List Roman Upper 2`, `List Roman Upper 3` (the list style `List Roman Upper`) | A list numbered I, II, III. |
 | `List Roman Lower 1`, `List Roman Lower 2`, `List Roman Lower 3` (the list style `List Roman Lower`) | A list numbered i, ii, iii. |
 | `List Legal 1`, `List Legal 2`, `List Legal 3` (the list style `List Legal`) | A list numbered 1, 1.1, 1.1.1. |
-| `List Unnumbered 1`, `List Unnumbered 2`, `List Unnumbered 3` (the list style `List Unnumbered`) | An ordered list whose numbers are not shown. |
 | `List 1`, `List 2`, `List 3` (the list style `List`) | An unordered list with no marker. |
 | `List Bullet 1`, `List Bullet 2`, `List Bullet 3` (the list style `List Bullet`) | A bulleted list. |
 | `List Term` | A term in a definition list. |

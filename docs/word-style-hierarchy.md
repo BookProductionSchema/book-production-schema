@@ -13,16 +13,16 @@ A style takes everything from the style it is based on and adds only what is set
 3. **Each group of styles follows one base style of its own**, which is one of the group's own styles and not a hidden one: the copyright page on `Copyright Text`, figures, tables, audio and video on `Figure Caption`, credit lines on `Source`, notes on `Footnote Text`, and so on.
 4. **Titles divide in two.** `Title` is the hidden base of the title of a section of the book, where a page break before belongs. `Section Title` is the hidden base of a title inside a section, where it does not.
 5. **The list levels follow `List 1`.** `List 2` and `List 3` are each based on `List 1`, and every kind of list at a level is based on that level.
-6. **A level of a list with no marker names no list, and no style of the base has its numbering cut** (`profile-format.md` §5.1). A contents line, an index entry, an entry of a list of illustrations or of tables, and an item of the plain list or of the unnumbered list have no marker, so in Word they are plain paragraphs: `TOC 1` and `TOC 2`, `Part TOC Level 1`, `Table of Figures`, `Index 1` to `Index 4`, `List 1` to `List 3` and `List Unnumbered 1` to `List Unnumbered 3` name no list, the templates hold no list definition for them, and each stands where its own style puts it. So `TOC Front`, `TOC Part` and `TOC Back` under `TOC 1`, and `Index Heading` under `Index 1`, are plain styles on plain bases, and nothing has to be taken off them. As first built, on 2 December 2026, those levels were Word lists with an empty marker, and the four styles under them had their numbering cut; Word showed an empty number and the list's indent before each entry, and the cut was a style that removes something from its base, which is a mistake in a base. The cut remains the rule for a style that is no level and is based on a level that does have a marker, which a house may write: left alone it would take the level's place in the list, and so its marker and the list's indent; with the numbering cut it takes the level's look and nothing of the list. Generation writes the cut, and refuses nothing for it. The plain list has no marker at any level, as its description says and as the stylesheet draws it (3 December 2026: its three levels stated bullets until then, and Word showed them). So `List 1`, `List 2` and `List 3` name no list, and the unnumbered list, whose levels are under them (rule 5), has no marker under it to hold off and names none either; until then it kept a list of its own in Word, with no marker and nothing after it, which was what kept the bullet off. A level of the unnumbered list stands where the level of the plain list under it does: it has that level's indent with the rest of its paragraph format, and none of its own. The lists under `List 1` to `List 3` that have a marker (the numbered, lettered, roman, legal and bulleted lists, and the list in a box) each name a list of their own, and each of their levels states its own level of it and takes its marker and its indent from it. A list with no marker keeps a list of its own in Word only where a house bases a level of it on a level that has a marker. `List Head`, `List Term` and `List Definition` look like no level, and are on `Normal`.
+6. **A level of a list with no marker names no list, and no style of the base has its numbering cut** (`profile-format.md` §5.1). A contents line, an index entry, an entry of a list of illustrations or of tables, and an item of the plain list have no marker, so in Word they are plain paragraphs: `TOC 1` and `TOC 2`, `Part TOC Level 1`, `Table of Figures`, `Index 1` to `Index 4` and `List 1` to `List 3` name no list, the templates hold no list definition for them, and each stands where its own style puts it. So `TOC Front`, `TOC Part` and `TOC Back` under `TOC 1`, and `Index Heading` under `Index 1`, are plain styles on plain bases, and nothing has to be taken off them. As first built, on 2 December 2026, those levels were Word lists with an empty marker, and the four styles under them had their numbering cut; Word showed an empty number and the list's indent before each entry, and the cut was a style that removes something from its base, which is a mistake in a base. The cut remains the rule for a style that is no level and is based on a level that does have a marker, which a house may write: left alone it would take the level's place in the list, and so its marker and the list's indent; with the numbering cut it takes the level's look and nothing of the list. Generation writes the cut, and refuses nothing for it. The plain list has no marker at any level, as its description says and as the stylesheet draws it (3 December 2026: its three levels stated bullets until then, and Word showed them). So `List 1`, `List 2` and `List 3` name no list. The plain list is the base's one list with no marker and levels of its own: the base had a second, the unnumbered list (`List Unnumbered 1` to `List Unnumbered 3`, an ordered list whose numbers are not shown, its levels under `List 1` to `List 3`), which left it on 3 December 2026, since with no marker on either nothing an editor could see told the two apart. A house that needs one states it in its own profile (`profile-format.md` §5.1); a level of it stands where the level of the plain list under it does, with that level's indent and none of its own. The lists under `List 1` to `List 3` that have a marker (the numbered, lettered, roman, legal and bulleted lists, and the list in a box) each name a list of their own, and each of their levels states its own level of it and takes its marker and its indent from it. A list with no marker keeps a list of its own in Word only where a house bases a level of it on a level that has a marker. `List Head`, `List Term` and `List Definition` look like no level, and are on `Normal`.
 7. **A hidden base style with nothing under it is dropped.** `Entry`, `Term`, `Definition`, `Caption`, `Credits` and `Note` go; `Title`, `Section Title` and `Number` remain.
 8. **No chain runs deeper than three steps below `Normal`.**
 9. **Where Word has a style of its own for what a style is, the style is Word's.** The index wears Word's index styles, `Index 1` to `Index 4` for an entry at each level and `Index Heading` for a letter, and the two levels of the contents are Word's `TOC 1` and `TOC 2`. They are the styles an index or a contents that Word generates wears, so the one a manuscript shows and the one Word makes for a draft are designed once. Each is Word's own style, by Word's name and Word's id, and no custom style beside it. The names are Word's alone: the profile composes `Index Entry 1` to `4`, `Index Letter`, `TOC Level 1` and `TOC Level 2` as before, which are the styles' names in InDesign and the names its base styles go by (`profile-format.md` §5.1). `TOC Front`, `TOC Part` and `TOC Back` keep their names in both, since a contents Word generates cannot tell the front matter and the back matter from the body, and neither can it tell a part; `Part TOC Level 1` is as it was. An entry of a list of illustrations, of tables, of audio or of video is in Word's `Table of Figures`, the style a list of figures or of tables that Word generates wears, whichever of the four lists it is in; it has that name in InDesign too, stands alone on `Normal`, and has no marker and names no list (rule 6). The four lists' entries are alike, each its object's label, its number and its caption's title as words, so one style serves the four; which list a paragraph in it is an entry of is said by the list it stands in. Decided on 2 December 2026.
 
 ## The tree
 
-Every paragraph style, under the style it is based on: 149 styles under `Normal`, 29 of them directly on it. A style in bold has styles under it. *Hidden* styles are for design only and are not in a writer's list of styles. *New* marks a style the base does not have yet.
+Every paragraph style, under the style it is based on: 146 styles under `Normal`, 29 of them directly on it. A style in bold has styles under it. *Hidden* styles are for design only and are not in a writer's list of styles. *New* marks a style the base does not have yet.
 
-- **Normal** (149 under it)
+- **Normal** (146 under it)
   - **Text** (20 under it)
     - Text First
     - Text Break
@@ -113,33 +113,30 @@ Every paragraph style, under the style it is based on: 149 styles under `Normal`
   - **Dialogue Speech 1** (2 under it)
     - Dialogue Speech 2
     - Dialogue Speech Break
-  - **List 1** (27 under it)
+  - **List 1** (24 under it)
     - List Number 1
     - List Alpha Upper 1
     - List Alpha Lower 1
     - List Roman Upper 1
     - List Roman Lower 1
     - List Legal 1
-    - List Unnumbered 1
     - List Bullet 1
     - Box List 1
-    - **List 2** (8 under it)
+    - **List 2** (7 under it)
       - List Number 2
       - List Alpha Upper 2
       - List Alpha Lower 2
       - List Roman Upper 2
       - List Roman Lower 2
       - List Legal 2
-      - List Unnumbered 2
       - List Bullet 2
-    - **List 3** (8 under it)
+    - **List 3** (7 under it)
       - List Number 3
       - List Alpha Upper 3
       - List Alpha Lower 3
       - List Roman Upper 3
       - List Roman Lower 3
       - List Legal 3
-      - List Unnumbered 3
       - List Bullet 3
   - List Head
   - **List Term** (1 under it)
@@ -225,7 +222,7 @@ These came out of the work on the tree and reach beyond Word.
 
 ## Lists and their level styles
 
-A list level depends on its parent in the tree and also on its list. Where the list has a marker, the list sets the marker and the indent of each level, and the level's paragraph style sets everything else: a marker or an indent is changed on the list, not on the paragraph. Where the list has no marker (rule 6), the level names no list in Word and its indent is its style's own, set on the style like anything else of it; the table below still gives those lists, since each is a list in the book. The plain list and the unnumbered list are two of them: an item of either is a plain paragraph in its level's style, and its style alone says which of the two it is an item of. A style under a level that is no level itself is in no list: it has what the level's paragraph style sets, and its own indent is set on the style.
+A list level depends on its parent in the tree and also on its list. Where the list has a marker, the list sets the marker and the indent of each level, and the level's paragraph style sets everything else: a marker or an indent is changed on the list, not on the paragraph. Where the list has no marker (rule 6), the level names no list in Word and its indent is its style's own, set on the style like anything else of it; the table below still gives those lists, since each is a list in the book. The plain list is one of them: an item of it is a plain paragraph in its level's style. A style under a level that is no level itself is in no list: it has what the level's paragraph style sets, and its own indent is set on the style.
 
 | List | Level 1 | Level 2 | Level 3 | Level 4 |
 |---|---|---|---|---|
@@ -242,7 +239,6 @@ A list level depends on its parent in the tree and also on its list. Where the l
 | List Roman Upper | List Roman Upper 1 (I, II, III) | List Roman Upper 2 (A, B, C) | List Roman Upper 3 (1, 2, 3) | |
 | List Roman Lower | List Roman Lower 1 (i, ii, iii) | List Roman Lower 2 (a, b, c) | List Roman Lower 3 (1, 2, 3) | |
 | List Legal | List Legal 1 (1.) | List Legal 2 (1.1.) | List Legal 3 (1.1.1.) | |
-| List Unnumbered | List Unnumbered 1 (no marker, no list in Word) | List Unnumbered 2 (no marker, no list in Word) | List Unnumbered 3 (no marker, no list in Word) | |
 | List | List 1 (no marker, no list in Word) | List 2 (no marker, no list in Word) | List 3 (no marker, no list in Word) | |
 | List Bullet | List Bullet 1 (•) | List Bullet 2 (•) | List Bullet 3 (•) | |
 

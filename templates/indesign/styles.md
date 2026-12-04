@@ -2,11 +2,11 @@
 
 *Generated from `bps-base 0.4.0`; the profile is the source, and the next release regenerates this file. The same list as data is `manifest.yaml` beside it.*
 
-A template for this profile has these 179 styles, named exactly so, each at the root of its panel and not in a style group: an exported document applies each by name, and a style it does not find is made new, with no design. Check a template with its copy saved as IDML (File, Save As, InDesign Markup).
+A template for this profile has these 176 styles, named exactly so, each at the root of its panel and not in a style group: an exported document applies each by name, and a style it does not find is made new, with no design. Check a template with its copy saved as IDML (File, Save As, InDesign Markup).
 
 | Kind | Styles |
 |---|---|
-| paragraph | 151 (38 base styles, 110 others, 3 for breaks) |
+| paragraph | 148 (38 base styles, 107 others, 3 for breaks) |
 | character | 11 |
 | table | 1 |
 | cell | 2 |
@@ -157,9 +157,6 @@ Set "Based On" as the table says and leave the rest to the style it names until 
 | `List Legal 1` | `List 1` | `list-legal`: A list numbered 1, 1.1, 1.1.1. (level 1: numbered `decimal`, as `%1.`, in the list `List Legal`) |
 | `List Legal 2` | `List 2` | `list-legal`: A list numbered 1, 1.1, 1.1.1. (level 2: numbered `decimal`, as `%1.%2.`, in the list `List Legal`) |
 | `List Legal 3` | `List 3` | `list-legal`: A list numbered 1, 1.1, 1.1.1. (level 3: numbered `decimal`, as `%1.%2.%3.`, in the list `List Legal`) |
-| `List Unnumbered 1` | `List 1` | `list-unnumbered`: An ordered list whose numbers are not shown. (level 1: no marker) |
-| `List Unnumbered 2` | `List 2` | `list-unnumbered`: An ordered list whose numbers are not shown. (level 2: no marker) |
-| `List Unnumbered 3` | `List 3` | `list-unnumbered`: An ordered list whose numbers are not shown. (level 3: no marker) |
 | `List Bullet 1` | `List 1` | `list-bullet`: A bulleted list. (level 1: marked `•`) |
 | `List Bullet 2` | `List 2` | `list-bullet`: A bulleted list. (level 2: marked `•`) |
 | `List Bullet 3` | `List 3` | `list-bullet`: A bulleted list. (level 3: marked `•`) |

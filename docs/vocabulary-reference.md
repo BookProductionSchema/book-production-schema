@@ -391,7 +391,6 @@ The parts of a book that `bps-base 0.4.0` names: what each means, how it is carr
 | list-roman-lower | A list numbered i, ii, iii. | `ol.list-roman-lower` | `List Roman Lower` | `List Roman Lower` |  |  |  |  |  | 1: `List Roman Lower 1` (lower-roman `%1.`); 2: `List Roman Lower 2` (lower-alpha `%2.`); 3: `List Roman Lower 3` (decimal `%3.`) |
 | list-legal | A list numbered 1, 1.1, 1.1.1. | `ol.list-legal` | `List Legal` | `List Legal` |  |  |  |  |  | 1: `List Legal 1` (decimal `%1.`); 2: `List Legal 2` (decimal `%1.%2.`); 3: `List Legal 3` (decimal `%1.%2.%3.`) |
 | list-legal-number | A hand-set legal number, emitted by a renderer for a target without CSS counters. Generated, never typed. | `span.list-legal-number` |  |  |  |  |  |  |  |  |
-| list-unnumbered | An ordered list whose numbers are not shown. | `ol.list-unnumbered` | `List Unnumbered` | `List Unnumbered` |  |  |  |  |  | 1: `List Unnumbered 1` (``); 2: `List Unnumbered 2` (``); 3: `List Unnumbered 3` (``) |
 | list | An unordered list with no marker. | `ul.list` | `List` | `List` |  |  |  |  |  | 1: `List 1` (``); 2: `List 2` (``); 3: `List 3` (``) |
 | list-bullet | A bulleted list. | `ul.list-bullet` | `List Bullet` | `List Bullet` |  |  |  |  |  | 1: `List Bullet 1` (`•`); 2: `List Bullet 2` (`•`); 3: `List Bullet 3` (`•`) |
 | list-definition | A definition list: terms, each followed by its definition. | `dl.list-definition` |  |  |  |  |  |  |  |  |

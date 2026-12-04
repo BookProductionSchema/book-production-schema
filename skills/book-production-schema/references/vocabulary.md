@@ -389,7 +389,6 @@ Every part of a book the profile names. **Selector** is how it is written in a c
 | list-roman-lower | `ol.list-roman-lower` |  | `List Roman Lower`: `List Roman Lower 1`, `List Roman Lower 2`, `List Roman Lower 3` |  |  | A list numbered i, ii, iii. |
 | list-legal | `ol.list-legal` |  | `List Legal`: `List Legal 1`, `List Legal 2`, `List Legal 3` |  |  | A list numbered 1, 1.1, 1.1.1. |
 | list-legal-number | `span.list-legal-number` |  |  |  |  | A hand-set legal number, emitted by a renderer for a target without CSS counters. Generated, never typed. |
-| list-unnumbered | `ol.list-unnumbered` |  | `List Unnumbered`: `List Unnumbered 1`, `List Unnumbered 2`, `List Unnumbered 3` |  |  | An ordered list whose numbers are not shown. |
 | list | `ul.list` |  | `List`: `List 1`, `List 2`, `List 3` |  |  | An unordered list with no marker. |
 | list-bullet | `ul.list-bullet` |  | `List Bullet`: `List Bullet 1`, `List Bullet 2`, `List Bullet 3` |  |  | A bulleted list. |
 | list-definition | `dl.list-definition` |  |  |  |  | A definition list: terms, each followed by its definition. |

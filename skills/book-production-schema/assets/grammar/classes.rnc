@@ -89,7 +89,6 @@ bps.class.ol =
   | "list-number"
   | "list-roman-lower"
   | "list-roman-upper"
-  | "list-unnumbered"
 bps.class.ul = "list" | "list-bullet"
 bps.class.li = "back" | "endnote" | "entry" | "front" | "part"
 bps.class.dl = "list-definition"

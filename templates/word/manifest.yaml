@@ -642,21 +642,6 @@ styles:
   based_on: List 3
   entry: list-legal
   level: 3
-- name: List Unnumbered 1
-  type: paragraph
-  based_on: List 1
-  entry: list-unnumbered
-  level: 1
-- name: List Unnumbered 2
-  type: paragraph
-  based_on: List 2
-  entry: list-unnumbered
-  level: 2
-- name: List Unnumbered 3
-  type: paragraph
-  based_on: List 3
-  entry: list-unnumbered
-  level: 3
 - name: List 1
   type: paragraph
   based_on: Normal

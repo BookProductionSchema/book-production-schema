@@ -1368,21 +1368,6 @@ vocabulary:
     A hand-set legal number, emitted by a renderer for a target without CSS counters. Generated, never
     typed.
   xhtml: {element: span, class: list-legal-number}
-- name: list-unnumbered
-  kind: list
-  description: An ordered list whose numbers are not shown.
-  xhtml: {element: ol, class: list-unnumbered}
-  style: {role: List Unnumbered}
-  levels:
-    1:
-      text: ''
-      style: {role: List Unnumbered, modifier: '1', based_on: List 1}
-    2:
-      text: ''
-      style: {role: List Unnumbered, modifier: '2', based_on: List 2}
-    3:
-      text: ''
-      style: {role: List Unnumbered, modifier: '3', based_on: List 3}
 - name: list
   kind: list
   description: An unordered list with no marker.
@@ -1909,7 +1894,7 @@ metadata_policy:
 stylesheets:
   house:
     path: css/base.css
-    sha256: 3d9831e832dc893eae334b18462a4a8181a9839e8772743590726ceda9c5b376
+    sha256: 8bfe0b2e0e31b45aa179ad8120d2089c8bcd63dce46e69dba7fcc4b513c301a0
     version: "bps-base.css 0.4.0 2026-12-02"
   fonts:
     path: css/fonts.css

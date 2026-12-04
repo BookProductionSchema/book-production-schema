@@ -21,7 +21,6 @@ An unordered list with no marker.
 ## CSS
 
 ```css
-ol.list-unnumbered,
 ul.list {
   list-style-type: none;
 }
