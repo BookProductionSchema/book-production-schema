@@ -2,6 +2,8 @@
 
 ## 0.4.0 (unreleased)
 
+*Content addresses as this entry stands: the profile `ab02c3e134b3b7781bc8ec7a9e681100dfdaafebd6fc522eac73a9c51c9fd9a3`; its specimen's package `20aa94b20e73e34e2ad71fce3b66064295e8cc2da4cb301795487a9bd5c5c5da`.*
+
 What the lists of audio and video list, and the rest of the check catalogue that can be audited on an EPUB.
 
 - **The plain list has no marker in Word, and the specimen's figure is closely cropped** (3 December 2026, from the owner looking at the two manuscripts in Word: "The List 1,2,3 styles in both manuscripts and templates should have no markers", and "The two-box figure should be more closely cropped").

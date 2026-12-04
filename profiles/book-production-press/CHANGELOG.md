@@ -2,6 +2,8 @@
 
 ## 0.2.0 (unreleased)
 
+*Content addresses as this entry stands: the profile `2f26e6d2a8544625437c1ecbf38d97ba27fcd30dc52556dcb481335a90ae8bf7`; its specimen's package `604eb639a6b18331891792c461b91dc46a24ae4c297f948e3449985cc4a76344`.*
+
 The house complete, for its one title, the exemplar; then, on 28 November 2026, simplified to the house of a plain nonfiction book.
 
 - **The demonstration title's running text is in runs of five paragraphs; the plain list has no marker in Word; the figure is closely cropped** (3 December 2026, from the owner looking at the manuscript in Word: the demonstration title "should be limited to 5 paragraphs of text like the base"; and with the base's change of the day, `profiles/base/CHANGELOG.md`). The house's own file is as it was; its content address follows the base's, to `2f26e6d2a8544625437c1ecbf38d97ba27fcd30dc52556dcb481335a90ae8bf7`.
